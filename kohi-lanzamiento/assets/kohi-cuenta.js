@@ -302,13 +302,21 @@ const kohiCuentaArea = () => {
   const door = (title, text) => `${top(title)}<div class="kq-door"><p class="kq-lead">${text}</p>${button('Entrar o crear mi cuenta', 'entrar', {}, 'full')}<p class="kq-meta">Escribes tu correo y te enviamos un código. No hace falta contraseña. Crear una cuenta no significa aceptar correos comerciales.</p></div>`;
   const hello = (title, text) => `<header class="kq-hello">${set.photo ? photo(set.photo, '', 1600) : ''}<div><h1 tabindex="-1">${title}</h1><p>${text}</p></div></header>`;
 
+  /* Without anything on sale yet, the first screen shows what is on its way instead of an empty row. */
+  const starters = () => {
+    const now = suggest([], 4);
+    if (now.length) return row('Para empezar', link('Ver el catálogo', to.catalogo), grid(now.map(({ item, reason }) => card(item, { reason }))));
+    const next = goods.filter((item) => item.s === 'proximo' && item.img).slice(0, 4);
+    return next.length ? row('Lo que viene', link('Ver los lanzamientos', '#lanzamientos'), grid(next.map((item) => card(item)))) : '';
+  };
+
   const parts = {
     async inicio() {
       if (!K.inside()) {
         const kept = K.favourites().slice(-4).reverse();
         return `${hello('Tu ritual, a tu manera', 'Guarda lo que te gusta, sigue tus pedidos y repite sin empezar de cero.')}
           <div class="kq-door kq-door--wide"><div>${button('Entrar o crear mi cuenta', 'entrar', {}, 'full')}<p class="kq-meta">Escribes tu correo y te enviamos un código. Sin contraseñas.</p></div><p>Sin cuenta también puedes <a href="#favoritos">guardar favoritos</a>, <a href="#listas">hacer listas</a> y <a href="#recetas">guardar recetas</a> en este dispositivo. Cuando entres, se añadirán a tu cuenta.</p></div>
-          ${kept.length ? row('Lo que has guardado aquí', link('Ver todo', '#favoritos'), grid(kept.map((entry) => card(byHandle.get(entry.h), { chosen: entry.v, key: entry.h, name: entry.n })))) : row('Para empezar', link('Ver el catálogo', to.catalogo), grid(suggest([], 4).map(({ item, reason }) => card(item, { reason }))))}`;
+          ${kept.length ? row('Lo que has guardado aquí', link('Ver todo', '#favoritos'), grid(kept.map((entry) => card(byHandle.get(entry.h), { chosen: entry.v, key: entry.h, name: entry.n })))) : starters()}`;
       }
       const me = await need('inicio');
       const [page, contracts, benefits, unread] = await Promise.all([maybe('pedidos'), maybe('suscripciones'), perks(), notices().then((all) => all.filter((entry) => !entry.read))]);

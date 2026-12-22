@@ -53,6 +53,7 @@
   .kc-band--full > * { grid-area: 1 / 1 / 2 / -1; }
   .kc-band--full .kc-band__pic { min-height: clamp(30rem, 48vw, 46rem); }
   .kc-band--full .kc-band__pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(20 24 18 / 0.82), rgb(20 24 18 / 0.3) 52%, rgb(20 24 18 / 0) 80%); }
+  @media screen and (max-width: 749px) { .kc-band--full .kc-band__pic::after { background: linear-gradient(to top, rgb(20 24 18 / 0.84), rgb(20 24 18 / 0.5) 56%, rgb(20 24 18 / 0) 88%); } }
   .kc-band--full .kc-band__text { position: relative; z-index: 1; align-self: end; max-width: 46rem; box-sizing: content-box; padding: clamp(40px, 5vw, 80px) max(clamp(1.25rem, 5vw, 5rem), calc(50cqw - 660px)); }
   .kc-band--full .kc-btn { background: #faf7f0; border-color: #faf7f0; color: #203d30; }
   .kc-band--full .kc-btn:hover { background: transparent; color: #faf7f0; }

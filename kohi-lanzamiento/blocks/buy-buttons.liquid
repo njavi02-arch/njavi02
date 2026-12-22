@@ -265,6 +265,7 @@
     </div>
   {%- endif -%}
 </span>
+{% if product != blank and kc_launch_hold == false %}{% render 'kohi-ficha-envio', item: product %}{% endif %}
 
 {% assign kc_show_pickup = false %}
 {% if block_settings.show_pickup_availability or block_settings.show_physical_stores %}{% assign kc_show_pickup = true %}{% endif %}

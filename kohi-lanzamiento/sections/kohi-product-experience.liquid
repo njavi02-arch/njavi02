@@ -49,16 +49,33 @@
       {% if cart.empty? %}{% render 'kohi-ritual-rewards' %}{% endif %}
       {% unless customer.b2b? %}
         {% capture kc_journal_url %}{% render 'kohi-route', destination: 'ediciones' %}{% endcapture %}
-        <div class="kc-product-exp__cart{% if s.photo != blank %} kc-product-exp__cart--photo{% endif %}">
-          {% if s.photo != blank %}
-            <figure>{{ s.photo | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '320,480,640,880,1200', sizes: '(min-width: 1440px) 600px, (min-width: 750px) 42vw, 92vw', alt: s.photo_alt }}</figure>
+        {%- liquid
+          assign kc_eyebrow = s.eyebrow
+          assign kc_title = s.cart_title
+          assign kc_copy = s.cart_copy
+          assign kc_link = s.ritual_link
+          assign kc_photo = s.photo
+          assign kc_photo_alt = s.photo_alt
+          if cart.empty? and s.empty_title != blank
+            assign kc_eyebrow = ''
+            assign kc_title = s.empty_title
+            assign kc_copy = s.empty_copy
+            assign kc_link = s.empty_link
+            assign kc_photo = s.empty_photo | default: s.photo
+            assign kc_photo_alt = s.empty_alt | default: s.photo_alt
+          endif
+        -%}
+        {% if cart.empty? and s.empty_title != blank %}{% capture kc_journal_url %}{% render 'kohi-route', destination: 'como-preparar-matcha' %}{% endcapture %}{% endif %}
+        <div class="kc-product-exp__cart{% if kc_photo != blank %} kc-product-exp__cart--photo{% endif %}">
+          {% if kc_photo != blank %}
+            <figure>{{ kc_photo | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '320,480,640,880,1200', sizes: '(min-width: 1440px) 600px, (min-width: 750px) 42vw, 92vw', alt: kc_photo_alt }}</figure>
           {% endif %}
           <div class="kc-cart-editions">
-            {% if s.eyebrow != blank %}<p class="kc-product-exp__eyebrow">{{ s.eyebrow | escape }}</p>{% endif %}
-            <h2 id="kc-product-exp-{{ section.id }}">{{ s.cart_title | escape }}</h2>
-            {{ s.cart_copy }}
+            {% if kc_eyebrow != blank %}<p class="kc-product-exp__eyebrow">{{ kc_eyebrow | escape }}</p>{% endif %}
+            <h2 id="kc-product-exp-{{ section.id }}">{{ kc_title | escape }}</h2>
+            {{ kc_copy }}
             <div class="kc-product-exp__actions">
-              <a href="{{ kc_journal_url }}">{{ s.ritual_link | escape }}</a>
+              <a href="{{ kc_journal_url }}">{{ kc_link | escape }}</a>
             </div>
           </div>
         </div>
@@ -355,7 +372,13 @@
  {"type":"text","id":"refill_link","label":"Acción reposición","default":"Planifica tu próxima taza"},
  {"type":"text","id":"professional_link","label":"Acción profesional","default":"KOHI & CHA Professional"},
  {"type":"text","id":"cart_title","label":"Título carrito","default":"Tu ritual continúa."},
- {"type":"richtext","id":"cart_copy","label":"Contenido carrito","default":"<p>Explora los formatos y descubre cómo preparar tu próxima taza. Las condiciones de compra se muestran en el carrito de Shopify.</p>"}
+ {"type":"richtext","id":"cart_copy","label":"Contenido carrito","default":"<p>Explora los formatos y descubre cómo preparar tu próxima taza. Las condiciones de compra se muestran en el carrito de Shopify.</p>"},
+ {"type":"header","content":"Carrito vacío"},
+ {"type":"text","id":"empty_title","label":"Título"},
+ {"type":"richtext","id":"empty_copy","label":"Texto"},
+ {"type":"text","id":"empty_link","label":"Enlace a la guía de preparación"},
+ {"type":"image_picker","id":"empty_photo","label":"Fotografía"},
+ {"type":"text","id":"empty_alt","label":"Texto alternativo"}
  ],
  "presets":[{"name":"KOHI · Experiencia"}]
 }

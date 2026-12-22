@@ -27,7 +27,7 @@ body:not(.kc-home) #MainContent .kq h3 { font-size: 1.375rem; }
 .kq-trial p { flex: 1 1 340px; }
 .kq-trial select { width: 230px; min-height: 44px; }
 .kq-in { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(36px, 5vw, 88px); align-items: start; padding: clamp(28px, 3.4vw, 56px) var(--kc-rail) clamp(64px, 7vw, 112px); }
-.kq-nav { position: sticky; inset-block-start: calc(var(--header-height, 60px) + 24px); display: grid; gap: 22px; max-height: calc(100dvh - var(--header-height, 60px) - 40px); overflow-y: auto; scrollbar-width: none; }
+.kq-nav { position: sticky; inset-block-start: calc(var(--header-height, 60px) + 24px); display: grid; gap: 22px; max-height: calc(100dvh - var(--header-height, 60px) - 40px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgb(53 40 32/.3) transparent; padding-block-end: 28px; mask-image: linear-gradient(#000 calc(100% - 28px), transparent); }
 :is(.kq-nav, .kq-index) p { margin-block-end: 4px; color: #203d30; font: 400 1.25rem/1.2 var(--kc-book); }
 :is(.kq-nav, .kq-index) :is(a, button) { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px; padding: 4px 0; border: 0; background: none; color: inherit; font: 400 0.9375rem/1.35 var(--font-body--family); text-align: start; text-decoration: none; cursor: pointer; }
 :is(.kq-nav, .kq-index) :is(a, button):hover { text-decoration: underline; text-underline-offset: 0.3em; }

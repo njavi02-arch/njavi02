@@ -43,6 +43,14 @@
   {%- endif -%}
   {%- if cart.requires_shipping -%}
     {%- capture goals -%}{%- render 'kohi-goals' -%}{%- endcapture -%}
-    <div><dt>Envío</dt><dd>{% if goals contains '|ship|won' %}Gratuito{% else %}Se calcula al pagar{% endif %}</dd></div>
+    {%- liquid
+      assign ship = settings.kc_club_ship | default: 0 | times: 100 | round
+      assign zone = settings.kc_ship_country | default: 'ES' | upcase
+      assign fixed = false
+      if ship > 0 and customer.b2b? != true and cart.currency.iso_code == 'EUR' and localization.country.iso_code == zone
+        assign fixed = true
+      endif
+    -%}
+    <div><dt>Envío</dt><dd>{% if goals contains '|ship|won' %}Gratuito{% elsif fixed %}{{ ship | money }}, se suma al pagar{% else %}Se calcula al pagar{% endif %}</dd></div>
   {%- endif -%}
 </dl>

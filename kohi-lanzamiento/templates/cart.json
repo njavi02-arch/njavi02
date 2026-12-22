@@ -6,8 +6,7 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */
-{
+ */{
   "sections": {
     "cart-section": {
       "type": "main-cart",
@@ -258,7 +257,10 @@
         "photo": "shopify://shop_images/f7585078d159_kohi-v23-latte-alt.webp",
         "photo_alt": "Matcha latte con un dibujo en la espuma",
         "recipes_link": "Conocer The Matcha Recipe Book",
-        "ritual_link": "Conocer las tres ediciones"
+        "ritual_link": "Conocer las tres ediciones",
+        "empty_title": "¿Es tu primer matcha?",
+        "empty_copy": "<p>Dos gramos, un poco de agua que no llegue a hervir y unos cuatro minutos. Si no tienes batidor de bambú, también sirve un espumador de leche.</p>",
+        "empty_link": "Ver cómo se prepara"
       }
     }
   },

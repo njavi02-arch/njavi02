@@ -23,12 +23,37 @@
           endif
         endif
       -%}
+      {%- liquid
+        assign shared_open = false
+        if block.settings.destination == 'formatos' and customer.b2b? != true
+          assign rows = settings.kc_prem_formats | newline_to_br | strip_newlines | split: '<br />'
+          for row in rows
+            assign key = row | split: '|' | last | strip
+            assign first_tea = all_products[key]
+            if key contains '-reserva-compartida' and first_tea.available
+              capture gate
+                render 'kohi-offer-state', item: first_tea
+              endcapture
+              assign gate = gate | strip
+              if gate == 'open' or gate == 'mixed'
+                assign shared_open = true
+                render 'kohi-catalog-card', item: first_tea, shared: true, name: 'KOHI & CHA Matcha Premium'
+                break
+              endif
+            endif
+          endfor
+        endif
+      -%}
       {%- if shelf != blank and customer.b2b? != true -%}
         {%- for item in shelf.products -%}
           {%- liquid
             assign extra = blank
             assign name = blank
-            if item.handle == 'kohi-cha-premium-tarros' and jars_open
+            if item.handle contains '-reserva-compartida'
+              continue
+            elsif shared_open and item.handle == 'kohi-cha-premium-tarros' or shared_open and item.handle == 'kohi-cha-matcha-premium-30g'
+              continue
+            elsif item.handle == 'kohi-cha-premium-tarros' and jars_open
               assign extra = sample
               assign name = 'KOHI & CHA Matcha Premium'
             elsif item.handle == 'kohi-cha-matcha-premium-30g' and jars_open

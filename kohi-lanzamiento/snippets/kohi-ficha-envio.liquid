@@ -1,0 +1,36 @@
+{%- doc -%}
+  Next to the button of a product: what it costs delivered and how returns work. The delivered price is only written
+  when there is one variant, because the text does not change with the picker; otherwise it gives the shipping rate.
+  The amounts are the ones of Shopify's shipping rates, kept in settings.kc_club_ship and settings.kc_ship_goal.
+  @param {object} item - Product
+  @example
+  {% render 'kohi-ficha-envio', item: product %}
+{%- enddoc -%}
+{%- liquid
+  assign ship = settings.kc_club_ship | default: 6.99 | times: 100 | round
+  assign goal = settings.kc_ship_goal | default: 55 | times: 100 | round
+  assign zone = settings.kc_ship_country | default: 'ES' | upcase
+  assign one = item.selected_or_first_available_variant
+-%}
+{%- if one.requires_shipping and customer.b2b? != true and cart.currency.iso_code == 'EUR' and localization.country.iso_code == zone -%}
+  <dl class="kc kc-envio">
+    <div>
+      <dt>En tu casa</dt>
+      <dd>
+        {%- if item.variants.size == 1 -%}
+          {%- if one.price >= goal -%}
+            {{ one.price | money }}, con el envío a España gratis.
+          {%- else -%}
+            {{ one.price | plus: ship | money }} con el envío a España ({{ ship | money }}). Gratis desde {{ goal | money }}.
+          {%- endif -%}
+        {%- else -%}
+          Envío a España: {{ ship | money }}. Gratis desde {{ goal | money }}.
+        {%- endif %} <a href="{% render 'kohi-route', destination: 'envios' %}">Plazos y Canarias</a>
+      </dd>
+    </div>
+    <div>
+      <dt>Devoluciones</dt>
+      <dd>14 días para desistir, sin explicar el motivo. <a href="{% render 'kohi-route', destination: 'devoluciones' %}">Cómo se hace</a></dd>
+    </div>
+  </dl>
+{%- endif -%}

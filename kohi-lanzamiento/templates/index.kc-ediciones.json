@@ -74,9 +74,20 @@
         "free": "Ver cómo se prepara",
         "free_to": "ritual"
       }
+    },
+    "aviso": {
+      "type": "kohi-news",
+      "settings": {
+        "title": "Te avisamos *cuando salgan*",
+        "copy": "Déjanos tu correo y te escribiremos cuando la primera edición esté lista.",
+        "offer": "",
+        "terms": "",
+        "from": "ediciones"
+      }
     }
   },
   "order": [
-    "kc_journal_v23"
+    "kc_journal_v23",
+    "aviso"
   ]
 }

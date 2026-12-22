@@ -1,6 +1,5 @@
 {% comment %} V22, scoped to the existing discover page, no catalog or origin claims. {% endcomment %}
 {% assign about = pages['sobre-nosotros'] %}
-{% assign recipes_url = routes.root_url | append: '?view=kc-ediciones' %}
 {% assign about_url = routes.root_url | append: '?view=kc-historia' %}
 {% if about != blank and about.published_at != blank %}{% assign about_url = about.url %}{% endif %}
 <div class="kc-learn">
@@ -48,7 +47,7 @@
       <details><summary>Para dos tazas</summary><p>4 g de matcha · 120 ml de agua.</p></details>
       <details><summary>Para cuatro tazas</summary><p>8 g de matcha · 240 ml de agua.</p></details>
       <p class="kc-learn__small">Cantidades orientativas para matcha al agua. Prepara las tazas por separado si te resulta más cómodo.</p>
-      <a class="kc-learn__cta" href="{{ recipes_url }}">{{ 'kc.cart_more' | t }}</a>
+      <a class="kc-learn__cta" href="{% render 'kohi-route', destination: 'como-preparar-matcha' %}">Ver la guía paso a paso</a>
     </div>
   </section>
   <section id="kc-learn-storage" class="kc-learn__storage">
@@ -58,9 +57,9 @@
     </div>
     {% if s.kc_dis_storage != blank %}<figure>{{ s.kc_dis_storage | image_url: width: 764 | image_tag: loading: 'lazy', widths: '320,480,640,764', sizes: '(min-width: 750px) 38vw, 100vw', alt: s.kc_dis_storage_alt }}</figure>{% endif %}
   </section>
-  <footer class="kc-learn__end"><h2>Sigue descubriendo.</h2><div class="kc-learn__nav"><a href="{{ about_url }}">Nuestra filosofía</a><a href="{% render 'kohi-route', destination: 'como-preparar-matcha' %}">El ritual</a><a href="{% render 'kohi-route', destination: 'formatos' %}">Comparar formatos</a></div>
+  <footer class="kc-learn__end"><h2>Sigue descubriendo.</h2><div class="kc-learn__nav"><a href="{{ about_url }}">Nuestra filosofía</a><a href="{% render 'kohi-route', destination: 'como-preparar-matcha' %}">El ritual</a><a href="{% render 'kohi-route', destination: 'recetas-matcha' %}">Recetas</a></div>
+    <a class="kc-learn__cta" href="{% render 'kohi-route', destination: 'formatos' %}">Comparar formatos</a>
     <p class="kc-learn__small">{{ s.kc_dis_credit | escape }}</p>
-    <p class="kc-learn__small">Lecturas de referencia: <a href="https://ippodotea.com/blogs/ippodo-tea-blog/how-to-make-matcha">Ippodo Tea</a> · <a href="https://matcha.com/pages/faq">Matcha.com</a>.</p>
   </footer>
 </div>
 {% stylesheet %}

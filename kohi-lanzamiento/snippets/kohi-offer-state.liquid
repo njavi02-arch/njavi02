@@ -39,6 +39,9 @@
           when 'kohi-cha-matcha-premium-1kg-profesional'
             assign weight = '1 kg'
         endcase
+        if item.handle contains '-reserva-compartida'
+          assign weight = item.handle | remove: 'kohi-cha-matcha-premium-' | remove: '-reserva-compartida' | remove: 'trio-' | replace: '-', ' '
+        endif
       endif
       assign pending_tag = 'Formato pendiente: ' | append: weight
       assign title_key = candidate.title | downcase

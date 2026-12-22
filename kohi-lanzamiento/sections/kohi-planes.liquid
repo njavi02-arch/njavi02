@@ -68,6 +68,7 @@
         <div><dt>Cantidad</dt><dd>{{ total }}&nbsp;g, unas {{ cups }}&nbsp;tazas</dd></div>
         <div><dt>Precio por 100 g</dt><dd>{{ hundred | money_without_currency }} €</dd></div>
         <div><dt>Envío</dt><dd>{% if price >= goal %}Gratis{% else %}{{ ship | money_without_currency }} € por entrega{% endif %}</dd></div>
+        <div class="kc-planes__home"><dt>En tu casa</dt><dd>{% if price >= goal %}{{ price | money_without_currency }}{% else %}{{ price | plus: ship | money_without_currency }}{% endif %}&nbsp;€ cada entrega</dd></div>
         <div><dt>Renovación</dt><dd>{{ every }}, hasta que canceles</dd></div>
       </dl>
       <div class="kc kt kc-planes__try"><button type="button" class="kc-btn" data-anadir="club|{{ name | escape }}" data-abre aria-label="Ver en el carrito el plan de {{ label }}">Ver en el carrito</button></div>
@@ -90,7 +91,7 @@
       <h2>Suscríbete y ahorra</h2>
       <p class="kc-planes__big">Hasta un {{ best }} % menos</p>
       <ul role="list">{% assign points = s.plan | newline_to_br | strip_newlines | split: '<br />' %}{% for point in points %}<li>{{ point | escape }}</li>{% endfor %}</ul>
-      <a class="kc-btn" href="#planes">Elegir mi plan</a>
+      <a class="kc-btn" href="#planes">{% if settings.kc_club_live %}Elegir mi plan{% else %}Ver los planes{% endif %}</a>
     </article>
   </div>
   <h2 class="kc-planes__title" id="planes" tabindex="-1">{{ s.plans_title | escape }}</h2>
@@ -129,6 +130,7 @@
   .kc-planes dl { margin: 16px 0 0; }
   .kc-planes dl div { display: flex; justify-content: space-between; gap: 16px; padding-block: 9px; border-block-start: 1px solid var(--kc-line); font-variant-numeric: tabular-nums; }
   .kc-planes dt { flex: none; }
+  .kc-planes__home { font-weight: 500; }
   .kc-planes dd { margin: 0; text-align: end; }
   .kc-planes__try.kt { background: none; padding-block-start: 16px; }
   html:not(.kt-on) .kc-planes__try { display: none; }

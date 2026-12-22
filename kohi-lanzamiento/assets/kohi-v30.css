@@ -165,9 +165,16 @@
 .kc-end .kc-film-row{padding-block:14px}
 @media(max-width:749px){
 .kc-end .kc-footer-news{grid-template-columns:minmax(0,1fr);padding-block:24px}
-.kc-end--studio .kc-wrap>nav:last-child{grid-column:1/-1;columns:2;column-gap:18px}
+.kc-end.kc-end--studio .kc-wrap>nav:last-child{grid-column:1/-1;display:block;max-width:none;columns:2;column-gap:18px}
 .kc-end--studio .kc-wrap>nav:last-child .kc-footer-heading{column-span:all}
 .kc-end--studio .kc-wrap>nav:last-child a{display:flex;align-items:center;break-inside:avoid}
 }
 /* One sign-up per page: when the content already has one, the footer does not repeat it. */
-main:has(.kw)~* .kc-footer-news,body:has(main .kw) .kc-footer-news{display:none}
+main:has(.kw)~* .kc-footer-news,body:has(main :is(.kw,#kj-form)) .kc-footer-news{display:none}
+
+/* Delivered price and returns, next to the button of a product */
+.kc-envio { margin: 14px 0 0; border-block-start: 1px solid var(--kc-line); font-size: 0.9375rem; line-height: 1.45; }
+.kc-envio > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 12px; padding-block: 10px; border-block-end: 1px solid var(--kc-line); }
+.kc-envio dt { font-weight: 500; }
+.kc-envio dd { margin: 0; font-variant-numeric: tabular-nums; }
+.kc-envio a { color: inherit; text-underline-offset: 0.25em; }

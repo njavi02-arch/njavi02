@@ -3,12 +3,44 @@
   Prints nothing unless kohi-offer-state allows the product. Only allowed formats that are in stock can be chosen.
   @param {product} item - Product to show
   @param {product} [extra] - Second product whose formats belong to the same card
+  @param {boolean} [shared] - The formats are the ones of settings.kc_prem_formats, which draw from one stock
   @param {string} [name] - Name to show instead of the product title
   @example
   {% render 'kohi-catalog-card', item: product %}
 {%- enddoc -%}
 {%- capture options -%}
+  {%- if shared -%}
+    {%- assign rows = settings.kc_prem_formats | newline_to_br | strip_newlines | split: '<br />' -%}
+    {%- for row in rows -%}
+      {%- liquid
+        assign part = row | split: '|'
+        assign grams = part[0] | strip | times: 1
+        assign key = part[2] | strip
+        if grams <= 0 or key == blank
+          continue
+        endif
+        assign tea = all_products[key]
+        assign variant = tea.selected_or_first_available_variant
+        if variant == blank or variant.available != true or variant.price <= 0
+          continue
+        endif
+        capture gate
+          render 'kohi-offer-state', item: tea, choice: variant
+        endcapture
+        assign gate = gate | strip
+        if gate != 'open' and gate != 'mixed'
+          continue
+        endif
+        assign label = grams | append: ' g'
+        if grams >= 1000
+          assign label = grams | divided_by: 1000 | append: ' kg'
+        endif
+      -%}
+      <option value="{{ variant.id }}" data-price="{{ variant.price | money | escape }}">{{ label }}, {{ variant.price | money }}</option>
+    {%- endfor -%}
+  {%- endif -%}
   {%- assign group = 'extra,item' | split: ',' -%}
+  {%- if shared -%}{%- assign group = '' | split: ',' -%}{%- endif -%}
   {%- for who in group -%}
     {%- liquid
       assign tea = item
