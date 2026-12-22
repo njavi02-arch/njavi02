@@ -1,0 +1,16 @@
+{%- comment -%}
+  Private shop walk-through. The markup and styles are in snippets/kohi-prueba-app.liquid.
+  @example templates/index.kc-tienda.json
+{%- endcomment -%}
+{% render 'kohi-prueba-app', pool: section.settings.pool %}
+{% schema %}
+{
+  "name": "KOHI · Tienda de prueba",
+  "limit": 1,
+  "settings": [
+    { "type": "paragraph", "content": "Recorrido privado de compra. No aparece en el tema publicado ni crea pedidos. Se enciende en Configuración del tema > KOHI · Tienda de prueba." },
+    { "type": "number", "id": "pool", "label": "Matcha Premium disponible para la prueba (kg)", "default": 50 }
+  ],
+  "presets": [{ "name": "KOHI · Tienda de prueba" }]
+}
+{% endschema %}

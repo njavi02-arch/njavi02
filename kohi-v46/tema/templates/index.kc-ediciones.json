@@ -1,0 +1,82 @@
+{
+  "sections": {
+    "kc_journal_v23": {
+      "type": "kohi-editions",
+      "blocks": {
+        "recipe": {
+          "type": "edition",
+          "settings": {
+            "cover": "shopify://shop_images/kohi-v46-recetario-portada.webp",
+            "name": "The Matcha Recipe Book",
+            "copy": "Treinta recetas con matcha, dulces y saladas, para preparar en casa.",
+            "price": 9.9,
+            "contents": "Bebidas calientes y frías\nDesayunos\nPostres\nPlatos salados\nLista de ingredientes y utensilios",
+            "status": "Estamos terminando sus treinta recetas"
+          }
+        },
+        "ritual28": {
+          "type": "edition",
+          "settings": {
+            "cover": "shopify://shop_images/kohi-v46-28-dias-portada.webp",
+            "name": "The 28 Day Ritual",
+            "copy": "Cuatro semanas para convertir la taza de matcha en una pausa propia, con un gesto sencillo cada día.",
+            "price": 12.9,
+            "contents": "Semana 1. Preparar\nSemana 2. Observar\nSemana 3. Variar\nSemana 4. Hacerlo tuyo\nCalendario de 28 días",
+            "status": "En preparación"
+          }
+        },
+        "master": {
+          "type": "edition",
+          "settings": {
+            "cover": "shopify://shop_images/kohi-portada-masterclass.jpg",
+            "name": "The Matcha Masterclass",
+            "copy": "Una experiencia para aprender a elegir, batir y servir matcha paso a paso.",
+            "price": 19.9,
+            "contents": "Elegir un matcha\nAgua, temperatura y cantidad\nEl batido\nMatcha con leche\nErrores frecuentes",
+            "status": "Próximamente. Portada y programa provisionales"
+          }
+        },
+        "art": {
+          "type": "edition",
+          "settings": {
+            "cover": "shopify://shop_images/kohi-portada-art-of-matcha.jpg",
+            "name": "The Art of Matcha",
+            "copy": "Los utensilios, el agua y la textura, explicados con calma.",
+            "price": 7.9,
+            "contents": "Los utensilios\nEl agua\nLa textura\nConservar el matcha",
+            "status": "En preparación"
+          }
+        },
+        "collection": {
+          "type": "edition",
+          "settings": {
+            "cover": "shopify://shop_images/kohi-portada-complete-collection.jpg",
+            "name": "The Complete Ritual Collection",
+            "copy": "The Matcha Recipe Book, The 28 Day Ritual y The Art of Matcha, reunidos en un solo pack.",
+            "price": 24.9,
+            "contents": "The Matcha Recipe Book\nThe 28 Day Ritual\nThe Art of Matcha",
+            "status": "En preparación"
+          }
+        }
+      },
+      "block_order": [
+        "recipe",
+        "ritual28",
+        "master",
+        "art",
+        "collection"
+      ],
+      "settings": {
+        "title": "Ediciones digitales",
+        "copy": "Libros y experiencias para seguir aprendiendo en casa. Se abrirán a la venta cuando cada una esté terminada.",
+        "show_price": true,
+        "note": "Preparar bien una taza no se paga: las instrucciones básicas son gratuitas.",
+        "free": "Ver cómo se prepara",
+        "free_to": "ritual"
+      }
+    }
+  },
+  "order": [
+    "kc_journal_v23"
+  ]
+}

@@ -1,0 +1,62 @@
+{%- doc -%}
+  Catalogue card with the photo, the price, the format and a direct way to the cart.
+  Prints nothing unless kohi-offer-state allows the product. Only allowed formats that are in stock can be chosen.
+  @param {product} item - Product to show
+  @param {product} [extra] - Second product whose formats belong to the same card
+  @param {string} [name] - Name to show instead of the product title
+  @example
+  {% render 'kohi-catalog-card', item: product %}
+{%- enddoc -%}
+{%- capture options -%}
+  {%- assign group = 'extra,item' | split: ',' -%}
+  {%- for who in group -%}
+    {%- liquid
+      assign tea = item
+      if who == 'extra'
+        assign tea = extra
+      endif
+      if tea == blank
+        continue
+      endif
+    -%}
+    {%- for variant in tea.variants -%}
+      {%- liquid
+        if variant.available != true or variant.price <= 0
+          continue
+        endif
+        capture gate
+          render 'kohi-offer-state', item: tea, choice: variant
+        endcapture
+        assign gate = gate | strip
+        if gate != 'open' and gate != 'mixed'
+          continue
+        endif
+        assign label = variant.title | split: ' · ' | first | strip
+        if tea.has_only_default_variant
+          assign label = tea.title | split: ' · ' | last | strip
+        endif
+      -%}
+      <option value="{{ variant.id }}" data-price="{{ variant.price | money | escape }}">{{ label | escape }}, {{ variant.price | money }}</option>
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- liquid
+  assign options = options | strip
+  assign total = options | split: '</option>' | size
+  assign title = name | default: item.title
+-%}
+{%- if options != blank -%}
+<li class="kg-card">
+  <a class="kg-card__pic" href="{{ item.url }}" tabindex="-1" aria-hidden="true">{% if item.featured_media %}{{ item.featured_media | image_url: width: 1080 | image_tag: widths: '240, 480, 720, 1080', sizes: '(min-width: 990px) 24vw, 46vw', loading: 'lazy', alt: '' }}{% elsif extra.featured_media %}{{ extra.featured_media | image_url: width: 1080 | image_tag: widths: '240, 480, 720, 1080', sizes: '(min-width: 990px) 24vw, 46vw', loading: 'lazy', alt: '' }}{% endif %}</a>
+  <a class="kg-card__name" href="{{ item.url }}">{{ title | escape }}</a>
+  <p class="kg-card__kind">{{ item.type | escape }}</p>
+  <p class="kg-card__copy">{{ item.description | strip_html | truncatewords: 22 }}</p>
+  <form class="kg-card__buy" method="post" action="{{ routes.cart_add_url }}" data-kc-compra data-name="{{ title | escape }}" data-error="{{ 'kc.rec_error' | t | escape }}">
+    <label{% if total < 2 %} class="visually-hidden"{% endif %}><span class="visually-hidden">Formato de {{ title | escape }}</span><select name="id">{{ options }}</select></label>
+    {%- if total < 2 -%}<p class="kg-card__one">{{ options | strip_html }}</p>{%- endif -%}
+    <label class="kg-card__qty">Cantidad <input type="number" name="quantity" value="1" min="1" max="50" inputmode="numeric"></label>
+    <button type="submit" class="kc-btn" aria-label="Añadir a la cesta {{ title | escape }}">Añadir a la cesta</button>
+    <p class="kg-card__say" role="status" data-say></p>
+  </form>
+</li>
+{%- endif -%}

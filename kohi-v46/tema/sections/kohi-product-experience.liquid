@@ -1,0 +1,362 @@
+{% comment %} KOHI V12: editorial product support and cart discovery. Native buying, prices and recommendations remain authoritative. {% endcomment %}
+{% assign s = section.settings %}
+{% comment %} V26 product family: use registered handles, not unverified marketing claims. {% endcomment %}
+{% assign kc_pure = false %}
+{% assign kc_family = '' %}
+{% assign kc_pure_handles = 'kohi-cha-matcha-premium-30g,kohi-cha-matcha-premium-1kg-profesional,kohi-cha-matcha-ceremonial,kohi-cha-premium-tarros,kohi-cha-culinario,kohi-cha-ceremonial-ecologico,kohi-cha-premium-ecologico,kohi-cha-ceremonial-ecologico-top-grade,kohi-cha-ceremonial-japones-ecologico,kohi-cha-japones-ecologico' | split: ',' %}
+{% if kc_pure_handles contains product.handle %}
+  {% assign kc_pure = true %}
+  {% assign kc_family = 'Matcha puro' %}
+{% elsif product.handle == 'kohi-cha-collagen' %}
+  {% assign kc_family = 'Mezcla con colágeno' %}
+{% elsif product.handle contains 'kohi-cha-latte-' %}
+  {% assign kc_family = 'Preparados latte' %}
+{% elsif product.handle contains 'kohi-cha-vending-' %}
+  {% assign kc_family = 'Vending profesional' %}
+{% elsif product.handle contains 'kohi-cha-protein-' %}
+  {% assign kc_family = 'Proteína vegetal con matcha' %}
+{% endif %}
+{% assign kc_v16_profile = product.metafields.kohi_packaging.personalization_v1.value %}
+{% assign kc_v16_nutrition = product.metafields.kohi_packaging.nutrition_review_v1.value %}
+{% assign kc_v16_price_allowed = false %}
+{% if kc_v16_profile.approved == true and kc_v16_nutrition.approved_for_publication == true and kc_v16_profile.audiences contains "Particular" and customer.b2b? != true %}
+  {%- capture kc_product_offer -%}{%- render 'kohi-offer-state', item: product -%}{%- endcapture -%}
+{% unless kc_product_offer == 'hold' or kc_product_offer == 'restricted' %}{% assign kc_v16_price_allowed = true %}{% endunless %}
+{% endif %}
+{% assign is_kohi = false %}
+{% if product.handle == 'kohi-cha-matcha-premium-30g' or product.handle == 'kohi-cha-matcha-premium-1kg-profesional' or product.handle == 'kohi-cha-premium-tarros' %}
+  {% assign is_kohi = true %}
+{% endif %}
+{% if request.page_type == 'cart' or is_kohi %}
+{% if request.page_type == 'cart' %}
+{% style %}
+.kc-product-exp.kc-product-exp--cart{padding-block-start:clamp(8px,2vw,28px)}
+.kc-product-exp__cart{background:var(--kc-linen);display:grid;align-items:stretch}
+.kc-product-exp__cart--photo{grid-template-columns:minmax(0,45fr) minmax(0,55fr)}
+.kc-product-exp__cart figure{margin:0;position:relative;min-height:290px}
+.kc-product-exp__cart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kc-cart-editions{min-width:0;align-self:center;padding:clamp(24px,4vw,60px)}
+.kc-cart-editions .kc-product-exp__eyebrow{margin:0 0 14px}
+.kc-product-exp .kc-cart-editions h2{font-size:clamp(34px,4.2vw,60px);margin:0 0 16px}
+.kc-product-exp .kc-cart-editions .kc-product-exp__actions{grid-template-columns:1fr;gap:0;margin-top:20px}
+.kc-cart-editions .kc-product-exp__actions a{padding-block:8px;min-height:48px}
+@media(max-width:749px){.kc-product-exp__cart--photo{grid-template-columns:minmax(0,1fr)}.kc-product-exp__cart figure{min-height:0;aspect-ratio:2/1}.kc-cart-editions{padding:24px 20px}}
+{% endstyle %}
+{% endif %}
+<section class="kc-product-exp{% if request.page_type == 'cart' %} kc-product-exp--cart{% endif %}" aria-labelledby="kc-product-exp-{{ section.id }}">
+  <div class="kc-product-exp__wrap">
+    {% if request.page_type == 'cart' %}
+      {% if cart.empty? %}{% render 'kohi-ritual-rewards' %}{% endif %}
+      {% unless customer.b2b? %}
+        {% capture kc_journal_url %}{% render 'kohi-route', destination: 'ediciones' %}{% endcapture %}
+        <div class="kc-product-exp__cart{% if s.photo != blank %} kc-product-exp__cart--photo{% endif %}">
+          {% if s.photo != blank %}
+            <figure>{{ s.photo | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '320,480,640,880,1200', sizes: '(min-width: 1440px) 600px, (min-width: 750px) 42vw, 92vw', alt: s.photo_alt }}</figure>
+          {% endif %}
+          <div class="kc-cart-editions">
+            {% if s.eyebrow != blank %}<p class="kc-product-exp__eyebrow">{{ s.eyebrow | escape }}</p>{% endif %}
+            <h2 id="kc-product-exp-{{ section.id }}">{{ s.cart_title | escape }}</h2>
+            {{ s.cart_copy }}
+            <div class="kc-product-exp__actions">
+              <a href="{{ kc_journal_url }}">{{ s.ritual_link | escape }}</a>
+            </div>
+          </div>
+        </div>
+      {% else %}
+        <h2 id="kc-product-exp-{{ section.id }}">{{ 'kc.company' | t }}</h2>
+        <a class="kc-link" href="{% render 'kohi-route', destination: 'professional' %}">{{ s.professional_link | escape }}</a>
+      {% endunless %}
+    {% else %}
+      <div class="kc-product-exp__hero">
+          {% comment %} KC V23 editorial image sizing: preserve merchant-selected imagery. {% endcomment %}
+        <div class="kc-product-exp__image">
+          {% if product.handle == 'kohi-cha-matcha-premium-1kg-profesional' %}
+            {% render 'kohi-art', photo: s.pro_photo, scene: 'batido', alt: s.pro_alt, responsive_sizes: '(min-width: 1440px) 620px, (min-width: 750px) 44vw, calc(100vw - 40px)' %}
+          {% else %}
+            {% render 'kohi-art', photo: s.photo, scene: 'cuenco', alt: s.photo_alt, responsive_sizes: '(min-width: 1440px) 620px, (min-width: 750px) 44vw, calc(100vw - 40px)' %}
+          {% endif %}
+        </div>
+        <div class="kc-product-exp__copy">
+          <p class="kc-product-exp__eyebrow">{{ s.eyebrow | escape }}</p>
+          {% if product.handle == 'kohi-cha-matcha-premium-1kg-profesional' %}
+            <h2 id="kc-product-exp-{{ section.id }}">{{ s.pro_title | escape }}</h2>
+            {{ s.pro_copy }}
+          {% else %}
+            <h2 id="kc-product-exp-{{ section.id }}">{{ s.title | escape }}</h2>
+            {{ s.copy }}
+          {% endif %}
+          {% if product.media.size > 0 %}<p class="kc-product-exp__packaging-note">{{ s.packaging_note | escape }}</p>{% endif %}
+          <a class="kc-product-exp__button" href="{{ routes.root_url }}?view=kc-formatos&amp;kc_format={% if product.handle == 'kohi-cha-matcha-premium-1kg-profesional' %}professional{% else %}retail{% endif %}#calculadora">{{ s.calculate | escape }}</a>
+        </div>
+      </div>
+      {% if customer.b2b? != true and product.handle != 'kohi-cha-matcha-premium-1kg-profesional' %}
+        <div class="kc kc-prem-pdp"><h2>Elige tu formato</h2>{% render 'kohi-premium', uid: section.id %}</div>
+      {% else %}
+      {% comment %} KC Product Studio: compact comparison, retained in a native disclosure. {% endcomment %}
+      <details class="kc-product-exp__compare kc-studio-disclosure">
+        <summary>{{ s.compare_title | escape }}</summary>
+        <h3>{{ s.format_label | escape }} · {{ product.title | escape }}</h3>
+        <div class="kc-product-exp__table" role="region" aria-label="{{ s.compare_title | escape }}" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">{{ s.format_label | escape }}</th><th scope="col">2 g / {{ s.cup_label | escape }}</th><th scope="col">2,5 g / {{ s.cup_label | escape }}</th><th scope="col">{{ s.use_label | escape }}</th></tr></thead>
+            <tbody>
+              {% comment %} KC V9: compare the formats belonging to this product only. Theoretical cups, not availability. {% endcomment %}
+              {% for kc_variant in product.variants %}
+                {% assign kc_format = kc_variant.title | split: ' · ' | first %}
+                {% if product.has_only_default_variant %}
+                  {% case product.handle %}
+                    {% when 'kohi-cha-matcha-premium-30g' %}{% assign kc_format = '30 g' %}
+                    {% when 'kohi-cha-matcha-premium-1kg-profesional' %}{% assign kc_format = '1 kg' %}
+                  {% endcase %}
+                {% endif %}
+                {% assign kc_grams = 0 %}
+                {% case kc_format %}
+                  {% when '30 g' %}{% assign kc_grams = 30 %}
+                  {% when '100 g' %}{% assign kc_grams = 100 %}
+                  {% when '250 g' %}{% assign kc_grams = 250 %}
+                  {% when '500 g' %}{% assign kc_grams = 500 %}
+                  {% when '1 kg' %}{% assign kc_grams = 1000 %}
+                {% endcase %}
+                {% if kc_grams > 0 %}
+                  {% if kc_grams != 500 or request.design_mode %}
+                    <tr>
+                      {% comment %} KC V21 format calculator link: reuse the existing calculator. {% endcomment %}
+                      {% assign kc_calc_key = kc_grams %}
+                      {% if kc_grams == 30 %}{% assign kc_calc_key = "retail" %}{% elsif kc_grams == 1000 %}{% assign kc_calc_key = "professional" %}{% endif %}
+                      <th scope="row"><a class="kc-v21-format-link" href="{{ routes.root_url }}?view=kc-formatos&amp;kc_format={{ kc_calc_key | url_encode }}#calculadora" data-kc-product-format="{{ kc_calc_key }}" aria-label="{{ s.calculate | escape }} · {{ kc_format | escape }}">{{ kc_format | escape }}</a></th>
+                      <td>{{ kc_grams | divided_by: 2 }}</td>
+                      <td>{{ kc_grams | times: 2 | divided_by: 5 }}</td>
+                      <td>
+                        {% if kc_grams >= 500 %}{{ s.pro_use | escape }}{% else %}{{ s.retail_use | escape }}{% endif %}
+                        {% if kc_v16_price_allowed and kc_grams < 500 and kc_variant.available and kc_variant.price > 0 and kc_v16_profile.formats contains kc_format %}
+                          {% assign kc_v16_cup_price = kc_variant.price | times: 2.0 | divided_by: kc_grams | round %}
+                          {% if kc_v16_cup_price > 0 %}<span class="kc-v16-cup-price">{{ kc_v16_cup_price | money }} · {{ s.cup_price_label | escape }}</span>{% endif %}
+                        {% endif %}
+                        {% if kc_grams < 500 and customer.b2b? != true %}
+                          <a class="kc-v15-format-refill" href="{{ routes.root_url }}?view=kc-club&amp;kc_refill={{ kc_grams }}#ritual-refill-planner">{{ s.refill_link | escape }}</a>
+                        {% endif %}
+                      </td>
+                    </tr>
+                  {% endif %}
+                {% endif %}
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {{ s.compare_note }}
+      </details>
+      {% endif %}
+      <div class="kc-product-exp__actions">
+        <a href="{% render 'kohi-route', destination: 'como-preparar-matcha' %}">{{ s.ritual_link | escape }}</a>
+        {% if product.handle == "kohi-cha-matcha-premium-30g" and customer.b2b? != true %}
+          <a href="{% render 'kohi-route', destination: 'club' %}#ritual-packs">{{ s.packs_link | escape }}</a>
+        {% else %}
+        <a href="{% render 'kohi-route', destination: 'professional' %}">{{ s.professional_link | escape }}</a>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+{% if request.page_type == 'product' and is_kohi == false and kc_family != blank %}
+  <section class="kc-product-exp kc-product-exp--family" aria-labelledby="kc-v26-{{ section.id }}">
+    <div class="kc-product-exp__wrap">
+      <div class="kc-v26-intro">
+        <p class="kc-product-exp__eyebrow">KOHI &amp; CHA / {{ kc_family | escape }}</p>
+        <h2 id="kc-v26-{{ section.id }}">Explora tu formato.</h2>
+        {% if kc_pure %}
+          <p>Compara el contenido de cada envase según la dosis elegida. Las cantidades son teóricas; el sabor, la preparación y la disponibilidad se confirman en la ficha correspondiente.</p>
+        {% elsif kc_family == 'Vending profesional' %}
+          <p>Planifica tu aplicación en máquina según la documentación técnica y las instrucciones de dosificación del preparado.</p>
+        {% else %}
+          <p>Encuentra el formato adecuado para tu aplicación. La dosis de esta mezcla debe seguir las instrucciones específicas de su etiqueta, no las del matcha puro.</p>
+        {% endif %}
+        {% assign kc_visual_profile = product.metafields.kohi_packaging.personalization_v1.value %}
+        {% if product.media.size > 0 and kc_visual_profile.approved != true %}<p class="kc-product-exp__packaging-note">Imagen de referencia. Presentación y etiquetado finales pendientes de confirmación.</p>{% elsif request.design_mode and product.media.size == 0 %}<p class="kc-product-exp__packaging-note">Fotografía individual y etiquetado final pendientes de aprobación.</p>{% endif %}
+      </div>
+      <details class="kc-studio-disclosure">
+        <summary>Comparación de formatos</summary>
+      <div class="kc-product-exp__table" role="region" aria-label="Comparación de formatos" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Formato</th><th scope="col">Contenido</th>{% if kc_pure %}<th scope="col">Tazas a 2 g</th><th scope="col">Tazas a 2,5 g</th>{% endif %}</tr></thead>
+          <tbody>
+          {% for v in product.variants %}
+            {% assign format = v.title | split: ' · ' | first %}
+            {% assign grams = 0 %}
+            {% case format %}
+              {% when '30 g' %}{% assign grams = 30 %}
+              {% when '100 g' %}{% assign grams = 100 %}
+              {% when '250 g' %}{% assign grams = 250 %}
+              {% when '500 g' %}{% assign grams = 500 %}
+              {% when '1 kg' %}{% assign grams = 1000 %}
+            {% endcase %}
+            {% if grams > 0 %}
+              {% if grams != 500 or request.design_mode %}
+                <tr><th scope="row">{{ v.title | escape }}</th><td>{{ grams }} g</td>{% if kc_pure %}<td>{{ grams | divided_by: 2 }}</td><td>{{ grams | times: 2 | divided_by: 5 }}</td>{% endif %}</tr>
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="kc-v26-note">{% if kc_pure %}Rendimiento teórico sin mermas. {% else %}Consulta la dosificación y composición de cada referencia. {% endif %}Los formatos mostrados no implican disponibilidad comercial.</p>
+      </details>
+      <div class="kc-product-exp__actions">
+        {% if kc_pure %}<a href="{% render 'kohi-route', destination: 'descubre-el-matcha' %}">Descubre el matcha</a>{% endif %}
+        <a href="{% render 'kohi-route', destination: 'professional' %}">Consulta profesional</a>
+      </div>
+    </div>
+  </section>
+{% endif %}
+{% comment %} KC V10 TECHNICAL REVIEW: internal draft documentation, never display on public storefront. {% endcomment %}
+{% if request.design_mode and request.page_type == 'product' and product != blank %}
+  {% assign kc_tech = product.metafields.kohi_packaging.catalog_v2.value %}
+  {% assign kc_nutrition = product.metafields.kohi_packaging.nutrition_review_v1.value %}
+  {% if kc_tech != blank or kc_nutrition != blank %}
+    <section class="kc-product-exp kc-product-exp--review" aria-labelledby="kc-review-{{ section.id }}">
+      <div class="kc-product-exp__wrap">
+        <p class="kc-product-exp__eyebrow">KOHI &amp; CHA / Revisión interna</p>
+        <h2 id="kc-review-{{ section.id }}">Ficha técnica y nutricional</h2>
+        <p><strong>Pendiente de validación documental.</strong> Esta información de referencia solo aparece en el editor del tema. No constituye una etiqueta comercial aprobada.</p>
+        <div class="kc-review__grid">
+          {% if kc_tech != blank %}
+            <div>
+              <h3>Composición y preparación</h3>
+              <dl class="kc-review__facts">
+                {% if kc_tech.ingredients != blank %}<dt>Ingredientes</dt><dd>{{ kc_tech.ingredients | escape }}</dd>{% endif %}
+                {% if kc_tech.allergens != blank %}<dt>Alérgenos declarados en catálogo</dt><dd>{{ kc_tech.allergens | escape }}</dd>{% endif %}
+                {% if kc_tech.tea_origin != blank %}<dt>Origen de referencia</dt><dd>{{ kc_tech.tea_origin | escape }}</dd>{% endif %}
+                {% if kc_tech.packed_in != blank %}<dt>Envasado de referencia</dt><dd>{{ kc_tech.packed_in | escape }}</dd>{% endif %}
+                {% if kc_tech.preparation != blank %}<dt>Preparación</dt><dd>{{ kc_tech.preparation | escape }}</dd>{% endif %}
+                {% if kc_tech.storage != blank %}<dt>Conservación</dt><dd>{{ kc_tech.storage | escape }}</dd>{% endif %}
+                {% if kc_tech.shelf_life != blank %}<dt>Vida útil de referencia</dt><dd>{{ kc_tech.shelf_life | escape }}</dd>{% endif %}
+                {% if kc_tech.original_formats != blank %}<dt>Formatos de origen</dt><dd>{{ kc_tech.original_formats | escape }}</dd>{% endif %}
+              </dl>
+              <p>Catálogo original · página {{ kc_tech.page | escape }}</p>
+            </div>
+          {% endif %}
+          {% if kc_nutrition != blank %}
+            <div>
+              <h3>Valores por 100 g</h3>
+              {% assign kc_values = kc_nutrition.values %}
+              {% if kc_values != blank %}
+                <div class="kc-product-exp__table" role="region" aria-label="Valores nutricionales de referencia" tabindex="0">
+                  <table class="kc-review__nutrition">
+                    <thead><tr><th scope="col">Nutriente</th><th scope="col">Valor</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Energía</th><td>{{ kc_values.energy_kj | escape }} kJ / {{ kc_values.energy_kcal | escape }} kcal</td></tr>
+                      {% assign kc_keys = 'fat_g,saturates_g,carbohydrate_g,sugars_g,fibre_g,protein_g,salt_g' | split: ',' %}
+                      {% assign kc_labels = 'Grasas,Saturadas,Hidratos de carbono,Azúcares,Fibra,Proteínas,Sal' | split: ',' %}
+                      {% for kc_key in kc_keys %}
+                        {% assign kc_value = kc_values[kc_key] %}
+                        {% unless kc_value == nil %}
+                          <tr><th scope="row">{{ kc_labels[forloop.index0] | escape }}</th><td>{{ kc_value | escape }} g</td></tr>
+                        {% endunless %}
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              {% else %}
+                <p>No se dispone de una tabla nutricional confirmada para esta referencia.</p>
+              {% endif %}
+              {% if kc_nutrition.flags.size > 0 %}
+                <details><summary>Comprobaciones pendientes ({{ kc_nutrition.flags.size }})</summary><ul>{% for kc_flag in kc_nutrition.flags %}<li>{{ kc_flag | escape }}</li>{% endfor %}</ul></details>
+              {% endif %}
+            </div>
+          {% endif %}
+        </div>
+        <details class="kc-review__media"><summary>Control de galería · {{ product.media.size }} recursos vinculados</summary>
+          {% comment %} KC V12: show actual variant links to the merchant only. No approval inferred from media existence. {% endcomment %}
+          {% if product.media.size == 0 %}<p>Sin fotografía individual acreditada. No sustituir por envases de otras referencias.</p>{% else %}<p>Recursos vinculados: revisar correspondencia de envase, tamaño, etiqueta y texto alternativo antes de publicar.</p>{% endif %}
+          <div class="kc-product-exp__table" role="region" aria-label="Control de imágenes por variante" tabindex="0">
+            <table class="kc-review__variant-media">
+              <thead><tr><th scope="col">Variante</th><th scope="col">Imagen específica</th><th scope="col">Revisión</th></tr></thead>
+              <tbody>
+                {% for kc_variant in product.variants %}
+                  <tr>
+                    <th scope="row">{% if product.has_only_default_variant %}{{ product.title | escape }}{% else %}{{ kc_variant.title | escape }}{% endif %}</th>
+                    <td>{% if kc_variant.featured_media != blank and kc_variant.featured_media.preview_image != blank %}
+                      {{ kc_variant.featured_media.preview_image | image_url: width: 144 | image_tag: loading: 'lazy', widths: '72,144', sizes: '72px', alt: kc_variant.title }}
+                    {% else %}Sin imagen individual asignada{% endif %}</td>
+                    <td>Pendiente de acreditar</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+  {% endif %}
+{% endif %}
+{% stylesheet %}
+.kc-product-exp{padding:clamp(28px,6vw,88px) clamp(20px,5vw,80px);background:#FAF7F0;color:#352820}
+.kc-product-exp__wrap{max-width:1320px;margin:auto}
+.kc-product-exp__hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,88px);align-items:center}
+.kc-product-exp__image{aspect-ratio:4/5;overflow:hidden;max-height:560px}
+.kc-product-exp__image img{width:100%;height:100%;object-fit:cover;display:block}
+.kc-product-exp h2,.kc-product-exp h3{font-family:var(--font-heading--family);font-weight:400;line-height:1.08;letter-spacing:-.03em;color:inherit;text-wrap:balance}
+.kc-product-exp h2{font-size:clamp(36px,5vw,72px);margin:8px 0 24px}
+.kc-product-exp h3{font-size:clamp(28px,3vw,44px);margin:0 0 20px}
+.kc-product-exp p{line-height:1.65;max-width:65ch}
+.kc-product-exp__eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.kc-product-exp__button{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;background:#203D30;color:#FAF7F0;text-decoration:none;margin-top:16px}
+.kc-product-exp__compare{margin-top:clamp(32px,6vw,80px)}
+.kc-product-exp__table{overflow-x:auto;max-width:100%;min-width:0}
+.kc-product-exp table{border-collapse:collapse;width:100%;min-width:340px;font:inherit}
+.kc-product-exp td,.kc-product-exp th{text-align:left;padding:14px 10px;border-bottom:1px solid currentColor}
+.kc-product-exp thead th{background:#203D30;color:#FAF7F0}
+.kc-product-exp__actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:28px}
+.kc-product-exp__actions a{display:flex;align-items:center;justify-content:space-between;gap:12px;color:inherit;min-height:48px;border-top:1px solid currentColor;text-decoration:none}
+.kc-product-exp__actions a:hover{text-decoration:underline}
+.kc-product-exp a:focus-visible,.kc-product-exp__table:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:749px){.kc-product-exp__hero{grid-template-columns:minmax(0,1fr)}.kc-product-exp__image{aspect-ratio:5/4;max-height:360px}.kc-product-exp td,.kc-product-exp th{padding:10px 6px;font-size:14px}.kc-product-exp__button{width:100%;justify-content:center;text-align:center}.kc-product-exp__actions{grid-template-columns:minmax(0,1fr)}.kc-product-exp__actions a{overflow-wrap:anywhere}.kc-product-exp__table{overscroll-behavior-inline:contain}}
+.kc-product-exp--review{border-block-start:1px solid currentColor}.kc-review__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px);align-items:start}.kc-review__facts{margin:0}.kc-review__facts dt{font-weight:600;margin-top:16px}.kc-review__facts dd{margin:4px 0;overflow-wrap:anywhere;line-height:1.55}.kc-review__nutrition{min-width:0!important}.kc-review__nutrition td{font-variant-numeric:tabular-nums}.kc-product-exp--review summary{cursor:pointer;min-height:44px;padding:12px 0}.kc-product-exp--review summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}.kc-review__media{margin-top:24px;border-top:1px solid currentColor}@media(max-width:749px){.kc-review__grid{grid-template-columns:minmax(0,1fr)}}
+.kc-product-exp .kc-v15-format-refill{display:flex;align-items:center;gap:6px;min-height:44px;width:fit-content;font-size:.875em;text-underline-offset:3px;color:inherit;line-height:1.35;overflow-wrap:anywhere}
+@media(max-width:749px){.kc-product-exp .kc-v15-format-refill{padding-block:6px}.kc-product-exp__compare .kc-product-exp__table td:last-child{min-width:116px}}
+.kc-product-exp .kc-v16-cup-price{display:block;font-size:.875em;line-height:1.45;margin-block:6px;color:#203D30;font-variant-numeric:tabular-nums}
+@media(max-width:749px){.kc-product-exp .kc-v16-cup-price{overflow-wrap:anywhere}}
+.kc-v26-intro{max-width:740px;margin-bottom:32px}.kc-v26-note{font-size:13px;margin-top:16px}.kc-product-exp--family .kc-product-exp__table{overscroll-behavior-inline:contain}.kc-product-exp--family table{min-width:300px}.kc-product-exp--family th,.kc-product-exp--family td{overflow-wrap:anywhere}
+.kc-review__variant-media{min-width:340px}.kc-review__variant-media img{width:72px;height:72px;object-fit:contain;display:block;background:#EBE3D5}.kc-review__variant-media th,.kc-review__variant-media td{overflow-wrap:anywhere}.kc-product-exp__packaging-note{font-size:14px;line-height:1.55}
+.kc-product-exp__compare{scroll-margin-block-start:120px}
+@media(max-width:749px){.kc-product-exp__table table{min-width:0}.kc-product-exp__table th,.kc-product-exp__table td{overflow-wrap:anywhere}.kc-product-exp__table thead th{font-size:12px;line-height:1.35}.kc-product-exp__table .kc-v15-format-refill{font-size:13px}}
+.kc-product-exp .kc-v21-format-link{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:4px;line-height:1.35}
+.kc-product-exp__compare td:nth-child(2),.kc-product-exp__compare td:nth-child(3){font-variant-numeric:tabular-nums}
+{% endstylesheet %}
+{% schema %}
+{
+ "name":"KOHI · Experiencia",
+ "limit":1,
+ "enabled_on":{"templates":["product","cart"]},
+ "settings":[
+ {"type":"text","id":"eyebrow","label":"Etiqueta","default":"KOHI & CHA / El ritual"},
+ {"type":"text","id":"title","label":"Título casa","default":"Cada taza, a tu manera."},
+ {"type":"richtext","id":"copy","label":"Contenido casa","default":"<p>Al agua, con leche o en una receta. Explora cómo cambia tu consumo según la dosis y encuentra la preparación que encaje contigo.</p>"},
+ {"type":"image_picker","id":"photo","label":"Fotografía casa"},
+ {"type":"text","id":"photo_alt","label":"Texto alternativo casa","default":"Cuenco de matcha"},
+ {"type":"text","id":"pro_title","label":"Título profesional","default":"De la primera cata a tu carta."},
+ {"type":"richtext","id":"pro_copy","label":"Contenido profesional","default":"<p>Evalúa el rendimiento teórico, ajusta la receta y consulta las condiciones profesionales antes de planificar el suministro.</p>"},
+ {"type":"image_picker","id":"pro_photo","label":"Fotografía profesional"},
+ {"type":"text","id":"pro_alt","label":"Texto alternativo profesional","default":"Preparación de matcha"},
+ {"type":"text","id":"packaging_note","label":"Nota de envase","default":"Imagen de referencia del envase. El etiquetado final y la presentación comercial están sujetos a confirmación."},
+ {"type":"text","id":"calculate","label":"Acción cálculo","default":"Calcular mi consumo y coste"},
+ {"type":"text","id":"compare_title","label":"Título comparación","default":"Cinco formatos. Distintos rituales."},
+ {"type":"text","id":"format_label","label":"Formato","default":"Formato"},
+ {"type":"text","id":"cup_label","label":"Unidad","default":"taza"},
+ {"type":"text","id":"use_label","label":"Uso","default":"Uso"},
+ {"type":"text","id":"retail_use","label":"Uso casa","default":"Casa"},
+ {"type":"text","id":"pro_use","label":"Uso profesional","default":"Profesional"},
+ {"type":"richtext","id":"compare_note","label":"Nota cálculo","default":"<p>Tazas teóricas completas, sin mermas. No indica disponibilidad ni condiciones de venta. Para calcular con otra dosis o precio, utiliza la calculadora.</p>"},
+ {"type":"text","id":"formats_link","label":"Acción formatos","default":"Explorar formatos"},
+ {"type":"text","id":"ritual_link","label":"Acción ritual","default":"Aprender a prepararlo"},
+ {"type":"text","id":"recipes_link","label":"Acción recetas","default":"Conocer The Matcha Recipe Book"},
+ {"type":"text","id":"packs_link","label":"Acción packs","default":"Explorar packs de matcha"},
+ {"type":"text","id":"cup_price_label","label":"Etiqueta precio por taza","default":"por taza de 2 g (solo matcha)"},
+ {"type":"text","id":"refill_link","label":"Acción reposición","default":"Planifica tu próxima taza"},
+ {"type":"text","id":"professional_link","label":"Acción profesional","default":"KOHI & CHA Professional"},
+ {"type":"text","id":"cart_title","label":"Título carrito","default":"Tu ritual continúa."},
+ {"type":"richtext","id":"cart_copy","label":"Contenido carrito","default":"<p>Explora los formatos y descubre cómo preparar tu próxima taza. Las condiciones de compra se muestran en el carrito de Shopify.</p>"}
+ ],
+ "presets":[{"name":"KOHI · Experiencia"}]
+}
+{% endschema %}
