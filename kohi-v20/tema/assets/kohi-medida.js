@@ -7,6 +7,8 @@
     if (window.Shopify?.customerPrivacy?.analyticsProcessingAllowed?.() !== true) return;
     window.Shopify.analytics?.publish?.(`kohi_${name}`, data);
   };
+  /* Without this Shopify does not tell the page what the visitor chose about cookies. */
+  window.Shopify?.loadFeatures?.([{ name: 'consent-tracking-api', version: '0.1' }]);
   document.addEventListener('change', (event) => {
     const field = event.target;
     if (field.matches?.('variant-picker input, variant-picker select, input[name="formato"], [data-formato], [data-kc-pick]')) {
