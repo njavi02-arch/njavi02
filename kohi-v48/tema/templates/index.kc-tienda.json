@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "kc_tienda": {
+      "type": "kohi-prueba"
+    }
+  },
+  "order": [
+    "kc_tienda"
+  ]
+}

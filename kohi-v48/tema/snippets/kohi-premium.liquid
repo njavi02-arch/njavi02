@@ -1,0 +1,93 @@
+{%- doc -%}
+  Matcha Premium, format by format: servings, how long it lasts, price, price per gram and per serving.
+  Formats come from settings.kc_prem_formats, one per line: grams | planned price | product handle.
+  The price of the shop and the button to buy appear only when kohi-offer-state allows that exact format.
+  Otherwise the planned price is shown as such, and only if settings.kc_prem_planned is on.
+  @param {string} uid - Unique identifier
+  @example
+  {% render 'kohi-premium', uid: section.id %}
+{%- enddoc -%}
+{%- liquid
+  assign rows = settings.kc_prem_formats | newline_to_br | strip_newlines | split: '<br />'
+  assign dose = settings.kc_prem_dose | default: 2 | times: 1.0
+  assign week = settings.kc_prem_week | default: 7 | times: 1
+  assign planned = false
+-%}
+<div class="kc-prem" data-kc-premium data-locale="{{ request.locale.iso_code }}" data-currency="{{ cart.currency.iso_code | default: shop.currency }}">
+  <div class="kc-prem__ask">
+    <label for="kc-dose-{{ uid }}">Gramos por taza
+      <select id="kc-dose-{{ uid }}" data-dose>
+        {%- assign doses = '1,1.5,2,2.5,3,4' | split: ',' -%}
+        {%- for d in doses %}{% assign n = d | times: 1.0 %}<option value="{{ d }}"{% if n == dose %} selected{% endif %}>{{ d | replace: '.', ',' }} g</option>{% endfor -%}
+      </select>
+    </label>
+    <label for="kc-week-{{ uid }}">Tazas a la semana
+      <select id="kc-week-{{ uid }}" data-week>
+        {%- assign weeks = '2,3,5,7,10,14,21' | split: ',' -%}
+        {%- for w in weeks %}{% assign n = w | times: 1 %}<option value="{{ w }}"{% if n == week %} selected{% endif %}>{{ w }}</option>{% endfor -%}
+      </select>
+    </label>
+  </div>
+  <ul role="list" class="kc-prem__list">
+    {%- for row in rows -%}
+      {%- liquid
+        assign part = row | split: '|'
+        assign grams = part[0] | strip | times: 1
+        if grams <= 0
+          continue
+        endif
+        assign label = grams | append: ' g'
+        if grams >= 1000
+          assign label = grams | divided_by: 1000 | append: ' kg'
+        endif
+        assign handle = part[2] | strip
+        assign tea = blank
+        if handle != blank
+          assign tea = all_products[handle]
+        endif
+        assign pick = blank
+        assign price = 0
+        if tea != blank and customer.b2b? != true
+          for variant in tea.variants
+            assign size = variant.title | split: ' · ' | first | strip
+            if tea.has_only_default_variant or size == label
+              assign pick = variant
+              break
+            endif
+          endfor
+        endif
+        assign gate = 'hold'
+        if pick != blank and pick.available and pick.price > 0
+          capture gate
+            render 'kohi-offer-state', item: tea, choice: pick
+          endcapture
+          assign gate = gate | strip
+        endif
+        assign open = false
+        if gate == 'open' or gate == 'mixed'
+          assign open = true
+          assign price = pick.price
+        elsif settings.kc_prem_planned and customer.b2b? != true
+          assign price = part[1] | strip | replace: ',', '.' | times: 100 | round
+          if price > 0
+            assign planned = true
+          endif
+        endif
+        assign cups = grams | divided_by: dose | floor
+        assign days = cups | times: 7.0 | divided_by: week | round
+      -%}
+      <li data-grams="{{ grams }}" data-price="{{ price }}">
+        <h3>{{ label }}</h3>
+        <p><strong data-cups>{{ cups }} tazas</strong> <span data-lasts>{% if days < 21 %}{{ days }} días{% elsif days < 70 %}{{ days | divided_by: 7.0 | round }} semanas{% else %}{{ days | divided_by: 30.4 | round }} meses{% endif %}</span></p>
+        {%- if price > 0 -%}
+          <p class="kc-prem__price"><strong>{{ price | money }}</strong> <span><span data-cup>{{ price | times: 1.0 | divided_by: grams | times: dose | round | money }}</span> la taza</span> <span>{{ price | times: 1.0 | divided_by: grams | round | money }} el gramo</span></p>
+        {%- endif -%}
+        {%- if open -%}
+          <form method="post" action="{{ routes.cart_add_url }}"><input type="hidden" name="id" value="{{ pick.id }}"><button type="submit" class="kc-btn" aria-label="Añadir Matcha Premium de {{ label }}">Añadir</button></form>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+  <p class="kc-prem__note">{% if planned %}Precios previstos. Todavía no están a la venta. {% endif %}Tazas y duración orientativas, según los gramos que elijas.</p>
+</div>
+<script src="{{ 'kohi-premium.js' | asset_url }}" defer="defer"></script>
