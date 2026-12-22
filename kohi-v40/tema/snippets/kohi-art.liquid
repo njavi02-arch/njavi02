@@ -1,0 +1,26 @@
+{% doc %}
+  Merchant image with an editorial asset from the brand presentation as fallback.
+  @param {image} [photo] - Optional override
+  @param {string} scene - Image key
+  @param {string} alt - Localized description
+  @param {string} [responsive_sizes] - Actual layout width for responsive merchant photos
+  @example
+  {% render 'kohi-art', scene: 'cuenco', alt: 'Matcha' %}
+{% enddoc %}
+{% if photo != blank %}
+  {% assign description = photo.alt | default: alt %}
+  {% assign kc_art_sizes = responsive_sizes | default: '(min-width: 990px) 44vw, 95vw' %}
+  {% assign kc_art_max_width = photo.width | at_most: 1440 %}
+  {{ photo | image_url: width: kc_art_max_width | image_tag: loading: 'lazy', widths: '320,480,640,840,1080,1440', sizes: kc_art_sizes, alt: description }}
+{% else %}
+  {% case scene %}
+    {% when 'batido' %}
+      <img src="{{ 'kohi-batido.webp' | asset_url }}" width="742" height="750" loading="lazy" decoding="async" alt="{{ alt | escape }}">
+    {% when 'cuenco' %}
+      <img src="{{ 'kohi-cuenco.webp' | asset_url }}" width="432" height="700" loading="lazy" decoding="async" alt="{{ alt | escape }}">
+    {% when 'fresa' %}
+      <img src="{{ 'kohi-fresa.webp' | asset_url }}" width="432" height="700" loading="lazy" decoding="async" alt="{{ alt | escape }}">
+    {% when 'postre' %}
+      <img src="{{ 'kohi-postre.webp' | asset_url }}" width="868" height="1080" loading="lazy" decoding="async" alt="{{ alt | escape }}">
+  {% endcase %}
+{% endif %}

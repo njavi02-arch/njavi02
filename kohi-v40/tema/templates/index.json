@@ -1,0 +1,1079 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_jVaWmY": {
+      "type": "hero",
+      "blocks": {
+        "text_YLPk4p": {
+          "type": "text",
+          "name": "t:names.heading",
+          "settings": {
+            "text": "<h2>The KOHI &amp; CHA <em>Experience.</em></h2>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h1",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "#fffcf4",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "button_H9gpTf": {
+          "type": "button",
+          "name": "t:names.button",
+          "settings": {
+            "label": "Descubrir el ritual",
+            "link": "/?view=kc-ritual",
+            "open_in_new_tab": false,
+            "style_class": "button",
+            "custom_button_background": "rgba(0,0,0,0)",
+            "custom_button_text": "{{ settings.color_palette.background }}",
+            "custom_button_border": "{{ settings.color_palette.background }}",
+            "width": "fit-content",
+            "custom_width": 100,
+            "width_mobile": "fit-content",
+            "custom_width_mobile": 100
+          },
+          "blocks": {}
+        },
+        "kc_label": {
+          "type": "text",
+          "name": "KOHI & CHA",
+          "settings": {
+            "text": "<p>El arte del matcha, sin prisa.</p>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "paragraph",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "#fffcf4",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "kc_pro": {
+          "type": "button",
+          "name": "t:names.button",
+          "settings": {
+            "label": "Nuestra historia",
+            "link": "/?view=kc-historia",
+            "open_in_new_tab": false,
+            "style_class": "link",
+            "custom_button_background": "rgba(0,0,0,0)",
+            "custom_button_text": "{{ settings.color_palette.background }}",
+            "custom_button_border": "{{ settings.color_palette.background }}",
+            "width": "fit-content",
+            "custom_width": 100,
+            "width_mobile": "fit-content",
+            "custom_width_mobile": 100
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "text_YLPk4p",
+        "kc_label",
+        "button_H9gpTf",
+        "kc_pro"
+      ],
+      "name": "t:names.hero",
+      "settings": {
+        "media_type_1": "video",
+        "video_1": "shopify://files/videos/gemini_generated_video_4b6d97d1.mp4",
+        "media_type_2": "image",
+        "stack_media_on_mobile": false,
+        "custom_mobile_media": false,
+        "media_type_1_mobile": "image",
+        "image_1_mobile": "shopify://shop_images/0968f878a84f_gemini_generated_image_55a24dbcd22d0b5c.webp",
+        "media_type_2_mobile": "image",
+        "open_in_new_tab": false,
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "space-between",
+        "vertical_alignment": "flex-end",
+        "align_baseline": true,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "flex-end",
+        "gap": 16,
+        "section_width": "full-width",
+        "section_height": "large",
+        "section_height_custom": 50,
+        "background_color": "rgba(0,0,0,0)",
+        "toggle_overlay": true,
+        "overlay_color": "#191912d9",
+        "overlay_style": "gradient",
+        "gradient_direction": "to top",
+        "blurred_reflection": false,
+        "reflection_opacity": 75,
+        "padding-block-start": 72,
+        "padding-block-end": 64
+      }
+    },
+    "product_list_fa6P9H": {
+      "type": "product-list",
+      "blocks": {
+        "static-header": {
+          "type": "_product-list-content",
+          "name": "t:names.header",
+          "static": true,
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "flex-end",
+            "align_baseline": true,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_list_text_YFtzcL": {
+              "type": "_product-list-text",
+              "name": "t:names.collection_title",
+              "settings": {
+                "text": "<h3>{{ closest.collection.title }}</h3>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h4",
+                "font": "var(--font-body--family)",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_list_button_MWeP9V": {
+              "type": "_product-list-button",
+              "name": "t:names.product_list_button",
+              "settings": {
+                "label": "View all",
+                "open_in_new_tab": false,
+                "style_class": "link",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_list_text_YFtzcL",
+            "product_list_button_MWeP9V"
+          ]
+        },
+        "static-product-card": {
+          "type": "_product-card",
+          "name": "t:names.product_card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 4,
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_card_gallery_677WP3": {
+              "type": "_product-card-gallery",
+              "name": "t:names.product_card_media",
+              "settings": {
+                "image_ratio": "adapt",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_title_YXxMTj": {
+              "type": "product-title",
+              "name": "t:names.product_title",
+              "settings": {
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "price_JQzVV4": {
+              "type": "price",
+              "name": "t:names.product_price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "h6",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_card_gallery_677WP3",
+            "product_title_YXxMTj",
+            "price_JQzVV4"
+          ]
+        }
+      },
+      "disabled": true,
+      "name": "t:names.product_list",
+      "settings": {
+        "collection": "all",
+        "layout_type": "grid",
+        "carousel_on_mobile": false,
+        "max_products": 8,
+        "columns": 4,
+        "mobile_columns": "2",
+        "mobile_card_size": "60cqw",
+        "columns_gap": 8,
+        "rows_gap": 24,
+        "icons_style": "arrow",
+        "icons_shape": "none",
+        "section_width": "page-width",
+        "horizontal_alignment": "flex-start",
+        "gap": 28,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      }
+    },
+    "kohi_growth_v51": {
+      "type": "kohi-growth-v51",
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Cuántas tazas salen de 30 g?",
+            "answer": "<p>Entre 12 y 15 con 2–2,5 g por preparación. Usa la calculadora para ajustar el rendimiento.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Cómo preparo un matcha latte?",
+            "answer": "<p>Tamiza 2 g, añade unos 50 ml de agua a 70–80 °C, bate y completa con 150 ml de leche o bebida vegetal.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Contiene cafeína?",
+            "answer": "<p>El matcha contiene cafeína de forma natural.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Cómo se conserva?",
+            "answer": "<p>Guarda el envase bien cerrado en un lugar fresco y seco, lejos de la luz. Sigue las instrucciones de su etiqueta.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Qué documentación necesita un profesional?",
+            "answer": "<p>Antes de incorporar el matcha a tu carta, solicita la ficha técnica, la declaración de alérgenos y la trazabilidad del lote que vayas a utilizar.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading": "Encuentra el formato de tu ritual.",
+        "intro": "<p>Una taza en casa o un servicio completo en barra. Compara los formatos según tu receta y el número de bebidas que preparas.</p>",
+        "retail_product": "kohi-cha-matcha-premium-30g",
+        "professional_product": "kohi-cha-matcha-premium-1kg-profesional",
+        "retail_heading": "Matcha Premium · 30 g",
+        "retail_copy": "<p>De 12 a 15 tazas con una dosis de 2 a 2,5 g. Para probar distintas recetas en casa.</p>",
+        "pro_heading": "Matcha Premium · 1 kg",
+        "pro_copy": "<p>Entre 400 y 500 preparaciones de 2 a 2,5 g antes de mermas. Para organizar el servicio de barra.</p>",
+        "help_page": "preguntas-frecuentes"
+      }
+    },
+    "kc_ritual": {
+      "type": "kohi-ritual",
+      "blocks": {
+        "sift": {
+          "type": "step",
+          "settings": {
+            "title": "Tamiza el matcha",
+            "measure": "2 g",
+            "copy": "<p>Pasa el polvo por un colador fino sobre un cuenco seco. Deshaz los grumos con el dorso de la cuchara.</p>"
+          }
+        },
+        "pour": {
+          "type": "step",
+          "settings": {
+            "title": "Añade el agua",
+            "measure": "50 ml",
+            "copy": "<p>Usa agua a 70–80 °C. Vierte primero un poco y remueve hasta obtener una pasta lisa. Incorpora el resto.</p>"
+          }
+        },
+        "whisk": {
+          "type": "step",
+          "settings": {
+            "title": "Bate y sirve",
+            "measure": "Al gusto",
+            "copy": "<p>Mueve el batidor en zigzag con la muñeca hasta que veas una espuma fina. Tómalo así o añade 150 ml de leche o bebida vegetal para un latte.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "sift",
+        "pour",
+        "whisk"
+      ],
+      "disabled": true,
+      "settings": {
+        "label": "Nuestra historia",
+        "heading": "El sonido del batidor.",
+        "intro": "<p>En KOHI & CHA nos une un gesto pequeño. El batidor toca el cuenco, el polvo se mezcla con el agua y, durante unos segundos, toda la atención está en la taza.</p><p>Así preparamos nuestro matcha, en casa y detrás de la barra.</p>",
+        "photo": "shopify://shop_images/19ff3261d390_gemini_generated_image_6cb68be86632a2a2.webp",
+        "alt": "Manos batiendo matcha en un cuenco de cerámica",
+        "guide": "como-preparar-matcha",
+        "editorial_video": "shopify://files/videos/gemini_generated_video_a4c7bd93.mp4",
+        "editorial_video_alt": "Polvo de matcha cayendo sobre piedra oscura"
+      }
+    },
+    "kc_journal": {
+      "type": "kohi-journal",
+      "blocks": {
+        "bowl": {
+          "type": "recipe",
+          "settings": {
+            "title": "Matcha al agua",
+            "copy": "<p>Bate 2 g de matcha en 50 ml de agua caliente. Prueba antes de añadir más agua. Una taza más corta deja sentir mejor la textura.</p>",
+            "scene": "cuenco",
+            "photo": "shopify://shop_images/5428e07aace7_gemini_generated_image_3326e144e987a019.webp",
+            "alt": "Cuenco oscuro con matcha batido y utensilios de bambú",
+            "story": "noticias/que-es-matcha-como-elegirlo"
+          }
+        },
+        "berry": {
+          "type": "recipe",
+          "settings": {
+            "title": "Latte frío de fresa",
+            "copy": "<p>Machaca dos fresas en el fondo de un vaso. Añade hielo y 150 ml de leche fría. Vierte el matcha batido sobre un cubito para mantener las tres capas.</p>",
+            "scene": "fresa",
+            "photo": "shopify://shop_images/bd70d1d4c02a_gemini_generated_image_f3d3e08ceeafe309.webp",
+            "alt": "Vaso con matcha, hielo, leche y fresas en tres capas.",
+            "story": "noticias/iced-strawberry-matcha-latte"
+          }
+        },
+        "dessert": {
+          "type": "recipe",
+          "settings": {
+            "title": "Matcha en el obrador",
+            "copy": "<p>Para un bizcocho, tamiza el matcha junto con la harina. Haz una pequeña prueba de horno y compara el color y el sabor cuando la miga se haya enfriado.</p>",
+            "scene": "postre",
+            "photo": "shopify://shop_images/12f13b2ebbf4_gemini_generated_image_86c9b24ec331fd60.webp",
+            "alt": "Tartaleta de matcha sobre un plato de cerámica"
+          }
+        }
+      },
+      "block_order": [
+        "bowl",
+        "berry",
+        "dessert"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading": "El diario del ritual",
+        "journal": "noticias",
+        "editorial_video": "shopify://files/videos/gemini_generated_video_d215093d.mp4",
+        "editorial_video_alt": "Matcha verde vertido sobre leche y hielo"
+      }
+    },
+    "kc_pro": {
+      "type": "kohi-professional",
+      "blocks": {
+        "coffee": {
+          "type": "sector",
+          "settings": {
+            "title": "Cafeterías, hoteles y restaurantes",
+            "copy": "<p>Compara una taza al agua con el latte de tu carta. Registra la dosis y el tiempo de preparación para que cada turno pueda repetir la receta.</p>"
+          }
+        },
+        "bakery": {
+          "type": "sector",
+          "settings": {
+            "title": "Pastelerías y obradores",
+            "copy": "<p>Prueba el matcha en la masa y en el acabado por separado. Solicita primero la información de alérgenos y la ficha del lote.</p>"
+          }
+        },
+        "retail": {
+          "type": "sector",
+          "settings": {
+            "title": "Herbolarios y tiendas gourmet",
+            "copy": "<p>Consulta el etiquetado, la presentación del formato de 30 g y los requisitos de conservación para tu punto de venta.</p>"
+          }
+        },
+        "supply": {
+          "type": "sector",
+          "settings": {
+            "title": "Distribuidores, cadenas y fabricantes",
+            "copy": "<p>Indica la aplicación, la previsión de consumo y las especificaciones que necesita tu equipo de calidad. Los formatos de 500 g y 25 kg están en estudio.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "coffee",
+        "bakery",
+        "retail",
+        "supply"
+      ],
+      "disabled": true,
+      "settings": {
+        "label": "KOHI & CHA Professional",
+        "heading": "El arte de servir matcha.",
+        "intro": "<p>Elige una receta, calcula el coste por servicio y prepara una consulta para tu negocio. Puedes pedir una muestra, documentación o una propuesta de suministro.</p>",
+        "action": "Preparar una solicitud",
+        "notice": "<p>El resumen se prepara en tu dispositivo. La disponibilidad, el alta y las condiciones privadas requieren revisión manual. Ninguna solicitud reserva producto.</p>",
+        "destination": "professional",
+        "contact": "shopify://pages/contact"
+      }
+    },
+    "kc_discovery": {
+      "type": "kohi-discovery",
+      "blocks": {
+        "iced": {
+          "type": "recipe",
+          "settings": {
+            "title": "Iced matcha latte",
+            "photo": "shopify://shop_images/cf0b747ab0d4_gemini_generated_image_aedfdbc990558a27.webp",
+            "alt": "Vaso de matcha latte con hielo y un pequeño cuenco de matcha en polvo",
+            "scene": "batido",
+            "grams": 2,
+            "milliliters": 150,
+            "liquid": "leche o bebida vegetal",
+            "water_ml": 50,
+            "instructions": "<p>Tamiza el matcha y bátelo con el agua a 70–80 °C. Añade hielo, leche y el matcha batido.</p>"
+          }
+        },
+        "berry": {
+          "type": "recipe",
+          "settings": {
+            "title": "Strawberry matcha latte",
+            "alt": "Matcha con fresa",
+            "scene": "fresa",
+            "grams": 2,
+            "milliliters": 150,
+            "liquid": "leche o bebida vegetal",
+            "water_ml": 50,
+            "fruit_g": 50,
+            "instructions": "<p>Machaca las fresas. Añade hielo, leche y el matcha batido con el agua templada.</p>"
+          }
+        },
+        "classic": {
+          "type": "recipe",
+          "settings": {
+            "title": "Matcha al agua",
+            "alt": "Cuenco de matcha",
+            "scene": "cuenco",
+            "grams": 2,
+            "milliliters": 75,
+            "liquid": "agua templada",
+            "instructions": "<p>Tamiza el matcha, añade el agua y bate hasta conseguir una textura uniforme.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "iced",
+        "berry",
+        "classic"
+      ],
+      "disabled": true,
+      "settings": {
+        "photo": "shopify://shop_images/b3429b0373ea_kohi-v25-texture.webp",
+        "photo_alt": "Primer plano de la textura del matcha batido y del batidor de bambú"
+      }
+    },
+    "kc_chapters": {
+      "type": "kohi-chapters",
+      "blocks": {
+        "story": {
+          "type": "chapter",
+          "settings": {
+            "label": "01 / La marca",
+            "title": "Nuestra historia",
+            "copy": "<p>Una pequeña elección cotidiana puede convertirse en un ritual propio.</p>",
+            "details": "<p>KOHI &amp; CHA acerca el matcha a quienes disfrutan descubriendo nuevos sabores. Nuestro universo conecta la taza de casa con las posibilidades de una barra profesional, sin perder de vista la información que acompaña a cada producto.</p>",
+            "photo": "shopify://shop_images/7217ea3cc8f4_gemini_generated_image_366792dfb3dd0e12.webp",
+            "alt": "Ritual de matcha en una terraza de piedra y madera",
+            "scene": "cuenco",
+            "destination": "sobre-nosotros",
+            "anchor": "kc-story",
+            "cta": "Nuestra filosofía"
+          }
+        },
+        "learn": {
+          "type": "chapter",
+          "settings": {
+            "label": "02 / El conocimiento",
+            "title": "Descubre el matcha",
+            "copy": "<p>Descubre cómo cambia una taza con la temperatura, la dosis y la técnica.</p>",
+            "details": "<p>Tamizar, medir y batir son tres gestos útiles para una preparación uniforme. Prueba pequeñas variaciones en la dosis y el agua para encontrar la intensidad que prefieres.</p>",
+            "photo": "shopify://shop_images/de0111f1e966_gemini_generated_image_7561d83cd339a451.webp",
+            "alt": "Hojas de té y matcha en polvo junto a utensilios de bambú",
+            "scene": "batido",
+            "destination": "descubre-el-matcha",
+            "anchor": "ritual",
+            "cta": "Explorar la preparación"
+          }
+        },
+        "recipes": {
+          "type": "chapter",
+          "settings": {
+            "label": "03 / La inspiración",
+            "title": "Recetas",
+            "copy": "<p>El matcha también puede formar parte de un postre o de tu próxima bebida favorita.</p>",
+            "details": "<p>Combina el matcha con leche, fruta o ingredientes de repostería. Ajusta las cantidades del recetario al número de personas y adapta cada propuesta a tu gusto.</p>",
+            "photo": "shopify://shop_images/116992003ddd_gemini_generated_image_74f80ba103b5af27.webp",
+            "alt": "Dos vasos de matcha latte con hielo",
+            "scene": "postre",
+            "destination": "recetas-matcha",
+            "anchor": "kc-recipes",
+            "cta": "Descubrir las recetas"
+          },
+          "disabled": true
+        },
+        "matcha": {
+          "type": "chapter",
+          "disabled": true,
+          "settings": {
+            "label": "La colección",
+            "title": "Matcha",
+            "copy": "<p>Descubre los formatos y elige cómo preparar tu próxima taza.</p>",
+            "details": "",
+            "photo": "shopify://shop_images/f9490737f908_gemini_generated_image_29680a8238a4debb.webp",
+            "alt": "Vaso de matcha latte sobre piedra natural",
+            "scene": "cuenco",
+            "destination": "formatos",
+            "anchor": "formatos",
+            "cta": "Explorar formatos"
+          }
+        },
+        "ritual": {
+          "type": "chapter",
+          "settings": {
+            "label": "El ritual",
+            "title": "El ritual",
+            "copy": "<p>La preparación, el cuenco y unos minutos para disfrutar.</p>",
+            "details": "",
+            "photo": "shopify://shop_images/19ff3261d390_gemini_generated_image_6cb68be86632a2a2.webp",
+            "alt": "Manos batiendo matcha en un cuenco de cerámica",
+            "scene": "batido",
+            "destination": "como-preparar-matcha",
+            "anchor": "ritual",
+            "cta": "Descubrir el ritual"
+          }
+        },
+        "protein": {
+          "type": "chapter",
+          "settings": {
+            "label": "Coming Soon",
+            "title": "Matcha Protein",
+            "copy": "<p>Cinco sabores. Una próxima colección por descubrir.</p>",
+            "details": "",
+            "photo": "shopify://shop_images/7e3511b3e74e_kohi-protein-kiwi.webp",
+            "alt": "Imagen de presentación de Matcha Protein Kiwi, próxima colección",
+            "scene": "fresa",
+            "destination": "protein",
+            "anchor": "protein",
+            "cta": "Explorar sabores"
+          }
+        },
+        "professional": {
+          "type": "chapter",
+          "disabled": true,
+          "settings": {
+            "label": "Professional",
+            "title": "Professional",
+            "copy": "<p>Soluciones y aplicaciones para cafeterías, hoteles y gastronomía.</p>",
+            "details": "",
+            "photo": "shopify://shop_images/6390434a70e3_gemini_generated_image_44c1bb2c95d6f2c4.webp",
+            "alt": "Barista preparando un matcha latte en una cafetería",
+            "scene": "batido",
+            "destination": "professional",
+            "anchor": "profesionales",
+            "cta": "Acceder a Professional"
+          }
+        }
+      },
+      "block_order": [
+        "matcha",
+        "story",
+        "ritual",
+        "learn",
+        "recipes",
+        "protein",
+        "professional"
+      ],
+      "settings": {
+        "title": "El universo KOHI & CHA.",
+        "intro": "<p>Una colección, un gesto, una manera de disfrutar. Explora cada capítulo de KOHI &amp; CHA a tu ritmo.</p>"
+      }
+    },
+    "kc_ritual_system": {
+      "type": "kohi-ritual-system",
+      "blocks": {
+        "discovery": {
+          "type": "chapter",
+          "settings": {
+            "image": "shopify://shop_images/ed59e6fbed83_gemini_generated_image_f2393c2a1228ad33.webp",
+            "title": "Descubre",
+            "copy": "<p>Aprende la técnica y ajusta la intensidad de cada taza.</p>",
+            "cta": "Aprender a prepararlo",
+            "link": "/?view=kc-ritual"
+          }
+        },
+        "conversion": {
+          "type": "chapter",
+          "settings": {
+            "image": "shopify://shop_images/31210a887e83_gemini_generated_image_664a851ce2a07ede.webp",
+            "title": "Elige tu ritual",
+            "copy": "<p>Compara formatos y calcula cuántas preparaciones puedes disfrutar.</p>",
+            "cta": "Comparar formatos",
+            "link": "#formatos"
+          }
+        },
+        "experience": {
+          "type": "chapter",
+          "settings": {
+            "image": "shopify://shop_images/52a9f9975010_gemini_generated_image_391853821877df55.webp",
+            "title": "Prepara tu taza",
+            "copy": "<p>Tamiza, bate y disfruta. Tres gestos para convertir cada preparación en un momento propio.</p>",
+            "cta": "Guía de preparación",
+            "link": "#ritual"
+          }
+        },
+        "loyalty": {
+          "type": "chapter",
+          "settings": {
+            "image": "shopify://shop_images/c68ad46ac36d_gemini_generated_image_1faa8b07701f4ee2.webp",
+            "title": "Vuelve a tu ritual",
+            "copy": "<p>Anticipa cuándo necesitarás reponer tu matcha según la dosis y tu frecuencia de consumo.</p>",
+            "cta": "Calcular mi consumo",
+            "link": "#calculadora"
+          }
+        }
+      },
+      "block_order": [
+        "discovery",
+        "conversion",
+        "experience",
+        "loyalty"
+      ],
+      "disabled": true,
+      "settings": {}
+    },
+    "kc_journey_v2": {
+      "type": "kohi-journey-v2",
+      "disabled": true,
+      "settings": {
+        "retail": "kohi-cha-matcha-premium-30g"
+      }
+    },
+    "kc_protein_preview": {
+      "type": "kohi-protein-preview",
+      "blocks": {
+        "kiwi": {
+          "type": "flavour",
+          "settings": {
+            "flavour": "Kiwi",
+            "profile": "Fresco y afrutado",
+            "protein": "18 g",
+            "photo": "shopify://shop_images/7e3511b3e74e_kohi-protein-kiwi.webp",
+            "tint": "#C5D5A5"
+          }
+        },
+        "naranja": {
+          "type": "flavour",
+          "settings": {
+            "flavour": "Naranja",
+            "profile": "Cítrico y afrutado",
+            "protein": "18 g",
+            "photo": "shopify://shop_images/2f11c35174a6_kohi-protein-naranja.jpg",
+            "tint": "#E6BA90"
+          }
+        },
+        "melocoton": {
+          "type": "flavour",
+          "settings": {
+            "flavour": "Melocotón",
+            "profile": "Suave y afrutado",
+            "protein": "18 g",
+            "photo": "shopify://shop_images/9466240506b8_kohi-protein-melocoton.jpg",
+            "tint": "#E7B3A1"
+          }
+        },
+        "maracuya": {
+          "type": "flavour",
+          "settings": {
+            "flavour": "Maracuyá",
+            "profile": "Tropical y afrutado",
+            "protein": "18 g",
+            "photo": "shopify://shop_images/7bea6424eba0_kohi-protein-maracuya.jpg",
+            "tint": "#E4D27D"
+          }
+        },
+        "vainilla_fresa": {
+          "type": "flavour",
+          "settings": {
+            "flavour": "Vainilla y Fresa",
+            "profile": "Dulzor de fresa y vainilla",
+            "protein": "17 g",
+            "photo": "shopify://shop_images/3db8575cce11_kohi-protein-vainilla-fresa.webp",
+            "tint": "#E7C3CE"
+          }
+        }
+      },
+      "block_order": [
+        "kiwi",
+        "naranja",
+        "melocoton",
+        "maracuya",
+        "vainilla_fresa"
+      ],
+      "disabled": true,
+      "settings": {}
+    },
+    "kc_find": {
+      "type": "kohi-find-ritual",
+      "blocks": {
+        "ceremonial": {
+          "type": "ref",
+          "settings": {
+            "product": "kohi-cha-matcha-ceremonial",
+            "image": "shopify://shop_images/77cf19eb6762_kohi-cha-ceremonial-catalogo-referencia.webp",
+            "name": "Matcha Ceremonial",
+            "note": "Para tomarlo solo, batido con agua.",
+            "why": "Textura fina y sabor suave, con notas umami. Es el que mejor se aprecia solo con agua.",
+            "uses": "agua, latte",
+            "strength": 1,
+            "pure": true,
+            "formats": "30, 100, 250"
+          }
+        },
+        "premium": {
+          "type": "ref",
+          "settings": {
+            "product": "kohi-cha-premium-tarros",
+            "image": "shopify://shop_images/8ad388592266_user-a8us9nbgnaaqiazo7omk17zv52b0a96dbede4264ae5eefa3c2c503dbmntdatafilesmuestras_premium_de_matcha_en_frascos.png",
+            "name": "Matcha Premium",
+            "note": "Para la taza diaria y el latte.",
+            "why": "El más versátil: sirve para la taza diaria, el latte y también alguna receta.",
+            "uses": "latte, agua, cocina",
+            "strength": 2,
+            "pure": true,
+            "formats": "30, 100, 250, 500"
+          }
+        },
+        "culinario": {
+          "type": "ref",
+          "settings": {
+            "product": "kohi-cha-culinario",
+            "image": "shopify://shop_images/328ab76be3ac_kohi-cha-culinario-catalogo-referencia.webp",
+            "name": "Matcha Culinario",
+            "note": "Para postres, desayunos y masas.",
+            "why": "Intenso y robusto, para que el sabor se note entre otros ingredientes.",
+            "uses": "cocina, latte",
+            "strength": 3,
+            "pure": true,
+            "formats": "30, 100, 250"
+          }
+        }
+      },
+      "block_order": [
+        "premium",
+        "ceremonial",
+        "culinario"
+      ],
+      "settings": {
+        "layout": "strip",
+        "heading": "Favoritos de KOHI & CHA",
+        "intro": "<p>Nuestra selección para empezar. Matcha Premium es el más versátil: solo, con leche o en la cocina.</p>",
+        "cta": "Ver todo el catálogo",
+        "cta_url": "/?view=kc-catalogo"
+      }
+    },
+    "kc_open": {
+      "type": "kohi-campaign",
+      "settings": {
+        "title": "Ritual de Invierno",
+        "copy": "Una selección especial para descubrir KOHI & CHA.",
+        "cta": "Descubrir Matcha Premium",
+        "cta_url": "/?view=kc-formatos",
+        "more": "Ver todo el catálogo",
+        "more_url": "/?view=kc-catalogo",
+        "photo": "shopify://shop_images/kohi-campana-invierno.webp",
+        "photo_mobile": "shopify://shop_images/kohi-campana-invierno-movil.webp"
+      }
+    },
+    "kc_quick": {
+      "type": "kohi-quick",
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "text": "Matcha Premium",
+            "link": "/?view=kc-formatos"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "text": "Para empezar",
+            "link": "/?view=kc-formatos#encuentra"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "text": "Para latte",
+            "link": "/?view=kc-catalogo#kg-lattes"
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "text": "Ritual Club",
+            "link": "/?view=kc-club"
+          }
+        },
+        "link_5": {
+          "type": "link",
+          "settings": {
+            "text": "Guías digitales",
+            "link": "/?view=kc-catalogo#kg-digital"
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "link_5"
+      ],
+      "settings": {
+        "label": "Accesos rápidos"
+      }
+    },
+    "kc_start": {
+      "type": "kohi-start",
+      "blocks": {
+        "need_1": {
+          "type": "need",
+          "settings": {
+            "need": "Es mi primera vez",
+            "answer": "Matcha Premium de 30 g, para descubrirlo.",
+            "link": "/?view=kc-formatos"
+          }
+        },
+        "need_2": {
+          "type": "need",
+          "settings": {
+            "need": "Lo tomo casi cada día",
+            "answer": "Matcha Premium de 100 o 250 g.",
+            "link": "/?view=kc-formatos"
+          }
+        },
+        "need_3": {
+          "type": "need",
+          "settings": {
+            "need": "Preparo muchas tazas",
+            "answer": "Matcha Premium de 500 g o 1 kg.",
+            "link": "/?view=kc-formatos"
+          }
+        },
+        "need_4": {
+          "type": "need",
+          "settings": {
+            "need": "Lo prefiero con leche",
+            "answer": "Mezclas para latte, también con sabor.",
+            "link": "/?view=kc-catalogo#kg-lattes"
+          }
+        },
+        "need_5": {
+          "type": "need",
+          "settings": {
+            "need": "Quiero aprender a prepararlo",
+            "answer": "El ritual, paso a paso.",
+            "link": "/?view=kc-ritual"
+          }
+        }
+      },
+      "block_order": [
+        "need_1",
+        "need_2",
+        "need_3",
+        "need_4",
+        "need_5"
+      ],
+      "settings": {
+        "title": "Encuentra tu primer matcha",
+        "copy": "Cinco preguntas sobre cómo lo tomas y cuánto quieres gastar. Al final, un matcha y un formato.",
+        "cta": "Responder cinco preguntas",
+        "cta_url": "/?view=kc-formatos#encuentra"
+      }
+    },
+    "kc_doors": {
+      "type": "kohi-doors",
+      "blocks": {
+        "door_1": {
+          "type": "door",
+          "settings": {
+            "photo": "shopify://shop_images/c68ad46ac36d_gemini_generated_image_1faa8b07701f4ee2.webp",
+            "title": "Ritual Club",
+            "copy": "Elige tus matchas y su formato, y recíbelos en casa de forma programada. Lo estamos preparando: aún no se cobra ninguna cuota.",
+            "cta": "Montar mi selección",
+            "link": "/?view=kc-club"
+          }
+        },
+        "door_2": {
+          "type": "door",
+          "settings": {
+            "photo": "shopify://shop_images/ed59e6fbed83_gemini_generated_image_f2393c2a1228ad33.webp",
+            "title": "The Ritual Collection",
+            "copy": "Guías digitales para preparar matcha, cocinar con él y crear tu propio ritual.",
+            "cta": "Ver las guías",
+            "link": "/?view=kc-catalogo#kg-digital"
+          }
+        },
+        "door_3": {
+          "type": "door",
+          "settings": {
+            "photo": "shopify://shop_images/6390434a70e3_gemini_generated_image_44c1bb2c95d6f2c4.webp",
+            "title": "KOHI & CHA Professional",
+            "copy": "Matcha para cafeterías, hoteles y vending, en formatos de trabajo.",
+            "cta": "Entrar en Professional",
+            "link": "/?view=kc-profesional"
+          }
+        }
+      },
+      "block_order": [
+        "door_1",
+        "door_2",
+        "door_3"
+      ],
+      "settings": {
+        "label": "Ritual Club, guías y Professional"
+      }
+    }
+  },
+  "order": [
+    "kc_open",
+    "kc_quick",
+    "kc_find",
+    "kc_start",
+    "hero_jVaWmY",
+    "kc_doors",
+    "kc_chapters",
+    "kohi_growth_v51",
+    "kc_protein_preview",
+    "kc_ritual",
+    "kc_discovery",
+    "kc_journal",
+    "kc_pro",
+    "kc_journey_v2",
+    "kc_ritual_system",
+    "product_list_fa6P9H"
+  ]
+}

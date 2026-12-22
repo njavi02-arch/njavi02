@@ -1,0 +1,300 @@
+{% comment %} Product-style editorial previews. All five Shopify products remain draft; these are shareable in-page routes, not purchasable product URLs. {% endcomment %}
+{% if request.page_type == 'index' or collection.handle == 'all' or collection.handle == 'kohi-cha-protein' %}
+<section class="kc-protein-preview" id="protein" aria-label="{{ section.settings.title | escape }}">
+  <div class="kc-protein-preview__wrap">
+    <div class="kc-protein-preview__listing">
+      <header class="kc-protein-preview__header">
+        <div><p class="kc-protein-preview__status">{{ section.settings.status | escape }}</p>{% if template.suffix == 'kc-protein' %}<h1 tabindex="-1" data-kc-protein-list-title>{{ section.settings.title | escape }}</h1>{% else %}<h2 tabindex="-1" data-kc-protein-list-title>{{ section.settings.title | escape }}</h2>{% endif %}</div>
+        <div>{{ section.settings.intro }}<a href="#protein-flavours-{{ section.id }}">{{ section.settings.explore | escape }}</a></div>
+      </header>
+      <nav id="protein-flavours-{{ section.id }}" class="kc-protein-preview__nav" aria-label="Sabores de proteína">
+        {% for block in section.blocks %}<a href="{% unless template.suffix == 'kc-protein' %}{% render 'kohi-route', destination: 'protein' %}{% endunless %}#protein-detail-{{ block.id }}">{{ block.settings.flavour | escape }}</a>{% endfor %}
+      </nav>
+      {% assign kc_listing_sizes = '(min-width: 1480px) 248px, (min-width: 1101px) 18vw, (min-width: 750px) 30vw, 45vw' %}
+      {% if template.suffix == 'kc-protein' %}{% assign kc_listing_sizes = '(min-width: 1480px) 420px, (min-width: 750px) 30vw, 45vw' %}{% endif %}
+      <div class="kc-protein-preview__grid">
+        {% for block in section.blocks %}
+          <article class="kc-protein-preview__card" {{ block.shopify_attributes }}>
+            <a class="kc-protein-preview__card-link" href="{% unless template.suffix == 'kc-protein' %}{% render 'kohi-route', destination: 'protein' %}{% endunless %}#protein-detail-{{ block.id }}">
+              <div class="kc-protein-preview__media" style="--kc-flavour:{{ block.settings.tint }}">
+                {% if block.settings.photo != blank %}{% assign kc_loading = 'lazy' %}{% if template.suffix == 'kc-protein' and forloop.index <= 2 %}{% assign kc_loading = 'eager' %}{% endif %}{% assign kc_photo_width = block.settings.photo.width | at_most: 900 %}{% assign kc_photo_alt = block.settings.photo.alt | default: block.settings.flavour %}{{ block.settings.photo | image_url: width: kc_photo_width | image_tag: loading: kc_loading, widths: '320,480,720,900', sizes: kc_listing_sizes, alt: kc_photo_alt }}{% endif %}
+                <span class="visually-hidden">{{ section.settings.status | escape }}</span>
+              </div>
+              <div class="kc-protein-preview__body">{% if template.suffix == 'kc-protein' %}<h2 class="kc-section-subtitle"><span class="kc-protein-preview__range">{{ section.settings.product_prefix | escape }}</span> {{ block.settings.flavour | escape }}</h2>{% else %}<h3><span class="kc-protein-preview__range">{{ section.settings.product_prefix | escape }}</span> {{ block.settings.flavour | escape }}</h3>{% endif %}<p>{{ block.settings.profile | escape }}</p><span class="kc-protein-preview__more">{{ section.settings.details_label | escape }}</span></div>
+            </a>
+          </article>
+        {% endfor %}
+      </div>
+      <p class="kc-protein-preview__note">{{ section.settings.note | escape }}</p>
+    </div>
+    {% for block in section.blocks %}
+      <article id="protein-detail-{{ block.id }}" tabindex="-1" class="kc-protein-preview__detail" aria-labelledby="protein-title-{{ block.id }}-{{ section.id }}">
+        <a class="kc-protein-preview__back" href="#protein">← {{ section.settings.back_label | escape }}</a>
+        <div class="kc-protein-preview__pdp">
+          <div class="kc-protein-preview__hero" style="--kc-flavour:{{ block.settings.tint }}">
+            {% if block.settings.photo != blank %}{% assign kc_photo_width = block.settings.photo.width | at_most: 1200 %}{% assign kc_photo_alt = block.settings.photo.alt | default: block.settings.flavour %}{{ block.settings.photo | image_url: width: kc_photo_width | image_tag: loading: 'lazy', widths: '480,720,900,1200', sizes: '(min-width: 1480px) 630px, (min-width: 750px) 44vw, min(42svh, 90vw)', alt: kc_photo_alt }}{% endif %}
+          </div>
+          <div class="kc-protein-preview__info">
+            <p class="kc-protein-preview__status">{{ section.settings.status | escape }}</p>
+            {% if template.suffix == 'kc-protein' %}<h1 id="protein-title-{{ block.id }}-{{ section.id }}">{{ section.settings.product_prefix | escape }} {{ block.settings.flavour | escape }}</h1>{% else %}<h2 id="protein-title-{{ block.id }}-{{ section.id }}">{{ section.settings.product_prefix | escape }} {{ block.settings.flavour | escape }}</h2>{% endif %}
+            <p class="kc-protein-preview__profile">{{ block.settings.profile | escape }}</p>
+            {% comment %} STOP nutricional: datos de referencia pendientes de aprobación del proveedor. <p class="kc-protein-preview__nutrition"><strong>{{ block.settings.protein | escape }}</strong> {{ section.settings.protein_label | escape }}</p> {% endcomment %}
+            <fieldset class="kc-protein-preview__formats"><legend>{{ section.settings.format_label | escape }}</legend>
+              <label><input type="radio" name="protein-format-{{ section.id }}-{{ block.id }}" value="250g" checked> <span>250 g</span></label>
+              <label><input type="radio" name="protein-format-{{ section.id }}-{{ block.id }}" value="1kg"> <span>1 kg</span></label>
+            </fieldset>
+            <p class="kc-protein-preview__note">{{ section.settings.format_notice | escape }}</p>
+            <div class="kc-protein-preview__unavailable" role="status">{{ section.settings.status | escape }}</div>
+            <p class="kc-protein-preview__note">{{ section.settings.note | escape }}</p>
+            {% comment %} STOP preparación: mantener instrucciones de referencia sin mostrarlas hasta aprobación. <details><summary>{{ section.settings.preparation_label | escape }}</summary><p>{{ section.settings.preparation_copy | escape }}</p></details> {% endcomment %}
+          </div>
+        </div>
+        <nav class="kc-protein-preview__related" aria-label="{{ section.settings.related_label | escape }}">{% if template.suffix == 'kc-protein' %}<h2 class="kc-section-subtitle">{{ section.settings.related_label | escape }}</h2>{% else %}<h3>{{ section.settings.related_label | escape }}</h3>{% endif %}<div class="kc-protein-preview__nav">
+          {% for other in section.blocks %}{% unless other.id == block.id %}<a href="#protein-detail-{{ other.id }}">{{ other.settings.flavour | escape }}</a>{% endunless %}{% endfor %}
+        </div></nav>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% stylesheet %}
+.kc-protein-preview{background:#FAF7F0;color:#352820;padding:clamp(36px,6vw,88px) clamp(20px,5vw,80px);scroll-margin-top:100px;font-family:var(--font-body--family)}
+.kc-protein-preview__wrap{max-width:1320px;margin:auto}
+.kc-protein-preview__header{display:grid;grid-template-columns:1.2fr 1fr;align-items:end;gap:32px;margin-bottom:32px}
+.kc-protein-preview h2,.kc-protein-preview h3{font-family:var(--font-heading--family);font-weight:400;line-height:1.06;letter-spacing:-.025em;color:inherit;text-wrap:balance;margin:0 0 12px}
+.kc-protein-preview h2{font-size:clamp(42px,6vw,80px)}
+.kc-protein-preview h3{font-size:clamp(24px,2.4vw,36px)}
+.kc-protein-preview p{line-height:1.55;max-width:65ch}
+.kc-protein-preview__status{font-family:var(--font-subheading--family);font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+.kc-protein-preview__status{color:#203D30;margin-bottom:10px}
+.kc-protein-preview__nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;scroll-margin-top:100px}
+.kc-protein-preview__nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--kc-tea)}
+.kc-protein-preview__grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.kc-protein-preview__card{min-width:0;border-bottom:1px solid #c9bfae}
+.kc-protein-preview__card-link{display:block;color:inherit;text-decoration:none;height:100%}
+.kc-protein-preview__media,.kc-protein-preview__hero{position:relative;background:var(--kc-flavour);overflow:hidden}
+.kc-protein-preview__media{aspect-ratio:3/4}
+.kc-protein-preview__media img,.kc-protein-preview__hero img{display:block;width:100%;height:100%;object-fit:contain}
+
+.kc-protein-preview__body{padding:18px 0;overflow-wrap:anywhere}
+.kc-protein-preview__body p{margin:8px 0}
+.kc-protein-preview__more{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.kc-protein-preview a:focus-visible,.kc-protein-preview summary:focus-visible,.kc-protein-preview input:focus-visible{outline:2px solid #203D30;outline-offset:3px}
+.kc-protein-preview__note{font-size:14px;margin-top:16px}
+.kc-protein-preview__detail{display:none;scroll-margin-top:100px;outline:none}
+.kc-protein-preview__detail:target{display:block}
+.kc-protein-preview__wrap:has(.kc-protein-preview__detail:target) .kc-protein-preview__listing{display:none}
+.kc-protein-preview__back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:24px;color:inherit;text-decoration:underline;text-underline-offset:4px}
+.kc-protein-preview__pdp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,6vw,92px);align-items:start}
+.kc-protein-preview__hero{aspect-ratio:3/4;max-height:820px}
+.kc-protein-preview__info{min-width:0;padding:clamp(8px,2vw,32px) 0}
+.kc-protein-preview__info h2{font-size:clamp(38px,5vw,72px);overflow-wrap:anywhere}
+.kc-protein-preview__profile{font-size:20px}
+.kc-protein-preview__nutrition{border-top:1px solid #c9bfae;border-bottom:1px solid #c9bfae;padding:20px 0;margin:24px 0}
+.kc-protein-preview__nutrition strong{display:block;font:400 44px/1 var(--font-heading--family);color:#203D30;margin-bottom:8px}
+.kc-protein-preview__formats{border:0;padding:0;display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 0}
+.kc-protein-preview__formats legend{margin-bottom:10px;font-weight:500}
+.kc-protein-preview__formats label{display:flex;align-items:center;gap:8px;min-height:48px;padding:10px 14px;border:1px solid #203D30;cursor:pointer}
+.kc-protein-preview__formats label:has(input:checked){background:#203D30;color:#FAF7F0}
+.kc-protein-preview__formats input{accent-color:#203D30}
+.kc-protein-preview__unavailable{margin-top:24px;padding:18px;text-align:center;background:#EBE3D5;color:#352820;font-family:var(--font-subheading--family);letter-spacing:.12em;text-transform:uppercase}
+.kc-protein-preview__info details{border-top:1px solid #c9bfae;margin-top:24px;padding:12px 0}
+.kc-protein-preview__info summary{min-height:44px;cursor:pointer;display:list-item;padding:12px 0}
+.kc-protein-preview__related{margin-top:clamp(32px,6vw,80px);border-top:1px solid #c9bfae;padding-top:24px}
+@media(max-width:1100px){.kc-protein-preview__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:749px){.kc-protein-preview__header,.kc-protein-preview__pdp{grid-template-columns:1fr;gap:20px}.kc-protein-preview__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.kc-protein-preview__hero{max-height:72vh}.kc-protein-preview__info{padding:0}}
+{% endstylesheet %}
+
+{% if request.page_type == 'index' or collection.handle == 'all' or collection.handle == 'kohi-cha-protein' %}
+  {% style %}
+.kc-protein-preview__nav {gap:0 1.25rem;border-block-start:1px solid var(--kc-line)}
+.kc-protein-preview .kc-protein-preview__nav a {border:0;padding:.5rem 0;font:500 .9375rem/1.35 var(--kc-ui);text-underline-offset:.35em}
+.kc-protein-preview__nav a:is(:hover,:focus-visible),.kc-protein-preview__card-link:hover :is(h3,.kc-section-subtitle){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.kc-protein-preview__grid{gap:clamp(1rem,1.8vw,1.65rem)}
+.kc-protein-preview__card-link{display:flex;flex-direction:column}
+.kc-protein-preview__media{flex:none}
+.kc-protein-preview__body{flex:1;display:flex;flex-direction:column;padding:1rem 0 .4rem}
+.kc-protein-preview__body :is(h3,.kc-section-subtitle){margin:0;line-height:1.13;letter-spacing:-.018em;text-wrap:pretty;font-size:clamp(1.375rem,.84rem + 1.04vw,1.825rem)}
+.kc-protein-preview__body .kc-protein-preview__range{font:500 .75rem/1.45 var(--kc-ui);letter-spacing:.065em;display:block;margin-bottom:.3rem;color:var(--kc-tea)}
+.kc-protein-preview__body p{font-size:.9375rem;line-height:1.5;margin:.45rem 0}
+.kc-protein-preview__more{margin-top:auto;justify-content:space-between;font-size:.9375rem}
+.kc-protein-preview__note{max-width:62ch;line-height:1.55}
+.kc-protein-preview__detail .kc-protein-preview__hero{width:100%;max-height:none;aspect-ratio:3/4}
+.kc-protein-preview__detail .kc-protein-preview__pdp{align-items:center}
+.kc-protein-preview__detail .kc-protein-preview__info{padding-block:0}
+.kc-protein-preview__formats{min-width:0}
+.kc-protein-preview__formats label{flex:1 1 9rem;justify-content:center;line-height:1.4;padding:.75rem}
+.kc-protein-preview__formats label:has(input:focus-visible){outline:2px solid var(--kc-tea);outline-offset:3px}
+.kc-protein-preview__info .kc-protein-preview__profile{font-size:clamp(1.125rem,1rem + .4vw,1.4rem);line-height:1.45}
+.kc-protein-preview__header :is(h1,h2){margin-block-end:0}
+@media(max-width:749px){
+  .kc-protein-preview__grid{gap:1.5rem .875rem}
+  .kc-protein-preview__card:last-child:nth-child(odd){grid-column:1/-1}
+  .kc-protein-preview__card:last-child:nth-child(odd) .kc-protein-preview__card-link{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.875rem;align-items:center;padding-block-end:1rem}
+  .kc-protein-preview__card:last-child:nth-child(odd) .kc-protein-preview__body{padding:0}
+  .kc-protein-preview__body :is(h3,.kc-section-subtitle){font-size:clamp(1.375rem,1rem + 2.25vw,1.8rem)}
+  .kc-protein-preview__header{gap:.75rem;margin-bottom:1.25rem}
+  .kc-protein-preview__nav{column-gap:1.1rem}
+  .kc-protein-preview__detail .kc-protein-preview__hero{width:min(100%,max(15rem,42svh));margin-inline:auto}
+  .kc-protein-preview__detail .kc-protein-preview__pdp{gap:1rem}
+  .kc-protein-preview__status{margin-top:0}
+}
+  {% endstyle %}
+{% endif %}
+{% schema %}
+{
+  "name": "KOHI · Protein preview",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "text",
+      "id": "back_label",
+      "label": "Volver al catálogo",
+      "default": "Volver a los sabores"
+    },
+    {
+      "type": "text",
+      "id": "details_label",
+      "label": "Detalles",
+      "default": "Ver sabor"
+    },
+    {
+      "type": "text",
+      "id": "explore",
+      "label": "Explorar",
+      "default": "Descubre los sabores"
+    },
+    {
+      "type": "text",
+      "id": "format_label",
+      "label": "Formatos",
+      "default": "Formato previsto"
+    },
+    {
+      "type": "text",
+      "id": "format_notice",
+      "label": "Nota de formato",
+      "default": "Formatos de referencia. La selección no habilita la compra."
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Introducción",
+      "default": "<p>Una nueva forma de disfrutar del matcha. Descubre cinco sabores de proteína vegetal de arroz con matcha.</p>"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Disponibilidad",
+      "default": "Próximamente. Disponible para explorar, todavía no a la venta. Información de referencia del catálogo, pendiente de etiquetado final."
+    },
+    {
+      "type": "text",
+      "id": "preparation_copy",
+      "label": "Instrucciones",
+      "default": "Mezclar 25 g con 200–250 ml de agua en un shaker."
+    },
+    {
+      "type": "text",
+      "id": "preparation_label",
+      "label": "Preparación",
+      "default": "Cómo prepararlo"
+    },
+    {
+      "type": "text",
+      "id": "product_prefix",
+      "label": "Familia del producto",
+      "default": "Matcha Protein"
+    },
+    {
+      "type": "text",
+      "id": "protein_label",
+      "label": "Descripción nutricional",
+      "default": "de proteína por dosis de 25 g, según catálogo. Proteína vegetal de arroz con matcha."
+    },
+    {
+      "type": "text",
+      "id": "related_label",
+      "label": "Otros sabores",
+      "default": "Explora otros sabores"
+    },
+    {
+      "type": "text",
+      "id": "status",
+      "label": "Estado",
+      "default": "Coming soon"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Matcha Protein"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "flavour",
+      "name": "Sabor",
+      "settings": [
+        {
+          "type": "text",
+          "id": "flavour",
+          "label": "Sabor"
+        },
+        {
+          "type": "text",
+          "id": "profile",
+          "label": "Perfil"
+        },
+        {
+          "type": "text",
+          "id": "protein",
+          "label": "Proteína por dosis"
+        },
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Foto del catálogo"
+        },
+        {
+          "type": "select",
+          "id": "crop",
+          "label": "Recorte de fotografía agrupada",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "Sin recorte"
+            },
+            {
+              "value": "0",
+              "label": "Izquierda"
+            },
+            {
+              "value": "1",
+              "label": "Centro"
+            },
+            {
+              "value": "2",
+              "label": "Derecha"
+            }
+          ]
+        },
+        {
+          "type": "color",
+          "id": "tint",
+          "label": "Color",
+          "default": "#EBE3D5"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "KOHI · Protein preview"
+    }
+  ]
+}
+
+{% endschema %}

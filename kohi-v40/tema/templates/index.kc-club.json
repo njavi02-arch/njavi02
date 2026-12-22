@@ -1,0 +1,306 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "kc_ritual_system": {
+      "type": "kohi-ritual-system",
+      "settings": {},
+      "blocks": {
+        "discovery": {
+          "type": "chapter",
+          "settings": {
+            "title": "Descubre",
+            "copy": "<p>Aprende la técnica y ajusta la intensidad de cada taza.</p>",
+            "cta": "Aprender a prepararlo",
+            "link": "/?view=kc-ritual",
+            "image": "shopify://shop_images/ed59e6fbed83_gemini_generated_image_f2393c2a1228ad33.webp"
+          }
+        },
+        "conversion": {
+          "type": "chapter",
+          "settings": {
+            "title": "Elige tu ritual",
+            "copy": "<p>Compara formatos y calcula cuántas preparaciones puedes disfrutar.</p>",
+            "cta": "Comparar formatos",
+            "link": "/?view=kc-formatos",
+            "image": "shopify://shop_images/31210a887e83_gemini_generated_image_664a851ce2a07ede.webp"
+          }
+        },
+        "experience": {
+          "type": "chapter",
+          "settings": {
+            "title": "Prepara tu taza",
+            "copy": "<p>Tamiza, bate y disfruta. Tres gestos para convertir cada preparación en un momento propio.</p>",
+            "cta": "Guía de preparación",
+            "link": "/?view=kc-ritual",
+            "image": "shopify://shop_images/52a9f9975010_gemini_generated_image_391853821877df55.webp"
+          }
+        },
+        "loyalty": {
+          "type": "chapter",
+          "settings": {
+            "title": "Vuelve a tu ritual",
+            "copy": "<p>Anticipa cuándo necesitarás reponer tu matcha según la dosis y tu frecuencia de consumo.</p>",
+            "cta": "Calcular mi consumo",
+            "link": "#ritual-refill-planner",
+            "image": "shopify://shop_images/c68ad46ac36d_gemini_generated_image_1faa8b07701f4ee2.webp"
+          }
+        }
+      },
+      "block_order": [
+        "discovery",
+        "conversion",
+        "experience",
+        "loyalty"
+      ]
+    },
+    "kc_journey_v2": {
+      "type": "kohi-journey-v2",
+      "settings": {
+        "retail": "kohi-cha-matcha-premium-30g",
+        "plan_title": "Tu ritual favorito, siempre contigo.",
+        "club_preview": true,
+        "club_live": false,
+        "club_gift": "En preparación. Aún no está disponible."
+      },
+      "blocks": {
+        "premium": {
+          "type": "club_ref",
+          "settings": {
+            "product": "kohi-cha-premium-tarros",
+            "image": "shopify://shop_images/8ad388592266_user-a8us9nbgnaaqiazo7omk17zv52b0a96dbede4264ae5eefa3c2c503dbmntdatafilesmuestras_premium_de_matcha_en_frascos.png",
+            "name": "Matcha Premium",
+            "note": "Para la taza diaria y el latte.",
+            "formats": "100, 250"
+          }
+        },
+        "ceremonial": {
+          "type": "club_ref",
+          "settings": {
+            "product": "kohi-cha-matcha-ceremonial",
+            "image": "shopify://shop_images/77cf19eb6762_kohi-cha-ceremonial-catalogo-referencia.webp",
+            "name": "Matcha Ceremonial",
+            "note": "Para tomarlo solo, batido con agua.",
+            "formats": "30, 100, 250"
+          }
+        },
+        "culinario": {
+          "type": "club_ref",
+          "settings": {
+            "product": "kohi-cha-culinario",
+            "image": "shopify://shop_images/328ab76be3ac_kohi-cha-culinario-catalogo-referencia.webp",
+            "name": "Matcha Culinario",
+            "note": "Para postres, desayunos y masas.",
+            "formats": "30, 100, 250"
+          }
+        },
+        "vainilla": {
+          "type": "club_ref",
+          "settings": {
+            "product": "kohi-cha-latte-vainilla",
+            "image": "shopify://shop_images/907c106b6baf_kohi-cha-latte-vainilla-catalogo-referencia.webp",
+            "name": "Latte Vainilla",
+            "note": "Para preparar con leche o bebida vegetal.",
+            "formats": "30, 100, 250"
+          }
+        },
+        "fresa": {
+          "type": "club_ref",
+          "settings": {
+            "product": "kohi-cha-latte-fresa",
+            "image": "shopify://shop_images/86f0bd39189f_kohi-cha-latte-fresa-catalogo-referencia.webp",
+            "name": "Latte Fresa",
+            "note": "Para lattes fríos o calientes.",
+            "formats": "30, 100, 250"
+          }
+        },
+        "mango": {
+          "type": "club_ref",
+          "settings": {
+            "product": "kohi-cha-latte-mango",
+            "image": "shopify://shop_images/d3ca48f3d4f9_kohi-cha-latte-mango-catalogo-referencia.webp",
+            "name": "Latte Mango",
+            "note": "Para servir con hielo.",
+            "formats": "30, 100, 250"
+          }
+        },
+        "q_open": {
+          "type": "club_question",
+          "settings": {
+            "question": "¿Puedo suscribirme ya?",
+            "answer": "<p>Todavía no. Estamos cerrando productos, precios y entregas. Mientras tanto puedes preparar tu selección y guardarla en este dispositivo.</p>"
+          }
+        },
+        "q_when": {
+          "type": "club_question",
+          "settings": {
+            "question": "¿Cada cuánto llegaría mi pedido?",
+            "answer": "<p>El plan previsto es una entrega cada tres meses, con un mínimo de tres productos distintos.</p>"
+          }
+        },
+        "q_change": {
+          "type": "club_question",
+          "settings": {
+            "question": "¿Podré cambiar, pausar o cancelar?",
+            "answer": "<p>Publicaremos las condiciones de cambio, pausa y cancelación, con sus plazos, antes de abrir el club.</p>"
+          }
+        },
+        "q_refill": {
+          "type": "club_question",
+          "settings": {
+            "question": "¿En qué se diferencia de Ritual Refill?",
+            "answer": "<p>Ritual Refill calcula cuándo se acabará tu matcha y no genera pedidos. Ritual Club será una suscripción con entregas periódicas.</p>"
+          }
+        },
+        "q_gift": {
+          "type": "club_question",
+          "settings": {
+            "question": "¿Habrá un regalo?",
+            "answer": "<p>Estamos preparando Mystery Matcha, un matcha sorpresa para los pedidos que cumplan las condiciones. Aún no está disponible.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "premium",
+        "ceremonial",
+        "culinario",
+        "vainilla",
+        "fresa",
+        "mango",
+        "q_open",
+        "q_when",
+        "q_change",
+        "q_refill",
+        "q_gift"
+      ]
+    },
+    "kc_club_plans": {
+      "type": "kohi-club-plans",
+      "settings": {
+        "title": "Cuatro formas de vivir el ritual",
+        "copy": "Estos son los planes que estamos preparando. Todavía no se pueden contratar.",
+        "note": "Precios previstos, IVA incluido y sin gastos de envío. El contenido, la frecuencia y las condiciones se confirmarán antes de abrir el club."
+      },
+      "blocks": {
+        "flex": {
+          "type": "plan",
+          "settings": {
+            "name": "Suscripción flexible",
+            "copy": "Tú eliges el matcha que quieres recibir.",
+            "price": "Desde 11,90 €"
+          }
+        },
+        "daily": {
+          "type": "plan",
+          "settings": {
+            "name": "Daily Ritual",
+            "copy": "Para quien prepara matcha cada día.",
+            "price": "17,90 €"
+          }
+        },
+        "cere": {
+          "type": "plan",
+          "settings": {
+            "name": "Ceremonial Ritual",
+            "copy": "Para quien lo toma solo, batido con agua.",
+            "price": "24,90 €"
+          }
+        },
+        "disc": {
+          "type": "plan",
+          "settings": {
+            "name": "Discovery Ritual",
+            "copy": "Para probar variedades distintas.",
+            "price": "24,90 €"
+          }
+        }
+      },
+      "block_order": [
+        "flex",
+        "daily",
+        "cere",
+        "disc"
+      ]
+    },
+    "kc_compare": {
+      "type": "kohi-compare",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "topic": "Precio",
+            "once": "El del formato que elijas.",
+            "club": "El de tu plan, visible antes de aceptar. Publicaremos el ahorro cuando esté aprobado."
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "topic": "Entrega",
+            "once": "Una sola vez, cuando la pides.",
+            "club": "Programada, con la frecuencia que indique tu plan."
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "topic": "Selección",
+            "once": "Cualquier formato a la venta.",
+            "club": "Los matchas y formatos que elijas dentro de tu plan."
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "topic": "Compromiso",
+            "once": "Ninguno. No se repite.",
+            "club": "Las condiciones para cancelar, cambiar o pausar estarán visibles antes de suscribirte."
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "topic": "Regalos y guías",
+            "once": "Los de la promoción vigente, si la hay.",
+            "club": "Los que indique tu plan, cuando estén disponibles."
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "topic": "Disponibilidad",
+            "once": "Cuando abramos la venta.",
+            "club": "En preparación. Hoy no se cobra ninguna cuota."
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6"
+      ],
+      "settings": {
+        "title": "Compra única o Ritual Club",
+        "once": "Compra única",
+        "club": "Ritual Club",
+        "note": "Ninguna modalidad viene seleccionada por defecto. Los códigos de campaña no se aplican a las suscripciones."
+      }
+    }
+  },
+  "order": [
+    "kc_journey_v2",
+    "kc_club_plans",
+    "kc_compare",
+    "kc_ritual_system"
+  ]
+}

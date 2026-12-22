@@ -1,0 +1,29 @@
+{% comment %} Preview only. No pricing, discount, stock or checkout mutations. {% endcomment %}
+{% if settings.kc_rewards_preview and customer.b2b? != true and request.design_mode and cart.currency.iso_code == 'EUR' %}
+  {% assign goal1 = settings.kc_reward_first | times: 100 %}
+  {% assign goal2 = settings.kc_reward_second | times: 100 %}
+  {% assign goal3 = settings.kc_reward_third | times: 100 %}
+  {% assign amount = cart.total_price %}
+  {% assign progress = amount | at_most: goal3 %}
+  <details class="kc-reward-box" data-kc-rewards>
+    <summary class="kc-link">{{ 'kc.cart_levels' | t }}</summary>
+    <p class="kc-reward-kicker">KOHI &amp; CHA / Ritual Rewards</p>
+    <strong>{{ settings.kc_reward_heading | escape }}</strong>
+    <p>{{ settings.kc_reward_notice | escape }}</p>
+    {% if goal1 > 0 and goal2 > goal1 and goal3 > goal2 %}
+      <progress class="kc-reward-progress" value="{{ progress }}" max="{{ goal3 }}" aria-label="Progreso de la cesta en la simulación"></progress>
+      <p class="kc-reward-next">
+        {% if amount < goal1 %}Faltan {{ goal1 | minus: amount | money }} para el primer nivel.
+        {% elsif amount < goal2 %}Faltan {{ goal2 | minus: amount | money }} para el segundo nivel.
+        {% elsif amount < goal3 %}Faltan {{ goal3 | minus: amount | money }} para el tercer nivel.
+        {% else %}Has alcanzado el tercer nivel de la simulación.{% endif %}
+      </p>
+      <ul role="list" class="kc-reward-list">
+        <li><span>{{ settings.kc_reward_name1 | escape }}</span><span>{{ goal1 | money }} · {% if amount >= goal1 %}Nivel alcanzado{% else %}Pendiente{% endif %}</span></li>
+        <li><span>{{ settings.kc_reward_name2 | escape }}</span><span>{{ goal2 | money }} · {% if amount >= goal2 %}Nivel alcanzado{% else %}Pendiente{% endif %}</span></li>
+        <li><span>{{ settings.kc_reward_name3 | escape }}</span><span>{{ goal3 | money }} · {% if amount >= goal3 %}Nivel alcanzado{% else %}Pendiente{% endif %}</span></li>
+      </ul>
+    {% endif %}
+    {% render 'kohi-rewards-lab' %}
+  </details>
+{% endif %}

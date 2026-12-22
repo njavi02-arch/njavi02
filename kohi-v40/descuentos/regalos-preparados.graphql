@@ -1,0 +1,12 @@
+# PREPARADO, SIN EJECUTAR. Tres descuentos automáticos «compra X y llévate Y» que no se combinan entre sí.
+# Cada nivel incluye los regalos de los anteriores, porque Shopify no deja que el mismo matcha sirva para varios descuentos.
+# Shopify aplica el más ventajoso. Falta COLECCION: los formatos Premium autorizados.
+mutation Nivel1 { discountAutomaticBxgyCreate(automaticBxgyDiscount: {
+  title: "Regalo desde 25 €", startsAt: "FECHA", endsAt: "FECHA", usesPerOrderLimit: "1",
+  combinesWith: { productDiscounts: false, orderDiscounts: false, shippingDiscounts: true },
+  customerBuys: { value: { amount: "25.00" }, items: { collections: { add: ["COLECCION"] } }, isOneTimePurchase: true, isSubscription: false },
+  customerGets: { items: { products: { productsToAdd: ["gid://shopify/Product/16187077394815"] } },
+    value: { discountOnQuantity: { quantity: "1", effect: { percentage: 1.0 } } } }
+}) { automaticDiscountNode { id } userErrors { field message } } }
+# Nivel 2: amount "40.00", quantity "2", productos 16187077394815 y 16187077329279.
+# Nivel 3: amount "75.00", quantity "3", los dos anteriores y 16188694364543 (Masterclass).

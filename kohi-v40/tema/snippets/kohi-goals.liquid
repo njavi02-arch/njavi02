@@ -1,0 +1,187 @@
+{%- doc -%}
+  Single source for cart benefits. Prints one record per benefit, ordered by amount: amount|slot|state|left.
+  States: open (not reached), won, replaced (a higher gift takes its place). Slot is 1 to 6, or "ship".
+  It describes benefits only: the free price always comes from a real Shopify discount.
+  @param {number} [demo] - Cents of a labelled example cart. Skips product and activation checks.
+  @param {boolean} [coded] - The example has a discount code applied
+  @example
+  {% capture goals %}{% render 'kohi-goals' %}{% endcapture %}
+{%- enddoc -%}
+{%- liquid
+  assign now = 'now' | date: '%s' | plus: 0
+  assign base = 0
+  assign shippable = 0
+  assign live = false
+  if demo
+    assign base = demo
+    assign shippable = demo
+    assign live = true
+    if coded and settings.kc_gift_with_code != true
+      assign live = false
+    endif
+  else
+    for line in cart.items
+      assign gift_mark = line.properties._kc_gift
+      if gift_mark != blank or line.product.tags contains 'KC_REGALO_VALIDADO'
+        continue
+      endif
+      if line.requires_shipping
+        assign shippable = shippable | plus: line.final_line_price
+        if line.line_level_total_discount == 0 or settings.kc_gift_with_code
+          assign base = base | plus: line.final_line_price
+        endif
+      elsif settings.kc_gift_digital_counts
+        assign base = base | plus: line.final_line_price
+      endif
+    endfor
+    assign base = base | at_most: cart.total_price
+    assign shippable = shippable | at_most: cart.total_price
+    if settings.kc_gift_on and customer.b2b? != true and cart.currency.iso_code == shop.currency
+      assign live = true
+      assign starts = settings.kc_gift_start | date: '%s' | plus: 0
+      assign ends = settings.kc_gift_end | date: '%s' | plus: 0
+      if settings.kc_gift_start != blank and starts > now
+        assign live = false
+      endif
+      if settings.kc_gift_end != blank and ends <= now
+        assign live = false
+      endif
+      unless settings.kc_gift_with_code
+        for application in cart.discount_applications
+          if application.type == 'discount_code'
+            assign live = false
+          endif
+        endfor
+      endunless
+    endif
+  endif
+
+  assign records = ''
+  assign best = 0
+  assign best_slot = ''
+  if live
+    for slot in (1..6)
+      assign key = 'kc_g' | append: slot
+      assign key_on = key | append: '_on'
+      unless settings[key_on]
+        continue
+      endunless
+      assign key_rule = key | append: '_rule'
+      assign key_amount = key | append: '_amount'
+      assign rule = settings[key_rule] | default: 'amount'
+      assign amount = settings[key_amount] | default: 0 | times: 100 | round
+      unless demo
+        assign key_ready = key | append: '_ready'
+        assign key_product = key | append: '_product'
+        assign gift = settings[key_product]
+        unless settings[key_ready] and gift != blank and gift.available
+          continue
+        endunless
+        if gift.tags contains 'ENTREGA_PENDIENTE' or gift.tags contains 'RITUAL_CLUB_PREPARACION'
+          continue
+        endif
+        capture gate
+          render 'kohi-offer-state', item: gift
+        endcapture
+        unless gate == 'open'
+          continue
+        endunless
+        assign key_first = key | append: '_first'
+        if settings[key_first]
+          if customer == nil or customer.orders_count > 0
+            continue
+          endif
+        endif
+      endunless
+      assign state = 'open'
+      if rule == 'amount'
+        if amount <= 0
+          continue
+        endif
+        if base >= amount
+          assign state = 'won'
+        endif
+      else
+        assign key_item = key | append: '_item'
+        assign key_collection = key | append: '_collection'
+        assign key_format = key | append: '_format'
+        assign wanted = settings[key_format] | downcase | strip
+        assign amount = 0
+        for line in cart.items
+          if line.properties._kc_gift != blank
+            continue
+          endif
+          assign fits = false
+          case rule
+            when 'product'
+              if line.product.id == settings[key_item].id
+                assign fits = true
+              endif
+            when 'collection'
+              for group in line.product.collections
+                if group.id == settings[key_collection].id
+                  assign fits = true
+                endif
+              endfor
+            when 'plan'
+              if line.selling_plan_allocation
+                assign fits = true
+              endif
+          endcase
+          assign format = line.variant.title | downcase
+          if fits and wanted != blank
+            unless format contains wanted
+              assign fits = false
+            endunless
+          endif
+          if fits
+            assign state = 'won'
+          endif
+        endfor
+      endif
+      if state == 'won' and rule == 'amount' and amount > best
+        assign best = amount
+        assign best_slot = slot | append: ''
+      endif
+      assign left = amount | minus: base | at_least: 0
+      assign padded = amount | prepend: '000000000' | slice: -9, 9
+      assign records = records | append: padded | append: '|' | append: slot | append: '|' | append: state | append: '|' | append: left | append: '|' | append: rule | append: '~'
+    endfor
+  endif
+
+  assign ship_goal = settings.kc_ship_goal | default: 0 | times: 100 | round
+  assign ship_zone = settings.kc_ship_country | default: 'ES' | upcase
+  if settings.kc_ship_on and ship_goal > 0 and shippable > 0 and customer.b2b? != true
+    if demo or cart.currency.iso_code == shop.currency and localization.country.iso_code == ship_zone
+      assign state = 'open'
+      if shippable >= ship_goal
+        assign state = 'won'
+      endif
+      assign left = ship_goal | minus: shippable | at_least: 0
+      assign padded = ship_goal | prepend: '000000000' | slice: -9, 9
+      assign records = records | append: padded | append: '|ship|' | append: state | append: '|' | append: left | append: '|amount~'
+    endif
+  endif
+
+  assign rows = records | split: '~' | sort
+  assign limit = settings.kc_gift_max | default: 6 | plus: 0
+  assign given = 0
+  for row in rows
+    if row == blank
+      continue
+    endif
+    assign part = row | split: '|'
+    assign state = part[2]
+    if part[1] != 'ship' and state == 'won'
+      if settings.kc_gift_mode == 'replace' and part[4] == 'amount' and part[1] != best_slot
+        assign state = 'replaced'
+      elsif given >= limit
+        assign state = 'replaced'
+      else
+        assign given = given | plus: 1
+      endif
+    endif
+    echo part[0] | plus: 0
+    echo '|' | append: part[1] | append: '|' | append: state | append: '|' | append: part[3] | append: '|' | append: part[4] | append: '~'
+  endfor
+-%}

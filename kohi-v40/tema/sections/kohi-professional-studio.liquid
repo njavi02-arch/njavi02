@@ -1,0 +1,268 @@
+{% comment %} KOHI V24: exclusive Professional editorial. Existing B2B planner and account access remain authoritative. No transmission or private price data. {% endcomment %}
+{% if page.handle == 'professional' or template.suffix == 'kc-profesional' %}
+  {% assign s = section.settings %}
+  <div class="kc-pro24" data-pro24>
+    <header class="kc-pro24__hero">
+      <div class="kc-pro24__hero-media">
+        {% if s.station != blank %}{{ s.station | image_url: width: 1448 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480,750,1000,1280,1448', sizes: '(min-width: 990px) 57vw, 100vw', alt: s.station_alt }}{% endif %}
+      </div>
+      <div class="kc-pro24__hero-copy">
+        <p class="kc-pro24__eyebrow">KOHI &amp; CHA / Professional</p>
+        <h1>{{ s.heading | escape }}</h1>{{ s.intro }}
+        <div class="kc-pro24__links"><a class="kc-pro24__button" href="#solicitud">Preparar una consulta</a><a href="#kc-pro24-sectors">Explorar sectores</a></div>
+      </div>
+    </header>
+    <nav class="kc-pro24__nav" aria-label="Secciones profesionales">
+      <a href="#kc-pro24-sectors">Sectores</a><a href="#kc-pro24-calc">Consumo y rentabilidad</a><a href="#kc-pro24-consult">Desarrollo de carta</a><a href="#solicitud">Consultas y acceso</a>
+    </nav>
+    <section class="kc-pro24__sectors" id="kc-pro24-sectors" aria-labelledby="kc-pro24-sector-title">
+      <div class="kc-pro24__section-head"><h2 id="kc-pro24-sector-title">{{ s.sector_heading | escape }}</h2><p>Explora las aplicaciones según tu actividad.</p></div>
+      <nav class="kc-pro24__index" aria-label="Sectores profesionales">
+        {% for block in section.blocks %}<a href="#kc-pro24-sector-{{ block.id }}">{{ forloop.index | prepend: '0' }} / {{ block.settings.title | escape }}</a>{% endfor %}
+      </nav>
+      <div class="kc-pro24__grid">
+        {% for block in section.blocks %}
+          {% assign b = block.settings %}
+          <article id="kc-pro24-sector-{{ block.id }}" class="kc-pro24__sector" {{ block.shopify_attributes }}>
+            {% if b.photo != blank %}<figure>{{ b.photo | image_url: width: 1100 | image_tag: loading: 'lazy', widths: '360,560,800,1100', sizes: '(min-width: 1480px) 650px, (min-width: 750px) 45vw, calc(100vw - 40px)', alt: b.alt }}</figure>{% endif %}
+            <div class="kc-pro24__sector-copy">
+              <p class="kc-pro24__eyebrow">0{{ forloop.index }} / Aplicaciones</p>
+              <h3>{{ b.title | escape }}</h3>{{ b.copy }}
+              {% if block.settings.show_hotel_formats %}
+                <div class="kc-pro24__formats">
+                  <a href="#solicitud" data-pro24-sector="hotel" data-pro24-pack="room">{{ 'kc.room_pack' | t }}</a>
+                  <a href="#solicitud" data-pro24-sector="hotel" data-pro24-pack="bar">{{ 'kc.bar_pack' | t }}</a>
+                </div>
+              {% endif %}
+              <details>
+                <summary>Ideas para tu negocio</summary><p>{{ b.applications | escape }}</p>
+                <a href="#kc-pro24-calc">Estimar el consumo</a>
+                <a class="kc-pro24__secondary" href="#solicitud" data-pro24-sector="{{ block.id | escape }}">{{ 'kc.sample' | t }}</a>
+              </details>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+    <section class="kc-pro24__calc" id="kc-pro24-calc" aria-labelledby="kc-pro24-calc-title">
+      <div class="kc-pro24__calc-intro"><p class="kc-pro24__eyebrow">Planificación profesional</p><h2 id="kc-pro24-calc-title">{{ s.calc_heading | escape }}</h2><p>Calcula la cantidad de matcha que necesitarás y estima la contribución por servicio con tus propios costes. No es una tarifa ni una garantía de rentabilidad.</p><noscript><p>Consumo mensual (kg) = servicios diarios × días × dosis (g) ÷ 1000 ÷ (1 − merma porcentual / 100).</p></noscript></div>
+      <div class="kc-pro24__calculator" data-pro24-calc hidden>
+        <fieldset><legend>Consumo estimado</legend><div class="kc-pro24__fields"><label>Servicios diarios<input data-pro24-input="daily" type="number" min="1" max="100000" step="1" value="30" inputmode="numeric"></label>
+<label>Días de servicio al mes<input data-pro24-input="days" type="number" min="1" max="31" step="1" value="26" inputmode="numeric"></label>
+<label>Dosis por servicio (g)<input data-pro24-input="dose" type="number" min="0.1" max="1000" step="0.1" value="2" inputmode="decimal"></label>
+<label>Merma sobre el matcha adquirido (%)<input data-pro24-input="waste" type="number" min="0" max="90" step="0.1" value="0" inputmode="decimal"></label></div></fieldset>
+        <fieldset><legend>Rentabilidad orientativa (EUR, sin IVA)</legend><div class="kc-pro24__fields"><label>Tu coste de matcha por kg (€)<input data-pro24-input="price" type="number" min="0" max="100000" step="0.01" placeholder="Introduce tu importe" inputmode="decimal"></label>
+<label>Otros costes variables por servicio (€)<input data-pro24-input="other" type="number" min="0" max="100000" step="0.01" placeholder="Introduce tu importe" inputmode="decimal"></label>
+<label>Precio de venta por servicio (€)<input data-pro24-input="sale" type="number" min="0" max="100000" step="0.01" placeholder="Introduce tu importe" inputmode="decimal"></label></div></fieldset>
+        <dl class="kc-pro24__results" aria-live="polite" aria-atomic="true"><div><dt>Servicios mensuales</dt><dd data-pro24-output="services">—</dd></div>
+<div><dt>Matcha necesario al mes</dt><dd data-pro24-output="kg">—</dd></div>
+<div><dt>Servicios completos por kg</dt><dd data-pro24-output="yield">—</dd></div>
+<div><dt>Coste de matcha por servicio</dt><dd data-pro24-output="tea">—</dd></div>
+<div><dt>Coste variable total por servicio</dt><dd data-pro24-output="direct">—</dd></div>
+<div><dt>Contribución por servicio</dt><dd data-pro24-output="contribution">—</dd></div>
+<div><dt>Margen de contribución</dt><dd data-pro24-output="margin">—</dd></div>
+<div><dt>Contribución mensual estimada</dt><dd data-pro24-output="monthly">—</dd></div></dl>
+        <button type="button" class="kc-pro24__button" data-pro24-transfer disabled>Usar consumo estimado en mi solicitud</button>
+        <p class="kc-pro24__note">Escenario inicial editable, no datos de clientes. Incluye todos los costes variables pertinentes, incluido transporte imputable si corresponde. No incluye costes fijos ni impuestos. Los datos no se guardan ni se transmiten.</p>
+      </div>
+    </section>
+    <section class="kc-pro24__consult" id="kc-pro24-consult" aria-labelledby="kc-pro24-consult-title">
+      {% if s.consult != blank %}<figure>{{ s.consult | image_url: width: 1100 | image_tag: loading: 'lazy', widths: '360,560,800,1100', sizes: '(min-width: 750px) 48vw, 100vw', alt: s.consult_alt }}</figure>{% endif %}
+      <div><h2 id="kc-pro24-consult-title">{{ s.consult_heading | escape }}</h2>{{ s.consult_copy }}
+        <p>Distribuidores y fabricantes: indica tu aplicación y previsión de volumen al preparar la consulta. La disponibilidad, la documentación y las condiciones se confirman individualmente.</p>
+        <a class="kc-pro24__button" href="#solicitud">Preparar solicitud profesional</a>
+        {% if shop.customer_accounts_enabled %}<a class="kc-pro24__secondary" href="{{ routes.account_url }}">Acceso a mi cuenta</a>{% endif %}
+        {% if page.content != blank %}<details><summary>Información profesional adicional</summary><div class="rte">{{ page.content }}</div></details>{% endif %}
+      </div>
+    </section>
+    <p class="kc-pro24__credit">{{ s.credit | escape }}</p>
+  </div>
+  <script src="{{ 'kohi-professional-v24.js' | asset_url }}" defer="defer"></script>
+{% endif %}
+{% style %}
+  .kc-pro24__formats{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin-block:.6rem}
+  .kc-pro24__formats a{display:inline-flex;align-items:center;gap:.45rem;min-height:48px;color:var(--p-tea);font-weight:500;text-underline-offset:5px}
+  .kc-pro24__formats a:is(:hover,:focus-visible){text-decoration:underline}
+  .kc-pro24__formats a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+  @media(max-width:499px){
+    .kc-pro24__formats{display:grid;grid-template-columns:1fr}
+    .kc-pro24__formats a{justify-content:space-between}
+    .kc-pro24__formats a+a{border-block-start:1px solid #D7CFC1}
+  }
+{% endstyle %}
+{% stylesheet %}
+.kc-pro24{--p-paper:#FAF7F0;--p-ink:#352820;--p-tea:#203D30;--p-gutter:clamp(20px,5vw,76px);background:var(--p-paper);color:var(--p-ink)}
+.kc-pro24 [hidden]{display:none!important}
+.kc-pro24 h1,.kc-pro24 h2,.kc-pro24 h3{font-family:var(--font-heading--family);font-weight:400;line-height:1.04;letter-spacing:-.04em;margin:0 0 .45em;color:inherit;text-wrap:balance}
+.kc-pro24 h1{font-size:clamp(44px,6.1vw,90px)}
+.kc-pro24 h2{font-size:clamp(34px,4.6vw,68px)}
+.kc-pro24 h3{font-size:clamp(28px,3vw,44px)}
+.kc-pro24 p{line-height:1.65;max-width:65ch}
+.kc-pro24__hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);background:var(--p-tea);color:var(--p-paper);min-height:clamp(460px,45vw,680px)}
+.kc-pro24__hero-media{position:relative;min-width:0;min-height:0}
+.kc-pro24__hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.kc-pro24__hero-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(28px,5vw,76px)}
+.kc-pro24__eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase}
+.kc-pro24__links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:16px}
+.kc-pro24 a{color:inherit;text-underline-offset:4px}
+.kc-pro24__button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;background:var(--p-tea);color:var(--p-paper)!important;text-decoration:none;border:1px solid currentColor}
+.kc-pro24__hero .kc-pro24__button{background:var(--p-paper);color:var(--p-tea)!important}
+.kc-pro24__nav,.kc-pro24__index{display:flex;flex-wrap:wrap;gap:4px 28px;padding:12px var(--p-gutter);border-bottom:1px solid #D7CFC1}
+.kc-pro24__nav{justify-content:center}
+.kc-pro24__nav a,.kc-pro24__index a{min-height:44px;display:inline-flex;align-items:center;font-size:14px}
+.kc-pro24__sectors{max-width:1440px;margin:auto;padding:clamp(40px,7vw,100px) var(--p-gutter)}
+.kc-pro24__section-head{display:grid;grid-template-columns:1fr .55fr;align-items:end;gap:24px}
+.kc-pro24__index{padding-inline:0;margin-bottom:32px}
+.kc-pro24__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,60px)}
+.kc-pro24__sector{min-width:0;border-bottom:1px solid #D7CFC1}
+.kc-pro24 figure{margin:0;min-width:0}
+.kc-pro24 figure img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.kc-pro24__sector-copy{padding:18px 0 24px}
+.kc-pro24 details{border-top:1px solid currentColor;padding-block:6px;margin-top:20px}
+.kc-pro24 summary{cursor:pointer;min-height:44px;padding-block:10px;font-weight:500;line-height:1.4}
+.kc-pro24__calc{background:var(--p-tea);color:var(--p-paper);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(24px,6vw,80px);padding:clamp(40px,7vw,100px) var(--p-gutter)}
+.kc-pro24__calculator{min-width:0}
+.kc-pro24 fieldset{margin:0 0 20px;padding:16px;border:1px solid currentColor;min-width:0}
+.kc-pro24 legend{font-weight:500;padding-inline:8px}
+.kc-pro24__fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.kc-pro24 label{display:block;font-size:14px;line-height:1.45;min-width:0}
+.kc-pro24 input{display:block;width:100%;min-width:0;min-height:46px;margin-top:6px;padding:10px;border:1px solid currentColor;border-radius:0;background:var(--p-paper);color:var(--p-ink);font:inherit}
+.kc-pro24__results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;margin:24px 0}
+.kc-pro24__results div{border-top:1px solid currentColor;padding:16px 0;min-width:0}
+.kc-pro24__results dt{font-size:13px;line-height:1.4}
+.kc-pro24__results dd{font:400 clamp(24px,3vw,38px)/1.15 var(--font-heading--family);margin:8px 0 0;overflow-wrap:anywhere}
+ .kc-pro24 [data-pro24-transfer]:disabled{opacity:.55;cursor:not-allowed}.kc-pro24 [data-pro24-transfer]:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.kc-pro24__note,.kc-pro24__credit{font-size:13px}
+.kc-pro24__consult{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,6vw,80px);padding:clamp(40px,7vw,100px) var(--p-gutter);background:#EBE3D5}
+.kc-pro24__secondary{display:inline-flex;min-height:44px;align-items:center;margin-inline-start:16px}
+.kc-pro24__credit{max-width:none!important;margin:0;text-align:center;padding:16px var(--p-gutter)}
+.kc-pro24 [id],#solicitud{scroll-margin-top:110px}
+.kc-pro24 :is(a,input,summary):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:749px){.kc-pro24__hero,.kc-pro24__section-head,.kc-pro24__grid,.kc-pro24__calc,.kc-pro24__consult{grid-template-columns:1fr}.kc-pro24__hero-media{aspect-ratio:4/3}.kc-pro24__hero-copy{padding:36px 20px}.kc-pro24__nav,.kc-pro24__index{justify-content:flex-start;gap:4px 16px}.kc-pro24__calc{gap:20px}.kc-pro24__fields{gap:12px}.kc-pro24__secondary{margin-inline-start:0;display:flex}.kc-pro24__button{max-width:100%;text-align:center}}
+@media(max-width:390px){.kc-pro24__fields{grid-template-columns:1fr}.kc-pro24__results{gap:0 12px}.kc-pro24__results dd{font-size:24px}}
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Professional",
+  "limit": 1,
+  "enabled_on": {
+    "templates": [
+      "page", "index"
+    ]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "station",
+      "label": "Imagen station"
+    },
+    {
+      "type": "text",
+      "id": "station_alt",
+      "label": "Texto alternativo station",
+      "default": "Estación ilustrativa de preparación de bebidas de matcha"
+    },
+    {
+      "type": "image_picker",
+      "id": "consult",
+      "label": "Imagen consult"
+    },
+    {
+      "type": "text",
+      "id": "consult_alt",
+      "label": "Texto alternativo consult",
+      "default": "Profesionales revisando propuestas gastronómicas con matcha en una escena ilustrativa"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "El matcha, a la altura de tu carta."
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Introducción",
+      "default": "<p>Una propuesta para negocios que quieren explorar el matcha desde el sabor, la preparación y la planificación de su consumo.</p>"
+    },
+    {
+      "type": "text",
+      "id": "sector_heading",
+      "label": "Título sectores",
+      "default": "Distintas maneras de servirlo."
+    },
+    {
+      "type": "text",
+      "id": "calc_heading",
+      "label": "Título calculadora",
+      "default": "Cada servicio cuenta."
+    },
+    {
+      "type": "text",
+      "id": "consult_heading",
+      "label": "Título asesoramiento",
+      "default": "De la primera cata a tu próxima propuesta."
+    },
+    {
+      "type": "richtext",
+      "id": "consult_copy",
+      "label": "Texto asesoramiento",
+      "default": "<p>Define el uso, la dosis, el formato y el volumen previsto. Prepara una consulta de muestra, documentación o condiciones comerciales. Las propuestas se revisan de forma individual.</p>"
+    },
+    {
+      "type": "text",
+      "id": "credit",
+      "label": "Nota visual",
+      "default": "Escenas editoriales generadas mediante IA. No representan instalaciones, empleados ni clientes reales de KOHI & CHA."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "sector",
+      "name": "Sector",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Título",
+          "default": "Sector profesional"
+        },
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Imagen"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Texto alternativo",
+          "default": "Escena profesional ilustrativa"
+        },
+        {
+          "type": "richtext",
+          "id": "copy",
+          "label": "Descripción"
+        },
+        {
+          "type": "text",
+          "id": "applications",
+          "label": "Aplicaciones",
+          "default": "Bebidas y gastronomía"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_hotel_formats",
+          "label": "Room Experience 30 g · Professional 1 kg",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "KOHI · Professional"
+    }
+  ]
+}
+{% endschema %}

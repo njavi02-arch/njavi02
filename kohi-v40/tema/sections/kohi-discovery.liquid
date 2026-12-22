@@ -1,0 +1,180 @@
+{% comment %}
+  Editorial discovery hub. Home and selected content pages share the same tools.
+  Existing page content, media and professional sections remain unchanged.
+{% endcomment %}
+{% assign editorial = false %}
+{% if request.page_type == 'index' or page.handle == 'como-preparar-matcha' or page.handle == 'preguntas-frecuentes' %}
+  {% assign editorial = true %}
+{% endif %}
+{% if editorial %}
+<section class="kc-discovery" id="kc-explore" data-kc-discovery aria-labelledby="kc-explore-{{ section.id }}">
+  <div class="kc-discovery__inner">
+    <div class="kc-discovery__intro{% if request.page_type == "index" and section.settings.photo == blank %} kc-discovery__intro--text{% endif %}">
+      <div>
+        <p class="kc-discovery__eyebrow">{{ section.settings.label | escape }}</p>
+        <h2 id="kc-explore-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+        {{ section.settings.intro }}
+        <a class="kc-discovery__button" href="{{ routes.root_url }}?view=kc-formatos#encuentra">{{ section.settings.quiz_cta | escape }}</a>
+      </div>
+      {% comment %} V25 home-only image: avoid reusing the default bowl from the journal. {% endcomment %}
+      {% if request.page_type != "index" or section.settings.photo != blank %}
+      <div class="kc-discovery__image">
+        {% render 'kohi-art', photo: section.settings.photo, scene: 'cuenco', alt: section.settings.photo_alt %}
+      </div>
+      {% endif %}
+    </div>
+    {% comment %} KC Editorial Experience: compact chapter navigation on the independent guide. {% endcomment %}
+    {% unless template.suffix == 'kc-descubrir' %}
+    <nav class="kc-discovery__chapters" aria-label="{{ section.settings.label | escape }}">
+      {% assign handles = 'sobre-nosotros,descubre-el-matcha,como-preparar-matcha,preguntas-frecuentes,professional' | split: ',' %}
+      {% for handle in handles %}
+        {% case handle %}
+          {% when 'sobre-nosotros' %}{% assign title = section.settings.about %}
+          {% when 'descubre-el-matcha' %}{% assign title = section.settings.learn %}
+          {% when 'como-preparar-matcha' %}{% assign title = section.settings.prepare %}
+          {% when 'preguntas-frecuentes' %}{% assign title = section.settings.faq %}
+          {% when 'professional' %}{% assign title = section.settings.pro %}
+        {% endcase %}
+        {% comment %} KOHI V15: omit only the redundant professional jump on the home page; the dedicated professional section and navigation remain. {% endcomment %}
+        {% if request.page_type == 'index' and handle == 'professional' %}{% continue %}{% endif %}
+        <a href="{% render 'kohi-route', destination: handle %}"{% if page.handle == handle %} aria-current="page"{% endif %}>{{ title | escape }}</a>
+      {% endfor %}
+    </nav>
+    {% endunless %}
+    {% comment %} KC V13: catalogue family navigation using only published collection destinations; draft items remain inaccessible. {% endcomment %}
+    <div class="kc-v13-families" id="kc-family-guide" aria-label="Explorar las gamas KOHI &amp; CHA">
+      {% assign kc_matcha_collection = collections['kohi-cha-matcha'] %}
+      {% assign kc_lattes_collection = collections['kohi-cha-lattes'] %}
+      <article class="kc-v13-family kc-v13-family--matcha">
+        <p class="kc-v13-family__index">01 / MATCHA</p>
+        <h3>El matcha, en su esencia.</h3>
+        <p>Descubre las diferencias entre ceremonial, premium y culinario, y encuentra una preparación que encaje con tu ritual.</p>
+        {% if kc_matcha_collection != blank and kc_matcha_collection.published_at != blank and kc_matcha_collection.products_count > 0 %}
+          <a href="{{ kc_matcha_collection.url }}">Explorar la colección</a>
+        {% else %}
+          <a href="{% render 'kohi-route', destination: 'formatos' %}">Conocer los formatos</a>
+        {% endif %}
+      </article>
+      <article class="kc-v13-family kc-v13-family--latte">
+        <p class="kc-v13-family__index">02 / MATCHA LATTES</p>
+        <h3>Un ritual con otro sabor.</h3>
+        <p>Original, coco, mango, fresa y vainilla. Una gama de preparados para explorar nuevas formas de disfrutar del matcha.</p>
+        {% if kc_lattes_collection != blank and kc_lattes_collection.published_at != blank and kc_lattes_collection.products_count > 0 %}
+          <a href="{{ kc_lattes_collection.url }}">Explorar la colección</a>
+        {% else %}
+          <a href="{% render 'kohi-route', destination: 'formatos' %}">Conocer los formatos</a>
+        {% endif %}
+      </article>
+    </div>
+    <article id="kc-story" class="kc-discovery__story">
+      <h2>{{ section.settings.story_title | escape }}</h2>
+      {{ section.settings.story }}
+    </article>
+    <div class="kc-discovery__tools">
+      <div class="kc-discovery__panel" id="kc-quiz-{{ section.id }}">
+        <h2>{{ section.settings.quiz_title | escape }}</h2>
+        <p>Cinco preguntas breves para saber qué matcha y qué formato encajan contigo.</p>
+        <a class="kc-discovery__button" href="{{ routes.root_url }}?view=kc-formatos#encuentra">{{ section.settings.quiz_cta | escape }}</a>
+        {% comment %} KC V7 NEEDS FILTER {% endcomment %}
+        {% render "kohi-needs-filter", section_id: section.id %}
+      </div>
+      <div class="kc-discovery__panel">
+        <h2>Prepara tu primera taza</h2>
+        <p>Tamiza, añade el agua y bate. Los pasos básicos, con las cantidades para empezar.</p>
+        <a class="kc-discovery__button" href="{% render 'kohi-route', destination: 'como-preparar-matcha' %}">Ver la preparación</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="{{ "kohi-discovery.js" | asset_url }}" defer="defer"></script>
+{% endif %}
+{% stylesheet %}
+.kc-discovery{background:var(--color-background,#FAF7F0);color:var(--color-foreground,#352820);padding:clamp(32px,6vw,96px) clamp(20px,5vw,80px);scroll-margin-top:100px}
+.kc-discovery__inner{max-width:1320px;margin:auto}
+.kc-discovery__intro{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:clamp(24px,6vw,96px)}
+.kc-discovery h2{font-family:var(--font-heading--family);font-weight:400;font-size:clamp(32px,4.2vw,64px);line-height:1.06;letter-spacing:-.035em;margin:0 0 20px;text-wrap:balance}
+.kc-discovery p{line-height:1.6;max-width:65ch}
+.kc-discovery__eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.kc-discovery__image{aspect-ratio:4/5;overflow:hidden;max-height:580px}
+.kc-discovery__image img{width:100%;height:100%;object-fit:cover;display:block}
+.kc-discovery__button{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;background:#203D30;color:#FAF7F0;text-decoration:none;margin-top:12px}
+.kc-discovery__chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:48px 0;border-top:1px solid currentColor}
+.kc-discovery__chapters a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:12px 16px 12px 0;border-bottom:1px solid currentColor;color:inherit;text-decoration:none}
+.kc-discovery__chapters a:hover,.kc-discovery__chapters a[aria-current]{text-decoration:underline}
+.kc-discovery__story{padding:24px 0 48px;scroll-margin-top:100px}
+.kc-discovery__tools{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;align-items:start}
+.kc-discovery__panel{padding:clamp(20px,3vw,40px);background:#EBE3D5;color:#352820;min-width:0;scroll-margin-top:100px}
+.kc-discovery__panel h2{font-size:clamp(28px,3vw,44px)}
+.kc-discovery__panel fieldset{border:0;padding:0;margin:0 0 20px}
+.kc-discovery__panel legend{font-weight:600;margin-bottom:8px}
+.kc-discovery__panel label{display:block;min-height:44px;padding:8px 0}
+.kc-discovery__panel input{accent-color:#203D30;margin-right:8px}
+.kc-discovery__panel select{min-height:44px;min-width:90px;background:#FAF7F0;color:#352820;border:1px solid #352820;padding:8px}
+.kc-discovery__link{display:inline-block;padding:10px 0;color:inherit;text-underline-offset:4px}
+.kc-discovery #kc-recipes{scroll-margin-top:100px}
+.kc-discovery__recipes{margin-top:24px}
+.kc-discovery__recipes details{border-top:1px solid #352820}
+.kc-discovery__recipes summary{cursor:pointer;min-height:48px;padding:12px 0;font-weight:600}
+.kc-discovery__recipe{display:grid;grid-template-columns:minmax(0,100px) minmax(0,1fr);gap:16px;padding-bottom:20px}
+.kc-discovery__recipe img{width:100%;height:auto;object-fit:cover}
+.kc-discovery a:focus-visible,.kc-discovery summary:focus-visible,.kc-discovery select:focus-visible,.kc-discovery input:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(max-width:749px){.kc-discovery__intro,.kc-discovery__tools{grid-template-columns:1fr}.kc-discovery__chapters{grid-template-columns:1fr 1fr;margin:32px 0}.kc-discovery__image{aspect-ratio:5/4;max-height:360px}.kc-discovery__recipe{grid-template-columns:minmax(0,80px) minmax(0,1fr)}}
+ .kc-discovery [data-kc-recipe-search]{width:100%;min-height:48px;padding:12px;border:1px solid currentColor;background:#FAF7F0;color:#352820;font:inherit;border-radius:0}
+.kc-discovery [data-kc-recipe][hidden]{display:none!important}
+.kc-discovery [data-kc-search-status]{min-height:1.6em;font-size:.875em;margin:8px 0}
+.kc-discovery [data-kc-recipe-search]:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.kc-discovery__intro--text{grid-template-columns:minmax(0,1fr);max-width:840px;margin-inline:auto;text-align:center}
+.kc-discovery__intro--text p{margin-inline:auto}
+.kc-discovery__recipe--text{grid-template-columns:minmax(0,1fr)}
+.kc-discovery__intro--text .kc-discovery__button{margin-inline:auto}
+.kc-v13-families{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 48px}.kc-v13-family{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;min-width:0;gap:12px;padding:clamp(24px,4vw,48px);min-height:300px;overflow-wrap:anywhere}.kc-v13-family--matcha{background:#203D30;color:#FAF7F0}.kc-v13-family--latte{background:#EBE3D5;color:#352820}.kc-v13-family h3{font:400 clamp(30px,3.8vw,52px)/1.08 var(--font-heading--family);letter-spacing:-.03em;color:inherit;margin:0;max-width:18ch}.kc-v13-family p{margin:0}.kc-v13-family__index{font-size:12px;letter-spacing:.14em}.kc-v13-family a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;width:100%;margin-top:12px;border-top:1px solid currentColor;color:inherit;text-decoration:none}.kc-v13-family a:hover{text-decoration:underline}.kc-v13-family a:focus-visible{outline:2px solid currentColor;outline-offset:3px}@media(max-width:749px){.kc-v13-families{grid-template-columns:minmax(0,1fr);margin-bottom:32px}.kc-v13-family{min-height:0}}
+{% endstylesheet %}
+{% schema %}
+{
+ "name":"KOHI · Descubrir","settings":[
+ {"type":"text","id":"label","label":"Etiqueta","default":"El universo KOHI & CHA"},
+ {"type":"text","id":"heading","label":"Título","default":"Mucho más que una taza verde."},
+ {"type":"richtext","id":"intro","label":"Introducción","default":"<p>Encuentra tu ritual, explora nuevas recetas y descubre una forma de disfrutar del matcha que encaje contigo.</p>"},
+ {"type":"image_picker","id":"photo","label":"Fotografía editorial"},
+ {"type":"text","id":"photo_alt","label":"Texto alternativo","default":"Cuenco de matcha"},
+ {"type":"text","id":"quiz_cta","label":"Acción","default":"Encuentra tu ritual"},
+ {"type":"text","id":"about","label":"Enlace historia","default":"Sobre nosotros"},
+ {"type":"text","id":"learn","label":"Enlace cultura","default":"Descubre el matcha"},
+ {"type":"text","id":"recipes","label":"Enlace recetas","default":"Recetas y rituales"},
+ {"type":"text","id":"prepare","label":"Enlace preparación","default":"Cómo prepararlo"},
+ {"type":"text","id":"faq","label":"Enlace preguntas","default":"Preguntas frecuentes"},
+ {"type":"text","id":"pro","label":"Enlace profesional","default":"Profesionales"},
+ {"type":"text","id":"story_title","label":"Título historia","default":"Del cuenco a la barra."},
+ {"type":"richtext","id":"story","label":"Historia","default":"<p>Una taza en casa. Una receta compartida. Una creación en la carta de tu cafetería. KOHI &amp; CHA celebra las posibilidades del matcha y el placer de aprender a prepararlo.</p>"},
+ {"type":"text","id":"quiz_title","label":"Título test","default":"¿Cuál es tu ritual?"},
+ {"type":"text","id":"question","label":"Pregunta","default":"¿Cómo te apetece disfrutar del matcha?"},
+ {"type":"text","id":"water","label":"Opción agua","default":"Con agua, al estilo tradicional"},
+ {"type":"text","id":"latte","label":"Opción latte","default":"En un latte cremoso"},
+ {"type":"text","id":"food","label":"Opción cocina","default":"En recetas y postres"},
+ {"type":"text","id":"result_water","label":"Resultado agua","default":"Empieza con una pequeña dosis y explora el sabor del matcha al agua. Consulta el formato de 30 g."},
+ {"type":"text","id":"result_latte","label":"Resultado latte","default":"Prueba un latte con hielo o caliente. El formato de 30 g te permite experimentar en casa."},
+ {"type":"text","id":"result_food","label":"Resultado cocina","default":"Experimenta con pequeñas cantidades en masas y cremas. Consulta los formatos y su información técnica."},
+ {"type":"text","id":"result_pro","label":"Resultado profesional","default":"Para un negocio, consulta el formato profesional de 1 kg y las condiciones sujetas a revisión."},
+ {"type":"text","id":"formats","label":"Acción formatos","default":"Explorar formatos"},
+ {"type":"text","id":"recipe_title","label":"Título recetario","default":"Recetas a tu medida"},
+ {"type":"text","id":"servings","label":"Etiqueta raciones","default":"Número de raciones"},
+ {"type":"text","id":"search_label","label":"Etiqueta buscador","default":"Buscar una receta"},
+ {"type":"text","id":"search_placeholder","label":"Texto de búsqueda","default":"Ej. fresa, latte, agua"},
+ {"type":"text","id":"search_none","label":"Sin resultados","default":"No encontramos recetas. Prueba otra palabra."},
+ {"type":"text","id":"search_count","label":"Resultados","default":"Recetas encontradas:"}
+ ],
+ "blocks":[{"type":"recipe","name":"Receta","settings":[
+ {"type":"text","id":"title","label":"Nombre"},
+ {"type":"image_picker","id":"photo","label":"Fotografía"},
+ {"type":"text","id":"alt","label":"Texto alternativo"},
+ {"type":"select","id":"scene","label":"Imagen editorial","default":"fresa","options":[{"value":"fresa","label":"Fresa"},{"value":"batido","label":"Batido"},{"value":"postre","label":"Postre"},{"value":"cuenco","label":"Cuenco"}]},
+ {"type":"range","id":"grams","label":"Gramos por ración","min":1,"max":5,"step":1,"default":2},
+ {"type":"range","id":"milliliters","label":"Mililitros por ración","min":25,"max":300,"step":25,"default":150},
+ {"type":"text","id":"liquid","label":"Líquido","default":"leche o bebida vegetal"},
+ {"type":"range","id":"water_ml","label":"Agua adicional por ración (ml)","min":0,"max":100,"step":5,"default":0},
+ {"type":"range","id":"fruit_g","label":"Fresa por ración (g)","min":0,"max":100,"step":5,"default":0},
+ {"type":"richtext","id":"instructions","label":"Preparación"}
+ ]}],"max_blocks":6,
+ "presets":[{"name":"KOHI · Descubrir"}]
+}
+{% endschema %}

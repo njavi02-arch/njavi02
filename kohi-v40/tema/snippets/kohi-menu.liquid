@@ -1,0 +1,32 @@
+{% doc %}
+  Supplement the editable main menu with independent destinations.
+  @param {boolean} mobile - Use drawer classes
+{% enddoc %}
+{% comment %} KC Navigation Studio: primary destinations and secondary mobile disclosure. {% endcomment %}
+{% assign paths = 'formatos,como-preparar-matcha,club,descubre-el-matcha,professional' | split: ',' %}
+{% for path in paths %}
+  {% capture label %}{% case path %}{% when 'formatos' %}Matcha{% when 'como-preparar-matcha' %}{{ 'kc.ritual' | t }}{% when 'club' %}Ritual Club{% when 'descubre-el-matcha' %}Descubrir{% else %}{{ 'kohi_growth.professional' | t }}{% endcase %}{% endcapture %}
+  {% capture destination_url %}{% render 'kohi-route', destination: path %}{% endcapture %}
+  {% if mobile %}
+    <li class="menu-drawer__list-item--flat">
+      <a class="kc-menu-entry menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element" href="{{ destination_url | strip | escape }}">
+        <span class="menu-drawer__menu-item-text wrap-text">{{ label | escape }}</span>
+      </a>
+    </li>
+  {% else %}
+    <li class="menu-list__list-item" on:blur="/deactivate" on:pointerenter="/activate" on:pointerleave="/deactivate">
+      <a class="kc-menu-entry menu-list__link" ref="menuitem" href="{{ destination_url | strip | escape }}"><span class="menu-list__link-title">{{ label | escape }}</span></a>
+    </li>
+  {% endif %}
+{% endfor %}
+{% if mobile %}
+  <li class="menu-drawer__list-item--flat">
+    <details class="kc-nav-more">
+      <summary>Más de KOHI &amp; CHA</summary>
+      <div class="kc-mobile-chapters">
+        <a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'sobre-nosotros' %}">Nuestra historia</a>
+        <a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'protein' %}">Matcha Protein · Coming soon</a>
+      </div>
+    </details>
+  </li>
+{% endif %}

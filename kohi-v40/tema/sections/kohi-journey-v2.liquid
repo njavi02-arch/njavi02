@@ -1,0 +1,529 @@
+{% comment %} KOHI Marketing Engine V2. Native product routes; no automatic gift, billing, email or stock changes. {% endcomment %}
+{% assign s = section.settings %}
+{% assign retail = s.retail %}
+{% assign variant = retail.selected_or_first_available_variant %}
+{% assign kc_retail_profile = retail.metafields.kohi_packaging.personalization_v1.value %}
+{% assign kc_retail_nutrition = retail.metafields.kohi_packaging.nutrition_review_v1.value %}
+{% assign kc_retail_allowed = false %}
+{% if kc_retail_profile.approved == true and kc_retail_nutrition.approved_for_publication == true and kc_retail_profile.audiences contains "Particular" %}
+  {%- capture kc_retail_offer -%}{%- render 'kohi-offer-state', item: retail -%}{%- endcapture -%}
+{% unless kc_retail_offer == 'hold' or kc_retail_offer == 'restricted' %}{% assign kc_retail_allowed = true %}{% endunless %}
+{% endif %}
+{% assign kc_larger = all_products["kohi-cha-premium-tarros"] %}
+{% assign kc_larger_profile = kc_larger.metafields.kohi_packaging.personalization_v1.value %}
+{% assign kc_larger_nutrition = kc_larger.metafields.kohi_packaging.nutrition_review_v1.value %}
+{% assign kc_v20_larger_allowed = false %}
+{% if kc_larger != blank and kc_larger_profile.approved == true and kc_larger_nutrition.approved_for_publication == true and kc_larger_profile.audiences contains "Particular" and customer.b2b? != true %}
+  {%- capture kc_kc_larger_offer -%}{%- render 'kohi-offer-state', item: kc_larger -%}{%- endcapture -%}
+{% unless kc_kc_larger_offer == 'hold' or kc_kc_larger_offer == 'restricted' %}{% assign kc_v20_larger_allowed = true %}{% endunless %}
+{% endif %}
+{% assign pack_ready = false %}
+{% assign pack_max = 0 %}
+{% if variant != blank %}
+{% assign in_cart = cart | item_count_for_variant: variant.id %}
+{% assign pack_max = 3 %}
+{% if variant.quantity_rule.max != blank %}
+  {% assign remaining_rule = variant.quantity_rule.max | minus: in_cart %}
+  {% assign pack_max = pack_max | at_most: remaining_rule %}
+{% endif %}
+{% if variant.inventory_management != blank and variant.inventory_policy == 'deny' %}
+  {% assign remaining_stock = variant.inventory_quantity | minus: in_cart %}
+  {% assign pack_max = pack_max | at_most: remaining_stock %}
+{% endif %}
+{% endif %}
+{% if kc_retail_allowed and retail != blank and retail.handle == "kohi-cha-matcha-premium-30g" and retail.available and retail.has_only_default_variant and variant.available and variant.price > 0 and variant.requires_selling_plan == false and variant.quantity_rule.min == 1 and variant.quantity_rule.increment == 1 and pack_max > 0 and customer.b2b? != true %}
+  {% assign pack_ready = true %}
+{% endif %}
+{% if template.suffix == 'kc-club' %}
+  {% render 'kohi-club-builder', config: s, refs: section.blocks %}
+{% endif %}
+<section class="kc-journey2" id="ritual-refill" aria-labelledby="kc-j2-{{ section.id }}">
+  <div class="kc-journey2__wrap">
+    <header class="kc-journey2__head">
+      <p class="kc-reward-kicker">{{ s.label | escape }}</p>
+      <h2 id="kc-j2-{{ section.id }}">{{ s.heading | escape }}</h2>
+      {{ s.intro }}
+    </header>
+    <div class="kc-journey2__grid">
+      <article class="kc-journey2__panel" id="ritual-packs">
+        {% if template.suffix == 'kc-club' %}<h2 class="kc-section-subtitle">{{ s.pack_title | escape }}</h2>{% else %}<h3>{{ s.pack_title | escape }}</h3>{% endif %}
+        {{ s.pack_copy }}
+        {% if pack_ready %}
+          {% if retail.featured_image %}{{ retail.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '300,500,700', sizes: '(min-width: 750px) 40vw, 90vw' }}{% endif %}
+          <p>{{ retail.title | escape }} · {{ variant.price | money }}</p>
+          {% form 'product', retail %}
+            <input type="hidden" name="id" value="{{ variant.id }}">
+            <label>{{ s.quantity_label | escape }}
+              <select name="quantity">
+                {% for qty in (1..3) %}
+                  {% if qty <= pack_max %}
+                    {% assign total = variant.price | times: qty %}
+                    <option value="{{ qty }}">{{ qty }} · {{ total | money }}</option>
+                  {% endif %}
+                {% endfor %}
+              </select>
+            </label>
+            <button type="submit" class="kc-journey2__button">{{ s.pack_button | escape }}</button>
+          {% endform %}
+        {% elsif kc_retail_allowed and retail != blank and retail.handle == "kohi-cha-matcha-premium-30g" and retail.available and retail.price_min > 0 and customer.b2b? != true %}
+          <a class="kc-journey2__button" href="{{ retail.url }}">{{ s.product_button | escape }}</a>
+        {% else %}
+          <p class="kc-journey2__notice">{{ s.pack_pending | escape }}</p>
+          <a href="{% render 'kohi-route', destination: 'formatos' %}">{{ s.formats_button | escape }}</a>
+        {% endif %}
+      </article>
+      <article class="kc-journey2__panel">
+        {% if template.suffix == 'kc-club' %}<h2 class="kc-section-subtitle" id="ritual-refill-planner" tabindex="-1">{{ s.refill_title | escape }}</h2>{% else %}<h3 id="ritual-refill-planner" tabindex="-1">{{ s.refill_title | escape }}</h3>{% endif %}
+        {{ s.refill_copy }}
+        <kohi-refill-planner data-result="{{ s.refill_result | escape }}" data-invalid="{{ s.refill_invalid | escape }}" data-date-label="{{ s.refill_date_label | escape }}">
+          <div class="kc-journey2__fields">
+            <label>{{ s.grams_label | escape }}<select data-grams>
+              <option value="30">30 g</option>
+              {% assign kc_v20_sizes = "100,250" | split: "," %}
+              {% for kc_v20_size in kc_v20_sizes %}
+                {% assign kc_v20_label = kc_v20_size | append: " g" %}
+                {% assign kc_v20_available = false %}
+                {% if kc_v20_larger_allowed and kc_larger_profile.formats contains kc_v20_label %}
+                  {% for kc_v20_variant in kc_larger.variants %}
+                    {% assign kc_v20_weight = kc_v20_variant.title | split: " · " | first %}
+                    {% if kc_v20_weight == kc_v20_label and kc_v20_variant.available and kc_v20_variant.price > 0 %}{% assign kc_v20_available = true %}{% break %}{% endif %}
+                  {% endfor %}
+                {% endif %}
+                <option value="{{ kc_v20_size }}">{{ kc_v20_label }}{% unless kc_v20_available %} · {{ s.study_label | escape }}{% endunless %}</option>
+              {% endfor %}
+            </select></label>
+            <label>{{ s.dose_label | escape }}<input data-dose type="number" required min="1" max="4" step="0.5" value="2"></label>
+            <label>{{ s.cups_label | escape }}<input data-cups type="number" required min="1" max="8" step="1" value="1"></label>
+            <label>{{ s.remaining_label | escape }}<input data-remaining type="number" min="0" max="30" step="0.5" placeholder="{{ s.remaining_placeholder | escape }}"></label>
+            <label>{{ s.lead_label | escape }}<input data-lead type="number" min="0" max="14" step="1" value="3"></label>
+          </div>
+          <p data-result role="status" aria-atomic="true"></p>
+          <p class="kc-v18-refill-date" data-refill-date hidden></p>
+          <button type="button" class="kc-journey2__button" data-download disabled>{{ s.refill_button | escape }}</button>
+          <p class="kc-journey2__notice">{{ s.refill_notice | escape }}</p>
+        </kohi-refill-planner>
+      </article>
+      <article class="kc-journey2__panel">
+        {% if template.suffix == 'kc-club' %}<h2 class="kc-section-subtitle" id="ritual-prepare" tabindex="-1">{{ s.unboxing_title | escape }}</h2>{% else %}<h3 id="ritual-prepare" tabindex="-1">{{ s.unboxing_title | escape }}</h3>{% endif %}
+        {% if s.unboxing_image != blank %}{{ s.unboxing_image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '300,500,700', sizes: '(min-width: 750px) 40vw, 90vw' }}{% endif %}
+        {{ s.unboxing_copy }}
+        <a href="{% render 'kohi-route', destination: 'como-preparar-matcha' %}">{{ s.guide_button | escape }}</a>
+        <a href="{% render 'kohi-route', destination: 'ediciones' %}">{{ s.recipes_button | escape }}</a>
+      </article>
+      <article class="kc-journey2__panel" id="ritual-members">
+        {% if template.suffix == 'kc-club' %}<h2 class="kc-section-subtitle">{{ s.club_title | escape }}</h2>{% else %}<h3>{{ s.club_title | escape }}</h3>{% endif %}
+        {{ s.club_copy }}
+        <a href="{% render 'kohi-route', destination: 'club' %}#ritual-refill-planner">{{ s.club_button | escape }}</a>
+        {% if kc_retail_allowed and retail != blank and retail.handle == "kohi-cha-matcha-premium-30g" and retail.available and retail.price_min > 0 and customer.b2b? != true and settings.kc_v8_rebuy_link != blank %}
+          <a href="{{ retail.url }}">{{ settings.kc_v8_rebuy_link | escape }}</a>
+        {% endif %}
+        {% if customer.b2b? != true %}
+          {% if kc_v20_larger_allowed %}
+              {% for kc_format in kc_larger.variants %}
+                {% assign kc_weight = kc_format.title | split: " · " | first %}
+                {% if kc_weight == "100 g" or kc_weight == "250 g" %}
+                  {% if kc_larger_profile.formats contains kc_weight and kc_format.available and kc_format.price > 0 %}
+                    <a href="{{ kc_larger.url }}?variant={{ kc_format.id }}">{{ settings.kc_v8_rebuy_link | default: s.product_button | escape }} · {{ kc_weight | escape }}</a>
+                  {% endif %}
+                {% endif %}
+              {% endfor %}
+          {% endif %}
+        {% endif %}
+        <nav class="kc-v18-club-links" aria-label="{{ s.club_title | escape }}">
+          <a href="#ritual-prepare">{{ s.guide_button | escape }}</a>
+        {% if shop.customer_accounts_enabled %}
+          <a href="{{ routes.account_url }}">{% if customer and customer.orders_count > 0 %}{{ s.orders_button | escape }}{% else %}{{ s.account_button | escape }}{% endif %}</a>
+        {% endif %}
+        </nav>
+        <p class="kc-journey2__notice">{{ s.subscription_notice | escape }}</p>
+      </article>
+    </div>
+    {% if request.design_mode %}
+      <details class="kc-journey2__panel kc-journey2__audit">
+        <summary>{{ s.audit_title | escape }}</summary>
+        <p>{{ s.audit_copy | escape }}</p>
+        <kohi-margin-check data-empty="Introduce todos los costes reales, incluso los que sean cero." data-result="Contribución: {net}. Margen: {margin} %. {verdict}" data-pass="Supera el objetivo introducido; falta validación comercial." data-fail="No supera el objetivo: no activar.">
+          <div class="kc-journey2__fields">
+            <label>Ingresos netos sin IVA (€)<input type="number" min="0.01" step="0.01"></label>
+            <label>Coste producto (€)<input type="number" min="0" step="0.01"></label>
+            <label>Envase y manipulación (€)<input type="number" min="0" step="0.01"></label>
+            <label>Regalos (€)<input type="number" min="0" step="0.01"></label>
+            <label>Coste neto portes (€)<input type="number" min="0" step="0.01"></label>
+            <label>Comisiones y otros costes (€)<input type="number" min="0" step="0.01"></label>
+            <label>Margen objetivo (%)<input type="number" min="0" max="100" step="0.1"></label>
+          </div>
+          <output role="status" aria-atomic="true"></output>
+        </kohi-margin-check>
+      </details>
+    {% endif %}
+  </div>
+</section>
+{% if request.design_mode %}<div class="kc-journey2"><div class="kc-journey2__wrap">{% render 'kohi-v3-control' %}</div></div><script src="{{ 'kohi-promo-v3.js' | asset_url }}" defer="defer"></script>{% endif %}
+<script src="{{ 'kohi-journey-v2.js' | asset_url }}" defer="defer"></script>
+{% stylesheet %}
+.kc-journey2 #ritual-prepare{scroll-margin-block-start:12px}
+.kc-journey2 #ritual-prepare:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.kc-journey2 .kc-v18-club-links a{display:flex;align-items:center;justify-content:space-between;gap:8px}
+@media(max-width:749px){.kc-journey2__panel{padding:20px}.kc-journey2__fields{gap:4px 12px}.kc-journey2__fields :is(input,select){font-size:16px}}
+.kc-journey2 :is(#ritual-packs,#ritual-refill-planner,#ritual-members,#ritual-prepare){scroll-margin-block-start:12px}
+.kc-journey2__panel a{overflow-wrap:anywhere}
+.kc-journey2__panel [data-result]{font-variant-numeric:tabular-nums;line-height:1.55}
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Customer Journey",
+  "limit": 1,
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:kc.club_settings"
+    },
+    {
+      "type": "text",
+      "id": "plan_title",
+      "label": "t:kc.title",
+      "default": "Tres meses de matcha a tu medida."
+    },
+    {
+      "type": "image_picker",
+      "id": "club_photo",
+      "label": "t:kc.photo"
+    },
+    {
+      "type": "text",
+      "id": "club_lead",
+      "label": "Entradilla",
+      "default": "Elige tus matchas y combina formatos. El plan previsto es una entrega cada tres meses."
+    },
+    {
+      "type": "checkbox",
+      "id": "club_preview",
+      "label": "Mostrar referencias de muestra sin precio",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "club_gift",
+      "label": "Estado de Mystery Matcha (vacío = oculto)"
+    },
+    {
+      "type": "text",
+      "id": "club_plan",
+      "label": "ID del plan de suscripción de Shopify",
+      "info": "Solo se usa si todas las referencias están aprobadas y tienen este plan."
+    },
+    {
+      "type": "checkbox",
+      "id": "club_live",
+      "label": "Permitir contratar la suscripción",
+      "default": false,
+      "info": "Mantener desactivado hasta aprobar tarifas y condiciones."
+    },
+    {
+      "type": "text",
+      "id": "club_terms",
+      "label": "Condiciones junto al botón de contratación"
+    },
+    {
+      "type": "range",
+      "id": "club_min",
+      "label": "t:kc.club_min",
+      "min": 3,
+      "max": 8,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "paragraph",
+      "content": "t:kc.club_help"
+    },
+    {
+      "type": "product",
+      "id": "retail",
+      "label": "Producto real para multipack"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Etiqueta",
+      "default": "KOHI & CHA / Ritual Club"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "Hazlo parte de tu día."
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Introducción",
+      "default": "<p>Prepara tu próxima taza, organiza tu consumo y vuelve cuando lo necesites.</p>"
+    },
+    {
+      "type": "text",
+      "id": "pack_title",
+      "label": "Título packs",
+      "default": "Elige tus unidades"
+    },
+    {
+      "type": "richtext",
+      "id": "pack_copy",
+      "label": "Texto packs",
+      "default": "<p>Elige una, dos o tres unidades del formato disponible. El precio y las existencias proceden de Shopify.</p>"
+    },
+    {
+      "type": "text",
+      "id": "quantity_label",
+      "label": "Cantidad",
+      "default": "Unidades y subtotal"
+    },
+    {
+      "type": "text",
+      "id": "pack_button",
+      "label": "Botón carrito",
+      "default": "Añadir a mi cesta"
+    },
+    {
+      "type": "text",
+      "id": "product_button",
+      "label": "Botón producto",
+      "default": "Elegir opciones"
+    },
+    {
+      "type": "text",
+      "id": "pack_pending",
+      "label": "Sin disponibilidad",
+      "default": "La compra de este formato aún no está disponible."
+    },
+    {
+      "type": "text",
+      "id": "formats_button",
+      "label": "Botón formatos",
+      "default": "Comparar formatos"
+    },
+    {
+      "type": "text",
+      "id": "refill_title",
+      "label": "Título recompra",
+      "default": "Tu próxima taza"
+    },
+    {
+      "type": "richtext",
+      "id": "refill_copy",
+      "label": "Texto recompra",
+      "default": "<p>Calcula cuándo revisar tu reserva y descarga un recordatorio personal.</p>"
+    },
+    {
+      "type": "text",
+      "id": "grams_label",
+      "label": "Formato",
+      "default": "Cantidad de matcha"
+    },
+    {
+      "type": "text",
+      "id": "dose_label",
+      "label": "Dosis",
+      "default": "Gramos por taza"
+    },
+    {
+      "type": "text",
+      "id": "cups_label",
+      "label": "Tazas",
+      "default": "Tazas al día"
+    },
+    {
+      "type": "text",
+      "id": "study_label",
+      "label": "Formato en estudio",
+      "default": "en estudio"
+    },
+    {
+      "type": "text",
+      "id": "remaining_label",
+      "label": "Cantidad restante",
+      "default": "Gramos que te quedan (opcional)"
+    },
+    {
+      "type": "text",
+      "id": "remaining_placeholder",
+      "label": "Ayuda cantidad restante",
+      "default": "Envase completo"
+    },
+    {
+      "type": "text",
+      "id": "lead_label",
+      "label": "Antelación",
+      "default": "Avisarme con días de antelación"
+    },
+    {
+      "type": "text",
+      "id": "orders_button",
+      "label": "Acceso a pedidos anteriores",
+      "default": "Consultar mis pedidos"
+    },
+    {
+      "type": "text",
+      "id": "refill_result",
+      "label": "Resultado",
+      "default": "Reserva estimada: {days} días completos. Revisa existencias dentro de {reminder} días."
+    },
+    {
+      "type": "text",
+      "id": "refill_date_label",
+      "label": "Fecha de revisión estimada",
+      "default": "Fecha estimada para revisar tu reserva:"
+    },
+    {
+      "type": "text",
+      "id": "refill_invalid",
+      "label": "Error",
+      "default": "Comprueba la dosis y las tazas diarias."
+    },
+    {
+      "type": "text",
+      "id": "refill_button",
+      "label": "Botón recordatorio",
+      "default": "Descargar recordatorio"
+    },
+    {
+      "type": "text",
+      "id": "refill_notice",
+      "label": "Nota recordatorio",
+      "default": "Cálculo sin mermas. No se guarda ningún dato ni se genera un pedido o suscripción."
+    },
+    {
+      "type": "text",
+      "id": "unboxing_title",
+      "label": "Título preparación",
+      "default": "Abre. Prepara. Disfruta."
+    },
+    {
+      "type": "image_picker",
+      "id": "unboxing_image",
+      "label": "Fotografía auténtica del unboxing"
+    },
+    {
+      "type": "richtext",
+      "id": "unboxing_copy",
+      "label": "Texto preparación",
+      "default": "<p>Conserva el envase bien cerrado. Descubre la guía y el recetario que estamos preparando.</p>"
+    },
+    {
+      "type": "text",
+      "id": "guide_button",
+      "label": "Botón guía",
+      "default": "Conocer la guía"
+    },
+    {
+      "type": "text",
+      "id": "recipes_button",
+      "label": "Botón recetas",
+      "default": "Recetario KOHI & CHA"
+    },
+    {
+      "type": "text",
+      "id": "club_title",
+      "label": "Título fidelización",
+      "default": "Ritual Club"
+    },
+    {
+      "type": "richtext",
+      "id": "club_copy",
+      "label": "Texto fidelización",
+      "default": "<p>Calcula cuántos días te durará el matcha y planifica tu próxima compra.</p>"
+    },
+    {
+      "type": "text",
+      "id": "club_button",
+      "label": "Botón club",
+      "default": "Planificar mi reposición"
+    },
+    {
+      "type": "text",
+      "id": "account_button",
+      "label": "Botón cuenta",
+      "default": "Mi cuenta"
+    },
+    {
+      "type": "text",
+      "id": "subscription_notice",
+      "label": "Estado suscripción",
+      "default": "El programa de recompensas y las suscripciones de pago todavía no están disponibles."
+    },
+    {
+      "type": "text",
+      "id": "audit_title",
+      "label": "Título auditoría",
+      "default": "Control interno de margen · solo editor"
+    },
+    {
+      "type": "text",
+      "id": "audit_copy",
+      "label": "Texto auditoría",
+      "default": "Usa importes sin IVA, después de descuentos, por pedido. Esta prueba no activa ninguna promoción."
+    }
+  ],
+  "presets": [
+    {
+      "name": "KOHI · Customer Journey"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "club_ref",
+      "name": "Referencia del club",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Producto"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Fotografía"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Nombre",
+          "default": "Matcha"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Nota breve"
+        },
+        {
+          "type": "text",
+          "id": "formats",
+          "label": "Gramos de muestra, separados por comas",
+          "default": "30, 100, 250"
+        }
+      ]
+    },
+    {
+      "type": "club_question",
+      "name": "Pregunta del club",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Pregunta"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Respuesta"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

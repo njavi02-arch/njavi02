@@ -1,0 +1,52 @@
+{%- comment -%}
+  One-time purchase beside Ritual Club. Informative: it selects and charges nothing.
+  @example templates/index.kc-club.json
+{%- endcomment -%}
+<section class="kc kc-vs" id="kc-compara" aria-labelledby="kc-vs-{{ section.id }}">
+  <h2 id="kc-vs-{{ section.id }}">{{ section.settings.title | escape }}</h2>
+  <table>
+    <thead><tr><td></td><th scope="col">{{ section.settings.once | escape }}</th><th scope="col">{{ section.settings.club | escape }}</th></tr></thead>
+    <tbody>
+      {% for block in section.blocks %}
+        <tr {{ block.shopify_attributes }}>
+          <th scope="row">{{ block.settings.topic | escape }}</th>
+          <td data-in="{{ section.settings.once | escape }}">{{ block.settings.once | escape }}</td>
+          <td data-in="{{ section.settings.club | escape }}">{{ block.settings.club | escape }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if section.settings.note != blank %}<p>{{ section.settings.note | escape }}</p>{% endif %}
+</section>
+{% stylesheet %}
+  .kc-vs { padding: var(--kc-rhythm) var(--kc-rail); }
+  .kc-vs h2 { margin: 0 0 clamp(20px, 2.6vw, 36px); font: 400 var(--kc-title)/1.07 var(--kc-book); letter-spacing: -0.027em; text-wrap: balance; }
+  .kc-vs table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: start; }
+  .kc-vs :is(th, td) { padding: 18px 24px 18px 0; border-block-end: 1px solid var(--kc-line); text-align: start; vertical-align: top; font-weight: 400; line-height: 1.5; }
+  .kc-vs thead th { font: 400 clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem)/1.2 var(--kc-book); }
+  .kc-vs tbody th { font-weight: 500; }
+  .kc-vs p { max-width: 65ch; margin: 18px 0 0; font-size: 0.9375rem; }
+  @media screen and (max-width: 749px) {
+    .kc-vs thead td { display: none; }
+    .kc-vs tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; border-block-end: 1px solid var(--kc-line); padding-block: 14px; }
+    .kc-vs :is(th, td) { padding: 0; border: 0; font-size: 0.9375rem; }
+    .kc-vs tbody th { grid-column: 1 / -1; padding-block-end: 4px; }
+  }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Compra o Club",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título" },
+    { "type": "text", "id": "once", "label": "Primera modalidad", "default": "Compra única" },
+    { "type": "text", "id": "club", "label": "Segunda modalidad", "default": "Ritual Club" },
+    { "type": "textarea", "id": "note", "label": "Nota" }
+  ],
+  "blocks": [{ "type": "row", "name": "Fila", "settings": [
+    { "type": "text", "id": "topic", "label": "Aspecto" },
+    { "type": "textarea", "id": "once", "label": "Compra única" },
+    { "type": "textarea", "id": "club", "label": "Ritual Club" }
+  ] }],
+  "presets": [{ "name": "KOHI · Compra única o Club" }]
+}
+{% endschema %}

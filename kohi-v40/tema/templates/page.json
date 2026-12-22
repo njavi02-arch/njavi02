@@ -1,0 +1,375 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "t:names.title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {},
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 40,
+        "padding-block-end": 80,
+        "kc_ab_hero": "shopify://shop_images/0eed51429a18_gemini_generated_image_81500756596f64df.webp",
+        "kc_ab_lifestyle": "shopify://shop_images/3b14adfb3804_a_photorealistic_warm_sunlit_minimalist_kitchen.png",
+        "kc_ab_macro": "shopify://shop_images/51aa3ccd659a_gemini_generated_image_b5a10dcd7107baf0.webp",
+        "kc_ab_sieve": "shopify://shop_images/5bcbaacd51c2_a_highly_detailed_close_up_still_life_food_photog.png",
+        "kc_ab_powder": "shopify://shop_images/0467ff970bbf_gemini_generated_image_7a81d4417e79dff7.webp",
+        "kc_ab_pause": "shopify://shop_images/2a128945896d_gemini_generated_image_fdc650ad0c77633c.webp",
+        "kc_ab_latte": "shopify://shop_images/f9490737f908_gemini_generated_image_29680a8238a4debb.webp",
+        "kc_ab_dessert": "shopify://shop_images/52235021a365_gemini_generated_image_ad30c0b1aa1457b6.webp",
+        "kc_ab_table": "shopify://shop_images/ba0f6c4da5e8_gemini_generated_image_8421d6dc6fb6b139.webp",
+        "kc_dis_leaf": "shopify://shop_images/341592c23b57_kohi-v22-hojas.webp",
+        "kc_dis_tools": "shopify://shop_images/ceae974a231e_gemini_generated_image_7ba0e28f776a68aa.webp",
+        "kc_dis_storage": "shopify://shop_images/c07b107a0f0f_kohi-v22-conservacion.webp",
+        "kc_dis_water": "shopify://shop_images/b8424616283e_kohi-v22-agua.webp",
+        "kc_ab_hero_alt": "Cuenco de matcha en una mesa de madera junto a un jardín",
+        "kc_ab_macro_alt": "Detalle de la espuma verde del matcha en un cuenco de cerámica",
+        "kc_ab_powder_alt": "Textura fina del matcha en polvo",
+        "kc_ab_pause_alt": "Un hombre disfruta de un cuenco de matcha junto a una ventana",
+        "kc_ab_dessert_alt": "Postre individual de matcha servido en un plato de cerámica",
+        "kc_dis_tools_alt": "Cuenco de matcha, batidor de bambú, soporte y cucharilla",
+        "kc_ab_latte_alt": "Vaso de matcha latte frío con hielo, sobre piedra natural",
+        "kc_ab_table_alt": ""
+      }
+    },
+    "kc_pro": {
+      "type": "kohi-professional",
+      "settings": {
+        "label": "KOHI & CHA Professional",
+        "heading": "De la cata a tu carta.",
+        "intro": "<p>Elige una receta, calcula el coste por servicio y prepara una consulta para tu negocio. Puedes pedir una muestra, documentación o una propuesta de suministro.</p>",
+        "action": "Preparar una solicitud",
+        "notice": "<p>El resumen se prepara en tu dispositivo. La disponibilidad, el alta y las condiciones privadas requieren revisión manual. Ninguna solicitud reserva producto.</p>",
+        "destination": "professional",
+        "contact": "shopify://pages/contact"
+      },
+      "blocks": {
+        "coffee": {
+          "type": "sector",
+          "settings": {
+            "title": "Cafeterías, hoteles y restaurantes",
+            "copy": "<p>Compara una taza al agua con el latte de tu carta. Registra la dosis y el tiempo de preparación para que cada turno pueda repetir la receta.</p>"
+          }
+        },
+        "bakery": {
+          "type": "sector",
+          "settings": {
+            "title": "Pastelerías y obradores",
+            "copy": "<p>Prueba el matcha en la masa y en el acabado por separado. Solicita primero la información de alérgenos y la ficha del lote.</p>"
+          }
+        },
+        "retail": {
+          "type": "sector",
+          "settings": {
+            "title": "Herbolarios y tiendas gourmet",
+            "copy": "<p>Consulta el etiquetado, la presentación del formato de 30 g y los requisitos de conservación para tu punto de venta.</p>"
+          }
+        },
+        "supply": {
+          "type": "sector",
+          "settings": {
+            "title": "Distribuidores, cadenas y fabricantes",
+            "copy": "<p>Indica la aplicación, la previsión de consumo y las especificaciones que necesita tu equipo de calidad. Los formatos de 500 g y 25 kg están en estudio.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "coffee",
+        "bakery",
+        "retail",
+        "supply"
+      ]
+    },
+    "kc_discovery": {
+      "type": "kohi-discovery",
+      "settings": {
+        "photo": "shopify://shop_images/4356721daba9_gemini_generated_image_1736ad4e6f653360.webp",
+        "photo_alt": "Ondas de matcha en polvo sobre una superficie de piedra clara"
+      },
+      "blocks": {
+        "iced": {
+          "type": "recipe",
+          "settings": {
+            "title": "Iced matcha latte",
+            "scene": "batido",
+            "alt": "Matcha latte",
+            "grams": 2,
+            "milliliters": 150,
+            "liquid": "leche o bebida vegetal",
+            "instructions": "<p>Tamiza el matcha y bátelo con el agua a 70–80 °C. Añade hielo, leche y el matcha batido.</p>",
+            "water_ml": 50
+          }
+        },
+        "berry": {
+          "type": "recipe",
+          "settings": {
+            "title": "Strawberry matcha latte",
+            "scene": "fresa",
+            "alt": "Matcha con fresa",
+            "grams": 2,
+            "milliliters": 150,
+            "liquid": "leche o bebida vegetal",
+            "instructions": "<p>Machaca las fresas. Añade hielo, leche y el matcha batido con el agua templada.</p>",
+            "water_ml": 50,
+            "fruit_g": 50
+          }
+        },
+        "classic": {
+          "type": "recipe",
+          "settings": {
+            "title": "Matcha al agua",
+            "scene": "cuenco",
+            "alt": "Cuenco de matcha al agua junto a batidor y cucharilla de bambú",
+            "grams": 2,
+            "milliliters": 75,
+            "liquid": "agua templada",
+            "instructions": "<p>Tamiza el matcha, añade el agua y bate hasta conseguir una textura uniforme.</p>",
+            "photo": "shopify://shop_images/58a317da3814_gemini_generated_image_038d97d0ebaa00fa.webp"
+          }
+        }
+      },
+      "block_order": [
+        "iced",
+        "berry",
+        "classic"
+      ]
+    },
+    "kc_chapters": {
+      "type": "kohi-chapters",
+      "settings": {},
+      "blocks": {
+        "story": {
+          "type": "chapter",
+          "settings": {
+            "label": "01 / La marca",
+            "title": "El arte de la pausa.",
+            "copy": "<p>Una pequeña elección cotidiana puede convertirse en un ritual propio.</p>",
+            "details": "<p>KOHI &amp; CHA acerca el matcha a quienes disfrutan descubriendo nuevos sabores. Nuestro universo conecta la taza de casa con las posibilidades de una barra profesional, sin perder de vista la información que acompaña a cada producto.</p>",
+            "scene": "cuenco",
+            "alt": "Una mujer disfruta un cuenco de matcha en un interior luminoso",
+            "destination": "sobre-nosotros",
+            "anchor": "kc-story",
+            "cta": "Nuestra filosofía",
+            "photo": "shopify://shop_images/f681bd18c78b_gemini_generated_image_16d9238416da3226.webp"
+          }
+        },
+        "learn": {
+          "type": "chapter",
+          "settings": {
+            "label": "02 / El conocimiento",
+            "title": "Aprender a mirar el verde.",
+            "copy": "<p>Descubre cómo cambia una taza con la temperatura, la dosis y la técnica.</p>",
+            "details": "<p>Tamizar, medir y batir son tres gestos útiles para una preparación uniforme. Prueba pequeñas variaciones en la dosis y el agua para encontrar la intensidad que prefieres.</p>",
+            "scene": "batido",
+            "alt": "Cuenco de matcha y cuaderno en un escritorio luminoso",
+            "destination": "descubre-el-matcha",
+            "anchor": "ritual",
+            "cta": "Explorar la preparación",
+            "photo": "shopify://shop_images/6af28840d894_gemini_generated_image_dcaac940faa80e80.webp"
+          }
+        },
+        "recipes": {
+          "type": "chapter",
+          "settings": {
+            "label": "03 / El ritual",
+            "title": "El ritual",
+            "copy": "<p>La preparación, el cuenco y unos minutos para disfrutar.</p>",
+            "details": "",
+            "scene": "postre",
+            "alt": "Postre con matcha",
+            "destination": "como-preparar-matcha",
+            "anchor": "ritual",
+            "cta": "Descubrir el ritual"
+          }
+        }
+      },
+      "block_order": [
+        "story",
+        "learn",
+        "recipes"
+      ]
+    },
+    "kc_journal_v23": {
+      "type": "kohi-editions",
+      "blocks": {
+        "recipe": {
+          "type": "edition",
+          "settings": {
+            "cover": "shopify://shop_images/kohi-portada-recipe-book.jpg",
+            "name": "The Matcha Recipe Book",
+            "copy": "Treinta recetas con matcha, dulces y saladas, para preparar en casa.",
+            "price": 9.9,
+            "contents": "Bebidas calientes y frías\nDesayunos\nPostres\nPlatos salados\nLista de ingredientes y utensilios",
+            "status": "Estamos terminando sus treinta recetas"
+          }
+        },
+        "ritual28": {
+          "type": "edition",
+          "settings": {
+            "cover": "shopify://shop_images/kohi-portada-28-day-ritual.jpg",
+            "name": "The 28 Day Ritual",
+            "copy": "Cuatro semanas para convertir la taza de matcha en una pausa propia, con un gesto sencillo cada día.",
+            "price": 12.9,
+            "contents": "Semana 1. Preparar\nSemana 2. Observar\nSemana 3. Variar\nSemana 4. Hacerlo tuyo\nCalendario de 28 días",
+            "status": "En preparación"
+          }
+        },
+        "master": {
+          "type": "edition",
+          "settings": {
+            "cover": "shopify://shop_images/kohi-portada-masterclass.jpg",
+            "name": "The Matcha Masterclass",
+            "copy": "Una experiencia para aprender a elegir, batir y servir matcha paso a paso.",
+            "price": 19.9,
+            "contents": "Elegir un matcha\nAgua, temperatura y cantidad\nEl batido\nMatcha con leche\nErrores frecuentes",
+            "status": "Próximamente. Portada y programa provisionales"
+          }
+        },
+        "art": {
+          "type": "edition",
+          "settings": {
+            "cover": "shopify://shop_images/kohi-portada-art-of-matcha.jpg",
+            "name": "The Art of Matcha",
+            "copy": "Los utensilios, el agua y la textura, explicados con calma.",
+            "price": 7.9,
+            "contents": "Los utensilios\nEl agua\nLa textura\nConservar el matcha",
+            "status": "En preparación"
+          }
+        },
+        "collection": {
+          "type": "edition",
+          "settings": {
+            "cover": "shopify://shop_images/kohi-portada-complete-collection.jpg",
+            "name": "The Complete Ritual Collection",
+            "copy": "The Matcha Recipe Book, The 28 Day Ritual y The Art of Matcha, reunidos en un solo pack.",
+            "price": 24.9,
+            "contents": "The Matcha Recipe Book\nThe 28 Day Ritual\nThe Art of Matcha",
+            "status": "En preparación"
+          }
+        }
+      },
+      "block_order": [
+        "recipe",
+        "ritual28",
+        "master",
+        "art",
+        "collection"
+      ],
+      "settings": {
+        "title": "Ediciones digitales",
+        "copy": "Libros y experiencias para seguir aprendiendo en casa. Se abrirán a la venta cuando cada una esté terminada.",
+        "show_price": true,
+        "note": "Preparar bien una taza no se paga: las instrucciones básicas son gratuitas.",
+        "free": "Ver cómo se prepara",
+        "free_to": "ritual"
+      }
+    },
+    "kc_professional_v24": {
+      "type": "kohi-professional-studio",
+      "settings": {
+        "station": "shopify://shop_images/6390434a70e3_gemini_generated_image_44c1bb2c95d6f2c4.webp",
+        "consult": "shopify://shop_images/064bf774f64b_kohi-v24-consult.webp",
+        "station_alt": "Barista preparando un matcha latte en una cafetería"
+      },
+      "blocks": {
+        "cafe": {
+          "type": "sector",
+          "settings": {
+            "title": "Cafeterías y baristas",
+            "photo": "shopify://shop_images/86bd0c3f95c7_gemini_generated_image_02914cdfaf6d624b.webp",
+            "alt": "Servicio de bebidas de matcha en una cafetería ilustrativa",
+            "copy": "<p>Lattes calientes, bebidas frías y propuestas de temporada. Define una dosis por servicio y una receta reproducible para tu equipo.</p>",
+            "applications": "Bebidas de carta · Preparación en barra · Consumo diario"
+          }
+        },
+        "hotel": {
+          "type": "sector",
+          "settings": {
+            "title": "Hoteles y hospitality",
+            "photo": "shopify://shop_images/ca12f819fd09_gemini_generated_image_e8bfeac9bc23922d.webp",
+            "alt": "Servicio de matcha en una barra de hotel de estilo contemporáneo",
+            "copy": "<p>Explora desayunos, room service y experiencias de té. Estima la demanda por servicio y planifica la reposición según ocupación y estacionalidad.</p>",
+            "applications": "Desayunos · Lounges · Room service"
+          }
+        },
+        "restaurant": {
+          "type": "sector",
+          "settings": {
+            "title": "Restaurantes y gastronomía",
+            "photo": "shopify://shop_images/bd2d86e15e75_gemini_generated_image_66cf5e8e7e1ed4d1.webp",
+            "alt": "Profesional de cocina decorando un postre de matcha",
+            "copy": "<p>Incorpora el matcha a postres, bebidas sin alcohol y propuestas de degustación. Ajusta la dosis según la receta y contrasta el rendimiento.</p>",
+            "applications": "Postres de carta · Menús degustación · Bebidas"
+          }
+        },
+        "bakery": {
+          "type": "sector",
+          "settings": {
+            "title": "Obradores y pastelerías",
+            "photo": "shopify://shop_images/be43f6b7c248_gemini_generated_image_412c8a7f56d89d62.webp",
+            "alt": "Selección ilustrativa de pastelería elaborada con matcha",
+            "copy": "<p>Estudia su aplicación en masas, cremas y rellenos. Calcula el consumo por lote y solicita documentación técnica antes de incorporar una referencia.</p>",
+            "applications": "Repostería · Producción por lotes · Desarrollo de recetas"
+          }
+        }
+      },
+      "block_order": [
+        "cafe",
+        "hotel",
+        "restaurant",
+        "bakery"
+      ]
+    }
+  },
+  "order": [
+    "kc_journal_v23",
+    "kc_professional_v24",
+    "main",
+    "kc_chapters",
+    "kc_discovery",
+    "kc_pro"
+  ]
+}

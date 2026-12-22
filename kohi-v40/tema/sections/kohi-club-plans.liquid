@@ -1,0 +1,51 @@
+{%- comment -%}
+  Planned Ritual Club options. Informative only: subscribing needs a native selling plan and approved products.
+  @example templates/index.kc-club.json
+{%- endcomment -%}
+<section class="kc kp" aria-labelledby="kp-title">
+  <h2 id="kp-title">{{ section.settings.title | escape }}</h2>
+  <p class="kp-copy">{{ section.settings.copy | escape }}</p>
+  <ul class="kp-list" role="list">
+    {% for block in section.blocks %}
+      <li {{ block.shopify_attributes }}>
+        <h3>{{ block.settings.name | escape }}</h3>
+        <p>{{ block.settings.copy | escape }}</p>
+        <p class="kp-price">{{ block.settings.price | escape }}</p>
+      </li>
+    {% endfor %}
+  </ul>
+  <p class="kp-note">{{ section.settings.note | escape }}</p>
+</section>
+{% stylesheet %}
+  .kp { padding: clamp(48px, 6vw, 96px) var(--kc-rail); }
+  .kp > h2 { font: 400 clamp(2rem, 1.5rem + 1.8vw, 3.25rem)/1.1 var(--kc-book); letter-spacing: -0.02em; margin: 0 0 0.35em; }
+  .kc .kp-copy, .kp > .kp-copy { max-width: 60ch; margin: 0; }
+  .kp-list { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(20px, 2.5vw, 40px); margin: clamp(28px, 3.5vw, 48px) 0 0; padding: 0; }
+  .kp-list li { display: flex; flex-direction: column; padding-block: 22px; border-block: 1px solid var(--kc-line); }
+  .kp-list h3 { font: 400 1.625rem/1.2 var(--kc-book); margin: 0 0 0.35em; }
+  .kp-list p { margin: 0; }
+  .kp-list .kp-price { margin-block-start: auto; padding-block-start: 18px; font-size: 1.125rem; font-weight: 500; }
+  .kp .kp-note { max-width: 65ch; margin: 20px 0 0; font-size: 0.9375rem; }
+  @media screen and (max-width: 989px) { .kp-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kp-list li:nth-child(n + 3) { border-block-start: 0; } }
+  @media screen and (max-width: 549px) { .kp-list { grid-template-columns: minmax(0, 1fr); } .kp-list li:nth-child(n + 2) { border-block-start: 0; } }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Planes del Club",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título" },
+    { "type": "textarea", "id": "copy", "label": "Presentación" },
+    { "type": "textarea", "id": "note", "label": "Nota" }
+  ],
+  "blocks": [
+    {
+      "type": "plan", "name": "Plan",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Nombre" },
+        { "type": "textarea", "id": "copy", "label": "Descripción" },
+        { "type": "text", "id": "price", "label": "Precio previsto" }
+      ]
+    }
+  ]
+}
+{% endschema %}

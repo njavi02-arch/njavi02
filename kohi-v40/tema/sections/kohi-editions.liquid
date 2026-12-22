@@ -1,0 +1,95 @@
+{%- comment -%}
+  The house's digital editions. Names, covers and planned prices come from the block; the link to buy
+  only appears when the linked product passes kohi-offer-state. No paid content is printed here.
+  @example templates/index.kc-ediciones.json
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<div class="kc ke">
+  <header class="ke-head">
+    <h1>{{ s.title | default: 'Ediciones digitales' | escape }}</h1>
+    <p>{{ s.copy | escape }}</p>
+  </header>
+  {% for block in section.blocks %}
+    {% assign b = block.settings %}
+    {% capture state %}{% render 'kohi-offer-state', item: b.product %}{% endcapture %}
+    {% assign state = state | strip %}
+    {% assign rows = b.contents | newline_to_br | strip_newlines | split: '<br />' %}
+    <article class="ke-item" id="{{ b.name | handle }}" {{ block.shopify_attributes }}>
+      <div class="ke-pic">
+        {% if b.cover != blank %}{{ b.cover | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '360,540,720,960,1200', sizes: '(min-width: 990px) 420px, (min-width: 750px) 40vw, 90vw', alt: '' }}{% endif %}
+      </div>
+      <div class="ke-text">
+        <h2>{{ b.name | escape }}</h2>
+        <p>{{ b.copy | escape }}</p>
+        <p class="ke-price">
+          {%- if state == 'open' and b.product.available -%}
+            {{ b.product.price | money }}
+          {%- elsif b.price != blank and s.show_price -%}
+            {{ b.price | times: 100 | round | money }} <span>Precio previsto</span>
+          {%- endif -%}
+        </p>
+        {% if rows.size > 0 %}
+          <details>
+            <summary>Contenido</summary>
+            <ul>{% for row in rows %}<li>{{ row | strip | escape }}</li>{% endfor %}</ul>
+          </details>
+        {% endif %}
+        {% if state == 'open' and b.product.available %}
+          <a class="kc-btn" href="{{ b.product.url }}">Ver la edición</a>
+        {% else %}
+          <p class="ke-state">{{ b.status | escape }}</p>
+        {% endif %}
+      </div>
+    </article>
+  {% endfor %}
+  {% if s.note != blank %}<p class="ke-note">{{ s.note | escape }}{% if s.free != blank %} <a href="{% render 'kohi-route', destination: s.free_to %}">{{ s.free | escape }}</a>{% endif %}</p>{% endif %}
+</div>
+{% stylesheet %}
+  .ke { padding: clamp(40px, 5vw, 72px) var(--kc-rail) clamp(64px, 8vw, 120px); }
+  .ke-head { max-width: 720px; margin-block-end: clamp(32px, 5vw, 72px); }
+  body:not(.kc-home) #MainContent .ke h1 { margin: 0 0 0.4em; }
+  .ke-item { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 520px); gap: clamp(28px, 6vw, 104px); align-items: center; scroll-margin-block-start: 120px; }
+  .ke-item + .ke-item { margin-block-start: clamp(48px, 7vw, 104px); }
+  .ke-pic { aspect-ratio: 4 / 5; background: var(--kc-linen); }
+  .ke-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ke h2 { margin: 0 0 0.35em; font: 400 clamp(2rem, 1.5rem + 1.8vw, 3.25rem)/1.05 var(--kc-book); letter-spacing: -0.025em; }
+  .kc .ke-text p { margin: 0 0 12px; max-width: 48ch; }
+  .kc .ke-text .ke-price { margin-block: 18px 6px; font-size: 1.375rem; font-variant-numeric: tabular-nums; }
+  .ke-price span { font-size: 0.9375rem; margin-inline-start: 6px; }
+  .kc .ke-price:empty { display: none; }
+  .kc .ke-text .ke-state { margin: 14px 0 0; font-weight: 500; color: var(--kc-tea); }
+  .ke details { border-block: 1px solid var(--kc-line); }
+  .ke summary { display: flex; justify-content: space-between; align-items: center; min-height: 52px; font-weight: 500; cursor: pointer; list-style: none; }
+  .ke summary::-webkit-details-marker { display: none; }
+  .ke summary::after { content: '+'; font-size: 1.375rem; font-weight: 400; }
+  .ke details[open] summary::after { content: '−'; }
+  .ke details ul { margin: 0; padding: 0 0 18px; list-style: none; }
+  .ke details li { padding-block: 5px; }
+  .ke .kc-btn { margin-block-start: 18px; }
+  .ke :focus-visible { outline: 2px solid var(--kc-tea); outline-offset: 3px; }
+  .kc .ke-note { max-width: 65ch; margin: clamp(48px, 6vw, 88px) 0 0; padding-block-start: 24px; border-block-start: 1px solid var(--kc-line); }
+  .ke-note a { color: inherit; text-underline-offset: 0.35em; }
+  @media screen and (max-width: 749px) { .ke-item { grid-template-columns: minmax(0, 1fr); gap: 22px; } }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Ediciones",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título", "default": "Ediciones digitales" },
+    { "type": "textarea", "id": "copy", "label": "Presentación" },
+    { "type": "checkbox", "id": "show_price", "label": "Mostrar los precios previstos", "default": true },
+    { "type": "textarea", "id": "note", "label": "Nota final" },
+    { "type": "text", "id": "free", "label": "Texto del enlace gratuito" },
+    { "type": "text", "id": "free_to", "label": "Página del enlace gratuito", "default": "ritual" }
+  ],
+  "blocks": [{ "type": "edition", "name": "Edición", "settings": [
+    { "type": "product", "id": "product", "label": "Producto de Shopify", "info": "El botón de compra solo aparece cuando el producto está publicado y sin bloqueos." },
+    { "type": "image_picker", "id": "cover", "label": "Portada" },
+    { "type": "text", "id": "name", "label": "Nombre" },
+    { "type": "textarea", "id": "copy", "label": "Descripción" },
+    { "type": "number", "id": "price", "label": "Precio previsto (€)" },
+    { "type": "textarea", "id": "contents", "label": "Contenido", "info": "Una línea por apartado." },
+    { "type": "text", "id": "status", "label": "Estado", "default": "En preparación" }
+  ] }]
+}
+{% endschema %}

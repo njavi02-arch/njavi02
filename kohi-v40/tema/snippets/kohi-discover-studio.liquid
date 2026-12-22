@@ -1,0 +1,93 @@
+{% comment %} V22, scoped to the existing discover page, no catalog or origin claims. {% endcomment %}
+{% assign about = pages['sobre-nosotros'] %}
+{% assign recipes_url = routes.root_url | append: '?view=kc-ediciones' %}
+{% assign about_url = routes.root_url | append: '?view=kc-historia' %}
+{% if about != blank and about.published_at != blank %}{% assign about_url = about.url %}{% endif %}
+<div class="kc-learn">
+  <header class="kc-learn__head">
+    <p class="kc-learn__kicker">KOHI &amp; CHA / Guía del matcha</p>
+    <h1>{{ s.kc_dis_title | escape }}</h1>
+    {{ s.kc_dis_intro }}
+    <nav aria-label="Capítulos de la guía" class="kc-learn__nav">
+      <a href="#kc-learn-tea">El té</a><a href="#kc-learn-tools">Utensilios</a><a href="#kc-learn-water">Preparación</a><a href="#kc-learn-storage">Conservación</a>
+    </nav>
+  </header>
+  <section id="kc-learn-tea" class="kc-learn__spread">
+    {% if s.kc_dis_leaf != blank %}<figure>{{ s.kc_dis_leaf | image_url: width: 764 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '320,480,640,764', sizes: '(min-width: 750px) 48vw, 100vw', alt: s.kc_dis_leaf_alt }}</figure>{% endif %}
+    <div><h2>{{ s.kc_dis_leaf_title | escape }}</h2>{{ s.kc_dis_leaf_copy }}
+      <details><summary>¿Es lo mismo que el té verde en hojas?</summary><p>No exactamente. En una infusión se retiran las hojas después de extraer parte de sus componentes; con el matcha se mezcla el polvo fino con el líquido.</p></details>
+      <details><summary>¿Qué significa premium o ceremonial?</summary><p>Son términos comerciales que pueden variar entre proveedores. Consulta las especificaciones, el uso previsto y el etiquetado de cada producto.</p></details>
+    </div>
+  </section>
+  <section id="kc-learn-tools" class="kc-learn__dark">
+    <div class="kc-learn__spread kc-learn__spread--tools">
+      <div><h2>{{ s.kc_dis_tools_title | escape }}</h2><p>Explora cada pieza y descubre para qué sirve.</p>
+        <details><summary>Chasen — batidor</summary><p>Ayuda a dispersar el polvo y a incorporar aire durante el batido.</p></details>
+        <details><summary>Chashaku — cuchara</summary><p>Permite recoger pequeñas cantidades. Una báscula es más precisa cuando necesitas repetir la dosis.</p></details>
+        <details><summary>Colador fino</summary><p>Facilita el tamizado antes de incorporar el agua.</p></details>
+        <details><summary>Chawan — cuenco</summary><p>Ofrece espacio para batir y preparar la bebida.</p></details>
+      </div>
+      {% if s.kc_dis_tools != blank %}
+        {% if s.kc_dis_tools.aspect_ratio < 0.8 %}
+          {% style %}
+            #kc-learn-tools figure img {
+              aspect-ratio: 5 / 4;
+              object-position: center 84%;
+            }
+          {% endstyle %}
+        {% endif %}
+        <figure>{{ s.kc_dis_tools | image_url: width: 1152 | image_tag: loading: 'lazy', widths: '320,480,640,764,960,1152', sizes: '(min-width: 1480px) 605px, (min-width: 750px) 43vw, calc(100vw - 40px)', alt: s.kc_dis_tools_alt }}</figure>
+      {% endif %}
+    </div>
+  </section>
+  <section id="kc-learn-water" class="kc-learn__spread">
+    {% if s.kc_dis_water != blank %}<figure>{{ s.kc_dis_water | image_url: width: 764 | image_tag: loading: 'lazy', widths: '320,480,640,764', sizes: '(min-width: 750px) 48vw, 100vw', alt: s.kc_dis_water_alt }}</figure>{% endif %}
+    <div>
+      <h2>{{ s.kc_dis_water_title | escape }}</h2>{{ s.kc_dis_water_copy }}
+      <details open><summary>Para una taza</summary><p>2 g de matcha · 60 ml de agua.</p></details>
+      <details><summary>Para dos tazas</summary><p>4 g de matcha · 120 ml de agua.</p></details>
+      <details><summary>Para cuatro tazas</summary><p>8 g de matcha · 240 ml de agua.</p></details>
+      <p class="kc-learn__small">Cantidades orientativas para matcha al agua. Prepara las tazas por separado si te resulta más cómodo.</p>
+      <a class="kc-learn__cta" href="{{ recipes_url }}">{{ 'kc.cart_more' | t }}</a>
+    </div>
+  </section>
+  <section id="kc-learn-storage" class="kc-learn__storage">
+    <div><h2>{{ s.kc_dis_storage_title | escape }}</h2>{{ s.kc_dis_storage_copy }}
+      <details><summary>¿Puedo dejarlo junto a una ventana?</summary><p>Evita la exposición prolongada al sol y al calor. Elige un lugar fresco y seco según el etiquetado.</p></details>
+      <details><summary>¿Puedo utilizar una cuchara húmeda?</summary><p>Es preferible utilizar utensilios secos y volver a cerrar el envase.</p></details>
+    </div>
+    {% if s.kc_dis_storage != blank %}<figure>{{ s.kc_dis_storage | image_url: width: 764 | image_tag: loading: 'lazy', widths: '320,480,640,764', sizes: '(min-width: 750px) 38vw, 100vw', alt: s.kc_dis_storage_alt }}</figure>{% endif %}
+  </section>
+  <footer class="kc-learn__end"><h2>Sigue descubriendo.</h2><div class="kc-learn__nav"><a href="{{ about_url }}">Nuestra filosofía</a><a href="{% render 'kohi-route', destination: 'como-preparar-matcha' %}">El ritual</a><a href="{% render 'kohi-route', destination: 'formatos' %}">Comparar formatos</a></div>
+    <p class="kc-learn__small">{{ s.kc_dis_credit | escape }}</p>
+    <p class="kc-learn__small">Lecturas de referencia: <a href="https://ippodotea.com/blogs/ippodo-tea-blog/how-to-make-matcha">Ippodo Tea</a> · <a href="https://matcha.com/pages/faq">Matcha.com</a>.</p>
+  </footer>
+</div>
+{% stylesheet %}
+.kc-learn{--learn-paper:#FAF7F0;--learn-ink:#352820;--learn-tea:#203D30;--learn-gap:clamp(24px,5vw,72px);background:var(--learn-paper);color:var(--learn-ink)}
+.kc-learn h1,.kc-learn h2{font-family:var(--font-heading--family);font-weight:400;line-height:1.04;letter-spacing:-.035em;text-wrap:balance;color:inherit;margin:0 0 .45em}
+.kc-learn h1{font-size:clamp(46px,7vw,100px)}
+.kc-learn h2{font-size:clamp(32px,4vw,60px)}
+.kc-learn p{line-height:1.65;max-width:65ch}
+.kc-learn__head{text-align:center;padding:clamp(40px,7vw,96px) 20px 24px}
+.kc-learn__head p{margin-inline:auto}
+.kc-learn__kicker{font-size:12px;letter-spacing:.13em;text-transform:uppercase}
+.kc-learn__nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;margin-top:24px}
+.kc-learn__nav a,.kc-learn__end a{color:inherit;text-underline-offset:4px}
+.kc-learn__nav a{min-height:44px;display:inline-flex;align-items:center}
+.kc-learn__spread,.kc-learn__storage{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:var(--learn-gap);padding:clamp(32px,5vw,80px) clamp(20px,5vw,76px);max-width:1440px;margin:auto}
+.kc-learn figure{margin:0;min-width:0}
+.kc-learn figure img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.kc-learn__dark{background:var(--learn-tea);color:var(--learn-paper)}
+.kc-learn details{border-top:1px solid currentColor;padding-block:6px;margin-block:8px}
+.kc-learn summary{cursor:pointer;min-height:44px;padding-block:10px;font-weight:500;line-height:1.4}
+.kc-learn details p{margin:4px 0 12px}
+.kc-learn__storage{background:#EBE3D5;max-width:none;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.kc-learn__cta{display:inline-flex;align-items:center;min-height:48px;padding:12px 20px;background:var(--learn-tea);color:var(--learn-paper);text-decoration:none;margin-top:12px}
+.kc-learn__end{text-align:center;padding:clamp(40px,6vw,80px) 20px}
+.kc-learn__end p{margin-inline:auto}
+.kc-learn__small{font-size:13px}
+.kc-learn [id]{scroll-margin-top:110px}
+.kc-learn a:focus-visible,.kc-learn summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:749px){.kc-learn__spread,.kc-learn__storage{grid-template-columns:1fr;gap:24px}.kc-learn__head{padding-top:40px}.kc-learn__nav{gap:4px 16px}.kc-learn__spread--tools figure{grid-row:1}.kc-learn__storage figure{grid-row:1}}
+{% endstylesheet %}
