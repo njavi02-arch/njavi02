@@ -1,0 +1,40 @@
+{%- doc -%}
+  Catalogue of the trial shop with the state of each launch on top. A product listed in Próximos lanzamientos can only
+  be added when its entry is open (snippets/kohi-lanz-estado.liquid); a pack waits for all its products. "l" is the address of its page.
+  @example
+  {% render 'kohi-catalogo-datos' %}
+{%- enddoc -%}
+{%- capture raw -%}{% render 'kohi-prueba-datos' %}{%- endcapture -%}
+{%- capture closed -%}|{%- for entry in metaobjects.kohi_lanzamiento.values -%}{%- capture state -%}{% render 'kohi-lanz-estado', entry: entry %}{%- endcapture -%}{%- unless state == 'disponible' or state == 'abierto' -%}{{ entry.system.handle }}|{%- endunless -%}{%- endfor -%}{%- endcapture -%}
+{%- capture open -%}|{%- for entry in metaobjects.kohi_lanzamiento.values -%}{%- assign mark = '|' | append: entry.system.handle | append: '|' -%}{%- unless closed contains mark -%}{{ entry.system.handle }}|{%- endunless -%}{%- endfor -%}{%- endcapture -%}
+{%- comment -%}Shopify allows 20 lookups by handle in a page, so the addresses are gathered in one pass.{%- endcomment -%}
+{%- capture places -%}|{%- for entry in metaobjects.kohi_lanzamiento.values -%}{{ entry.system.handle }}>{% render 'kohi-lanz-url', entry: entry %}|{%- endfor -%}{%- endcapture -%}
+{%- assign pieces = raw | split: '{"h":"' -%}
+{%- for piece in pieces -%}
+  {%- if forloop.first -%}{{ piece }}{%- continue -%}{%- endif -%}
+  {%- liquid
+    assign handle = piece | split: '"' | first
+    assign mark = '|' | append: handle | append: '|'
+    assign wait = false
+    assign key = '|' | append: handle | append: '>'
+    assign place = places | split: key | last | split: '|' | first
+    if closed contains mark
+      assign wait = true
+    elsif piece contains '"pack":['
+      assign parts = piece | split: '"pack":[' | last | split: ']' | first | remove: '"' | remove: ' ' | split: ','
+      for part in parts
+        assign inner = '|' | append: part | append: '|'
+        if closed contains inner
+          assign wait = true
+        endif
+      endfor
+    endif
+    assign out = piece
+    if wait
+      assign out = piece | replace_first: '"s":"prueba"', '"s":"proximo"'
+    elsif open contains mark
+      assign out = piece | replace_first: '"s":"proximo"', '"s":"prueba"' | replace_first: '"s":"origen"', '"s":"prueba"'
+    endif
+  -%}
+  {"h":"{% if closed contains mark or open contains mark %}{{ handle }}","l":"{{ place }}"{{ out | remove_first: handle | remove_first: '"' }}{% else %}{{ out }}{% endif %}
+{%- endfor -%}

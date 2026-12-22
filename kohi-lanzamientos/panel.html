@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Demanda de lanzamientos</title>
+<meta name="claude:search" content="Panel de demanda de los próximos lanzamientos de KOHI & CHA. Ordena los productos por personas interesadas con datos en vivo de Shopify, y muestra familias, sabores, formatos, altas por semana y compras tras el lanzamiento. Barras verdes sobre crema.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500&family=Jost:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf7f0,#17201b);--ink:light-dark(#352820,#f3eee2);--tea:light-dark(#203d30,#0f2a1f);--line:light-dark(#d5cbb9,#3d4a42);--soft:light-dark(#5c4d42,#c9c2b2);--bar:light-dark(#5f8a3c,#8fb863)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Cormorant,Georgia,serif;font-weight:500;line-height:1.08;margin:0;font-variant-numeric:lining-nums}
+header{background:var(--tea);color:#faf7f0;padding:clamp(28px,5vw,56px) clamp(16px,5vw,64px)}
+.in{max-width:1160px;margin:auto}
+h1{font-size:clamp(26px,3vw,34px)}
+.big{font-size:clamp(60px,11vw,120px);margin:14px 0 0}
+header p{margin:4px 0 0;max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:6px 36px;margin:22px 0 0;padding:0;list-style:none}
+.facts b{font-weight:500}
+.do{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:24px}
+button{min-height:48px;padding:10px 24px;border:1px solid #faf7f0;background:transparent;color:inherit;font:500 16px Jost,sans-serif;border-radius:2px;cursor:pointer}button:disabled{opacity:.55}
+label{display:inline-flex;align-items:center;gap:10px;min-height:48px;cursor:pointer}input{width:20px;height:20px;accent-color:#8fb863}
+:focus-visible{outline:3px solid #d9b25f;outline-offset:2px}
+main{padding:clamp(32px,5vw,64px) clamp(16px,5vw,64px)}
+section{margin-bottom:clamp(40px,5vw,68px)}
+h2{font-size:34px;margin-bottom:14px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,6vw,88px)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}
+th,td{padding:10px 12px 10px 0;border-top:1px solid var(--line);text-align:start;font-weight:400;vertical-align:middle}thead th{border:0;color:var(--soft);font-size:15px}
+.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}td.n:last-child,th.n:last-child{padding-right:0}
+.b{width:34%}.b i{display:block;height:14px;background:var(--bar);border-radius:0 3px 3px 0}
+small,.note{color:var(--soft);font-size:15px}td small{display:block}
+#wk{display:flex;align-items:flex-end;gap:2px;height:190px;border-bottom:1px solid var(--line);margin:0;padding:0;list-style:none}
+#wk li{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-variant-numeric:tabular-nums}
+#wk i{display:block;width:min(100%,56px);background:var(--bar);border-radius:3px 3px 0 0}
+#wx{display:flex;gap:2px;font-size:14px;color:var(--soft)}#wx span{flex:1;text-align:center}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.b{display:none}#wx span:nth-child(odd){visibility:hidden}}
+</style></head><body>
+<header><div class="in"><h1>Demanda de los próximos lanzamientos</h1><p class="big" id="tot">–</p><p>personas han pedido que las avisemos</p>
+<ul class="facts" id="facts"></ul>
+<div class="do"><button id="re">Actualizar</button><label><input type="checkbox" id="test"> Incluir los registros de prueba</label></div><p id="st" role="status">Leyendo Shopify…</p></div></header>
+<main><div class="in">
+<section><h2>Productos por demanda</h2><div class="scroll"><table><thead><tr><th>Producto</th><th class="b"><span hidden>Gráfico</span></th><th class="n">Interés</th><th class="n">Formato</th><th class="n">Compras</th></tr></thead><tbody id="pr"></tbody></table></div><p class="note" id="all"></p></section>
+<div class="cols"><section><h2>Familias</h2><table><tbody id="fa"></tbody></table></section><section><h2>Sabores</h2><table><tbody id="sa"></tbody></table></section>
+<section><h2>Formatos</h2><table><tbody id="fo"></tbody></table></section><section><h2>Avisos pedidos por semana</h2><ul id="wk"></ul><div id="wx"></div><p class="note">Últimas ocho semanas, de lunes a domingo.</p></section></div>
+<p class="note">Una persona cuenta una vez en cada producto, aunque lo pida varias veces. «Formato» es el más pedido. «Compras» cuenta a quien pidió el aviso y compró después ese mismo producto. Los nombres y correos no se muestran aquí: están en Shopify, en Clientes, Segmentos.</p>
+</div></main>
+<script>{
+const S='Shopify',$=i=>document.getElementById(i),nf=n=>n.toLocaleString('es-ES');
+let mcp=null,D=null;
+const parse=r=>{let p=r.payload;if(p==null)p=(r.result||r).content?.find(c=>c.type==='text')?.text;if(typeof p==='string')p=JSON.parse(p);return p.data||p};
+const q=async(query,variables)=>parse(await mcp.callTool(S,'graphql_query',variables?{query,variables}:{query}));
+const why=e=>({server_not_connected:'Conecta Shopify en claude.ai para ver los datos.',permission_denied:'Has denegado el acceso a Shopify.'}[e?.code]||'No se ha podido leer Shopify. '+(e?.message||''));
+const el=(t,x,c)=>{const n=document.createElement(t);if(x!=null)n.textContent=x;if(c)n.className=c;return n};
+const load=async()=>{
+  const items=(await q(`{metaobjects(type:"kohi_lanzamiento",first:100){nodes{handle fields{key value}}}}`)).metaobjects.nodes.map(n=>{const f=Object.fromEntries(n.fields.map(x=>[x.key,x.value]));return{h:n.handle,tag:'aviso-'+n.handle.replace(/^kohi-cha-/,''),n:f.nombre,fam:f.familia,sab:f.sabor,est:f.estado}});
+  const ids=[];let after=null;
+  do{const r=(await q(`query($a:String){customerSegmentMembers(first:100,after:$a,query:"customer_tags CONTAINS 'aviso' OR metafields.kohi_avisos.correo IS NOT NULL"){pageInfo{hasNextPage endCursor} edges{node{id}}}}`,{a:after})).customerSegmentMembers;ids.push(...r.edges.map(e=>e.node.id.replace('CustomerSegmentMember','Customer')));after=r.pageInfo.hasNextPage?r.pageInfo.endCursor:null}while(after);
+  const people=[];
+  for(let i=0;i<ids.length;i+=50){const r=await q(`query($i:[ID!]!){nodes(ids:$i){... on Customer{id createdAt numberOfOrders tags defaultEmailAddress{marketingState} metafields(namespace:"kohi_avisos",first:5){nodes{key value}}}}}`,{i:ids.slice(i,i+50)});people.push(...r.nodes.filter(Boolean))}
+  for(const c of people){
+    const m={};for(const f of c.metafields.nodes)try{m[f.key]=JSON.parse(f.value)}catch(e){}
+    const own='correo'in m;c.test=c.tags.includes('prueba-avisos');
+    c.all=own?!!m.todos:c.tags.includes('aviso-todos');
+    c.pr=own?(m.productos||[]):items.filter(p=>c.tags.includes(p.tag)).map(p=>p.h);
+    c.fo=own?(m.formatos||[]).map(x=>x.split('|')):c.tags.filter(t=>t.startsWith('formato-')).flatMap(t=>c.pr.slice(0,1).map(h=>[h,t.slice(8)]));
+    c.log=(m.registro||[]).filter(r=>r.accion==='alta');
+    c.since=h=>{const l=c.log.filter(r=>r.referencia===h||(c.all&&r.referencia==='todos')).map(r=>r.fecha).sort()[0];return l||c.createdAt};
+    c.mail=c.defaultEmailAddress?.marketingState==='SUBSCRIBED'&&(own?!!m.correo:true);
+    c.on=c.all||c.pr.length>0;c.got=[]}
+  const buyers=people.filter(c=>c.on&&Number(c.numberOfOrders)>0);
+  for(let i=0;i<buyers.length;i+=4){const r=await q(`query($i:[ID!]!){nodes(ids:$i){... on Customer{id orders(first:25,reverse:true){nodes{createdAt cancelledAt lineItems(first:15){nodes{product{handle}}}}}}}}`,{i:buyers.slice(i,i+4).map(c=>c.id)});
+    for(const n of r.nodes.filter(Boolean))people.find(c=>c.id===n.id).got=n.orders.nodes.filter(o=>!o.cancelledAt).flatMap(o=>o.lineItems.nodes.map(l=>[l.product?.handle,o.createdAt]))}
+  D={items,people}};
+const draw=()=>{
+  const all=D.people.filter(c=>$('test').checked||!c.test),on=all.filter(c=>c.on),wants=h=>on.filter(c=>c.pr.includes(h));
+  const tally=(list)=>{const m=new Map();for(const k of list)m.set(k,(m.get(k)||0)+1);return[...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'es'))};
+  const bars=(id,rows,none)=>{const top=Math.max(1,...rows.map(r=>r[1]));$(id).replaceChildren(...(rows.length?rows.map(([n,v])=>{const t=el('tr'),b=el('td',null,'b'),i=el('i');i.style.width=v/top*100+'%';b.append(i);t.append(el('td',n),b,el('td',nf(v),'n'));return t}):[(()=>{const t=el('tr');t.append(el('td',none));return t})()]))};
+  const rows=D.items.map(p=>{const w=wants(p.h),f=tally(w.flatMap(c=>c.fo.filter(x=>x[0]===p.h).map(x=>x[1])))[0];return{...p,v:w.length,f:f?f[0]:'–',got:on.filter(c=>(c.all||c.pr.includes(p.h))&&c.got.some(g=>g[0]===p.h&&g[1]>c.since(p.h))).length}}).sort((a,b)=>b.v-a.v||a.n.localeCompare(b.n,'es'));
+  const top=Math.max(1,...rows.map(r=>r.v));
+  $('pr').replaceChildren(...rows.map(r=>{const t=el('tr'),n=el('td',r.n),b=el('td',null,'b'),i=el('i');n.append(el('small',r.fam+(r.est==='Próximamente'?'':', '+r.est.toLowerCase())));i.style.width=r.v/top*100+'%';b.append(i);t.append(n,b,el('td',nf(r.v),'n'),el('td',r.f,'n'),el('td',nf(r.got),'n'));return t}));
+  const every=on.filter(c=>c.all).length;
+  $('all').textContent=`Además, ${nf(every)} ${every===1?'persona ha pedido':'personas han pedido'} el aviso de todos los lanzamientos. No se suma a cada producto para no inflar el orden.`;
+  const by=k=>tally(on.flatMap(c=>[...new Set(D.items.filter(p=>c.pr.includes(p.h)&&p[k]).map(p=>p[k]))])),none='Todavía no hay datos.';
+  bars('fa',by('fam'),none);bars('sa',by('sab'),none);bars('fo',tally(on.flatMap(c=>[...new Set(c.fo.map(x=>x[1]))])),none);
+  const mon=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-(x.getDay()+6)%7);return x.getTime()},wk=[];for(let i=7;i>=0;i--){const d=new Date(mon(Date.now()));d.setDate(d.getDate()-7*i);wk.push(d.getTime())}
+  const when=all.flatMap(c=>c.log.length?c.log.map(r=>r.fecha):c.on?Array(c.pr.length+(c.all?1:0)).fill(c.createdAt):[]).map(mon),cnt=wk.map(w=>when.filter(x=>x===w).length),mx=Math.max(1,...cnt);
+  $('wk').replaceChildren(...cnt.map(v=>{const l=el('li',v?nf(v):''),i=el('i');i.style.height=v/mx*150+'px';l.append(i);return l}));
+  $('wx').replaceChildren(...wk.map(w=>el('span',new Date(w).toLocaleDateString('es-ES',{day:'numeric',month:'short'}))));
+  const week=Date.now()-6048e5,fact=(v,t)=>{const l=el('li'),b=el('b',nf(v));l.append(t+': ',b);return l};
+  const back=on.filter(c=>Number(c.numberOfOrders)>1).length,neu=on.filter(c=>new Date(c.createdAt)>week).length,conv=on.filter(c=>c.got.some(g=>(c.all||c.pr.includes(g[0]))&&D.items.some(p=>p.h===g[0])&&g[1]>c.since(g[0]))).length;
+  $('tot').textContent=nf(on.length);
+  $('facts').replaceChildren(fact(neu,'Clientes nuevos en siete días'),fact(back,'Clientes recurrentes'),fact(on.filter(c=>c.mail).length,'Permiten el correo'),fact(conv,'Compraron después de pedir el aviso'));
+  const t=D.people.filter(c=>c.test).length;
+  $('st').textContent='Actualizado a las '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})+'.'+(t?` Hay ${nf(t)} ${t===1?'registro':'registros'} de prueba, ${$('test').checked?'incluidos':'sin contar'}.`:'')+(on.length?'':' Todavía no hay registros reales.')};
+const go=async()=>{$('re').disabled=true;$('st').textContent='Leyendo Shopify…';try{await load();draw()}catch(e){$('st').textContent=why(e)}finally{$('re').disabled=false}};
+$('re').onclick=()=>mcp&&go();$('test').onchange=()=>D&&draw();
+(async()=>{mcp=await window.claude?.use?.('mcp');if(!mcp){$('st').textContent='Abre este panel en claude.ai con Shopify conectado para ver los datos.';return}go()})();
+}</script></body></html>

@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "mis": {
+      "type": "kohi-mis-lanzamientos",
+      "settings": {}
+    }
+  },
+  "order": [
+    "mis"
+  ]
+}

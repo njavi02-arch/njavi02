@@ -1,0 +1,5 @@
+{%- doc -%}
+  Address of the page of a launch. Shopify gives it once the entry has a web page; until then, its place in the list.
+  @param {object} entry - Metaobject kohi_lanzamiento
+{%- enddoc -%}
+{%- if entry.system.url != blank -%}{{ entry.system.url }}{%- else -%}{% render 'kohi-route', destination: 'lanzamientos' %}#{{ entry.system.handle }}{%- endif -%}

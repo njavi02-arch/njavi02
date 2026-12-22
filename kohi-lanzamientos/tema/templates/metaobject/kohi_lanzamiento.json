@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "ficha": {
+      "type": "kohi-lanzamiento",
+      "settings": {}
+    }
+  },
+  "order": [
+    "ficha"
+  ]
+}
