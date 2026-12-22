@@ -1,6 +1,6 @@
 # Coordinación entre agentes
 
-**Atención:** el tema 206214398335 pasó a ser el publicado el 22/12/2026 a las 10:33 UTC y la contraseña de la tienda está quitada. No escribir en él. El trabajo sigue en la copia sin publicar 206312276351 «KOHI · Compra de prueba V48», que es la fuente de verdad. Este repositorio guarda copias, pruebas y decisiones.
+**Atención:** el tema 206312276351 «KOHI · Compra de prueba V48» es el PUBLICADO desde el 22/12/2026, 13:12 UTC, con autorización de Javi. La versión anterior, 206214398335, queda guardada sin publicar para volver atrás. Todo cambio en el tema publicado lo ven los clientes: trabajar en una copia y pedir permiso antes de publicar. La cesta de prueba solo aparece con el enlace de vista previa. Este repositorio guarda copias, pruebas y decisiones.
 
 | Zona | Quién la lleva | Última subida |
 |---|---|---|
@@ -21,6 +21,6 @@ Antes de escribir un archivo del tema: leer su `checksumMd5` y su `updatedAt`. S
 - V46: las latas generadas no son envases reales. No usarlas como foto de producto ni enseñar textos de procedencia o de grado.
 - V46: la copia de `settings_data.json` va sin los datos de contacto. No subirla al tema tal cual; partir siempre de la que tiene Shopify.
 - V48: la cesta DEMO se imprime una vez desde `layout/theme.liquid`, solo en sesiones de vista previa o en el editor. Las páginas marcan su sitio con `data-kt-mount` (`tienda`, `premium`, `destacados`) y lo que sustituyen con `data-kt-native`. El icono de la cesta abre la DEMO.
-- V28 (encargo posterior a V48): copia en `kohi-v28`. No publicar el tema sin autorización expresa de Javi. Copia de seguridad previa: tema 206315127167.
+- V28 (encargo posterior a V48): copia en `kohi-v28`. Publicado con autorización de Javi. Copia de seguridad previa: tema 206315127167.
 - Dos descuentos automáticos de regalo creados en Shopify y desactivados. No activarlos hasta que los regalos se puedan entregar.
 - Este repositorio es público: no guardar aquí costes, inventario ni documentos de proveedores.
