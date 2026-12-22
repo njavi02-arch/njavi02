@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "recetario": {
+      "type": "kohi-recetas",
+      "settings": {
+        "title": "Recetas con *matcha.*",
+        "copy": "Desde la taza de cada mañana hasta una tarta sin horno. Elige una, ajusta las raciones y sigue los pasos.",
+        "photo": "shopify://shop_images/kohi-v46-lattes.webp",
+        "alt": "Matcha latte con hielo servido en vasos altos",
+        "note": "Las fotos son sugerencias de presentación."
+      }
+    },
+    "kc_news": {
+      "type": "kohi-news",
+      "settings": {
+        "title": "Una receta nueva, *de vez en cuando.*",
+        "copy": "Te avisamos cuando añadimos recetas al recetario y cuando llega un matcha nuevo.",
+        "from": "recetas"
+      }
+    }
+  },
+  "order": [
+    "recetario",
+    "kc_news"
+  ]
+}

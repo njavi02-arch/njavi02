@@ -1,0 +1,75 @@
+{%- doc -%}
+  Panel of "Comprar matcha" on wide screens: families with their photograph and four short ways in.
+  It is a native popover: the button of the menu opens it and Escape closes it. assets/kohi-mega.js adds the hover.
+  Printed once by the layout, right after the header.
+  @example
+  {% render 'kohi-mega' %}
+{%- enddoc -%}
+{%- capture shop -%}{% render 'kohi-route', destination: 'catalogo' %}{%- endcapture -%}
+{%- capture tea -%}{% render 'kohi-route', destination: 'formatos' %}{%- endcapture -%}
+{%- capture plans -%}{% render 'kohi-route', destination: 'suscripcion' %}{%- endcapture -%}
+{%- capture build -%}{% render 'kohi-route', destination: 'crear' %}{%- endcapture -%}
+<div class="kc kc-mega" id="kc-mega" popover>
+  <nav aria-label="Familias y accesos de la tienda">
+    <ul class="kc-mega__pics" role="list">
+      {%- assign rows = 'Matcha Premium|El de cada día|8ad388592266_user-a8us9nbgnaaqiazo7omk17zv52b0a96dbede4264ae5eefa3c2c503dbmntdatafilesmuestras_premium_de_matcha_en_frascos.png|premium;Lattes|Clásicos y de sabores|kohi-v46-lattes.webp|lattes;Packs y ofertas|Para empezar o regalar|kohi-v46-portada-movil.webp|packs;Suscripciones|El mismo matcha, a mejor precio|kohi-v20-diario.webp|plans' | split: ';' -%}
+      {%- for row in rows -%}
+        {%- liquid
+          assign part = row | split: '|'
+          assign link = shop | append: '#familia-' | append: part[3]
+          if part[3] == 'premium'
+            assign link = tea | append: '#premium'
+          elsif part[3] == 'plans'
+            assign link = plans
+          endif
+        -%}
+        <li><a href="{{ link }}"><span class="kc-mega__pic">{{ images[part[2]] | image_url: width: 640 | image_tag: loading: 'lazy', widths: '240,360,480,640', sizes: '18vw', alt: '' }}</span><strong>{{ part[0] }}</strong><span>{{ part[1] }}</span></a></li>
+      {%- endfor -%}
+    </ul>
+    <div class="kc-mega__lists">
+      <div><p>Matcha</p><ul role="list">
+        <li><a href="{{ shop }}#familia-matcha--ceremonial">Ceremonial</a></li>
+        <li><a href="{{ shop }}#familia-matcha--culinario">Culinario</a></li>
+        <li><a href="{{ shop }}#familia-matcha--ecologico">Ecológico</a></li>
+        <li><a href="{% render 'kohi-route', destination: 'lanzamientos' %}">Próximos lanzamientos</a></li>
+        <li><a href="{{ shop }}#familia-digital">Guías digitales</a></li>
+        <li><a href="{{ shop }}">Todo el catálogo</a></li>
+      </ul></div>
+      <div><p>Te ayudamos a elegir</p><ul role="list">
+        <li><a href="{{ tea }}#encuentra">Descubre tu matcha</a></li>
+        <li><a href="{{ build }}">Empieza tu ritual</a></li>
+        <li><a href="{{ shop }}#familia-packs">Ahorra con nuestros packs</a></li>
+        <li><a href="{{ plans }}">Suscríbete y ahorra</a></li>
+        <li><a href="{% render 'kohi-route', destination: 'club' %}">KOHI &amp; CHA Club</a></li>
+        <li><a href="{% render 'kohi-route', destination: 'recetas-matcha' %}">Recetas</a></li>
+      </ul></div>
+    </div>
+  </nav>
+</div>
+<script src="{{ 'kohi-mega.js' | asset_url }}" defer="defer"></script>
+{% stylesheet %}
+  .kc-mega-open { display: inline-grid; place-items: center; width: 24px; min-height: 44px; margin-inline-start: 2px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+  .kc-mega-open svg { transition: rotate 0.25s ease; }
+  .kc-mega-open[aria-expanded='true'] svg { rotate: 180deg; }
+  .kc-mega-open:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  #header-group .menu-list__list-item:has(> .kc-mega-open) { display: flex; flex-flow: row nowrap; align-items: center; }
+  .kc.kc-mega { position: fixed; inset: var(--kc-mega-top, 120px) 0 auto; width: 100%; max-width: none; max-height: calc(100dvh - var(--kc-mega-top, 120px)); margin: 0; padding: 0; border: 0; border-block-start: 1px solid var(--kc-line); overflow-y: auto; background: #faf7f0; color: var(--kc-ink); }
+  .kc.kc-mega::backdrop { background: rgb(28 24 20 / 0.28); inset: var(--kc-mega-top, 120px) 0 0; pointer-events: none; }
+  .kc-mega nav { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(28px, 4vw, 72px); padding: clamp(24px, 2.6vw, 40px) var(--kc-rail, 6vw) clamp(28px, 3vw, 48px); }
+  .kc-mega ul { margin: 0; padding: 0; list-style: none; }
+  .kc-mega__pics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 22px); }
+  .kc-mega a { color: inherit; text-decoration: none; }
+  .kc-mega__pics a { display: block; }
+  .kc-mega__pic { display: block; aspect-ratio: 4 / 5; max-height: 42vh; width: 100%; margin-block-end: 12px; overflow: hidden; background: var(--kc-linen); }
+  .kc-mega__pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .kc-mega__pics a:hover img { transform: scale(1.03); }
+  .kc-mega__pics strong { display: block; font: 400 1.5rem/1.15 var(--kc-book); }
+  .kc-mega__pics a > span:last-child { display: block; margin-block-start: 4px; font-size: 0.9375rem; line-height: 1.4; }
+  .kc-mega__lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(20px, 2.4vw, 40px); align-content: start; }
+  .kc.kc-mega .kc-mega__lists p { margin: 0 0 8px; font: 400 1.5rem/1.15 var(--kc-book); }
+  .kc-mega__lists a { display: flex; align-items: center; min-height: 44px; }
+  .kc-mega a:is(:hover, :focus-visible) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; }
+  html[data-kc-motion='play'] .kc-mega:popover-open { animation: kc-mega-in 0.32s cubic-bezier(0.22, 0.8, 0.2, 1); }
+  @keyframes kc-mega-in { from { opacity: 0; translate: 0 -10px; } }
+  @media screen and (max-width: 989px) { .kc.kc-mega, .kc-mega-open { display: none; } }
+{% endstylesheet %}

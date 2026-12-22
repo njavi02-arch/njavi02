@@ -1,0 +1,19 @@
+{%- doc -%}
+  Newsletter form: Shopify's customer form with its own consent box. Each place adds a tag, so sign-ups can be compared.
+  @param {string} from - Where it is: pie, portada, recetas, cuenta, lanzamientos, club
+  @example
+  {% render 'kohi-news', from: 'pie' %}
+{%- enddoc -%}
+{%- assign key = 'kw-' | append: from -%}
+{%- if customer.accepts_marketing -%}
+  <div class="kw"><p>Ya recibes nuestras novedades en {{ customer.email | escape }}. <a href="{% render 'kohi-route', destination: 'cuenta' %}#privacidad">Cambiarlo</a></p></div>
+{%- else -%}
+  {%- form 'customer', id: key, class: 'kw', data-kp-form: key -%}
+    <input type="hidden" name="contact[tags]" value="newsletter,alta-{{ from }}">
+    {%- if form.posted_successfully? -%}<p data-kp-ok data-kw-ok role="status">Ya estás en la lista. Gracias. <button type="button" class="kt-link" data-kp-open="{{ from }}" data-kw-again hidden>Ver mi ventaja</button></p>{%- endif -%}
+    <label class="visually-hidden" for="{{ key }}-mail">Tu correo electrónico</label>
+    <div class="kw__row"><input id="{{ key }}-mail" type="email" name="contact[email]" autocomplete="email" placeholder="Tu correo electrónico" required aria-describedby="{{ key }}-error" value="{{ customer.email | escape }}"><button type="submit">Apuntarme</button></div>
+    <label class="kw__check"><input type="checkbox" required data-kp-consent> <span>{{ settings.kc_pb_consent | escape }} <a href="{% render 'kohi-route', destination: 'privacidad' %}">Privacidad</a></span></label>
+    <p class="kw__error" id="{{ key }}-error" role="alert" data-kp-error>{% if form.errors %}Shopify no ha podido guardar el correo. Revísalo y prueba otra vez.{% endif %}</p>
+  {%- endform -%}
+{%- endif -%}

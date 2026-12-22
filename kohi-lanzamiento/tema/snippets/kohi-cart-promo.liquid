@@ -1,0 +1,37 @@
+{%- doc -%}
+  Running sign-up promotion in the real cart. It appears only when the discount is live and Matcha Premium is in the cart;
+  the button writes the code in Shopify's own discount field, so Shopify decides whether this customer may use it.
+  @example
+  {% render 'kohi-cart-promo' %}
+{%- enddoc -%}
+{%- capture state -%}{%- render 'kohi-promo-state' -%}{%- endcapture -%}
+{%- liquid
+  assign state = state | strip | split: '|'
+  assign code = settings.kc_pb_code
+  assign pct = settings.kc_pb_pct
+  if state[0] == 'a'
+    assign code = settings.kc_pa_code
+    assign pct = settings.kc_pa_pct
+  endif
+  assign code = code | strip | upcase
+  assign premium = false
+  for item in cart.items
+    if item.product.handle contains 'matcha-premium' and item.selling_plan_allocation == null
+      assign premium = true
+    endif
+  endfor
+  assign applied = false
+  for application in cart.discount_applications
+    assign name = application.title | upcase
+    if name == code
+      assign applied = true
+    endif
+  endfor
+-%}
+{%- if state[1] == '1' and premium -%}
+  <div class="kc-camp-cart" data-kp-only>
+    <p><strong>−{{ pct }}&nbsp;% en Matcha Premium</strong><span>En tu primera compra. No se acumula con regalos ni otras promociones.</span></p>
+    {%- if applied -%}<p class="kc-camp-cart__on">Código {{ code | escape }} aplicado</p>
+    {%- else -%}<div class="kc-camp-cart__do"><button type="button" data-kp-open="carrito">Conseguir mi código</button><button type="button" data-kc-apply="{{ code | escape }}">Ya lo tengo, aplicar</button></div>{%- endif -%}
+  </div>
+{%- endif -%}

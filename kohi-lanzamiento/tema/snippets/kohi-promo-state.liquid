@@ -1,0 +1,46 @@
+{%- doc -%}
+  Which sign-up promotion is on: prints "a|live|ends" (the dated campaign), "b|live|0" (the permanent newsletter) or nothing.
+  There is never more than one. "live" is 1 only when the discount has been authorised and switched on in Shopify; until
+  then the promotion is printed only outside the published theme. Customers with orders and companies never get it.
+  The end of the campaign is settings.kc_camp_end, the same date used by the rest of the campaign.
+  @example
+  {% capture promo %}{% render 'kohi-promo-state' %}{% endcapture %}
+{%- enddoc -%}
+{%- liquid
+  assign now = 'now' | date: '%s' | plus: 0
+  assign starts = settings.kc_camp_start | date: '%s' | plus: 0
+  assign ends = settings.kc_camp_end | date: '%s' | plus: 0
+  assign private = false
+  if request.design_mode or theme.role != 'main'
+    assign private = true
+  endif
+  assign slot = ''
+  assign live = 0
+  if settings.kc_pa_on and ends > now
+    if settings.kc_camp_start == blank or starts <= now
+      if settings.kc_pa_live or private
+        assign slot = 'a'
+        if settings.kc_pa_live
+          assign live = 1
+        endif
+      endif
+    endif
+  endif
+  if slot == '' and settings.kc_pb_on
+    if settings.kc_pb_live or private
+      assign slot = 'b'
+      assign ends = 0
+      if settings.kc_pb_live
+        assign live = 1
+      endif
+    endif
+  endif
+  if customer
+    if customer.b2b? or customer.orders_count > 0 or customer.tags contains 'b2b'
+      assign slot = ''
+    endif
+  endif
+  if slot != ''
+    echo slot | append: '|' | append: live | append: '|' | append: ends
+  endif
+-%}

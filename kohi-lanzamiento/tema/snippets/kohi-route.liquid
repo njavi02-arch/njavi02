@@ -1,0 +1,56 @@
+{%- liquid
+  assign kc_suffix = ''
+  case destination
+    when 'sobre-nosotros'
+      assign kc_suffix = 'kc-historia'
+    when 'descubre-el-matcha'
+      assign kc_suffix = 'kc-descubrir'
+    when 'como-preparar-matcha'
+      assign kc_suffix = 'kc-ritual'
+    when 'ediciones'
+      assign kc_suffix = 'kc-ediciones'
+    when 'recetas-matcha'
+      assign kc_suffix = 'kc-recetas'
+    when 'professional'
+      assign kc_suffix = 'kc-profesional'
+    when 'preguntas-frecuentes'
+      assign kc_suffix = 'kc-formatos'
+    when 'formatos'
+      assign kc_suffix = 'kc-formatos'
+    when 'protein'
+      assign kc_suffix = 'kc-protein'
+    when 'catalogo'
+      assign kc_suffix = 'kc-catalogo'
+    when 'desistimiento'
+      assign kc_suffix = 'kc-desistimiento'
+    when 'aviso-legal', 'privacidad', 'cookies', 'condiciones-de-compra', 'envios', 'devoluciones', 'suscripciones', 'cancelar-suscripcion', 'productos-digitales', 'promociones', 'condiciones-profesionales'
+      assign kc_suffix = destination | prepend: 'kc-legal-'
+    when 'club'
+      assign kc_suffix = 'kc-club'
+    when 'premium'
+      assign kc_suffix = 'kc-premium'
+    when 'suscripcion'
+      assign kc_suffix = 'kc-suscripcion'
+    when 'crear'
+      assign kc_suffix = 'kc-crea'
+    when 'lanzamientos'
+      assign kc_suffix = 'kc-lanzamientos'
+    when 'mis-lanzamientos'
+      assign kc_suffix = 'kc-mis-lanzamientos'
+    when 'cuenta'
+      assign kc_suffix = 'kc-cuenta'
+    when 'origen'
+      assign kc_suffix = 'kc-origen'
+  endcase
+  assign kc_page = pages[destination]
+  if destination == 'recetas-matcha'
+    assign kc_page = blank
+  endif
+-%}
+{%- if kc_page != blank and kc_page.published_at != blank and kc_page.url != blank -%}
+  {{- kc_page.url -}}
+{%- elsif kc_suffix != blank -%}
+  {{- routes.root_url -}}?view={{- kc_suffix -}}{%- if destination == 'preguntas-frecuentes' -%}#preguntas{%- endif -%}
+{%- else -%}
+  {{- routes.root_url -}}
+{%- endif -%}

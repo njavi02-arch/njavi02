@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>KOHI & CHA, ventas y campaña</title>
+<meta name="claude:search" content="Panel de KOHI & CHA con datos en vivo de Shopify: ventas, recorrido de compra, productos, campaña de Navidad, newsletter y altas por sitio. Incluye una calculadora de margen por formato y una simulación separada de los datos reales. Verde sobre crema.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500&family=Jost:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf7f0,#17201b);--ink:light-dark(#352820,#f3eee2);--tea:light-dark(#203d30,#0f2a1f);--line:light-dark(#d5cbb9,#3d4a42);--soft:light-dark(#5c4d42,#c9c2b2);--bar:light-dark(#5f8a3c,#8fb863)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Cormorant,Georgia,serif;font-weight:500;line-height:1.08;margin:0;font-variant-numeric:lining-nums}
+header{background:var(--tea);color:#faf7f0;padding:clamp(28px,5vw,56px) clamp(16px,5vw,64px)}
+.in{max-width:1160px;margin:auto}
+h1{font-size:clamp(26px,3vw,34px)}
+.big{font-size:clamp(56px,9vw,104px);margin:14px 0 0}
+header p{margin:4px 0 0;max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:6px 36px;margin:22px 0 0;padding:0;list-style:none}
+.facts b{font-weight:500}
+.do{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:24px}
+button{min-height:48px;padding:10px 24px;border:1px solid #faf7f0;background:transparent;color:inherit;font:500 16px Jost,sans-serif;border-radius:2px;cursor:pointer}button:disabled{opacity:.55}
+label{display:inline-flex;align-items:center;gap:10px;min-height:48px;cursor:pointer}input{width:20px;height:20px;accent-color:#8fb863}
+:focus-visible{outline:3px solid #d9b25f;outline-offset:2px}
+main{padding:clamp(32px,5vw,64px) clamp(16px,5vw,64px)}
+section{margin-bottom:clamp(40px,5vw,68px)}
+h2{font-size:34px;margin-bottom:14px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,6vw,88px)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}
+th,td{padding:10px 12px 10px 0;border-top:1px solid var(--line);text-align:start;font-weight:400;vertical-align:middle}thead th{border:0;color:var(--soft);font-size:15px}
+.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}td.n:last-child,th.n:last-child{padding-right:0}
+.b{width:34%}.b i{display:block;height:14px;background:var(--bar);border-radius:0 3px 3px 0}
+small,.note{color:var(--soft);font-size:15px}td small{display:block}
+#wk{display:flex;align-items:flex-end;gap:2px;height:190px;border-bottom:1px solid var(--line);margin:0;padding:0;list-style:none}
+#wk li{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-variant-numeric:tabular-nums}
+#wk i{display:block;width:min(100%,56px);background:var(--bar);border-radius:3px 3px 0 0}
+#wx{display:flex;gap:2px;font-size:14px;color:var(--soft)}#wx span{flex:1;text-align:center}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.b{display:none}#wx span:nth-child(odd){visibility:hidden}}
+
+select,input[type=number]{width:100%;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:2px;background:transparent;color:inherit;font:400 17px Jost,sans-serif}
+header select{width:auto;border-color:#faf7f0;height:48px}header option{color:#352820}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px 24px;margin-bottom:22px}.f label{display:grid;gap:4px;font-size:15px;color:var(--soft)}
+section>p{margin:0 0 16px;max-width:68ch}.sim{padding:clamp(22px,3vw,36px);border:1px dashed var(--soft)}
+.low{color:light-dark(#8a1f2e,#f0a3ad)}td b{font-weight:500}</style></head><body>
+<header><div class="in"><h1>KOHI &amp; CHA, ventas y campaña</h1><p class="big" id="tot">–</p><p id="totx">vendidos</p>
+<ul class="facts" id="facts"></ul>
+<div class="do"><label><span hidden>Periodo</span><select id="per" aria-label="Periodo"><option value="7">Últimos 7 días</option><option value="30" selected>Últimos 30 días</option><option value="90">Últimos 90 días</option><option value="365">Último año</option></select></label><button id="re">Actualizar</button></div><p id="st" role="status">Leyendo Shopify…</p></div></header>
+<main><div class="in">
+<section><h2>De la visita a la compra</h2><table><tbody id="fu"></tbody></table><p class="note" id="fun"></p></section>
+<section><h2>Descuentos y altas</h2><p>Un alta es alguien que dejó su correo y aceptó recibir novedades.</p><div class="scroll"><table><thead><tr><th>Campaña</th><th class="n">Altas</th><th class="n">Ya han comprado</th><th class="n">Usos del código</th><th class="n">Ventas con el código</th></tr></thead><tbody id="ca"></tbody></table></div><p class="note" id="can"></p></section>
+<div class="cols"><section><h2>Dónde se apuntan</h2><table><tbody id="al"></tbody></table></section>
+<section><h2>Productos y formatos</h2><table><tbody id="pr"></tbody></table></section>
+<section><h2>Páginas de entrada</h2><table><tbody id="pa"></tbody></table></section>
+<section><h2>Clientes</h2><table><tbody id="cl"></tbody></table></section></div>
+<section><h2>Margen por formato</h2><p>Shopify no tiene guardado lo que te cuesta cada producto. Escríbelo aquí y verás qué te queda en cada venta, con y sin descuento. Los precios son los aprobados, con IVA.</p>
+<div class="f" id="mf"><label>Matcha, € por kilo sin IVA<input type="number" min="0" step="0.01" id="kg"></label><label>Envase y etiqueta, € por unidad<input type="number" min="0" step="0.01" id="en"></label><label>Transportista, € por envío<input type="number" min="0" step="0.01" id="tr"></label><label>Comisión de cobro, %<input type="number" min="0" step="0.01" id="co"></label><label>IVA del producto, %<input type="number" min="0" step="1" id="iv" value="10"></label></div>
+<div class="scroll"><table><thead><tr><th>Formato</th><th class="n">Precio normal</th><th class="n">Con el 20 %</th><th class="n">Con el 10 %</th></tr></thead><tbody id="mg"></tbody></table></div>
+<p class="note">Cuenta un pedido con ese único producto. El cliente paga 6,99 € de envío hasta 55 €; desde ahí lo pagas tú. El IVA es editable: confírmalo con tu gestoría. No incluye publicidad ni tu tiempo.</p></section>
+<section class="sim"><h2>Simulación</h2><p>Esto no son datos reales. Es una cuenta con los números que tú escribas.</p>
+<div class="f"><label>Visitas al mes<input type="number" min="0" id="s1"></label><label>De cada 100, compran<input type="number" min="0" step="0.1" id="s2"></label><label>Pedido medio, €<input type="number" min="0" step="0.01" id="s3"></label></div><p id="so" aria-live="polite">Rellena las tres casillas.</p></section>
+<p class="note">Las veces que se ve o se cierra la ventana de alta todavía no se pueden contar: la web ya prepara esa señal, con permiso del visitante, pero falta conectar una herramienta que la reciba. Las solicitudes profesionales llegan por correo y tampoco se cuentan aquí. Las suscripciones se consultan en la aplicación Subscriptions de Shopify.</p>
+</div></main>
+<script>{
+const S='Shopify',$=i=>document.getElementById(i),nf=(n,d=0)=>Number(n||0).toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'}),eu=n=>nf(n,2)+' €',pc=(a,b)=>b?nf(a/b*100,1)+' %':'–';
+let mcp=null,run=0;
+const parse=r=>{let p=r.payload;if(p==null)p=(r.result||r).content?.find(c=>c.type==='text')?.text;if(typeof p==='string')p=JSON.parse(p);return p.data||p};
+const q=async query=>parse(await mcp.callTool(S,'graphql_query',{query}));
+const why=e=>({server_not_connected:'Conecta Shopify en claude.ai para ver los datos.',permission_denied:'Has denegado el acceso a Shopify.'}[e?.code]||'No se ha podido leer Shopify. '+(e?.message||''));
+const el=(t,x,c)=>{const n=document.createElement(t);if(x!=null)n.textContent=x;if(c)n.className=c;return n};
+const row=(...c)=>{const t=el('tr');c.forEach((x,i)=>t.append(x instanceof Node?x:el('td',x,i?'n':'')));return t};
+const bars=(id,rows,none)=>{const top=Math.max(1,...rows.map(r=>r[1]));$(id).replaceChildren(...(rows.length?rows.map(([n,v,note])=>{const b=el('td',null,'b'),i=el('i');i.style.width=v/top*100+'%';b.append(i);const a=el('td',n);if(note)a.append(el('small',note));return row(a,b,el('td',nf(v),'n'))}):[row(none)]))};
+const PL={ventana:'Ventana de alta',pie:'Pie de página',portada:'Portada',recetas:'Recetario',cuenta:'Área personal',lanzamientos:'Próximos lanzamientos',club:'Club'};
+const seg=(k,s)=>`${k}:customerSegmentMembers(first:1,query:"${s}"){totalCount} `,sq=(k,s)=>`${k}:shopifyqlQuery(query:"${s}"){parseErrors tableData{rows}} `;
+const load=async()=>{
+  const d=$('per').value,w=`SINCE -${d}d UNTIL today`;
+  const [a,b]=await Promise.all([q('{'+sq('se','FROM sessions SHOW sessions, online_store_visitors, sessions_with_cart_additions, sessions_that_reached_checkout, sessions_that_completed_checkout '+w)+sq('sa','FROM sales SHOW orders, total_sales, average_order_value, discounts '+w)+sq('pr','FROM sales SHOW net_items_sold, total_sales GROUP BY product_title, product_variant_title '+w+' ORDER BY total_sales DESC LIMIT 8')+sq('pa','FROM sessions SHOW sessions GROUP BY landing_page_path '+w+' ORDER BY sessions DESC LIMIT 6')+sq('co','FROM sales SHOW orders, total_sales GROUP BY discount_code '+w)+'}'),
+    q('{'+seg('nav',"customer_tags CONTAINS 'promo-navidad-2026'")+seg('navb',"customer_tags CONTAINS 'promo-navidad-2026' AND number_of_orders > 0")+seg('nws',"customer_tags CONTAINS 'newsletter' AND customer_tags NOT CONTAINS 'promo-navidad-2026'")+seg('nwsb',"customer_tags CONTAINS 'newsletter' AND customer_tags NOT CONTAINS 'promo-navidad-2026' AND number_of_orders > 0")+seg('sub',"email_subscription_status = 'SUBSCRIBED'")+seg('one','number_of_orders > 0')+seg('two','number_of_orders > 1')+seg('b2b',"customer_tags CONTAINS 'b2b'")+Object.keys(PL).map(k=>seg('a_'+k,`customer_tags CONTAINS 'alta-${k}'`)).join('')+['NAVIDAD20','RITUAL10'].map((c,i)=>`c${i}:codeDiscountNodeByCode(code:"${c}"){codeDiscount{... on DiscountCodeBasic{status asyncUsageCount}}} `).join('')+'}')]);
+  return{a,b,d}};
+const rows=x=>x?.tableData?.rows||[];
+const draw=({a,b,d})=>{
+  const s=rows(a.se)[0]||{},v=rows(a.sa)[0]||{},N=k=>Number(s[k]||0),c=k=>b[k]?.totalCount||0;
+  $('tot').textContent=eu(v.total_sales);
+  const fact=(t,x)=>{const l=el('li');l.append(t+': ',el('b',x));return l};
+  $('facts').replaceChildren(fact('Pedidos',nf(v.orders)),fact('Pedido medio',v.average_order_value?eu(v.average_order_value):'sin pedidos'),fact('Descuentos aplicados',eu(Math.abs(v.discounts||0))),fact('Compran',pc(N('sessions_that_completed_checkout'),N('sessions'))));
+  const st=[['Visitas','sessions'],['Añaden al carrito','sessions_with_cart_additions'],['Llegan al pago','sessions_that_reached_checkout'],['Compran','sessions_that_completed_checkout']];
+  bars('fu',st.map(([t,k])=>[t,N(k),k==='sessions'?'':pc(N(k),N('sessions'))+' de las visitas']));
+  const cart=N('sessions_with_cart_additions'),buy=N('sessions_that_completed_checkout');
+  $('fun').textContent=(cart?`Abandonan el carrito: ${pc(cart-buy,cart)}. `:'Aún no hay carritos reales: ningún producto está a la venta. ')+'Mientras la tienda no abra, casi todas las visitas son pruebas nuestras.';
+  const code=new Map(rows(a.co).map(r=>[String(r.discount_code||'').toUpperCase(),r])),sta={ACTIVE:'activo',EXPIRED:'sin activar o terminado',SCHEDULED:'programado'};
+  $('ca').replaceChildren(...[['Navidad, 20 %','NAVIDAD20','c0','nav','navb'],['Newsletter, 10 %','RITUAL10','c1','nws','nwsb']].map(([n,k,i,x,y])=>{const g=b[i]?.codeDiscount,t=el('td',n);t.append(el('small',k+', '+(g?sta[g.status]||g.status:'no encontrado')));return row(t,nf(c(x)),c(x)?`${nf(c(y))} (${pc(c(y),c(x))})`:'0',nf(g?.asyncUsageCount),eu(code.get(k)?.total_sales))}));
+  $('can').textContent=`Altas, compradores y usos cuentan desde el principio. Las ventas, solo en el periodo elegido.`;
+  bars('al',Object.entries(PL).map(([k,n])=>[n,c('a_'+k)]).filter(x=>x[1]).sort((x,y)=>y[1]-x[1]),'Todavía no hay altas.');
+  bars('pr',rows(a.pr).map(r=>[r.product_title||'Sin nombre',Number(r.net_items_sold),[r.product_variant_title==='Default Title'?'':r.product_variant_title,eu(r.total_sales)].filter(Boolean).join(', ')]),'Todavía no hay ventas.');
+  bars('pa',rows(a.pa).map(r=>[{'/':'Portada','/password':'Página con contraseña'}[r.landing_page_path]||String(r.landing_page_path).split('?')[0].slice(0,48),Number(r.sessions)]),'Todavía no hay visitas.');
+  $('cl').replaceChildren(row('Han comprado',nf(c('one'))),row('Han repetido',nf(c('two'))+(c('one')?` (${pc(c('two'),c('one'))})`:'')),row('Reciben la newsletter',nf(c('sub'))),row('Profesionales',nf(c('b2b'))));
+  $('st').textContent='Datos reales de Shopify, a las '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})+'.'};
+const go=async()=>{const me=++run;$('re').disabled=true;$('st').textContent='Leyendo Shopify…';try{const x=await load();if(me===run)draw(x)}catch(e){if(me===run)$('st').textContent=why(e)}finally{if(me===run)$('re').disabled=false}};
+$('re').onclick=()=>mcp&&go();$('per').onchange=()=>mcp&&go();
+const F=[['30 g',30,12],['100 g',100,19.9],['250 g',250,32.9],['500 g',500,49.9],['1 kg',1000,79.9],['Suscripción, 30 g al mes',30,9,1]];
+const val=i=>$(i).value===''?null:Number($(i).value);
+const margin=()=>{const [k,e,t,m,i]=['kg','en','tr','co','iv'].map(val),ok=[k,e,t,m,i].every(x=>x!=null);
+  const cell=(g,p)=>{if(!ok)return el('td',eu(p),'n');const paid=p+(p<55?6.99:0),net=paid/(1+i/100),left=net-k*g/1000-e-t-paid*m/100,r=left/net*100,c=el('td',eu(left),'n'+(r<30?' low':''));c.append(el('small',`${nf(r)} %${r<30?', por debajo del 30 %':''}`));return c};
+  $('mg').replaceChildren(...F.map(([n,g,p,s])=>row(n,cell(g,p),s?'–':cell(g,Math.round(p*80)/100),s?'–':cell(g,Math.round(p*90)/100))))};
+$('mf').oninput=margin;margin();
+const sim=()=>{const [a,b,c]=['s1','s2','s3'].map(val);$('so').textContent=[a,b,c].includes(null)?'Rellena las tres casillas.':`Saldrían ${nf(a*b/100)} pedidos y ${eu(a*b/100*c)} al mes, con IVA.`};
+for(const i of ['s1','s2','s3'])$(i).oninput=sim;
+(async()=>{mcp=await window.claude?.use?.('mcp');if(!mcp){$('st').textContent='Abre este panel en claude.ai con Shopify conectado para ver los datos.';return}go()})();
+}</script></body></html>

@@ -1,0 +1,104 @@
+{%- comment -%}
+  Professional request and access to business rates. The request is Shopify's own contact form: it reaches the e-mail of
+  the shop and approves nothing by itself. No rate is printed here; a business sees its own on the product pages once
+  its company exists in Shopify and its catalogue is assigned.
+  assets/kohi-professional-v24.js fills sector, need, format and volume from the sectors and the calculator above.
+  @example templates/index.kc-profesional.json
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign sectors = 'cafe=Cafetería,hotel=Hotel o alojamiento,restaurant=Restaurante,bakery=Obrador o pastelería,herbolario=Herbolario o tienda especializada,distribuidor=Distribuidor,gym=Gimnasio o centro wellness,otro=Otro negocio' | split: ','
+  assign needs = 'sample=Una muestra,quote=Un presupuesto,docs=Documentación comercial,register=Acceso a tarifas profesionales,partner=Distribuir KOHI & CHA' | split: ','
+  assign packs = 'bar=Bolsa de 1 kg para barra u obrador,half=500 g,room=30 g para habitación o venta,mix=Preparados latte o vending,none=Todavía no lo sé' | split: ','
+  assign papers = 'Ficha técnica,Ingredientes y alérgenos,Trazabilidad del lote,Conservación y fecha de consumo' | split: ','
+-%}
+<section class="kc kb" id="solicitud" data-kc-request aria-labelledby="kb-{{ section.id }}">
+  <div class="kb-side">
+    <h2 id="kb-{{ section.id }}">{% render 'kohi-title', text: s.title %}</h2>
+    <p>{{ s.copy | escape }}</p>
+    <h3>Cómo sigue</h3>
+    <ol>
+      <li>Leemos tu solicitud y te contestamos por correo.</li>
+      <li>Confirmamos contigo formato, cantidad y documentación.</li>
+      <li>Si encaja, preparamos la muestra o el presupuesto por escrito.</li>
+    </ol>
+    <h3>Tu tarifa profesional</h3>
+    {%- if customer.b2b? -%}
+      <p>Has entrado como <strong>{{ customer.current_company.name | escape }}</strong>. Los precios de tu empresa aparecen en cada producto.</p>
+      <p><a href="{% render 'kohi-route', destination: 'catalogo' %}">Ver el catálogo con mi tarifa</a></p>
+    {%- elsif customer -%}
+      <p>Has entrado con una cuenta particular. Para ver tarifas de empresa, pide el acceso en el formulario con el mismo correo.</p>
+    {%- else -%}
+      <p>Las tarifas para negocios no son públicas. Pide el acceso en el formulario y, cuando demos de alta tu empresa, las verás al entrar con tu correo.</p>
+      <p><a href="{{ routes.account_login_url }}">Ya tengo acceso, entrar</a></p>
+    {%- endif -%}
+  </div>
+  <div class="kb-main">
+    {%- form 'contact', id: 'kb-form', class: 'kb-form', data-kb-form: '' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="kb-ok" role="status" tabindex="-1" data-kb-ok>Hemos recibido tu solicitud. Te contestaremos al correo que nos has dejado.</p>
+      {%- endif -%}
+      {%- if form.errors -%}<p class="kb-bad" role="alert">No se ha podido enviar. Revisa el correo electrónico y vuelve a intentarlo.</p>{%- endif -%}
+      <input type="hidden" name="contact[Origen]" value="Portal profesional">
+      <label>¿Qué necesitas?<select name="contact[Necesita]" data-kb-need>{%- for row in needs -%}{%- assign p = row | split: '=' -%}<option value="{{ p[1] | escape }}" data-kc-intent="{{ p[0] }}">{{ p[1] | escape }}</option>{%- endfor -%}</select></label>
+      <label>Tu negocio<select name="contact[Sector]" required><option value="">Elige una opción</option>{%- for row in sectors -%}{%- assign p = row | split: '=' -%}<option value="{{ p[1] }}" data-kc-sector="{{ p[0] }}">{{ p[1] }}</option>{%- endfor -%}</select></label>
+      <label>Nombre y apellidos<input name="contact[name]" type="text" autocomplete="name" required value="{{ form.name | default: customer.name | escape }}"></label>
+      <label>Nombre de la empresa<input name="contact[Empresa]" type="text" autocomplete="organization" required></label>
+      <label>Correo electrónico<input name="contact[email]" type="email" autocomplete="email" required value="{{ form.email | default: customer.email | escape }}"></label>
+      <label>Teléfono <span>opcional</span><input name="contact[phone]" type="tel" autocomplete="tel"></label>
+      <label>Población<input name="contact[Población]" type="text" autocomplete="address-level2" required></label>
+      <label data-kb-only="register">NIF de la empresa <span>opcional</span><input name="contact[NIF]" type="text" autocomplete="off" maxlength="20"></label>
+      <label>Formato que te interesa<select name="contact[Formato]" data-kc-pack>{%- for row in packs -%}{%- assign p = row | split: '=' -%}<option value="{{ p[1] }}" data-kc-size="{{ p[0] }}">{{ p[1] }}</option>{%- endfor -%}</select></label>
+      <label>Consumo al mes, en kg <span>opcional</span><input name="contact[Consumo mensual kg]" data-kc-volume type="number" step="0.01" min="0.01" max="99999" inputmode="decimal"></label>
+      <fieldset data-kb-only="docs"><legend>Documentos que necesitas</legend>
+        {%- for paper in papers -%}<label class="kb-tick"><input type="checkbox" name="contact[Documento {{ forloop.index }}]" value="{{ paper }}"><span>{{ paper }}</span></label>{%- endfor -%}
+        <p class="kb-small">Te confirmaremos cuáles podemos enviarte para la referencia y el lote que elijas.</p>
+      </fieldset>
+      <label class="kb-wide">Cuéntanos qué preparas o qué quieres ofrecer<textarea name="contact[body]" rows="5" required maxlength="3000">{{ form.body | escape }}</textarea></label>
+      <label class="kb-tick kb-wide"><input type="checkbox" required><span>He leído la <a href="{% render 'kohi-route', destination: 'privacidad' %}">información sobre privacidad</a>. Usaréis mis datos para contestar a esta solicitud.</span></label>
+      <div class="kb-wide kb-go"><button type="submit" class="kc-btn">Enviar la solicitud</button><p class="kb-small">Enviar la solicitud no te compromete a comprar ni reserva existencias.</p></div>
+    {%- endform -%}
+  </div>
+</section>
+<script src="{{ 'kohi-b2b.js' | asset_url }}" defer="defer"></script>
+{% stylesheet %}
+  .kc.kb { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(36px, 6vw, 110px); padding: var(--kc-air) var(--kc-edge); background: var(--kc-tea); color: #faf7f0; --kc-line: rgb(250 247 240 / .42); scroll-margin-block-start: 60px; }
+  .kc.kb [hidden] { display: none !important; }
+  .kc.kb :is(h2, h3) { color: inherit; font-family: var(--kc-book); font-weight: 400; letter-spacing: -.015em; text-wrap: balance; }
+  .kc.kb h2 { margin: 0 0 18px; font-size: clamp(2.4rem, 4.4vw, 4.2rem); line-height: 1.04; }
+  .kc.kb h3 { margin: 36px 0 10px; font-size: 1.75rem; line-height: 1.15; }
+  .kc.kb p { margin: 0 0 10px; max-width: 46ch; line-height: 1.6; color: inherit; }
+  .kb a { color: inherit; text-underline-offset: 4px; }
+  .kb :is(a, input, select, textarea, button):focus-visible { outline: 2px solid #faf7f0; outline-offset: 3px; }
+  .kc.kb ol { margin: 0; padding: 0 0 0 1.2em; line-height: 1.6; }
+  .kc.kb li { padding-block: 5px; }
+  .kb-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px clamp(18px, 2.4vw, 36px); align-items: end; }
+  .kc.kb .kb-form > label:not(.kb-tick) { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: 7px; font-size: 1rem; font-weight: 500; line-height: 1.35; }
+  .kb-form label > span { font-weight: 400; }
+  .kb-form > label:not(.kb-tick) > span { justify-self: start; font-size: .9375rem; }
+  .kc.kb :is(input:not([type=checkbox]), select, textarea) { width: 100%; min-height: 50px; margin: 0; padding: 11px 14px; border: 1px solid var(--kc-line); border-radius: 0; background-color: rgb(250 247 240 / .07); color: #faf7f0; font: 400 1rem/1.4 var(--font-body--family); }
+  .kc.kb select option { background: #203d30; color: #faf7f0; }
+  .kb-wide, .kb-form > :is(fieldset, .kb-ok, .kb-bad) { grid-column: 1 / -1; }
+  .kc.kb fieldset { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 24px; margin: 0; padding: 0; border: 0; }
+  .kc.kb legend { padding: 0; margin-block-end: 6px; font-weight: 500; }
+  .kc.kb fieldset .kb-small { grid-column: 1 / -1; }
+  .kc.kb .kb-tick { display: flex; flex-direction: row; justify-content: flex-start; gap: 12px; font-size: 1rem; align-items: flex-start; min-height: 44px; padding-block: 8px; font-weight: 400; }
+  .kc.kb .kb-tick input { appearance: auto; flex: none; width: 20px; min-width: 0; height: 20px; min-height: 0; padding: 0; margin: 2px 0 0; accent-color: #faf7f0; }
+  .kc.kb .kb-small { font-size: .9375rem; }
+  .kb-go { display: grid; gap: 14px; justify-items: start; }
+  .kc.kb .kc-btn { margin: 0; background: #faf7f0; color: #203d30; }
+  .kc.kb :is(.kb-ok, .kb-bad) { max-width: none; padding: 18px 20px; border: 1px solid currentColor; font-weight: 500; }
+  @media screen and (max-width: 989px) { .kc.kb { grid-template-columns: minmax(0, 1fr); } }
+  @media screen and (max-width: 599px) { .kb-form, .kc.kb fieldset { grid-template-columns: minmax(0, 1fr); } }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Solicitud B2B",
+  "limit": 1,
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título", "default": "Pide *tu propuesta.*" },
+    { "type": "textarea", "id": "copy", "label": "Texto" }
+  ],
+  "presets": [{ "name": "KOHI · Solicitud B2B" }]
+}
+{% endschema %}

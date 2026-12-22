@@ -1,0 +1,9 @@
+<!-- Asunto: Tu pedido {{ name }} está en camino | Texto previo: Puedes seguirlo desde aquí. | Cuándo: Transaccional. Se pega en Configuración > Notificaciones > Confirmación de envío. | Correo de servicio, sin baja. -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#faf7f0"><tr><td align="center">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#faf7f0;color:#352820">
+<tr><td align="center" style="padding:30px 24px 24px;font:400 27px/1 'Cormorant Garamond',Cormorant,Georgia,'Times New Roman',serif;letter-spacing:2px;color:#352820">KOHI &amp; CHA</td></tr>
+<tr><td style="padding:36px 24px 10px;font:400 38px/1.12 'Cormorant Garamond',Cormorant,Georgia,'Times New Roman',serif;color:#352820">Tu pedido está en camino.</td></tr>
+<tr><td style="padding:0 24px 22px;font:400 17px/1.6 Jost,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#352820">El pedido {{ name }} ya ha salido. {% if fulfillment.tracking_company %}Lo lleva {{ fulfillment.tracking_company }}. {% endif %}{% if fulfillment.tracking_number %}Número de seguimiento: {{ fulfillment.tracking_number }}.{% endif %}</td></tr>
+<tr><td style="padding:6px 24px 36px"><a href="https://kohiycha.com{% if fulfillment.tracking_url %}{{ fulfillment.tracking_url }}{% else %}{{ order_status_url }}{% endif %}" style="display:inline-block;padding:15px 30px;background:#203d30;color:#faf7f0;font:500 16px/1.2 Jost,'Helvetica Neue',Helvetica,Arial,sans-serif;text-decoration:none">Seguir mi pedido</a></td></tr>
+<tr><td style="padding:0 24px 22px;font:400 17px/1.6 Jost,'Helvetica Neue',Helvetica,Arial,sans-serif;color:#352820">Mientras llega, mira <a href="https://kohiycha.com/pages/recetas-de-matcha/matcha-con-agua" style="color:#203d30">cómo se prepara la primera taza</a>.</td></tr>
+</table></td></tr></table>

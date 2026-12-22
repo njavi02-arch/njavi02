@@ -1,0 +1,172 @@
+{%- comment -%}
+  Page of one recipe. Quantities change with the servings, and the matcha it uses can be bought here only in the formats
+  that kohi-offer-state opens; a product that is not on sale leads to its launch page.
+  @example templates/metaobject/kohi_receta.json
+{%- endcomment -%}
+{%- liquid
+  assign entry = metaobject
+  assign name = entry.nombre.value
+  assign family = entry.familia.value
+  assign made = entry.raciones.value | default: 1
+  assign wait = entry.espera.value | default: 0
+  assign work = entry.minutos.value | default: 0
+  assign all_time = work | plus: wait
+  assign items = entry.ingredientes.value | newline_to_br | strip_newlines | split: '<br />'
+  assign steps = entry.pasos.value | newline_to_br | strip_newlines | split: '<br />'
+  assign handles = entry.productos.value
+  assign tea = 0
+  for item in items
+    if item contains ' g de matcha'
+      assign tea = item | split: ' g' | first | replace: ',', '.' | times: 1.0
+    endif
+  endfor
+-%}
+{%- capture list -%}{% render 'kohi-route', destination: 'recetas-matcha' %}{%- endcapture -%}
+<article class="kc kx kx-one" data-kx-receta="{{ entry.system.handle }}" data-matcha="{{ tea | divided_by: made }}">
+  <header class="kx-one__open">
+    <div class="kx-one__pic">{%- if entry.foto.value != blank -%}{{ entry.foto.value | image_url: width: 1800 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480,750,1080,1440,1800', sizes: '(min-width: 990px) 50vw, 100vw', alt: name }}{%- endif -%}</div>
+    <div class="kx-one__text">
+      <h1>{{ name | escape }}</h1>
+      <p class="kx-lead">{{ entry.frase.value | escape }}</p>
+      <dl class="kx-facts">
+        <div><dt>Preparación</dt><dd>{{ work }} min</dd></div>
+        {%- if wait > 0 -%}<div><dt>Nevera</dt><dd>{% if wait >= 60 %}{{ wait | divided_by: 60 }} h{% else %}{{ wait }} min{% endif %}</dd></div>{%- endif -%}
+        <div><dt>Cantidad</dt><dd>{{ made }} {% if made == 1 %}ración{% else %}raciones{% endif %}</dd></div>
+      </dl>
+      <div class="kx-do">
+        <a class="kc-btn" href="#comprar">Conseguir el matcha</a>
+        <button type="button" class="kx-line" data-kx-guardar aria-pressed="false" hidden>Guardar la receta</button>
+      </div>
+    </div>
+  </header>
+  <div class="kx-one__body">
+    <section class="kx-need" aria-labelledby="kx-ing">
+      <h2 id="kx-ing">Ingredientes</h2>
+      <div class="kx-qty" role="group" aria-label="Raciones" data-kx-raciones="{{ made }}" hidden>
+        <button type="button" data-kx-paso="-1" aria-label="Menos raciones" disabled>−</button><output aria-live="polite">{{ made }} {% if made == 1 %}ración{% else %}raciones{% endif %}</output><button type="button" data-kx-paso="1" aria-label="Más raciones">+</button>
+      </div>
+      <ul role="list">{%- for item in items -%}<li><label><input type="checkbox"><span data-kx-ing>{{ item | escape }}</span></label></li>{%- endfor -%}</ul>
+      {%- if entry.alergenos.value != blank -%}<p class="kx-small"><strong>Alérgenos:</strong> {{ entry.alergenos.value | escape }}. Comprueba siempre las etiquetas de tus ingredientes.</p>{%- endif -%}
+    </section>
+    <section class="kx-steps" aria-labelledby="kx-pasos">
+      <div class="kx-steps__head"><h2 id="kx-pasos">Preparación</h2><button type="button" class="kx-line" data-kx-pantalla aria-pressed="false" hidden>Mantener la pantalla encendida</button></div>
+      <ol>{%- for step in steps -%}<li><p>{{ step | escape }}</p></li>{%- endfor -%}</ol>
+      {%- if entry.consejo.value != blank -%}<p class="kx-tip">{{ entry.consejo.value | escape }}</p>{%- endif -%}
+    </section>
+  </div>
+  <section class="kx-buy" id="comprar" aria-labelledby="kx-buy" tabindex="-1">
+    <h2 id="kx-buy">El matcha de esta receta</h2>
+    <ul role="list" data-kx-compra>
+      {%- for handle in handles -%}
+        {%- liquid
+          assign label = blank
+          assign link = blank
+          assign pic = blank
+          assign ways = ''
+          if handle == 'matcha-premium'
+            assign label = 'KOHI & CHA Matcha Premium'
+            assign rows = settings.kc_prem_formats | newline_to_br | strip_newlines | split: '<br />'
+            for row in rows
+              assign part = row | split: '|'
+              assign item_handle = part[2] | strip
+              assign tea_item = all_products[item_handle]
+              if tea_item == blank or tea_item.id == blank
+                continue
+              endif
+              assign pic = pic | default: tea_item.featured_media
+              capture state
+                render 'kohi-offer-state', item: tea_item
+              endcapture
+              if tea_item.available and state == 'open' or state == 'mixed'
+                assign grams = part[0] | strip
+                for variant in tea_item.variants
+                  capture one
+                    render 'kohi-offer-state', item: tea_item, choice: variant
+                  endcapture
+                  assign fits = false
+                  if tea_item.has_only_default_variant or variant.title contains grams
+                    assign fits = true
+                  endif
+                  if variant.available and fits and one != 'hold' and one != 'restricted'
+                    assign ways = ways | append: variant.id | append: ':' | append: grams | append: ' g:' | append: variant.price | append: '|'
+                    assign link = link | default: tea_item.url
+                    break
+                  endif
+                endfor
+              endif
+            endfor
+            if link == blank
+              capture link
+                render 'kohi-route', destination: 'formatos'
+              endcapture
+            endif
+          else
+            assign launch = metaobjects.kohi_lanzamiento[handle]
+            assign shop_item = all_products[handle]
+            assign label = launch.nombre.value | default: shop_item.title
+            assign pic = launch.foto.value | default: shop_item.featured_media
+            assign link = launch.system.url
+            if shop_item.available
+              for variant in shop_item.variants
+                capture one
+                  render 'kohi-offer-state', item: shop_item, choice: variant
+                endcapture
+                if variant.available and one != 'hold' and one != 'restricted'
+                  assign ways = ways | append: variant.id | append: ':' | append: variant.title | append: ':' | append: variant.price | append: '|'
+                  assign link = shop_item.url
+                endif
+              endfor
+            endif
+          endif
+          assign ways = ways | split: '|'
+          if label == blank and settings.kc_demo_on != true
+            continue
+          endif
+        -%}
+        <li data-kx-ref="{{ handle | escape }}">
+          <a class="kx-buy__pic" href="{{ link }}" tabindex="-1" aria-hidden="true">{%- if pic != blank -%}{{ pic | image_url: width: 480 | image_tag: loading: 'lazy', widths: '160,240,360,480', sizes: '200px', alt: '' }}{%- endif -%}</a>
+          <div>
+            <h3><a href="{{ link }}">{{ label | escape }}</a></h3>
+            <p data-kx-rinde></p>
+            {%- if ways.size > 0 -%}
+              <form method="post" action="{{ routes.cart_add_url }}" data-kx-real>
+                <label><span class="visually-hidden">Formato</span><select name="id">{%- for way in ways -%}{%- assign w = way | split: ':' -%}{%- assign cost = w[2] | plus: 0 -%}<option value="{{ w[0] }}">{{ w[1] | escape }}, {{ cost | money_without_currency }} €</option>{%- endfor -%}</select></label>
+                <button type="submit" class="kc-btn">Añadir al carrito</button>
+              </form>
+            {%- else -%}
+              <p class="kx-small">Todavía no está a la venta.</p>
+              <a class="kx-line" href="{{ link }}">{% if handle == 'matcha-premium' %}Ver los formatos{% else %}Ver y pedir aviso{% endif %}</a>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </section>
+  {%- liquid
+    assign others = metaobjects.kohi_receta.values | sort: 'orden'
+    assign count = 0
+  -%}
+  <section class="kx-next" aria-labelledby="kx-next">
+    <div class="kx-next__head"><h2 id="kx-next">Sigue probando</h2><a class="kx-line" href="{{ list }}">Ver todas las recetas</a></div>
+    <ul class="kx-grid" role="list">
+      {%- for pass in (1..2) -%}
+        {%- for other in others -%}
+          {%- if count > 2 -%}{%- break -%}{%- endif -%}
+          {%- if other.system.handle == entry.system.handle -%}{%- continue -%}{%- endif -%}
+          {%- if pass == 1 and other.familia.value != family -%}{%- continue -%}{%- endif -%}
+          {%- if pass == 2 and other.familia.value == family -%}{%- continue -%}{%- endif -%}
+          {%- assign count = count | plus: 1 -%}
+          {% render 'kohi-receta-card', entry: other %}
+        {%- endfor -%}
+      {%- endfor -%}
+    </ul>
+  </section>
+</article>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Recipe","name":{{ name | json }},"description":{{ entry.frase.value | json }},{% if entry.foto.value != blank %}"image":[{{ entry.foto.value | image_url: width: 1200 | prepend: 'https:' | json }}],{% endif %}"author":{"@type":"Organization","name":"KOHI & CHA"},"recipeCategory":{{ family | json }},"recipeYield":"{{ made }}","prepTime":"PT{{ work }}M","totalTime":"PT{{ all_time }}M","recipeIngredient":{{ items | json }},"recipeInstructions":[{%- for step in steps -%}{"@type":"HowToStep","text":{{ step | json }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}],"inLanguage":"es"}
+</script>
+{{ 'kohi-recetas.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'kohi-recetas.js' | asset_url }}" defer="defer"></script>
+{% schema %}
+{ "name": "KOHI · Receta", "settings": [] }
+{% endschema %}
