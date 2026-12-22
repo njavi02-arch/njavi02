@@ -85,3 +85,57 @@
 @media(max-width:560px){.krb-list ul{gap:36px 14px}.krb h3{font-size:1.375rem}.krb-card .krb-pick{grid-template-columns:1fr;gap:8px}}
 @media(max-width:359px){.kc-rec{grid-template-columns:56px minmax(0,1fr)}.kc-rec>:is(button,.kc-rec__go){grid-column:2;justify-self:start}}
 @media(prefers-reduced-motion:reduce){.krb-pic,.kc-ship progress::-webkit-progress-value,.krb progress::-webkit-progress-value{transition:none}}
+
+/* KOHI V31: gama y guía "Encuentra tu ritual". */
+.kfr{background:var(--kc-paper)}
+.kfr-wrap{max-width:calc(1320px + 2*var(--kc-edge));margin-inline:auto;padding:var(--kc-air) var(--kc-edge)}
+.kfr-head{max-width:760px;margin-block-end:clamp(32px,4.5vw,64px)}
+.kfr :is(h1,h2){font:400 clamp(2.4rem,4.8vw,4.5rem)/1.03 var(--kc-book);letter-spacing:-.032em;text-wrap:balance;color:inherit;margin:0 0 .35em}
+.kfr h3{font:400 clamp(1.6rem,2.1vw,2.1rem)/1.12 var(--kc-book);letter-spacing:-.02em;color:inherit;margin:0 0 6px}
+.kfr h3 a{color:inherit;text-decoration:none}.kfr h3 a:hover{text-decoration:underline;text-underline-offset:.16em}
+.kfr p{max-width:60ch;margin:0 0 1em}
+.kfr .kfr-link{display:inline-flex;align-items:center;min-height:48px;font-weight:500;color:inherit;text-decoration:underline;text-underline-offset:.3em}
+.kfr-range{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(18px,2.6vw,40px)}
+.kfr-pic{aspect-ratio:4/5;background:var(--kc-linen);overflow:hidden;margin-block-end:18px}
+.kfr-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.kfr dl{margin:14px 0 0;font-size:.9375rem;line-height:1.45}
+.kfr dl div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;padding-block:7px;border-block-start:1px solid var(--kc-line)}
+.kfr dt{font-weight:500}.kfr dd{margin:0;font-variant-numeric:lining-nums tabular-nums}
+.kfr .kfr-note{font-size:.875rem;line-height:1.5;margin:clamp(28px,3vw,44px) 0 0}
+.kfr-guide{background:var(--kc-tea);color:#faf7f0;--kc-line:rgb(250 247 240/.34);scroll-margin-block-start:80px}
+.kfr-guide:focus{outline:0}
+.kfr-guide__in{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);min-height:640px}
+.kfr-guide__pic img{display:block;width:100%;height:100%;object-fit:cover}
+.kfr-guide__body{padding:clamp(40px,6vw,96px) var(--kc-edge) clamp(40px,6vw,96px) clamp(28px,6vw,96px);align-self:center;max-width:860px;box-sizing:border-box;width:100%}
+.kfr .kfr-guide h2{font-size:clamp(2.1rem,3.6vw,3.4rem)}
+.kfr .kfr-count{font-size:.9375rem;margin:0 0 20px}
+.kfr fieldset{border:0;margin:0;padding:0;min-width:0}.kfr fieldset[hidden]{display:none}
+.kfr legend{font:400 clamp(1.5rem,2.2vw,2.1rem)/1.2 var(--kc-book);padding:0;margin:0 0 14px;outline:0}
+.kfr fieldset button{display:flex;width:100%;min-height:58px;align-items:center;text-align:start;padding:12px 2px;border:0;border-block-end:1px solid var(--kc-line);background:transparent;color:inherit;font:400 1.0625rem/1.4 var(--font-body--family);cursor:pointer;transition:padding-inline-start .25s ease}
+.kfr legend+button{border-block-start:1px solid var(--kc-line)}
+.kfr fieldset button:is(:hover,[aria-pressed=true]){padding-inline-start:12px;text-decoration:underline;text-underline-offset:.3em}
+.kfr .kfr-back{min-height:48px;margin-block-start:14px;padding:0;border:0;background:transparent;color:inherit;font:400 .9375rem/1.4 var(--font-body--family);text-decoration:underline;text-underline-offset:.3em;cursor:pointer}
+.kfr .kfr-back[hidden]{display:none}
+.kfr .kfr-guide :is(button,a,h3):focus-visible{outline:2px solid #faf7f0;outline-offset:3px;box-shadow:none}
+.kfr-pick{display:grid;grid-template-columns:minmax(110px,220px) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.kfr-pick__pic{aspect-ratio:4/5;background:var(--kc-linen);overflow:hidden}.kfr-pick__pic img{display:block;width:100%;height:100%;object-fit:cover}
+.kfr .kfr-pick h3{font-size:clamp(1.9rem,3vw,2.8rem)}
+.kfr-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;margin-block:26px 18px}
+.kfr .kfr-guide .kc-btn{background:#faf7f0;color:#352820;margin:0}
+.kfr .kfr-guide .kfr-note{margin:0}
+.kfr--strip{--kc-edge:clamp(20px,5vw,80px)}
+.kfr--strip .kfr-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 40px;max-width:none}
+.kfr--strip .kfr-head :is(h2,div,p){flex:1 1 100%}
+.kfr--strip .kfr-head p{flex:0 1 auto;margin:0}
+@media(max-width:989px){.kfr-range{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:849px){
+.kfr-guide__in{grid-template-columns:minmax(0,1fr);min-height:0}.kfr-guide__pic{aspect-ratio:2/1}.kfr-guide__body{padding:36px var(--kc-edge) 48px}
+}
+@media(max-width:749px){
+.kfr--strip .kfr-range{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(72vw,300px);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--kc-edge));padding-inline:var(--kc-edge);scroll-padding-inline:var(--kc-edge);scrollbar-width:none}
+.kfr--strip .kfr-item{scroll-snap-align:start}
+.kfr--strip{--kc-edge:clamp(20px,5vw,80px)}.kfr--strip .kfr-wrap{padding-block-end:16px}
+}
+@media(max-width:559px){.kfr:not(.kfr--strip) dl div{grid-template-columns:minmax(0,1fr);gap:0}.kfr-range{gap:36px 14px}.kfr-actions>*{width:100%}.kfr .kfr-actions .kfr-link{justify-content:center}.kfr-pick{grid-template-columns:96px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.kfr fieldset button{transition:none}}
+.kg-metrics div[hidden]{display:none}

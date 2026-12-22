@@ -1,0 +1,35 @@
+// Pruebas de "Encuentra tu ritual" con datos de ejemplo, fuera de Shopify.
+import {make,V,P,base,cart} from './render.mjs'; import fs from 'fs'; import assert from 'assert'; import {chromium} from 'playwright-core';
+const e=make(); let n=0; const ok=(name,c)=>{assert(c,name);n++;console.log('✓',name)};
+fs.mkdirSync('stub',{recursive:true}); fs.writeFileSync('stub/kohi-route.liquid','/?view=kc-ritual');
+const src=fs.readFileSync('../tema/sections/kohi-find-ritual.liquid','utf8').split('{% schema %}')[0];
+const pic=c=>({src:'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="400" height="500" fill="${c}"/></svg>`)});
+const R=[['premium','Matcha Premium','latte, agua, cocina',2,true,'100, 250'],['ceremonial','Matcha Ceremonial','agua, latte',1,true,'30, 100, 250'],['culinario','Matcha Culinario','cocina, latte',3,true,'30, 100, 250'],['vainilla','Latte Vainilla','sabor',1,false,'30, 100, 250'],['fresa','Latte Fresa','sabor',1,false,'30, 100, 250'],['mango','Latte Mango','sabor',1,false,'30, 100, 250']];
+const refs=(prod={})=>R.map(([id,name,uses,strength,pure,formats])=>({id,type:'ref',settings:{name,uses,strength,pure,formats,note:'Para la taza diaria.',why:'Motivo de '+name+'.',image:pic('#c3ccaa'),product:prod[id]}}));
+const html=async(layout,prod,x={})=>{const c={...base,cart:cart([]),request:{locale:{iso_code:'es'}},section:{id:'s',settings:{layout,heading:'Nuestro matcha.',intro:'<p>Compara cada matcha.</p>',cta:'Encuentra tu ritual',guide_title:'Encuentra tu ritual',photo:pic('#75845b')},blocks:refs(prod)},...x};c.routes={...c.routes,root_url:'/'};e.options.globals=c;return e.parseAndRender(src,c)};
+const cer=P('cer','NOMBRE INTERNO',[V(1,'30 g · Tarro',1790),V(2,'100 g · Tarro',2490),V(3,'250 g · Tarro',4190),V(4,'1 kg · Bolsa ZIP',13590),V(5,'5 kg · Consultar precio',1790)],{tags:['SECRETO']});
+const H1=await html('full'), H2=await html('full',{ceremonial:cer}), H3=await html('full',{ceremonial:{...cer,tags:['pendiente-validacion']}});
+ok('sin producto autorizado no hay precios',!/\d,\d\d €/.test(H1)&&H1.includes('cuando abramos la venta'));
+ok('producto retenido: sin precio, enlace ni datos internos',!/\d,\d\d €|1790|\/p\/cer|NOMBRE INTERNO|pendiente-validacion/.test(H3));
+ok('producto autorizado: solo formatos de casa',H2.includes('30:1790,100:2490,250:4190,')&&!H2.includes('13590')&&H2.includes('Desde 17,90 €')&&!H2.includes('SECRETO'));
+ok('cliente profesional no ve precio de consumo',!/\d,\d\d €/.test(await html('full',{ceremonial:cer},{customer:{'b2b?':true}})));
+ok('colección con productos no repite la gama',(await html('range',{},{collection:{products_count:3},section:{id:'s',settings:{layout:'range',only_empty:true},blocks:refs()}})).trim()==='');
+const js=fs.readFileSync('../tema/assets/kohi-find-ritual.js','utf8');
+const page=h=>`<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{--font-body--family:Jost,Arial;--kc-paper:#faf7f0;--kc-linen:#ebe3d5;--kc-tea:#203d30;--kc-line:rgb(53 40 32/.26);--kc-book:Cormorant Garamond,Georgia,serif;--kc-edge:clamp(20px,6.6vw,104px);--kc-air:clamp(52px,7vw,100px)}body{margin:0;background:#faf7f0;color:#352820;font:400 16px/1.6 Arial}.kc *{box-sizing:border-box;min-width:0}.kc .kc-btn{display:inline-flex;min-height:48px;align-items:center;justify-content:center;padding:13px 22px;background:#203d30;color:#fff;text-decoration:none}${fs.readFileSync('../tema/assets/kohi-v30.css')}</style><main>${h.replace(/<script src.*?<\/script>/,'')}</main><script>${js}</script>`;
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const open=async(h,w)=>{const c=await b.newContext({viewport:{width:w,height:860}});const p=await c.newPage();p.setDefaultTimeout(4000);p.errs=[];p.on('pageerror',x=>p.errs.push(x.message));await p.setContent(page(h));return p};
+const run=async(p,a)=>{for(const v of a)await p.locator(`[data-step]:not([hidden]) [data-value="${v}"]`).click();return {t:await p.locator('[data-title]').innerText(),f:await p.locator('[data-facts]').innerText(),alt:await p.locator('[data-alt]').innerText()}};
+const strip=await html('strip');
+for(const w of [320,375,390,430,768,1024,1440,1920]){for(const [name,h] of [['gama',H1],['portada',strip]]){const p=await open(h,w);const chk=()=>p.evaluate(()=>({o:document.documentElement.scrollWidth-innerWidth,s:[...document.querySelectorAll('button,main a')].filter(x=>x.offsetParent&&x.getBoundingClientRect().height<43.5).length}));let r=await chk();if(name=='gama'){if(w==390||w==1440)await p.screenshot({path:`ritual-${w}.png`,fullPage:true});await run(p,['nuevo','agua','1','5','medio']);const r2=await chk();r={o:Math.max(r.o,r2.o),s:r.s+r2.s};if(w==390||w==1440)await p.locator('#encuentra').screenshot({path:`resultado-${w}.png`})}ok(`${name} ${w}px sin desbordes ni controles pequeños`,r.o<=0&&!r.s&&!p.errs.length);await p.context().close()}}
+let p=await open(H1,1280),r=await run(p,['nuevo','agua','1','5','medio']);
+ok('agua y suave → Ceremonial, 100 g, 50 tazas',r.t==='Matcha Ceremonial'&&r.f.includes('100 g')&&r.f.includes('50, con 2 g')&&r.f.includes('10 semanas')||(console.log(r),false));
+ok('sin precio lo dice',r.f.includes('al abrir la venta'));
+ok('foco en el resultado',await p.evaluate(()=>document.activeElement.matches('[data-title]')));
+await p.locator('[data-restart]').click(); ok('reinicia en la pregunta 1',(await p.locator('[data-count]').innerText()).includes('1 de 5'));
+r=await run(p,['habitual','cocina','3','14','taza']); ok('cocina e intensa → Culinario 250 g',r.t==='Matcha Culinario'&&r.f.includes('250 g'));
+await p.locator('[data-restart]').click(); r=await run(p,['poco','latte','2','2','menos']); ok('latte equilibrado → Premium 100 g',r.t==='Matcha Premium'&&r.f.includes('100 g'));
+await p.locator('[data-restart]').click(); r=await run(p,['nuevo','sabor','0','5','menos']); ok('sabor → preparado sin tazas inventadas',r.t.startsWith('Latte')&&r.f.includes('etiqueta')&&!r.f.includes('Tazas')&&r.alt.includes(' o '));
+await p.locator('[data-restart]').click(); await p.locator('[data-value="nuevo"]').click(); await p.locator('[data-back]').click(); ok('volver conserva la respuesta',await p.locator('[data-value="nuevo"]').getAttribute('aria-pressed')==='true');
+p=await open(H2,1280); r=await run(p,['habitual','agua','1','7','taza']); ok('con precio autorizado: coste por taza real y enlace',/41,90/.test(r.f)&&/0,34/.test(r.f)&&await p.locator('[data-main]').getAttribute('href')==='/p/cer'||(console.log(r),false));
+p=await open(H1,390); await p.locator('[data-step]:not([hidden]) button').first().focus(); await p.keyboard.press('Enter'); ok('teclado: avanza y mueve el foco a la pregunta',await p.evaluate(()=>document.activeElement.tagName==='LEGEND'));
+await b.close(); console.log(n,'pruebas correctas');

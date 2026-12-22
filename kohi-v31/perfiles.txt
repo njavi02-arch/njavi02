@@ -1,0 +1,110 @@
+#principiante|20|0.0
+19|15|móvil|media|nulo|vio un latte verde en redes|saber por dónde empezar|alta|fotos reales del envase|no sé cuál elegir|latte|suave|2
+24|20|móvil|alta|nulo|quiere dejar el refresco de la tarde|una receta fácil|alta|web clara y sin ruido|no tengo batidor|latte|suave|3
+31|30|móvil|alta|bajo|lo probó en una cafetería|repetir ese sabor en casa|media|ver la bebida terminada|miedo a que amargue|latte|suave|4
+45|35|ordenador|media|nulo|curiosidad por la cultura del té|entender los grados|media|textos bien escritos|demasiados términos|agua|suave|2
+52|40|tableta|baja|nulo|se lo recomendó su hija|que le guíen paso a paso|media|letra legible|comprar por internet le da reparo|agua|suave|3
+28|25|móvil|alta|bajo|sustituir el segundo café|saber cuánta cafeína tiene|media|datos concretos|no encuentra la cantidad de cafeína|latte|equilibrado|5
+22|12|móvil|alta|nulo|probar sin gastar mucho|el envase más pequeño|alta|precio a la vista|no ve el precio|latte|suave|1
+37|45|ordenador|alta|bajo|regalo para sí mismo|un producto bonito y bueno|baja|estética cuidada|duda si es calidad real|agua|suave|4
+61|30|ordenador|baja|nulo|leyó un artículo|información sin promesas médicas|media|contraste suficiente|no sabe quién hay detrás|agua|suave|2
+26|20|móvil|alta|nulo|hacer repostería verde|saber cuál sirve para hornear|alta|fotos de recetas|no quiere pagar grado alto para cocinar|cocina|intenso|1
+34|30|móvil|media|bajo|bebida fría de verano|receta con hielo|media|fotos apetecibles|teme los grumos|latte|equilibrado|4
+41|50|ordenador|alta|nulo|montar un rincón de té|comprar todo de una vez|baja|ver conjunto y accesorios|no hay accesorios|agua|suave|6
+29|18|móvil|alta|bajo|intolerante a la lactosa|saber si lleva leche|alta|ingredientes claros|no ve los ingredientes|latte|suave|3
+48|28|móvil|media|nulo|cambiar la merienda|algo dulce y sencillo|media|colores naturales|no sabe si lleva azúcar|latte|suave|3
+20|10|móvil|alta|nulo|tendencia entre amigos|comprar en dos minutos|alta|rapidez|web larga para decidir|latte|suave|1
+56|45|ordenador|media|bajo|vive sola y busca un momento propio|instrucciones impresas|baja|calma visual|poca información de contacto|agua|suave|5
+33|35|móvil|alta|nulo|embarazo, consulta la cafeína|advertencias claras|media|seriedad|falta una advertencia visible sobre cafeína|latte|suave|1
+39|25|tableta|media|nulo|cocina con sus hijos|recetas familiares|media|pasos con fotos|dosis para niños sin aclarar|cocina|suave|2
+27|22|móvil|alta|bajo|compró uno malo en el supermercado|entender por qué este es mejor|media|pruebas de calidad|desconfía de la palabra ceremonial|agua|suave|3
+44|60|ordenador|alta|nulo|prepara un viaje a Japón|origen exacto|baja|autenticidad|no encuentra el origen|agua|suave|3
+#habitual|15|-6
+30|40|móvil|alta|alto|se le acaba cada mes|reponer rápido|media|directo al producto|no puede reponer hoy|latte|equilibrado|10
+35|60|ordenador|alta|alto|compara cultivares|cosecha, origen y molienda|media|ficha técnica|faltan origen y lote|agua|suave|7
+42|50|móvil|alta|medio|latte diario en la oficina|100 g con buen precio por taza|alta|cálculo por taza|no ve coste por taza|latte|equilibrado|9
+27|35|móvil|alta|alto|entrena por la mañana|disolver rápido|media|vídeo corto|no sabe si se disuelve en frío|latte|equilibrado|8
+50|80|ordenador|media|alto|practica la preparación tradicional|grado para koicha|baja|sobriedad|no se menciona koicha|agua|suave|7
+38|45|móvil|alta|medio|alterna té verde y matcha|formato resellable|media|ver el envase abierto|solo una foto por producto|agua|equilibrado|5
+33|40|ordenador|alta|alto|compra en Japón y paga aduanas|envío europeo rápido|media|plazos visibles|no aparecen plazos de entrega|agua|suave|8
+46|55|tableta|media|medio|comparte con su pareja|250 g sin que se estropee|media|consejos de conservación|duración tras abrir sin aclarar|latte|equilibrado|14
+29|30|móvil|alta|alto|hace vídeos de recetas|color intenso|media|foto del polvo|no hay foto del color de cada grado|latte|intenso|7
+58|70|ordenador|media|alto|busca ecológico|certificación visible|baja|rigor|no se acredita el sello ecológico|agua|suave|7
+31|35|móvil|alta|medio|prefiere sabores|comparar vainilla, fresa y mango|media|cartas por sabor|porcentaje de matcha poco visible|latte|suave|6
+40|50|ordenador|alta|alto|cliente de una marca japonesa|motivo para cambiar|media|diferenciación|no ve qué hace único a KOHI|agua|suave|7
+26|28|móvil|alta|medio|estudia de noche|dosis pequeña|alta|calculadora simple|calculadora con campos de negocio|agua|equilibrado|7
+53|65|ordenador|media|alto|toma dos tazas al día|recibirlo sin pedirlo|media|resumen claro del plan|club sin precio|agua|equilibrado|14
+36|45|móvil|alta|medio|cocina y bebe matcha|dos grados distintos|media|comparación lado a lado|comparar exige abrir varias páginas|cocina|intenso|5
+#premium|15|-12
+43|120|ordenador|alta|medio|compra Aesop y Diptyque|un objeto bello para la cocina|baja|composición editorial|envase con aspecto de imagen generada|agua|suave|4
+51|200|ordenador|alta|bajo|hogar muy cuidado|presentación de regalo|baja|materiales nobles|el envase en bolsa no transmite lujo|agua|suave|3
+38|150|móvil|alta|alto|viaja por trabajo|la mejor referencia de la casa|baja|jerarquía clara|no se señala la referencia más alta|agua|suave|6
+34|90|móvil|alta|medio|descubre marcas de nicho|historia creíble|baja|relato con nombres|historia sin personas ni lugares|latte|suave|4
+60|180|ordenador|media|bajo|busca regalos para clientes|personalización|baja|sobriedad|sin servicio de regalo|agua|suave|1
+47|130|tableta|alta|medio|aficionado a la cerámica|cuenco y batidor a juego|baja|texturas|no vende utensilios|agua|suave|5
+29|100|móvil|alta|alto|sigue cafeterías de especialidad|lote y fecha|media|precisión|sin lote ni fecha|latte|suave|7
+55|250|ordenador|alta|bajo|asidua a hoteles de lujo|atención personal|baja|silencio visual|contacto solo por formulario|agua|suave|3
+41|110|móvil|alta|medio|diseñadora de interiores|coherencia tipográfica|baja|detalle gráfico|sello del pie en un recuadro claro|latte|equilibrado|5
+36|95|móvil|alta|medio|cuida lo que compra|menos opciones y mejor explicadas|baja|curaduría|muchas referencias parecidas|agua|suave|5
+49|160|ordenador|media|alto|coleccionista de tés|edición limitada|baja|narrativa de cosecha|sin cosecha ni añada|agua|suave|6
+32|85|móvil|alta|bajo|quiere impresionar a invitados|ritual completo|media|fotografía de mesa|no hay conjunto completo|agua|suave|2
+58|140|ordenador|alta|medio|cambió el vino por el té|maridajes|baja|tono adulto|nada sobre maridaje|agua|suave|6
+45|175|ordenador|alta|alto|compara con marcas japonesas|procedencia transparente|baja|pruebas antes que adjetivos|origen declarado sin documentar|agua|suave|7
+39|105|móvil|alta|bajo|compra por estética|decidir en una sola pantalla|baja|imagen y tres datos|página de formatos sin foto de producto|latte|suave|3
+#bienestar|10|-4
+33|40|móvil|alta|medio|practica yoga|ritual tranquilo|media|calma|teme promesas exageradas|agua|suave|6
+44|50|ordenador|media|bajo|reduce el azúcar|matcha sin añadidos|media|ingredientes primero|los preparados llevan azúcar de coco|agua|suave|5
+28|35|móvil|alta|medio|dieta vegana|confirmar que es vegano|media|datos claros|sin indicación vegana|latte|suave|5
+52|60|ordenador|media|bajo|consejo de su nutricionista|valores nutricionales|media|tabla nutricional|sin tabla nutricional pública|agua|suave|7
+37|45|móvil|alta|medio|duerme mal|cafeína por taza|media|advertencias|sin cifra de cafeína|latte|suave|3
+30|38|móvil|alta|alto|corre maratones|colágeno con matcha|media|composición|alérgeno de pescado poco visible|latte|equilibrado|6
+63|55|tableta|baja|bajo|toma medicación|saber si puede tomarlo|baja|prudencia|no recomienda consultar a un profesional|agua|suave|3
+41|48|móvil|alta|medio|quiere producto ecológico|certificado comprobable|media|sello con código|sin certificado|agua|suave|7
+26|25|móvil|alta|bajo|sigue a una divulgadora|información honesta|alta|lenguaje sencillo|lista de alérgenos incompleta|latte|suave|3
+49|65|ordenador|alta|medio|organiza retiros|compra para diez personas|media|tamaños y raciones|sin precio para grupos|agua|suave|2
+#cafe|10|-5
+35|40|móvil|alta|bajo|le sienta mal el tercer café|sabor intenso|media|perfil de sabor|no encuentra una escala de intensidad|latte|intenso|7
+47|50|ordenador|media|nulo|tiene cafetera espresso|usar el vaporizador|media|receta con su equipo|sin receta para vaporizador|latte|intenso|7
+29|30|móvil|alta|bajo|barista en casa|proporciones exactas|media|gramos y mililitros|las cantidades se reservan al recetario|latte|equilibrado|8
+55|45|ordenador|baja|nulo|escéptico|motivo para probarlo|media|argumento breve|le parece una moda|latte|equilibrado|2
+32|35|móvil|alta|bajo|compra café de especialidad|notas de cata|media|ficha de cata|sin notas de cata|agua|intenso|6
+40|42|móvil|alta|nulo|teletrabaja|preparar en un minuto|media|proceso corto|parece laborioso|latte|equilibrado|5
+26|22|móvil|alta|bajo|alterna café y matcha|muestra pequeña|alta|precio de prueba|no hay muestra|latte|intenso|3
+51|60|ordenador|media|bajo|sustituto para la tarde|menos cafeína que el café|media|comparación honesta|sin comparación con el café|agua|equilibrado|5
+38|38|tableta|alta|nulo|su pareja toma matcha|uno que guste a los dos|media|recomendación directa|demasiadas opciones|latte|equilibrado|6
+44|55|ordenador|alta|medio|suscrito a café mensual|frecuencia mensual|media|flexibilidad|solo se plantea entrega trimestral|latte|intenso|9
+#precio|10|-8
+23|12|móvil|alta|bajo|presupuesto de estudiante|coste por taza|muy alta|precio grande|no hay precio|latte|equilibrado|4
+46|25|móvil|media|medio|familia numerosa|250 g al mejor precio|muy alta|tabla de ahorro|no puede comparar precio por gramo|latte|equilibrado|14
+34|20|ordenador|alta|medio|compara cinco pestañas|total con envío|muy alta|gastos claros|no ve el envío hasta la cesta|latte|equilibrado|5
+57|18|tableta|baja|bajo|pensión ajustada|comprar poco|muy alta|sin letra pequeña|teme cargos recurrentes|agua|suave|2
+28|15|móvil|alta|medio|busca cupones|un descuento de bienvenida|muy alta|oferta visible|no hay promoción|latte|suave|4
+39|30|ordenador|alta|alto|compra por kilo|precio de 1 kg|muy alta|precio por kilo|1 kg solo para profesionales|cocina|intenso|10
+31|22|móvil|alta|bajo|comparó en Amazon|razón para pagar más|muy alta|opiniones|sin opiniones de clientes|latte|suave|3
+50|28|ordenador|media|medio|cambia si es más barato|política de devolución|muy alta|garantías|sin política de devoluciones|latte|equilibrado|6
+25|14|móvil|alta|bajo|comparte piso|dividir un pedido|muy alta|lote económico|sin packs económicos|cocina|intenso|3
+42|26|móvil|alta|medio|cliente de Matchaflix|mejorar su suscripción actual|muy alta|ahorro en euros|sin cifra de ahorro|latte|equilibrado|9
+#regalo|5|-4
+36|50|móvil|alta|nulo|cumpleaños el sábado|fecha de llegada|media|idea lista|sin fecha de entrega|agua|suave|1
+53|80|ordenador|media|nulo|amiga amante del té|conjunto con utensilios|baja|caja bonita|sin caja de regalo|agua|suave|1
+27|35|móvil|alta|nulo|amigo invisible|algo por menos de 35 euros|alta|filtro por precio|no se puede filtrar por precio|latte|suave|1
+48|100|ordenador|alta|bajo|regalo de boda|tarjeta y mensaje|baja|elegancia|sin mensaje de regalo|agua|suave|1
+62|60|tableta|baja|nulo|regalo para su nieta|ayuda para elegir|media|sencillez|no conoce los gustos de ella|latte|suave|1
+#suscripcion|5|-6
+33|60|móvil|alta|medio|tiene cuatro suscripciones|pausar sin llamar|media|gestión visible|sin condiciones de pausa|latte|equilibrado|12
+45|75|ordenador|alta|alto|quiere olvidarse de reponer|ajustar cantidad al consumo|media|cálculo de consumo|plan aún no contratable|agua|equilibrado|14
+29|40|móvil|alta|medio|canceló una suscripción difícil|cancelar en un clic|alta|condiciones antes de pagar|condiciones sin publicar|latte|suave|8
+39|90|ordenador|alta|medio|prueba cajas mensuales|variedad y sorpresa|media|descubrimiento|la sorpresa no está disponible|agua|suave|7
+51|55|tableta|media|bajo|cliente fiel cuando confía|recibir un aviso antes del cobro|media|transparencia|sin aviso previo descrito|agua|suave|6
+#horeca|5|-8
+37|400|ordenador|alta|alto|abre una cafetería|ficha técnica y muestra|alta|datos de servicio|ficha técnica no descargable|latte|intenso|200
+49|900|ordenador|alta|medio|director de hotel|formato para habitaciones|media|dossier|sin condiciones comerciales|agua|equilibrado|150
+42|300|móvil|media|alto|obrador de pastelería|estabilidad del color al hornear|alta|prueba en horno|sin datos de horneado|cocina|intenso|100
+55|1200|ordenador|media|bajo|distribuidor regional|tarifa por volumen|alta|tabla de tarifas|precios bajo consulta|latte|equilibrado|500
+31|250|móvil|alta|alto|encargada de barra|coste por bebida|alta|calculadora fiable|necesita cuenta para ver precios|latte|equilibrado|180
+#impulsivo|5|-3
+21|25|móvil|alta|nulo|anuncio en redes|comprar en un minuto|media|botón inmediato|no hay botón de compra en la portada|latte|suave|1
+26|30|móvil|alta|bajo|vio un color bonito|ver el producto al entrar|media|impacto visual|la portada no enseña el producto|latte|suave|2
+32|45|móvil|alta|nulo|compra de noche|pago rápido|baja|poco texto|no puede pagar|latte|suave|1
+24|18|móvil|alta|nulo|recomendación de un vídeo|el mismo del vídeo|alta|foto reconocible|no identifica el más vendido|latte|suave|2
+35|60|móvil|alta|bajo|se da un capricho|sorpresa incluida|baja|sensación de regalo|la sorpresa no se puede activar|latte|suave|2

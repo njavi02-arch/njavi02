@@ -1,0 +1,181 @@
+{
+ "sistema_visual": {
+  "antes": 0.9,
+  "evidencia": "Cormorant, Jost y paleta constantes en las capturas; sello del pie en recuadro claro",
+  "despues": 0.9,
+  "ciclo1": 0.9
+ },
+ "foto_ambiente": {
+  "antes": 0.9,
+  "evidencia": "Fotografía cálida y coherente en portada, recetas y guía; parte declarada como generada",
+  "despues": 0.9,
+  "ciclo1": 0.9
+ },
+ "foto_real": {
+  "antes": 0.2,
+  "evidencia": "Una imagen de referencia por producto; varias sin imagen; envase final sin confirmar",
+  "despues": 0.2,
+  "ciclo1": 0.2
+ },
+ "historia_concreta": {
+  "antes": 0.3,
+  "evidencia": "Texto de marca sin personas, lugar ni fecha",
+  "despues": 0.3,
+  "ciclo1": 0.3
+ },
+ "producto_portada": {
+  "antes": 0.1,
+  "evidencia": "La portada solo muestra una bolsa, y es Protein, que no está a la venta",
+  "despues": 0.8,
+  "evidencia_despues": "Tres matchas con foto, uso, intensidad y formatos bajo el vídeo de portada",
+  "ciclo1": 0.8
+ },
+ "gama_visible": {
+  "antes": 0.2,
+  "evidencia": "La página Matcha no enseña productos; el club sí muestra seis referencias",
+  "despues": 0.8,
+  "evidencia_despues": "Seis referencias en Matcha y en el catálogo vacío; quedan fuera ecológicos, japoneses, coco y colágeno",
+  "ciclo1": 0.8
+ },
+ "guia": {
+  "antes": 0.3,
+  "evidencia": "Test de una sola pregunta al final de Descubrir; no nombra ningún producto",
+  "despues": 0.9,
+  "evidencia_despues": "Guía de cinco preguntas con producto, formato, tazas y duración",
+  "ciclo1": 0.9
+ },
+ "intensidad": {
+  "antes": 0.0,
+  "evidencia": "Ninguna comparación de intensidad",
+  "despues": 0.7,
+  "evidencia_despues": "Escala de tres niveles basada en la descripción del catálogo; sin cata propia",
+  "ciclo1": 0.7
+ },
+ "formatos_claros": {
+  "antes": 0.4,
+  "evidencia": "Tazas por formato correctas, pero 100 y 250 g aparecen como En estudio",
+  "despues": 0.9,
+  "evidencia_despues": "Cada formato dice para quién es; desaparece En estudio",
+  "ciclo1": 0.9
+ },
+ "calculadora_limpia": {
+  "antes": 0.0,
+  "evidencia": "Coste, margen por bebida y 25 kg en la página de consumidor",
+  "despues": 0.8,
+  "evidencia_despues": "Coste y margen plegados; 25 kg solo para profesionales",
+  "ciclo1": 0.8
+ },
+ "receta_basica": {
+  "antes": 0.6,
+  "evidencia": "Preparación básica en El ritual; cantidades completas reservadas al recetario",
+  "despues": 0.8,
+  "ciclo1": 0.6,
+  "evidencia_despues": "Preguntas gratuitas en Matcha: latte con cantidades, sin batidor, grumos y amargor, en frío (ciclo 2)"
+ },
+ "precio_visible": {
+  "antes": 0.0,
+  "evidencia": "Precios ocultos por las protecciones",
+  "despues": 0.0,
+  "ciclo1": 0.0
+ },
+ "envio_en_cesta": {
+  "antes": 0.5,
+  "evidencia": "Barra de envío programada; solo comprobada en banco local",
+  "despues": 0.5,
+  "ciclo1": 0.5
+ },
+ "compra_abierta": {
+  "antes": 0.0,
+  "evidencia": "34 productos en borrador, stock 0",
+  "despues": 0.0,
+  "ciclo1": 0.0
+ },
+ "tienda_util": {
+  "antes": 0.2,
+  "evidencia": "/collections/all dice que no hay productos y solo enseña Protein",
+  "despues": 0.7,
+  "evidencia_despues": "El catálogo vacío enseña la gama y lleva a la guía",
+  "ciclo1": 0.7
+ },
+ "menu_claro": {
+  "antes": 0.5,
+  "evidencia": "Escritorio: Catálogo y Matcha compiten; Ritual Club no está en el menú",
+  "despues": 0.9,
+  "evidencia_despues": "Matcha, El ritual, Ritual Club, Descubrir y Profesionales",
+  "ciclo1": 0.9
+ },
+ "sin_enlaces_vacios": {
+  "antes": 0.6,
+  "evidencia": "Catálogo lleva a una página sin productos",
+  "despues": 0.9,
+  "evidencia_despues": "Catálogo se oculta mientras no haya productos",
+  "ciclo1": 0.9
+ },
+ "politicas": {
+  "antes": 0.1,
+  "evidencia": "En Shopify solo existe la política de privacidad",
+  "despues": 0.1,
+  "ciclo1": 0.1
+ },
+ "documentacion": {
+  "antes": 0.2,
+  "evidencia": "Origen, ingredientes y nutrición pendientes de validar, ocultos al público",
+  "despues": 0.2,
+  "ciclo1": 0.2
+ },
+ "contacto_general": {
+  "antes": 0.4,
+  "evidencia": "La página de contacto solo habla a empresas",
+  "despues": 0.8,
+  "evidencia_despues": "Contacto atiende a particulares y empresas; sigue sin teléfono ni dirección",
+  "ciclo1": 0.8
+ },
+ "sin_afirmaciones_medicas": {
+  "antes": 1.0,
+  "evidencia": "Sin promesas de salud en las páginas revisadas",
+  "despues": 1.0,
+  "ciclo1": 1.0
+ },
+ "club_configurador": {
+  "antes": 0.8,
+  "evidencia": "Configurador V30 visible en vista previa",
+  "despues": 0.8,
+  "ciclo1": 0.8
+ },
+ "recordatorio": {
+  "antes": 0.8,
+  "evidencia": "Ritual Refill calcula la reposición",
+  "despues": 0.8,
+  "ciclo1": 0.8
+ },
+ "accesorios": {
+  "antes": 0.0,
+  "evidencia": "No existe ningún utensilio en el catálogo",
+  "despues": 0.0,
+  "ciclo1": 0.0
+ },
+ "regalo": {
+  "antes": 0.1,
+  "evidencia": "Mystery Matcha con stock 0; sin mensaje ni caja de regalo",
+  "despues": 0.1,
+  "ciclo1": 0.1
+ },
+ "movil_sin_desborde": {
+  "antes": 0.9,
+  "evidencia": "Capturas a 390 px sin desborde",
+  "despues": 0.9,
+  "ciclo1": 0.9
+ },
+ "area_b2b": {
+  "antes": 0.9,
+  "evidencia": "Página profesional con usos, cálculo y solicitud",
+  "despues": 0.9,
+  "ciclo1": 0.9
+ },
+ "ficha_tecnica": {
+  "antes": 0.1,
+  "evidencia": "Solo visible en el editor",
+  "despues": 0.1,
+  "ciclo1": 0.1
+ }
+}
