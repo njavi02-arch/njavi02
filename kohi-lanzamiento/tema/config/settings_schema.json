@@ -2515,6 +2515,13 @@
         "info": "Márcalo solo después de activar el código en Shopify > Descuentos. Es lo que la hace visible para los clientes."
       },
       {
+        "type": "checkbox",
+        "id": "kc_pa_hero",
+        "label": "Portada de campaña en el inicio",
+        "default": false,
+        "info": "Cambia la portada habitual por la de la sección KOHI · Portada de campaña. Al desmarcarla o al terminar la promoción vuelve la habitual."
+      },
+      {
         "type": "text",
         "id": "kc_pa_code",
         "label": "Código de Shopify",
@@ -2568,12 +2575,20 @@
       {
         "type": "textarea",
         "id": "kc_pa_copy",
-        "label": "Texto"
+        "label": "Texto",
+        "info": "{pct} escribe el porcentaje."
       },
       {
         "type": "text",
         "id": "kc_pa_button",
         "label": "Botón"
+      },
+      {
+        "type": "checkbox",
+        "id": "kc_pa_form",
+        "label": "Pedir el correo antes de dar el código",
+        "default": false,
+        "info": "Sin marcar, el botón aplica el código y lleva a Matcha Premium."
       },
       {
         "type": "text",
@@ -2595,9 +2610,10 @@
         "content": "Barra superior"
       },
       {
-        "type": "text",
+        "type": "textarea",
         "id": "kc_pa_bar",
-        "label": "Texto de la barra"
+        "label": "Mensajes de la barra",
+        "info": "Uno por línea. Se turnan cada 5 segundos. {pct} escribe el porcentaje."
       },
       {
         "type": "text",
@@ -2660,8 +2676,14 @@
       {
         "type": "color",
         "id": "kc_pa_wine",
-        "label": "Detalle",
+        "label": "Barra, botón de compra y detalles",
         "default": "#6B1F2A"
+      },
+      {
+        "type": "color",
+        "id": "kc_pa_matcha",
+        "label": "Verde matcha",
+        "default": "#788747"
       }
     ]
   },

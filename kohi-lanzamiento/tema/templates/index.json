@@ -1148,26 +1148,40 @@
       ]
     },
     "kc_promo": {
-      "type": "kohi-promo-campaign",
+      "type": "kohi-navidad",
       "settings": {
-        "full": false,
-        "loading": "lazy"
+        "video": "shopify://files/videos/kohi-navidad-portada.mp4",
+        "focus": 90,
+        "eyebrow": "Christmas Edition",
+        "title": "Regala un *ritual.*",
+        "copy": "Esta Navidad, convierte cada taza en un momento especial.",
+        "offer": "{pct} % de descuento en Matcha Premium",
+        "small": "En tu primera compra, hasta el {fin} incluido.",
+        "cta": "Comprar Matcha Premium",
+        "cta_url": "/?view=kc-formatos#premium",
+        "more": "Descubrir la colección",
+        "more_url": "/?view=kc-catalogo",
+        "formats": true,
+        "formats_title": "Elige tu *formato*",
+        "formats_note": "Precios con IVA y el código {code} aplicado. Solo en tu primera compra: no vale para suscripciones ni se suma a otras promociones. El envío va aparte."
       }
     },
     "kc_news": {
       "type": "kohi-news",
       "settings": {
-        "title": "Un ritual que *empieza contigo.*",
+        "title": "Únete al universo *KOHI & CHA*",
         "copy": "Novedades, recetas y lanzamientos de KOHI & CHA, en tu correo.",
-        "from": "portada"
+        "from": "portada",
+        "offer": "Recibe un {pct} % de descuento de bienvenida, acceso anticipado a lanzamientos y promociones exclusivas.",
+        "terms": "El {pct} % es para tu primera compra de Matcha Premium y no se suma a otras promociones."
       }
     }
   },
   "order": [
+    "kc_promo",
     "hero_jVaWmY",
     "kc_family",
     "kc_find",
-    "kc_promo",
     "kc_open",
     "kc_descubre",
     "kc_choose",

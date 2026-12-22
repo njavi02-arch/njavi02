@@ -58,6 +58,12 @@
       assign delay = settings.kc_pb_delay
       assign days = settings.kc_pb_days
     endif
+    assign copy = copy | replace: '{pct}', pct
+    assign button = button | replace: '{pct}', pct
+    assign ask = true
+    if slot == 'a' and settings.kc_pa_form != true
+      assign ask = false
+    endif
     assign live = false
     if state[1] == '1'
       assign live = true
@@ -73,7 +79,16 @@
     endif
     assign go = shelf
     if live
-      assign go = shelf | url_encode | prepend: '?redirect=' | prepend: code | prepend: '/discount/'
+      comment
+        Shopify's own /discount/CODE?redirect= loses the view of the page, so assets/kohi-promo.js applies the code on arrival.
+      endcomment
+      assign codigo = code | url_encode | prepend: '&codigo='
+      if shelf contains '#'
+        assign codigo = codigo | append: '#'
+        assign go = shelf | replace: '#', codigo
+      else
+        assign go = shelf | append: codigo
+      endif
     endif
     assign until = ''
     if slot == 'a'
@@ -95,6 +110,11 @@
         {%- if eye != blank -%}<p class="kpop__eye">{{ eye | escape }}</p>{%- endif -%}
         <h2 id="kp-title" class="kpop__title">{% render 'kohi-title', text: title %}</h2>
         <p class="kpop__offer"><strong>−{{ pct }}&nbsp;%</strong> <span>{{ offer | escape }}</span></p>
+        {%- unless ask -%}
+          {%- if copy != blank -%}<p class="kpop__copy">{{ copy | escape | replace: ' %', '&nbsp;%' }}</p>{%- endif -%}
+          <a class="kc-btn kpop__take" href="{{ go }}" data-kp-go data-kp-claim="{{ code | escape }}">{{ button | escape | replace: ' %', '&nbsp;%' }}</a>
+          <button type="button" class="kpop__no" data-kp-close>{{ dismiss | escape }}</button>
+        {%- else -%}
         <div data-kp-ask{% if known %} hidden{% endif %}>
           {%- if copy != blank -%}<p class="kpop__copy">{{ copy | escape }}</p>{%- endif -%}
           {%- form 'customer', id: 'kp-form', data-kp-form: 'kp-form' -%}
@@ -118,6 +138,7 @@
             <a class="kc-btn" href="{{ go }}" data-kp-go>Ver Matcha Premium</a>
           {%- endif -%}
         </div>
+        {%- endunless -%}
         {%- unless live -%}<p class="kpop__draft">Vista previa: el código {{ code | escape }} está creado en Shopify y sin activar.</p>{%- endunless -%}
         <details class="kpop__terms"><summary>Condiciones</summary><p>{{ terms | escape | newline_to_br }}{% if until != '' %} Hasta el {{ until }}, incluido.{% endif %}</p></details>
       </div>

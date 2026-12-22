@@ -30,6 +30,8 @@
     assign terms = settings.kc_pa_terms
     assign wine = settings.kc_pa_wine
   endif
+  assign copy = copy | replace: '{pct}', pct
+  assign button = button | replace: '{pct}', pct
   assign rows = settings.kc_prem_formats | newline_to_br | strip_newlines | split: '<br />'
   assign rest = 100 | minus: pct
   assign level = 'h2'
@@ -82,9 +84,9 @@
       <section aria-labelledby="kv-how">
         <h2 id="kv-how">Cómo funciona</h2>
         <ol role="list">
-          <li><h3>Déjanos tu correo</h3><p>Con él comprobamos que es tu primera compra. También recibirás nuestras novedades, hasta que tú quieras.</p></li>
+          {% if slot == 'a' and settings.kc_pa_form != true %}<li><h3>Coge tu código</h3><p>Pulsa el botón y {{ settings.kc_pa_code | escape }} se aplica solo al carrito.</p></li>{% else %}<li><h3>Déjanos tu correo</h3><p>Con él comprobamos que es tu primera compra. También recibirás nuestras novedades, hasta que tú quieras.</p></li>{% endif %}
           <li><h3>Elige tu Matcha Premium</h3><p>El código sirve para todos los formatos, uno o varios en el mismo pedido.</p></li>
-          <li><h3>Paga con el mismo correo</h3><p>El descuento se aplica solo a Matcha Premium, aunque lleves otros productos.</p></li>
+          <li><h3>{% if slot == 'a' and settings.kc_pa_form != true %}Paga con tu correo{% else %}Paga con el mismo correo{% endif %}</h3><p>{% if slot == 'a' %}Shopify comprueba que es tu primera compra. {% endif %}El descuento se aplica solo a Matcha Premium, aunque lleves otros productos.</p></li>
         </ol>
       </section>
       <section aria-labelledby="kv-ask">
@@ -99,8 +101,13 @@
       </section>
     </div>
   {%- endif -%}
+{%- elsif s.full -%}
+  <section class="kc kv-none"><h1>Ahora no hay ninguna campaña</h1><p>Todo el catálogo sigue aquí, con sus precios de siempre.</p><a class="kc-btn" href="{{ premium }}">Ver Matcha Premium</a></section>
 {%- endif -%}
 {% stylesheet %}
+  .kv-none { display: grid; justify-items: start; gap: 18px; padding: clamp(48px, 7vw, 110px) var(--kc-rail); background: #faf7f0; color: #203d30; }
+  .kv-none :is(h1, p) { margin: 0; }
+  .kv-none h1 { padding: 0; font: 400 clamp(2.25rem, 1.6rem + 2.4vw, 3.75rem)/1.06 var(--kc-book, var(--font-heading--family)); letter-spacing: -0.02em; color: inherit; text-wrap: balance; }
   .kv { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); background: #faf7f0; color: #203d30; }
   .kv__pic { position: relative; min-height: clamp(520px, 50vw, 780px); background: #ebe3d5; }
   .kv__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }

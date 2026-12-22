@@ -1,6 +1,17 @@
 {%- comment -%} Newsletter band for any page. @example templates/index.json {%- endcomment -%}
+{%- liquid
+  assign copy = section.settings.copy
+  assign offer = false
+  assign terms = section.settings.terms | replace: '{pct}', settings.kc_pb_pct
+  if section.settings.offer != blank
+    if settings.kc_pb_live or theme.role != 'main' or request.design_mode
+      assign copy = section.settings.offer | replace: '{pct}', settings.kc_pb_pct
+      assign offer = true
+    endif
+  endif
+-%}
 <section class="kc kw-part" aria-labelledby="kw-{{ section.id }}">
-  <div><h2 id="kw-{{ section.id }}">{% render 'kohi-title', text: section.settings.title %}</h2><p>{{ section.settings.copy | escape }}</p></div>
+  <div><h2 id="kw-{{ section.id }}">{% render 'kohi-title', text: section.settings.title %}</h2><p>{{ copy | escape | replace: ' %', '&nbsp;%' }}</p>{% if offer and section.settings.terms != blank %}<p class="kw-part__terms">{{ terms | escape | replace: ' %', '&nbsp;%' }}</p>{% endif %}</div>
   {% render 'kohi-news', from: section.settings.from %}
 </section>
 {% schema %}
@@ -9,6 +20,8 @@
   "settings": [
     { "type": "text", "id": "title", "label": "Título", "default": "Un ritual que *empieza contigo.*" },
     { "type": "textarea", "id": "copy", "label": "Texto", "default": "Novedades, recetas y lanzamientos de KOHI & CHA, en tu correo." },
+    { "type": "textarea", "id": "offer", "label": "Texto con el descuento de bienvenida", "info": "Los clientes lo ven solo cuando el descuento está activo en KOHI · Promo newsletter. {pct} escribe el porcentaje." },
+    { "type": "textarea", "id": "terms", "label": "Condición del descuento" },
     { "type": "text", "id": "from", "label": "Etiqueta de procedencia", "default": "portada", "info": "Se añade al cliente como alta-<nombre>. Distinta en cada página." }
   ],
   "presets": [{ "name": "KOHI · Newsletter" }]

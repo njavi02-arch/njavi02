@@ -44,8 +44,9 @@
   };
   const done = () => {
     remember({ joined: Date.now() });
-    app.querySelector('[data-kp-ask]').hidden = true;
     const box = app.querySelector('[data-kp-done]');
+    if (!box) return null;
+    app.querySelector('[data-kp-ask]').hidden = true;
     box.hidden = false;
     return box;
   };
@@ -100,12 +101,28 @@
       dialog?.close();
       open(opener.dataset.kpOpen || 'boton');
     }
+    const claim = event.target.closest('[data-kp-claim]');
+    if (claim && facts) {
+      remember({ claimed: Date.now() });
+      if (facts.live && !claim.href?.includes('codigo=')) fetch(`/discount/${facts.code}`, { credentials: 'same-origin', keepalive: true }).catch(() => { /* As above. */ });
+    }
     if (event.target.closest('[data-kp-go]')) { tell('promo_clic', { campana: facts?.id }); if (app && !app.hidden) close(false); }
   });
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && app && !app.hidden) { event.stopPropagation(); close(true); } }, true);
 
   /* Shopify answers every customer form of the page at once: only the one that was sent may speak. */
   const query = new URLSearchParams(location.search);
+
+  /* A link with ?codigo=CODE puts that Shopify discount in the cart. Shopify decides whether it applies. */
+  const gift = (query.get('codigo') || '').toUpperCase();
+  if (gift) {
+    query.delete('codigo');
+    history.replaceState(history.state, '', `${location.pathname}${query.size ? `?${query}` : ''}${location.hash}`);
+    if (/^[A-Z0-9-]{4,30}$/.test(gift)) {
+      fetch(`/discount/${gift}`, { credentials: 'same-origin' }).catch(() => { /* The code can still be typed at checkout. */ });
+      if (gift === facts?.code) { remember({ claimed: Date.now() }); document.dispatchEvent(new CustomEvent('kohi:codigo', { detail: gift })); }
+    }
+  }
   const sent = read(sessionStorage, 'kohi-form');
   const posted = query.get('customer_posted') === 'true';
   const wrong = document.querySelector('[data-kp-form] [data-kp-error]:not(:empty)');
@@ -145,7 +162,7 @@
   if (!facts || !app) return;
   if (past.joined && !answered) done();
 
-  const rests = () => past.joined || facts.known || (past.closed && Date.now() - past.closed < facts.days * DAY);
+  const rests = () => past.joined || past.claimed || facts.known || (past.closed && Date.now() - past.closed < facts.days * DAY);
   const busy = () => document.querySelector('dialog[open], .shopify-policy__container') || location.hash.startsWith('#/resumen') || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
   if (!facts.quiet && !answered && !rests()) {
     let tries = 0;

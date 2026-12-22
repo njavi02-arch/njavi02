@@ -661,7 +661,7 @@
     const saving = box.querySelector('[data-ahorro]');
     if (saving) {
       saving.hidden = !promo || Boolean(plan);
-      if (promo) saving.innerHTML = `<b>${safe(promo.name)}</b><span>Con tu primera compra: <strong>${euro(cents - saves(cents))}</strong>. Ahorras ${euro(saves(cents))}.</span> <button type="button" data-kp-open="ficha">Conseguir mi ${promo.pct} %</button>`;
+      if (promo) saving.innerHTML = `<b>${safe(promo.name)}</b><span>Con tu primera compra: <strong>${euro(cents - saves(cents))}</strong>. Ahorras ${euro(saves(cents))}.</span> ${order.code === promo.code ? `<span>El código ${safe(promo.code)} ya está en tu carrito.</span>` : `<button type="button" data-kp-open="ficha">Conseguir mi ${promo.pct} %</button>`}`;
     }
     box.querySelector('[data-cuantas]').textContent = chosen;
     const each = item.o ? `${euro((cents / grams) * item.o)} por taza de ${item.o} g` : '';
@@ -752,7 +752,7 @@
   document.addEventListener('submit', (event) => { if (event.target.matches('[data-buscador]')) { event.preventDefault(); event.target.querySelector('input').blur(); } });
   document.addEventListener('click', (event) => {
     if (event.target === drawer) return drawer.close();
-    const button = event.target.closest?.('.kt button');
+    const button = event.target.closest?.('.kt button, .kx button');
     if (!button) return;
     const data = button.dataset;
     let message = '';
@@ -867,6 +867,26 @@
   window.addEventListener('load', liftOver);
   liftOver();
 
+  /* The opening of the campaign sells here: each format goes to the cart with the code its price shows. */
+  for (const link of document.querySelectorAll('[data-kv-format]')) {
+    const jar = byHandle.get('matcha-premium');
+    const variant = jar?.v.find((option) => option.g === Number(link.dataset.kvFormat));
+    if (!variant?.c || jar.s !== 'prueba') continue;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = link.className;
+    button.innerHTML = `Añadir<span class="visually-hidden"> ${link.dataset.kvSize} al carrito</span>`;
+    Object.assign(button.dataset, { anadir: `item|matcha-premium|${variant.id}`, abre: '', kpClaim: promo?.code || '' });
+    link.replaceWith(button);
+  }
+  const takeCode = (code) => {
+    if (!promo || code !== promo.code) return;
+    order.code = promo.code;
+    save();
+    refresh();
+  };
+  window.addEventListener('click', (event) => takeCode(event.target.closest?.('[data-kp-claim]')?.dataset.kpClaim), true);
+  document.addEventListener('kohi:codigo', (event) => takeCode(event.detail));
   for (const link of document.querySelectorAll('a[href*="view=kc-formatos#premium"]')) link.href = `${config.root}?view=kc-tienda#/p/matcha-premium`;
   for (const native of document.querySelectorAll('[data-kt-native]')) native.remove();
   const premium = mounts.find((mount) => mount.dataset.ktMount === 'premium');
