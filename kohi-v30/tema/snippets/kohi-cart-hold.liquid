@@ -1,0 +1,28 @@
+{%- doc -%}
+  Lists protected cart line indices for the drawer and cart page. A gift line is
+  held unless Shopify has discounted exactly one unit to zero, so a lost or
+  duplicated gift can never reach checkout as a paid or free item.
+  @example
+  {% render 'kohi-cart-hold' %}
+{%- enddoc -%}
+{%- liquid
+  assign gift_seen = false
+  for line in cart.items
+    assign hold = false
+    capture state
+      render 'kohi-offer-state', item: line.product, choice: line.variant
+    endcapture
+    if state == 'hold' or state == 'restricted' or line.variant == blank or line.product.tags contains 'RITUAL_CLUB_PREPARACION' or line.product.tags contains 'ENTREGA_PENDIENTE'
+      assign hold = true
+    elsif line.product.tags contains 'KC_REGALO_VALIDADO'
+      assign hold = true
+      if gift_seen == false and customer.b2b? != true and cart.total_price > 0 and line.quantity == 1 and line.original_line_price > 0 and line.final_line_price == 0 and line.line_level_discount_allocations.size > 0 and line.line_level_total_discount == line.original_line_price
+        assign hold = false
+        assign gift_seen = true
+      endif
+    endif
+    if hold
+      echo forloop.index | prepend: '|' | append: '|'
+    endif
+  endfor
+-%}

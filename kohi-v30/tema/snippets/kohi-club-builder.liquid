@@ -1,0 +1,174 @@
+{%- doc -%}
+  Ritual Club selection builder. Real prices appear only for approved, tagged
+  products; every other reference is a preview without price. A subscription can
+  be started only with a native Shopify selling plan and the section switch on.
+  @param {object} config - Settings for the current section
+  @param {object} refs - Blocks of the current section
+  @example
+  {% render 'kohi-club-builder', config: section.settings, refs: section.blocks %}
+{%- enddoc -%}
+{% assign minimum = config.club_min | default: 3 %}
+{% assign plan_id = config.club_plan | default: '' | strip %}
+{% assign ready = 0 %}
+{% assign planned = 0 %}
+{% assign shown = 0 %}
+{% capture cards %}
+  {% for ref in refs %}
+    {% if ref.type != 'club_ref' or customer.b2b? %}{% continue %}{% endif %}
+    {% assign tea = ref.settings.product %}
+    {% assign profile = tea.metafields.kohi_packaging.personalization_v1.value %}
+    {% assign real = 0 %}
+    {% assign with_plan = 0 %}
+    {% capture formats %}
+      {% if tea != blank and tea.available and tea.tags contains 'RITUAL_TRIMESTRAL' and profile.audiences contains 'Particular' and profile.approved == true %}
+        {% unless tea.tags contains 'B2B' or tea.tags contains 'Familia: Vending' or tea.tags contains 'KC_REGALO_VALIDADO' or tea.tags contains 'RITUAL_CLUB_PREPARACION' or tea.tags contains 'ENTREGA_PENDIENTE' %}
+          {% for variant in tea.variants %}
+            {%- capture gate -%}{%- render 'kohi-offer-state', item: tea, choice: variant -%}{%- endcapture -%}
+            {% if gate == 'hold' or gate == 'restricted' %}{% continue %}{% endif %}
+            {% assign weight = variant.title | split: ' · ' | first | strip %}
+            {% if tea.has_only_default_variant %}{% assign weight = profile.formats | first %}{% endif %}
+            {% assign grams = weight | remove: ' g' | plus: 0 %}
+            {% if weight contains 'kg' or grams <= 0 or grams >= 500 %}{% continue %}{% endif %}
+            {% if variant.available and variant.inventory_management != blank and variant.inventory_policy == 'deny' and variant.inventory_quantity > 0 and variant.price > 0 and variant.quantity_rule.min <= 1 and variant.quantity_rule.increment <= 1 %}
+              {% assign limit = variant.inventory_quantity | at_most: 6 %}
+              {% if variant.quantity_rule.max != blank %}{% assign limit = limit | at_most: variant.quantity_rule.max %}{% endif %}
+              {% assign plan_cents = '' %}
+              {% if plan_id != blank %}
+                {% for allocation in variant.selling_plan_allocations %}
+                  {% assign allocation_id = allocation.selling_plan.id | append: '' %}
+                  {% if allocation_id == plan_id %}{% assign plan_cents = allocation.price %}{% assign with_plan = with_plan | plus: 1 %}{% break %}{% endif %}
+                {% endfor %}
+              {% endif %}
+              {% assign real = real | plus: 1 %}
+              <option value="{{ variant.id }}" data-grams="{{ grams }}" data-limit="{{ limit }}" data-cents="{{ variant.price }}" data-plan="{{ plan_cents }}">{{ weight | escape }} · {{ variant.price | money }}</option>
+            {% endif %}
+          {% endfor %}
+        {% endunless %}
+      {% endif %}
+    {% endcapture %}
+    {% if real == 0 %}
+      {% unless config.club_preview %}{% continue %}{% endunless %}
+      {% capture formats %}
+        {% assign sizes = ref.settings.formats | split: ',' %}
+        {% for size in sizes %}
+          {% assign grams = size | strip | plus: 0 %}
+          {% if grams > 0 and grams < 500 %}<option value="{{ grams }}" data-grams="{{ grams }}" data-limit="6">{{ grams }} g</option>{% endif %}
+        {% endfor %}
+      {% endcapture %}
+    {% else %}
+      {% assign ready = ready | plus: 1 %}
+      {% if with_plan == real %}{% assign planned = planned | plus: 1 %}{% endif %}
+    {% endif %}
+    {% assign photo = ref.settings.image | default: tea.featured_image %}
+    {% assign shown = shown | plus: 1 %}
+    <li class="krb-card" data-ref="{{ ref.id }}" data-name="{{ ref.settings.name | escape }}" {% if real > 0 %}data-real{% endif %} {{ ref.shopify_attributes }}>
+      <div class="krb-pic">
+        {% if photo %}{{ photo | image_url: width: 720 | image_tag: loading: 'lazy', widths: '240,360,540,720', sizes: '(max-width: 749px) 46vw, 22vw', alt: ref.settings.name }}{% endif %}
+      </div>
+      <h3>{{ ref.settings.name | escape }}</h3>
+      <p>{{ ref.settings.note | escape }}</p>
+      <div class="krb-pick">
+        <label>{{ 'kc.club_format' | t }}<select data-size>{{ formats }}</select></label>
+        <label>{{ 'kc.club_units' | t }}<select data-units><option>1</option><option>2</option><option>3</option></select></label>
+      </div>
+      <button type="button" class="krb-add" data-toggle aria-pressed="false" aria-label="{{ 'kc.club_add' | t | escape }}: {{ ref.settings.name | escape }}">{{ 'kc.club_add' | t }}</button>
+    </li>
+  {% endfor %}
+{% endcapture %}
+{% assign live = false %}
+{% if config.club_live and plan_id != blank and ready >= minimum and planned == ready and ready == shown %}{% assign live = true %}{% endif %}
+<kohi-club-plan
+  class="kc krb"
+  data-min="{{ minimum }}"
+  data-currency="{{ cart.currency.iso_code | default: shop.currency | escape }}"
+  data-plan-id="{% if live %}{{ plan_id | escape }}{% endif %}"
+  data-add="{{ 'kc.club_add' | t | escape }}"
+  data-remove="{{ 'kc.club_remove' | t | escape }}"
+  data-pace="{{ 'kc.club_pace' | t | escape }}"
+  data-invalid="{{ 'kc.club_invalid' | t | escape }}"
+  data-missing="{{ 'kc.club_missing' | t | escape }}"
+  data-missing-one="{{ 'kc.club_missing_one' | t | escape }}"
+  data-complete="{{ 'kc.club_complete' | t | escape }}"
+  data-saved="{{ 'kc.club_saved' | t | escape }}"
+  data-error="{{ 'kc.rec_error' | t | escape }}"
+>
+  <header class="krb-hero">
+    <div class="krb-hero__pic">
+      {% if config.club_photo != blank %}
+        {{ config.club_photo | image_url: width: 1440 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '390,580,780,1080,1440', sizes: '(max-width: 850px) 100vw, 42vw', alt: config.club_photo.alt }}
+      {% else %}
+        <img src="{{ 'kohi-batido.webp' | asset_url }}" alt="" loading="eager" fetchpriority="high" width="742" height="750">
+      {% endif %}
+    </div>
+    <div class="krb-hero__text">
+      <p class="krb-state">{% if live %}Ritual Club{% else %}{{ 'kc.club_state' | t }}{% endif %}</p>
+      <h1 id="kc-plan-heading" tabindex="-1">{{ config.plan_title | escape }}</h1>
+      <p>{{ config.club_lead | escape }}</p>
+      {% if shown > 0 %}<a class="krb-start" href="#kc-club-seleccion">{{ 'kc.club_start' | t }}</a>{% endif %}
+    </div>
+  </header>
+
+  {% if shown > 0 %}
+  <div class="krb-body" id="kc-club-seleccion">
+    <section class="krb-list" aria-labelledby="krb-list-title">
+      <h2 id="krb-list-title">{{ 'kc.club_choose' | t: minimum: minimum }}</h2>
+      {% if ready < shown %}<p>{{ 'kc.club_preview_note' | t }}</p>{% endif %}
+      <ul role="list">{{ cards }}</ul>
+    </section>
+
+    <aside class="krb-sum" id="krb-resumen" aria-labelledby="krb-sum-title" tabindex="-1">
+      <h2 id="krb-sum-title">{{ 'kc.club_summary' | t }}</h2>
+      <p class="krb-count" role="status" data-count></p>
+      <progress data-progress value="0" max="{{ minimum }}" aria-label="{{ 'kc.club_distinct' | t | escape }}"></progress>
+      <ul role="list" data-lines></ul>
+      <dl>
+        <div data-grams-row hidden><dt>{{ 'kc.club_grams' | t }}</dt><dd data-grams></dd></div>
+        <div data-once-row hidden><dt>{{ 'kc.club_once' | t }}</dt><dd data-once></dd></div>
+        <div data-plan-row hidden><dt>{{ 'kc.club_quarter' | t }}</dt><dd data-plan-total></dd></div>
+        <div data-save-row hidden><dt>{{ 'kc.club_saving' | t }}</dt><dd data-saving></dd></div>
+        <div><dt>{{ 'kc.club_every' | t }}</dt><dd>{{ 'kc.club_months' | t }}</dd></div>
+        <div data-next-row hidden><dt>{{ 'kc.club_next' | t }}</dt><dd data-next></dd></div>
+      </dl>
+      {% unless live %}<p class="krb-fine">{{ 'kc.club_no_price' | t }}</p>{% endunless %}
+      {% if live %}
+        <button type="button" class="krb-main" data-start aria-disabled="true">{{ 'kc.club_begin' | t }}</button>
+        <p class="krb-fine">{{ config.club_terms | escape }}</p>
+      {% else %}
+        <button type="button" class="krb-main" data-save aria-disabled="true">{{ 'kc.club_save' | t }}</button>
+        <p class="krb-fine">{{ 'kc.club_notice' | t }}</p>
+      {% endif %}
+      <p role="status" data-message></p>
+      {% if config.club_gift != blank %}
+        <div class="krb-gift">
+          <strong>Mystery Matcha</strong>
+          <p>{{ 'kc.gift_line' | t }}</p>
+          <p class="krb-fine">{{ config.club_gift | escape }}</p>
+        </div>
+      {% endif %}
+      <details class="krb-rhythm">
+        <summary>{{ 'kc.club_rhythm' | t }}</summary>
+        <div class="krb-pick">
+          <label>{{ 'kc.club_cups' | t }}<input required type="number" value="5" min="1" max="99" inputmode="numeric" data-krc-cups></label>
+          <label>{{ 'kc.club_dose' | t }}<select data-krc-dose><option value="1">1 g</option><option value="1.5">1,5 g</option><option value="2" selected>2 g</option><option value="2.5">2,5 g</option></select></label>
+        </div>
+        <output aria-live="polite" data-estimate></output>
+        <p class="krb-fine">{{ 'kc.club_estimate' | t }}</p>
+      </details>
+      {% if shop.customer_accounts_enabled %}<a href="{{ routes.account_url }}">{{ 'kc.account' | t }}</a>{% endif %}
+    </aside>
+  </div>
+  <div class="krb-bar" data-bar hidden><span data-bar-text></span><a href="#krb-resumen">{{ 'kc.club_view' | t }}</a></div>
+  {% endif %}
+
+  <section class="krb-faq" aria-labelledby="krb-faq-title">
+    <h2 id="krb-faq-title">{{ 'kc.club_faq' | t }}</h2>
+    <div>
+      {% for ref in refs %}
+        {% if ref.type == 'club_question' and ref.settings.question != blank %}
+          <details {{ ref.shopify_attributes }}><summary>{{ ref.settings.question | escape }}</summary>{{ ref.settings.answer }}</details>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+</kohi-club-plan>
+<script src="{{ 'kohi-club-v30.js' | asset_url }}" defer="defer"></script>

@@ -1,0 +1,58 @@
+{%- liquid
+  assign state = 'open'
+  assign profile = item.metafields.kohi_packaging.personalization_v1.value
+  assign nutrition = item.metafields.kohi_packaging.nutrition_review_v1.value
+  assign catalog = item.metafields.kohi_packaging.catalog_v2.value
+  assign selected = choice | default: item.selected_or_first_available_variant
+  assign managed = false
+  if catalog != blank or profile != blank or nutrition != blank or item.handle contains 'kohi-cha-'
+    assign managed = true
+  endif
+  if item == blank or item.tags contains 'NO_GO' or item.tags contains 'PRECIO_NETO_INTERNO' or item.tags contains 'PRECIO_PROVISIONAL' or item.tags contains 'PRECIO_PENDIENTE'
+    assign state = 'hold'
+  elsif item.tags contains 'pendiente-validacion' or item.tags contains 'REVISION_DOCUMENTAL' or item.tags contains 'Familia: Protein' or item.tags contains 'protein' or item.handle contains 'kohi-cha-protein-'
+    assign state = 'hold'
+  elsif managed
+    if profile.approved != true or nutrition.approved_for_publication != true or profile.formats == blank
+      assign state = 'hold'
+    endif
+  endif
+  if state == 'open'
+    assign matched = false
+    for candidate in item.variants
+      assign weight = candidate.title | split: ' · ' | first | strip
+      if item.has_only_default_variant
+        case item.handle
+          when 'kohi-cha-matcha-premium-30g'
+            assign weight = '30 g'
+          when 'kohi-cha-matcha-premium-1kg-profesional'
+            assign weight = '1 kg'
+        endcase
+      endif
+      assign pending_tag = 'Formato pendiente: ' | append: weight
+      assign title_key = candidate.title | downcase
+      assign blocked = false
+      if item.tags contains pending_tag or title_key contains 'consultar precio'
+        assign blocked = true
+      elsif managed
+        unless profile.formats contains weight and candidate.price > 0
+          assign blocked = true
+        endunless
+      endif
+      if candidate.id == selected.id
+        assign matched = true
+        if blocked
+          assign state = 'restricted'
+          break
+        endif
+      endif
+      if blocked
+        assign state = 'mixed'
+      endif
+    endfor
+    if managed and matched == false
+      assign state = 'restricted'
+    endif
+  endif
+  echo state
+-%}

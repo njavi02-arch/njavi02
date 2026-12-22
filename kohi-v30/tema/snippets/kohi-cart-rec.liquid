@@ -1,0 +1,47 @@
+{%- doc -%}
+  One cart recommendation. Prices come only from permitted, available formats;
+  a single permitted format can be added directly, several lead to the product.
+  @param {product} item - Product already cleared by kohi-cart-next
+  @example
+  {% render 'kohi-cart-rec', item: product %}
+{%- enddoc -%}
+{%- liquid
+  assign count = 0
+  assign lowest = 0
+  assign pick = blank
+  for option in item.variants
+    if option.available == false or option.price <= 0 or option.requires_selling_plan
+      continue
+    endif
+    capture gate
+      render 'kohi-offer-state', item: item, choice: option
+    endcapture
+    if gate == 'hold' or gate == 'restricted'
+      continue
+    endif
+    assign count = count | plus: 1
+    if count == 1 or option.price < lowest
+      assign lowest = option.price
+      assign pick = option
+    endif
+  endfor
+-%}
+{% if count > 0 %}
+  <div class="kc-rec">
+    {% if item.featured_image %}
+      <a class="kc-rec__pic" href="{{ item.url }}" tabindex="-1" aria-hidden="true">{{ item.featured_image | image_url: width: 192 | image_tag: loading: 'lazy', widths: '96,144,192', sizes: '72px', alt: '' }}</a>
+    {% endif %}
+    <div class="kc-rec__copy">
+      <a href="{{ item.url }}">{{ item.title | escape }}</a>
+      <span>
+        {%- if count > 1 %}{{ 'kc.rec_from' | t }} {% elsif item.has_only_default_variant == false %}{{ pick.title | escape }} · {% endif -%}
+        {{ lowest | money }}</span>
+    </div>
+    {% if count == 1 and pick.quantity_rule.min <= 1 %}
+      <button type="button" data-kc-add="{{ pick.id }}" data-busy="{{ 'kc.rec_busy' | t | escape }}" data-error="{{ 'kc.rec_error' | t | escape }}" aria-label="{{ 'kc.rec_add' | t | escape }}: {{ item.title | escape }}">{{ 'kc.rec_add' | t }}</button>
+    {% else %}
+      <a class="kc-rec__go" href="{{ item.url }}" aria-label="{{ 'kc.rec_choose' | t | escape }}: {{ item.title | escape }}">{{ 'kc.rec_choose' | t }}</a>
+    {% endif %}
+    <p class="kc-rec__msg" role="status"></p>
+  </div>
+{% endif %}
