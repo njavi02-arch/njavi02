@@ -1,0 +1,53 @@
+{% comment %}
+  Section contract. Brand introduction, preparation steps and link to the guide once published.
+  @example Home, after the existing video.
+{% endcomment %}
+{% assign s = section.settings %}
+<section id="ritual" class="kc kc-ritual" aria-labelledby="ritual-{{ section.id }}">
+  <div class="kc-wrap kc-split">
+    <figure class="kc-media">{% if template.suffix == 'kc-ritual' and s.photo != blank %}
+      {{ s.photo | image_url: width: 1320 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '320,480,640,840,1080,1320', sizes: '(min-width: 1480px) 620px, (min-width: 750px) 43vw, calc(100vw - 40px)', alt: s.alt }}
+    {% else %}
+      {% render 'kohi-art', photo: s.photo, scene: 'batido', alt: s.alt %}
+    {% endif %}</figure>
+    <div id="historia" class="kc-story">
+      <p class="kc-kicker">{{ s.label | escape }}</p>
+      {% if template.suffix == 'kc-ritual' %}<h1 id="ritual-{{ section.id }}">{{ s.heading | escape }}</h1>{% else %}<h2 id="ritual-{{ section.id }}">{{ s.heading | escape }}</h2>{% endif %}
+      <div class="kc-body">{{ s.intro }}</div>
+      <p class="kc-fine">{{ 'kc.journal_storage' | t }}</p>
+      <div class="kc-directions" id="preparacion">
+        {% for block in section.blocks %}
+          <details {% if template.suffix == 'kc-ritual' %}open{% else %}name="guide-{{ section.id }}" {% if forloop.first %}open{% endif %}{% endif %} {{ block.shopify_attributes }}>
+            <summary><span>{{ block.settings.title | escape }}</span><small>{{ block.settings.measure | escape }}</small></summary>
+            {{ block.settings.copy }}
+          </details>
+        {% endfor %}
+      </div>
+      <a class="kc-link" href="{% render 'kohi-route', destination: 'ediciones' %}">{{ 'kc.cart_more' | t }}</a>
+    </div>
+    {% if s.editorial_video != blank %}
+      <figure class="kc-editorial-film kc-editorial-film--ritual">
+        {% render "kohi-editorial-film", video: s.editorial_video, video_alt: s.editorial_video_alt %}
+      </figure>
+    {% endif %}
+  </div>
+</section>
+{% schema %}
+{
+  "name":"t:kc.ritual","limit":1,"enabled_on":{"templates":["index","page"]},
+  "settings":[
+    {"type":"text","id":"label","label":"t:kc.label","default":"KOHI & CHA"},
+    {"type":"text","id":"heading","label":"t:kc.title","default":"El primer sorbo empieza aquí."},
+    {"type":"richtext","id":"intro","label":"t:kc.copy"},
+    {"type":"image_picker","id":"photo","label":"t:kc.photo"},
+    {"type":"text","id":"alt","label":"t:kc.alt"},
+    {"type":"page","id":"guide","label":"t:kc.guide"},{"type":"video","id":"editorial_video","label":"t:settings.video"},{"type":"text","id":"editorial_video_alt","label":"t:kc.alt"}
+  ],
+  "blocks":[{"type":"step","name":"t:kc.step","settings":[
+    {"type":"text","id":"title","label":"t:kc.title"},
+    {"type":"text","id":"measure","label":"t:kc.measure"},
+    {"type":"richtext","id":"copy","label":"t:kc.copy"}
+  ]}],"max_blocks":6,
+  "presets":[{"name":"t:kc.ritual"}]
+}
+{% endschema %}

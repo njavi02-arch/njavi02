@@ -1,0 +1,12 @@
+{%- doc -%}
+  Customer area on every page: settings, trial customers of the private preview and the script of the hearts.
+  The layout prints it once.
+  @param {boolean} [trial] - Private preview or theme editor
+  @example
+  {% render 'kohi-cuenta-app', trial: kc_trial %}
+{%- enddoc -%}
+{%- capture page -%}{% render 'kohi-route', destination: 'cuenta' %}{%- endcapture -%}
+<script type="application/json" data-kc-cuenta-config>{"client":{{ settings.kc_lanz_client | strip | json }},"shop":{{ shop.id | json }},"root":{{ routes.root_url | json }},"page":{{ page | json }},"back":{{ request.origin | append: '/?view=kc-mis-lanzamientos' | json }},"signed":{% if customer %}true{% else %}false{% endif %}}</script>
+{{ 'kohi-favoritos.css' | asset_url | stylesheet_tag }}
+{%- if trial -%}<script src="{{ 'kohi-cuenta-prueba.js' | asset_url }}" defer="defer"></script>{%- endif -%}
+<script src="{{ 'kohi-cuenta-base.js' | asset_url }}" defer="defer"></script>

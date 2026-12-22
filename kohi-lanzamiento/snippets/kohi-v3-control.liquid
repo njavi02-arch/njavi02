@@ -1,0 +1,33 @@
+{% comment %} Internal dry run only. Never adds gifts, reserves inventory, issues discount or activates workflows. {% endcomment %}
+{% if request.design_mode %}
+  <details class="kc-journey2__panel kc-journey2__audit">
+    <summary>Ritual Rewards · ensayo de elegibilidad (solo editor)</summary>
+    <p>Simulación local en EUR. No modifica el carrito. Una prueba favorable nunca activa una oferta.</p>
+    <kohi-promo-audit data-thresholds="{{ settings.kc_reward_first }},{{ settings.kc_reward_second }},{{ settings.kc_reward_third }}">
+      <div class="kc-journey2__fields">
+        <label>Cesta elegible con IVA (€)<input data-v3="basket" type="number" min="0" step="0.01"></label>
+        <label>Ingresos netos sin IVA (€)<input data-v3="net" type="number" min="0.01" step="0.01"></label>
+        <label>Coste integral sin regalos (€)<input data-v3="cost" type="number" min="0" step="0.01"></label>
+        <label>Coste acumulado de regalos y portes subvencionados (€)<input data-v3="gifts" type="number" min="0" step="0.01"></label>
+        <label>Margen mínimo (%)<input data-v3="margin" type="number" min="0" max="100" step="0.1"></label>
+      </div>
+      <label><input data-v3="stock" type="checkbox"> Existencias, SKU y elegibilidad comprobados</label>
+      <label><input data-v3="evidence" type="checkbox"> Facturas y costes integrales acreditados</label>
+      <label><input data-v3="checkout" type="checkbox"> Descuentos, portes y retirada de regalos probados en checkout</label>
+      <p data-v3-out role="status" aria-atomic="true"></p>
+      <p>STOP: no hay permiso de activación en este módulo.</p>
+    </kohi-promo-audit>
+  </details>
+  <details class="kc-journey2__panel kc-journey2__audit">
+    <summary>Posventa y packaging · control operativo</summary>
+    <p>Todos los flujos de esta sección son especificaciones, no automatizaciones activas.</p>
+    <ul>
+      <li>Preparación: comprobar SKU, lote, caducidad, integridad del envase y nota del pedido.</li>
+      <li>Regalos: verificar elegibilidad, coste, inventario y precio final antes de prometerlos.</li>
+      <li>Unboxing: tarjeta, QR hacia guía y recetario; aprobar materiales y prueba física antes de imprimir.</li>
+      <li>Entrega: guía de preparación; día 5 recetas; día 10 valoración; reposición según dosis.</li>
+      <li>Marketing: consentimiento válido, bajas, exclusiones y un único mensaje por evento; no enviar durante STOP.</li>
+      <li>Suscripción: aplicación y método de pago elegibles, frecuencia y cancelación claras; no crear contratos.</li>
+    </ul>
+  </details>
+{% endif %}

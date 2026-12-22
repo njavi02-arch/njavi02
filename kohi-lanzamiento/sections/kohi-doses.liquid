@@ -1,0 +1,77 @@
+{%- comment -%}
+  Measures for each way of drinking matcha. The figures repeat those of the recipes (metaobject kohi_receta), and each row leads to its recipe.
+  @example templates/index.kc-ritual.json
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="kc kc-doses" id="medidas" aria-labelledby="kc-doses-{{ section.id }}">
+  <header>
+    <h2 id="kc-doses-{{ section.id }}">{% render 'kohi-title', text: s.title %}</h2>
+    {% if s.copy != blank %}<p>{{ s.copy | escape }}</p>{% endif %}
+  </header>
+  <ul role="list">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign b = block.settings
+        assign recipe = metaobjects.kohi_receta[b.recipe]
+        assign photo = b.photo | default: recipe.foto.value
+      -%}
+      <li {{ block.shopify_attributes }}>
+        {% if photo != blank %}<div class="kc-doses__pic">{{ photo | image_url: width: 480 | image_tag: loading: 'lazy', widths: '160,240,360,480', sizes: '(min-width: 990px) 18vw, 112px', alt: '' }}</div>{% endif %}
+        <div class="kc-doses__text">
+          <h3>{% if recipe.system.url != blank %}<a href="{{ recipe.system.url }}">{{ b.name | escape }}</a>{% else %}{{ b.name | escape }}{% endif %}</h3>
+          <dl>
+            <div><dt>Matcha</dt><dd>{{ b.tea | escape }}</dd></div>
+            {% if b.water != blank %}<div><dt>Agua</dt><dd>{{ b.water | escape }}</dd></div>{% endif %}
+            {% if b.milk != blank %}<div><dt>Leche o bebida vegetal</dt><dd>{{ b.milk | escape }}</dd></div>{% endif %}
+          </dl>
+        </div>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+{% stylesheet %}
+  .kc-doses { padding: var(--kc-rhythm) var(--kc-rail); background: var(--kc-paper); }
+  .kc-doses header { max-width: 46rem; margin-block-end: clamp(24px, 3vw, 44px); }
+  .kc-doses h2 { margin: 0; font: 500 var(--kc-title)/1.08 var(--kc-book); letter-spacing: -0.015em; text-wrap: balance; }
+  .kc.kc-doses header p { margin: 14px 0 0; font-size: 1.125rem; line-height: 1.6; }
+  .kc-doses ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(16px, 1.8vw, 28px); margin: 0; padding: 0; list-style: none; }
+  .kc-doses li { position: relative; }
+  .kc-doses__pic { aspect-ratio: 4 / 5; overflow: hidden; background: var(--kc-linen); }
+  .kc-doses__pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .kc-doses h3 { margin: 16px 0 8px; font: 500 1.5rem/1.15 var(--kc-book); }
+  .kc.kc-doses h3 a { color: inherit; text-decoration: none; }
+  .kc-doses h3 a::after { content: ''; position: absolute; inset: 0; }
+  .kc-doses li:hover h3 a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+  .kc-doses h3 a:focus-visible::after { outline: 2px solid var(--kc-tea); outline-offset: 4px; }
+  .kc-doses dl { margin: 0; }
+  .kc-doses dl > div { display: flex; justify-content: space-between; gap: 12px; padding-block: 8px; border-block-start: 1px solid var(--kc-line); font-size: 0.9375rem; line-height: 1.35; }
+  .kc-doses dd { margin: 0; font-weight: 500; text-align: end; white-space: nowrap; }
+  @media (max-width: 989px) {
+    .kc-doses ul { grid-template-columns: minmax(0, 1fr); gap: 0; border-block-end: 1px solid var(--kc-line); }
+    .kc-doses li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding-block: 16px; border-block-start: 1px solid var(--kc-line); }
+    .kc-doses h3 { margin-block-start: 0; }
+    .kc-doses dl > div { padding-block: 5px; border: 0; }
+    .kc-doses__pic { aspect-ratio: 1; }
+  }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Medidas",
+  "tag": "div",
+  "settings": [
+    {"type": "text", "id": "title", "label": "Título", "default": "Una medida *para cada taza*"},
+    {"type": "textarea", "id": "copy", "label": "Texto"}
+  ],
+  "blocks": [
+    {"type": "cup", "name": "Preparación", "settings": [
+      {"type": "text", "id": "name", "label": "Nombre"},
+      {"type": "text", "id": "tea", "label": "Matcha"},
+      {"type": "text", "id": "water", "label": "Agua"},
+      {"type": "text", "id": "milk", "label": "Leche"},
+      {"type": "text", "id": "recipe", "label": "Receta (handle de kohi_receta)"},
+      {"type": "image_picker", "id": "photo", "label": "Foto", "info": "Vacía: usa la de la receta."}
+    ]}
+  ],
+  "presets": [{"name": "KOHI · Medidas"}]
+}
+{% endschema %}

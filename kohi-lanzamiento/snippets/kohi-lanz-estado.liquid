@@ -1,0 +1,39 @@
+{%- doc -%}
+  Commercial state of a launch, as one word: oculto, proximo, anticipado, abierto (early access for this customer) or disponible.
+  "Disponible" in the entry is not enough: the linked product must also be active and in stock in Shopify, so a
+  launch marked by mistake never sends anybody to a product that can't be bought.
+  @param {object} entry - Metaobject kohi_lanzamiento
+  @example
+  {% capture state %}{% render 'kohi-lanz-estado', entry: entry %}{% endcapture %}
+{%- enddoc -%}
+{%- liquid
+  assign item = entry.producto.value
+  assign on_sale = false
+  if item != blank and item.available
+    assign on_sale = true
+  endif
+  assign state = 'proximo'
+  case entry.estado.value
+    when 'Oculto'
+      assign state = 'oculto'
+    when 'Disponible'
+      if on_sale
+        assign state = 'disponible'
+      endif
+    when 'Acceso anticipado'
+      assign state = 'anticipado'
+      if on_sale and customer
+        assign groups = entry.acceso.value
+        if groups contains 'Clientes registrados'
+          assign state = 'abierto'
+        elsif groups contains 'Clientes recurrentes' and customer.orders_count > 1
+          assign state = 'abierto'
+        elsif groups contains 'Suscriptores Matcha Premium' and customer.tags contains settings.kc_lanz_tag_sub
+          assign state = 'abierto'
+        elsif groups contains 'Programa de fidelización' and customer.tags contains settings.kc_lanz_tag_fid
+          assign state = 'abierto'
+        endif
+      endif
+  endcase
+  echo state
+-%}

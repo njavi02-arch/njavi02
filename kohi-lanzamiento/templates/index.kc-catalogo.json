@@ -1,0 +1,129 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "catalogo": {
+      "type": "kohi-catalog",
+      "blocks": {
+        "matcha": {
+          "type": "family",
+          "settings": {
+            "name": "Matcha",
+            "collection": "kohi-cha-matcha",
+            "image": "shopify://shop_images/77cf19eb6762_kohi-cha-ceremonial-catalogo-referencia.webp",
+            "status": "En preparación",
+            "copy": "Premium, ceremonial, culinario y ecológico.",
+            "destination": "formatos",
+            "parts": [
+              "kohi-cha-matcha-premium",
+              "kohi-cha-matcha-ceremoniales",
+              "kohi-cha-matcha-culinarios",
+              "kohi-cha-matcha-ecologicos"
+            ]
+          }
+        },
+        "lattes": {
+          "type": "family",
+          "settings": {
+            "name": "Lattes",
+            "collection": "kohi-cha-lattes",
+            "image": "shopify://shop_images/kohi-v46-lattes.webp",
+            "status": "En preparación",
+            "copy": "Clásicos y de sabores: coco, fresa, mango y vainilla.",
+            "parts": [
+              "kohi-cha-lattes-clasicos",
+              "kohi-cha-lattes-sabores"
+            ]
+          }
+        },
+        "accesorios": {
+          "type": "family",
+          "settings": {
+            "name": "Accesorios",
+            "collection": "kohi-cha-accesorios",
+            "image": "shopify://shop_images/kohi-v46-utensilios.webp",
+            "status": "En preparación",
+            "copy": "Las piezas que acompañan a la taza."
+          }
+        },
+        "packs": {
+          "type": "family",
+          "settings": {
+            "name": "Packs y ofertas",
+            "collection": "kohi-cha-packs",
+            "image": "shopify://shop_images/kohi-v46-portada-movil.webp",
+            "status": "En preparación",
+            "copy": "Para empezar, descubrir o regalar."
+          }
+        },
+        "digital": {
+          "type": "family",
+          "settings": {
+            "name": "Guías digitales",
+            "collection": "kohi-cha-digital-experiences",
+            "image": "shopify://shop_images/kohi-v46-recetario-portada.webp",
+            "status": "En preparación",
+            "copy": "Libros y experiencias para aprender a tu ritmo.",
+            "destination": "ediciones"
+          }
+        },
+        "protein": {
+          "type": "family",
+          "settings": {
+            "name": "Protein",
+            "collection": "kohi-cha-protein",
+            "image": "shopify://shop_images/7e3511b3e74e_kohi-protein-kiwi.webp",
+            "status": "Próximamente",
+            "copy": "Kiwi, maracuyá, melocotón, naranja, y vainilla y fresa.",
+            "destination": "protein"
+          }
+        },
+        "professional": {
+          "type": "family",
+          "settings": {
+            "name": "Profesionales",
+            "image": "shopify://shop_images/064bf774f64b_kohi-v24-consult.webp",
+            "status": "Consulta para negocios",
+            "copy": "Para cafeterías, hoteles y máquinas de vending.",
+            "destination": "professional"
+          }
+        },
+        "club": {
+          "type": "family",
+          "settings": {
+            "name": "Suscripciones",
+            "image": "shopify://shop_images/kohi-v20-diario.webp",
+            "status": "En preparación",
+            "copy": "El mismo Matcha Premium, cada mes o cuando te haga falta, y a mejor precio.",
+            "destination": "suscripcion",
+            "collection": "kohi-cha-suscripciones"
+          }
+        }
+      },
+      "block_order": [
+        "matcha",
+        "lattes",
+        "packs",
+        "club",
+        "accesorios",
+        "digital",
+        "protein",
+        "professional"
+      ],
+      "settings": {
+        "title": "Catálogo",
+        "copy": "Matcha, lattes, packs y guías para prepararlo en casa."
+      }
+    }
+  },
+  "order": [
+    "catalogo"
+  ]
+}

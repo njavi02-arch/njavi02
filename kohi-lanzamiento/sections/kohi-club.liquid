@@ -1,0 +1,144 @@
+{%- comment -%}
+  KOHI & CHA Club. Joining is free and is not a subscription: a subscription is the matcha that arrives, the club is the
+  relation with the customer. Each advantage has a state, so nothing is promised before it exists: "ready" works today
+  with an account, "study" is an idea without approval and is printed only outside the published theme.
+  @example templates/index.kc-club.json
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign private = false
+  if theme.role != 'main' or request.design_mode
+    assign private = true
+  endif
+  assign ready = section.blocks | where: 'type', 'ready'
+  assign study = section.blocks | where: 'type', 'study'
+  assign levels = section.blocks | where: 'type', 'level'
+  assign rows = section.blocks | where: 'type', 'row'
+-%}
+{%- capture account -%}{% render 'kohi-route', destination: 'cuenta' %}{%- endcapture -%}
+<div class="kc kj">
+  <header class="kj-open">
+    <div class="kj-open__pic">{%- if s.photo != blank -%}{{ s.photo | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480,750,1080,1440,1920,2400', sizes: '100vw', alt: s.alt }}{%- endif -%}</div>
+    <div class="kj-open__text">
+      <h1>{% render 'kohi-title', text: s.title %}</h1>
+      <p>{{ s.copy | escape }}</p>
+      <a class="kc-btn" href="{{ account }}">{% if customer %}Ir a mi cuenta{% else %}Crear mi cuenta{% endif %}</a>
+    </div>
+  </header>
+
+  <section class="kj-part kj-now" aria-labelledby="kj-now">
+    <div><h2 id="kj-now">{% render 'kohi-title', text: s.now_title %}</h2><p>{{ s.now_copy | escape }}</p></div>
+    <ul role="list">{%- for block in ready -%}<li {{ block.shopify_attributes }}><h3><a href="{{ account }}{{ block.settings.hash }}">{{ block.settings.name | escape }}</a></h3><p>{{ block.settings.copy | escape }}</p></li>{%- endfor -%}</ul>
+  </section>
+
+  <section class="kj-part" aria-labelledby="kj-vs">
+    <h2 id="kj-vs">{% render 'kohi-title', text: s.vs_title %}</h2>
+    <table>
+      <thead><tr><td></td><th scope="col">Suscripción</th><th scope="col">KOHI &amp; CHA Club</th></tr></thead>
+      <tbody>{%- for block in rows -%}<tr {{ block.shopify_attributes }}><th scope="row">{{ block.settings.topic | escape }}</th><td data-in="Suscripción">{{ block.settings.plan | escape }}</td><td data-in="Club">{{ block.settings.club | escape }}</td></tr>{%- endfor -%}</tbody>
+    </table>
+    <p class="kj-links"><a href="{% render 'kohi-route', destination: 'suscripcion' %}">Ver los planes de suscripción</a></p>
+  </section>
+
+  {%- if private and settings.kc_cuenta_club != true -%}
+    <section class="kj-part kj-draft" aria-labelledby="kj-draft">
+      <p class="kj-flag">Propuesta para revisar. Los clientes no ven esta parte.</p>
+      <h2 id="kj-draft">Niveles y ventajas por aprobar</h2>
+      <ol class="kj-levels" role="list">{%- for block in levels -%}<li {{ block.shopify_attributes }}><h3>{{ block.settings.name | escape }}</h3><p>{{ block.settings.how | escape }}</p></li>{%- endfor -%}</ol>
+      <table>
+        <thead><tr><td></td>{%- for block in levels -%}<th scope="col">{{ block.settings.name | remove: 'Ritual ' | escape }}</th>{%- endfor -%}</tr></thead>
+        <tbody>{%- for block in study -%}{%- assign has = block.settings.levels | split: ',' -%}<tr {{ block.shopify_attributes }}><th scope="row">{{ block.settings.name | escape }}<small>{{ block.settings.needs | escape }}</small></th>{%- for level in levels -%}{%- assign mark = forloop.index | append: '' -%}<td data-in="{{ level.settings.name | remove: 'Ritual ' | escape }}">{% if has contains mark %}Propuesto{% else %}No{% endif %}</td>{%- endfor -%}</tr>{%- endfor -%}</tbody>
+      </table>
+    </section>
+  {%- endif -%}
+
+  <section class="kj-part kj-join" id="aviso" aria-labelledby="kj-join">
+    <div><h2 id="kj-join">{% render 'kohi-title', text: s.join_title %}</h2><p>{{ s.join_copy | escape }}</p></div>
+    {%- form 'customer', id: 'kj-form', data-kp-form: 'kj-form' -%}
+      {%- if form.posted_successfully? -%}<p class="kj-ok" data-kp-ok role="status">Apuntado. Te escribiremos cuando abramos el club.</p>{%- endif -%}
+      <p class="kw__error" role="alert" data-kp-error>{% if form.errors %}No se ha podido guardar. Comprueba que el correo está bien escrito.{% endif %}</p>
+      <input type="hidden" name="contact[tags]" value="aviso-club,newsletter,alta-club">
+      <label>Correo electrónico<input type="email" name="contact[email]" autocomplete="email" required value="{{ customer.email | escape }}"></label>
+      <label class="kj-tick"><input type="checkbox" name="contact[accepts_marketing]" value="true" required data-kp-consent><span>Quiero recibir por correo la apertura del club y novedades de KOHI &amp; CHA. Puedo darme de baja en cada correo. <a href="{% render 'kohi-route', destination: 'privacidad' %}">Privacidad</a></span></label>
+      <button type="submit" class="kc-btn">Avísame cuando abra</button>
+    {%- endform -%}
+  </section>
+</div>
+{% stylesheet %}
+  .kc.kj { background: var(--kc-paper); color: var(--kc-ink); }
+  .kc.kj :is(h1, h2, h3) { margin: 0; color: inherit; font-family: var(--kc-book); font-weight: 400; letter-spacing: -.015em; line-height: 1.05; text-wrap: balance; }
+  .kc.kj h1 { font-size: clamp(3rem, 7vw, 6rem); }
+  .kc.kj h2 { font-size: clamp(2.2rem, 4vw, 3.9rem); }
+  .kc.kj h3 { font-size: 1.625rem; line-height: 1.15; }
+  .kc.kj p { margin: 0; max-width: 52ch; line-height: 1.6; text-wrap: pretty; }
+  .kj a { color: inherit; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+  .kj :is(a, button, input):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .kj-open { position: relative; display: grid; align-items: end; min-height: min(84vh, 860px); background: var(--kc-tea); color: #faf7f0; overflow: hidden; }
+  .kj-open__pic, .kj-open__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .kj-open__pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(20 28 22 / .82), rgb(20 28 22 / .34) 55%, rgb(20 28 22 / .1)); }
+  .kj-open__text { position: relative; padding: clamp(150px, 22vw, 300px) var(--kc-edge) clamp(36px, 5vw, 76px); }
+  .kc.kj .kj-open__text p { max-width: 44ch; margin-block: 20px 28px; font-size: 1.1875rem; }
+  .kc.kj .kj-open .kc-btn { margin: 0; background: #faf7f0; color: #203d30; }
+  .kj-part { padding: var(--kc-air) var(--kc-edge); }
+  .kj-now { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 110px); }
+  .kc.kj .kj-now > div p { margin-block-start: 18px; font-size: 1.125rem; }
+  .kc.kj ul, .kc.kj ol { margin: 0; padding: 0; list-style: none; }
+  .kj-now li { display: grid; gap: 6px; padding-block: 20px; border-block-start: 1px solid var(--kc-line); }
+  .kc.kj .kj-now h3 a { text-decoration: none; }
+  .kc.kj .kj-now h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+  .kc.kj table { width: 100%; margin-block-start: clamp(24px, 3vw, 44px); border-collapse: collapse; table-layout: fixed; }
+  .kc.kj :is(th, td) { padding: 18px 24px 18px 0; border: 0; border-block-end: 1px solid var(--kc-line); text-align: start; vertical-align: top; font-weight: 400; line-height: 1.5; background: none; color: inherit; }
+  .kc.kj thead th { font: 400 clamp(1.375rem, 1.2rem + .7vw, 1.875rem)/1.2 var(--kc-book); }
+  .kc.kj tbody th { font-weight: 500; }
+  .kj th small { display: block; margin-block-start: 4px; font-size: .9375rem; font-weight: 400; }
+  .kc.kj .kj-links { margin-block-start: 24px; }
+  .kj-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .kj-draft { background: var(--kc-linen); }
+  .kc.kj .kj-flag { margin-block-end: 14px; font-weight: 500; color: var(--kc-tea); }
+  .kj-levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(24px, 4vw, 64px); }
+  .kc.kj .kj-levels { margin-block-start: 32px; }
+  .kj-levels p { margin-block-start: 8px; }
+  .kj-join { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 6vw, 110px); background: var(--kc-tea); color: #faf7f0; }
+  .kc.kj .kj-join > div p { margin-block-start: 18px; }
+  .kj-join form { display: grid; gap: 18px; justify-items: start; }
+  .kc.kj .kj-join label { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: 7px; font-size: 1rem; width: 100%; font-weight: 500; }
+  .kc.kj .kj-join input[type=email] { width: 100%; min-height: 50px; padding: 11px 14px; border: 1px solid rgb(250 247 240 / .5); border-radius: 0; background: rgb(250 247 240 / .07); color: #faf7f0; font: 400 1rem/1.4 var(--font-body--family); }
+  .kc.kj .kj-join .kj-tick { display: flex; flex-direction: row; justify-content: flex-start; gap: 12px; font-weight: 400; line-height: 1.5; }
+  .kc.kj .kj-tick input { appearance: auto; flex: none; width: 20px; min-width: 0; height: 20px; min-height: 0; padding: 0; margin: 2px 0 0; accent-color: #faf7f0; }
+  .kc.kj .kj-join .kw__error { color: #f1cfc4; }
+  .kc.kj .kj-join .kc-btn { margin: 0; background: #faf7f0; color: #203d30; }
+  .kc.kj .kj-ok { padding: 16px 18px; border: 1px solid currentColor; font-weight: 500; }
+  @media screen and (max-width: 989px) { .kj-now, .kj-join { grid-template-columns: minmax(0, 1fr); } }
+  @media screen and (max-width: 749px) {
+    .kj-levels { grid-template-columns: minmax(0, 1fr); }
+    .kc.kj thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .kc.kj tr { display: block; padding-block: 16px; border-block-end: 1px solid var(--kc-line); }
+    .kc.kj :is(tbody th, td) { display: block; padding: 0; border: 0; }
+    .kc.kj td { margin-block-start: 8px; }
+    .kc.kj td::before { content: attr(data-in) ": "; font-weight: 500; }
+  }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Club",
+  "limit": 1,
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título" },
+    { "type": "textarea", "id": "copy", "label": "Texto" },
+    { "type": "image_picker", "id": "photo", "label": "Foto" },
+    { "type": "text", "id": "alt", "label": "Descripción de la foto" },
+    { "type": "text", "id": "now_title", "label": "Título: lo que ya funciona" },
+    { "type": "textarea", "id": "now_copy", "label": "Texto: lo que ya funciona" },
+    { "type": "text", "id": "vs_title", "label": "Título: suscripción o club" },
+    { "type": "text", "id": "join_title", "label": "Título: aviso" },
+    { "type": "textarea", "id": "join_copy", "label": "Texto: aviso" }
+  ],
+  "blocks": [
+    { "type": "ready", "name": "Ya funciona", "settings": [{ "type": "text", "id": "name", "label": "Nombre" }, { "type": "textarea", "id": "copy", "label": "Texto" }, { "type": "text", "id": "hash", "label": "Apartado de la cuenta", "info": "Por ejemplo #favoritos" }] },
+    { "type": "row", "name": "Diferencia", "settings": [{ "type": "text", "id": "topic", "label": "Tema" }, { "type": "textarea", "id": "plan", "label": "Suscripción" }, { "type": "textarea", "id": "club", "label": "Club" }] },
+    { "type": "level", "name": "Nivel propuesto", "settings": [{ "type": "text", "id": "name", "label": "Nombre" }, { "type": "textarea", "id": "how", "label": "Cómo se llega" }] },
+    { "type": "study", "name": "Ventaja por aprobar", "settings": [{ "type": "text", "id": "name", "label": "Nombre" }, { "type": "textarea", "id": "needs", "label": "Qué falta" }, { "type": "text", "id": "levels", "label": "Niveles", "info": "1, 2, 3 separados por comas" }] }
+  ],
+  "presets": [{ "name": "KOHI · Club" }]
+}
+{% endschema %}

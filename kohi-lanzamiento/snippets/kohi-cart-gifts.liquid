@@ -1,0 +1,61 @@
+{%- doc -%}
+  Private gift simulation for cart and drawer, independent of Shopify line items.
+  @example
+  {% render 'kohi-cart-gifts' %}
+{%- enddoc -%}
+{% if request.design_mode and settings.kc_rewards_preview and customer.b2b? != true and cart.currency.iso_code == 'EUR' %}
+  <kohi-cart-gifts class="kc-gifts">
+    <details>
+      <summary>{{ 'kc.cart_preview' | t }}</summary>
+      <p>{{ 'kc.cart_trial' | t }}</p>
+      <label class="kc-gifts__order">{{ 'kc.cart_test_order' | t }}
+        <select data-kc-scenario>
+          <option value="none">{{ 'kc.cart_no_promo' | t }}</option>
+          <option value="all">{{ 'kc.cart_trial_all' | t }}</option>
+          <option value="digital">{{ 'kc.cart_trial_digital' | t }}</option>
+          <option value="physical">{{ 'kc.cart_trial_physical' | t }}</option>
+        </select>
+      </label>
+      <p>{{ 'kc.cart_trial_help' | t }}</p>
+      <div class="kc-gifts__options">
+        {% for index in (1..4) %}
+          {% case index %}
+            {% when 1 %}
+              {% assign gift_title = 'Mystery Matcha' %}
+              {% assign gift_format = 'kc.cart_sample' | t %}
+            {% when 2 %}
+              {% assign gift_title = 'The 28-Day Matcha Ritual' %}
+              {% assign gift_format = 'kc.cart_challenge' | t %}
+            {% when 3 %}
+              {% assign gift_title = 'The Matcha Recipe Book' %}
+              {% assign gift_format = 'kc.cart_book' | t %}
+            {% when 4 %}
+              {% assign gift_title = 'The Art of Matcha' %}
+              {% assign gift_format = 'kc.cart_guide' | t %}
+          {% endcase %}
+          <label class="kc-gifts__row">
+            <input type="checkbox" data-gift-kind="{% if index == 1 %}physical{% else %}digital{% endif %}" disabled>
+            <span>{{ gift_title }}<small>{{ gift_format | escape }}</small></span>
+            <bdi hidden>{{ 0 | money }}</bdi>
+          </label>
+        {% endfor %}
+      </div>
+      <div class="kc-gifts__total" role="status" aria-atomic="true">{{ 'kc.cart_trial_total' | t }} <span data-kc-selected>0 / 4</span></div>
+    </details>
+  </kohi-cart-gifts>
+{% style %}
+  .kc-gifts { display:block; width:min(100%,32rem); min-width:0; text-align:start; margin-block:12px; font-size:.9375rem; line-height:1.45; color:var(--kc-ink); background:var(--kc-paper); }
+  .kc-gifts details { padding-inline:16px; border:1px solid var(--kc-line); }
+  .kc-gifts summary { min-height:48px; padding-block:14px; cursor:pointer; font-weight:500; }
+  .kc-gifts p { margin:0 0 12px; font-size:.875rem; }
+  .kc-gifts__order { display:grid; min-width:0; gap:4px; margin-block-end:12px; }
+  .kc-gifts select { box-sizing:border-box; width:100%; min-width:0; min-height:46px; border:1px solid currentColor; padding:8px; background:inherit; font:inherit; font-size:1rem; color:inherit; }
+  .kc-gifts__row { display:grid; grid-template-columns:20px minmax(0,1fr) auto; align-items:center; gap:12px; padding-block:12px; border-block-start:1px solid var(--kc-line); overflow-wrap:anywhere; cursor:pointer; }
+  .kc-gifts__row input { width:20px; height:20px; margin:0; accent-color:var(--kc-tea); }
+  .kc-gifts__row small { display:block; font-size:.875rem; }
+  .kc-gifts__row bdi[hidden] { display:none; }
+  .kc-gifts__row:has(:disabled) { cursor:default; }
+  .kc-gifts__total { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; border-block-start:1px solid currentColor; padding-block:14px; font-weight:500; font-variant-numeric:tabular-nums; }
+  .kc-gifts :focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+{% endstyle %}
+{% endif %}

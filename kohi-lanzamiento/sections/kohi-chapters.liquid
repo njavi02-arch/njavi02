@@ -1,0 +1,207 @@
+{% comment %} KOHI V10: a browsable editorial chapter index with real page links when published, safe local alternatives while in draft. {% endcomment %}
+{% assign show_chapters = false %}
+{% if request.page_type == 'index' or page.handle == 'como-preparar-matcha' or page.handle == 'preguntas-frecuentes' %}
+  {% assign show_chapters = true %}
+{% endif %}
+{% if show_chapters %}
+<section class="kc-chapters" id="kc-chapters" aria-labelledby="kc-chapters-{{ section.id }}">
+  <div class="kc-chapters__wrap">
+    <header class="kc-chapters__heading">
+      <div>
+        {% unless request.page_type == 'index' and template.suffix == blank %}        <p>{{ section.settings.eyebrow | escape }}</p>{% endunless %}
+        <h2 id="kc-chapters-{{ section.id }}">{{ section.settings.title | escape }}</h2>
+      </div>
+      {% unless request.page_type == 'index' and template.suffix == blank %}      <div>{{ section.settings.intro }}</div>{% endunless %}
+    </header>
+    <div class="kc-chapters__grid">
+      {% for block in section.blocks %}
+        {% assign destination = pages[block.settings.destination] %}
+        {% assign current = false %}
+        {% if page.handle == block.settings.destination %}{% assign current = true %}{% endif %}
+        <article class="kc-chapter{% if current %} kc-chapter--current{% endif %}" data-kc-destination="{{ block.settings.destination | escape }}" {{ block.shopify_attributes }}>
+          <div class="kc-chapter__photo">
+            {% assign kc_chapter_sizes = '(min-width: 1440px) 440px, (min-width: 750px) 30vw, calc(100vw - 40px)' %}
+            {% if request.page_type == 'index' and template.suffix == blank %}
+              {% if forloop.index == 2 %}
+                {% assign kc_chapter_sizes = '(min-width: 1480px) 650px, (min-width: 990px) 44vw, (min-width: 346px) 44vw, calc(100vw - 40px)' %}
+              {% elsif forloop.first %}
+                {% assign kc_chapter_sizes = '(min-width: 1480px) 310px, (min-width: 990px) 21vw, (min-width: 400px) 90vw, calc(100vw - 40px)' %}
+              {% else %}
+                {% assign kc_chapter_sizes = '(min-width: 1480px) 310px, (min-width: 990px) 21vw, (min-width: 346px) 44vw, calc(100vw - 40px)' %}
+              {% endif %}
+            {% endif %}
+            {% render 'kohi-art', photo: block.settings.photo, scene: block.settings.scene, alt: block.settings.alt, responsive_sizes: kc_chapter_sizes %}
+          </div>
+          <div class="kc-chapter__body">
+            {% comment %} KC flagship photo index: single link and title on the homepage. {% endcomment %}
+            {% if request.page_type == 'index' and template.suffix == blank %}
+              <h3><a class="kc-chapter__link" href="{% render 'kohi-route', destination: block.settings.destination %}">{{ block.settings.title | escape }}</a></h3>
+              {% if block.settings.destination == 'protein' %}<p class="kc-chapter__index">{{ block.settings.label | escape }}</p>{% endif %}
+            {% else %}
+            <p class="kc-chapter__index">{{ block.settings.label | escape }}</p>
+            <h3>{{ block.settings.title | escape }}</h3>
+            {{ block.settings.copy }}
+            {% if block.settings.details != blank %}<details{% if current %} open{% endif %}>
+              <summary>{{ section.settings.more | escape }}</summary>
+              {{ block.settings.details }}
+            </details>{% endif %}
+            {% if destination != blank and destination.published_at != blank and current == false %}
+              <a class="kc-chapter__link" href="{{ destination.url }}">{{ block.settings.cta | escape }}</a>
+            {% else %}
+              <a class="kc-chapter__link" href="{% render 'kohi-route', destination: block.settings.destination %}">{{ block.settings.cta | escape }}</a>
+            {% endif %}
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% stylesheet %}
+.kc-chapters{background:#203D30;color:#FAF7F0;padding:clamp(36px,6vw,92px) clamp(20px,5vw,80px);scroll-margin-top:100px}
+.kc-chapters__wrap{max-width:1320px;margin:auto}
+.kc-chapters__heading{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:end;margin-bottom:32px}
+.kc-chapters__heading h2{font:400 clamp(36px,5.5vw,76px)/1.04 var(--font-heading--family);letter-spacing:-.015em;margin:8px 0 0;text-wrap:balance;color:inherit}
+.kc-chapters__heading p,.kc-chapter p{line-height:1.6}
+.kc-chapters__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.kc-chapter{min-width:0;background:#FAF7F0;color:#352820;display:flex;flex-direction:column}
+.kc-chapter__photo{aspect-ratio:4/3;overflow:hidden}
+.kc-chapter__photo img{width:100%;height:100%;object-fit:cover;display:block}
+.kc-chapter__body{padding:clamp(18px,2.4vw,36px);display:flex;flex-direction:column;flex:1}
+.kc-chapter__index{font-size:14px;}
+.kc-chapter h3{font:400 clamp(26px,3vw,42px)/1.1 var(--font-heading--family);letter-spacing:-.015em;margin:0 0 12px;color:inherit}
+.kc-chapter details{border-top:1px solid currentColor;margin:16px 0;padding-top:10px}
+.kc-chapter summary{cursor:pointer;min-height:44px;padding:8px 0}
+.kc-chapter__link{display:flex;justify-content:space-between;align-items:center;min-height:48px;margin-top:auto;border-top:1px solid currentColor;color:inherit;text-decoration:none}
+.kc-chapter__link:hover{text-decoration:underline}
+.kc-chapter__link:focus-visible,.kc-chapter summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.kc-chapter--current{outline:2px solid #FAF7F0;outline-offset:4px}
+@media(max-width:749px){.kc-chapters__heading,.kc-chapters__grid{grid-template-columns:1fr}.kc-chapter__photo{aspect-ratio:5/4}.kc-chapters__heading{gap:12px}}
+{% endstylesheet %}
+
+{% if request.page_type == 'index' and template.suffix == blank %}
+  {% style %}
+.kc-home .kc-chapters {
+  background:var(--kc-paper);
+  color:var(--kc-ink);
+  padding:var(--kc-rhythm) var(--kc-rail);
+}
+.kc-home .kc-chapters__heading {
+  display:flex;
+  align-items:center;
+  gap:clamp(1.25rem,3.8vw,4rem);
+  margin-block-end:clamp(1.5rem,3vw,2.75rem);
+}
+.kc-home .kc-chapters__heading::after {
+  content:"";
+  flex:1;
+  border-block-start:1px solid var(--kc-line);
+}
+.kc-home .kc-chapters__heading h2 {
+  margin:0;
+  font-size:var(--kc-title);
+  line-height:1.07;
+  letter-spacing:-.015em;
+}
+.kc-home .kc-chapters__grid {
+  --kc-gap:clamp(1.25rem,2.2vw,2.25rem);
+  container-type:inline-size;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(1.75rem,3vw,3rem) var(--kc-gap);
+  align-items:start;
+}
+.kc-home .kc-chapter {background:transparent;color:inherit}
+.kc-home .kc-chapters .kc-chapter__photo {width:100%;aspect-ratio:4/5}
+.kc-home .kc-chapter[data-kc-destination="protein"] img {object-position:50% 22%}
+.kc-home .kc-chapters .kc-chapter__body {padding:.625rem 0 0}
+.kc-home .kc-chapter h3 {
+  margin:0;
+  font-size:clamp(1.35rem,.8rem + 1.26vw,1.98rem);
+  line-height:1.14;
+  letter-spacing:-.018em;
+  text-wrap:balance;
+}
+.kc-home .kc-chapter__link {
+  border:0;
+  min-height:2.75rem;
+  margin:0;
+  gap:.375rem;
+  font:inherit;
+  letter-spacing:inherit;
+  overflow-wrap:anywhere;
+}
+.kc-home .kc-chapter__index {
+  margin:.125rem 0 0;
+  color:var(--kc-tea);
+  font:500 .75rem/1.4 var(--kc-ui);
+  
+}
+.kc-home .kc-chapter .kc-chapter__link:focus-visible::after {
+  outline:2px solid var(--kc-tea);
+  outline-offset:3px;
+  box-shadow:0 0 0 3px var(--kc-paper);
+}
+@media(min-width:990px){
+  .kc-home .kc-chapter:nth-child(2){grid-column:span 2}
+  .kc-home .kc-chapter:nth-child(2) .kc-chapter__photo {
+    aspect-ratio:5/3;
+    height:calc((100cqi - 3 * var(--kc-gap)) * .3125);
+  }
+  .kc-home .kc-chapter:nth-child(4):nth-last-child(2),.kc-home .kc-chapter:nth-child(5):last-child{grid-column:span 2}
+  .kc-home .kc-chapter:nth-child(4):nth-last-child(2) .kc-chapter__photo,.kc-home .kc-chapter:nth-child(5):last-child .kc-chapter__photo{aspect-ratio:2/1}
+  .kc-home .kc-chapter:nth-child(2):nth-last-child(3){grid-column:auto}
+  .kc-home .kc-chapter:nth-child(2):nth-last-child(3) .kc-chapter__photo{aspect-ratio:4/5;height:auto}
+}
+@media(max-width:989px){
+  .kc-home .kc-chapters__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem clamp(.875rem,2vw,1.25rem)}
+  .kc-home .kc-chapter:first-child{grid-column:1/-1}
+  .kc-home .kc-chapter:first-child .kc-chapter__photo{aspect-ratio:5/4;max-height:28rem}
+  .kc-home .kc-chapter:first-child:not(:nth-last-child(4)) h3{font-size:clamp(1.85rem,4.3vw,2.5rem)}
+  .kc-home .kc-chapter:first-child img{object-position:center 55%}
+  .kc-home .kc-chapter:first-child:nth-last-child(4){grid-column:auto}
+  .kc-home .kc-chapter:first-child:nth-last-child(4) .kc-chapter__photo{aspect-ratio:4/5;max-height:none}
+  .kc-home .kc-chapters .kc-chapter__body{padding-block-start:.375rem}
+  .kc-home .kc-chapter h3{font-size:clamp(1.2rem,.8rem + 2.4vw,1.875rem)}
+  .kc-home .kc-chapter__link{align-items:baseline;padding-block:.5rem}
+}
+@media(max-width:570px){
+  .kc-home .kc-chapters__heading::after{content:none}
+  .kc-home .kc-chapters__heading h2{max-width:15ch}
+}
+@media(max-width:345px){
+  .kc-home .kc-chapters__grid{grid-template-columns:1fr}
+  .kc-home .kc-chapter:not(:first-child) .kc-chapter__photo{aspect-ratio:5/4}
+  .kc-home .kc-chapter[data-kc-destination="protein"]:not(:first-child) .kc-chapter__photo{aspect-ratio:3/4}
+  .kc-home .kc-chapter h3{font-size:1.6rem}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .kc-chapter__photo img{transition:transform .6s ease}
+  .kc-home .kc-chapter:hover .kc-chapter__photo img{transform:scale(1.02)}
+  .kc-home .kc-chapter:hover .kc-chapter__link{color:var(--kc-tea)}
+}
+  {% endstyle %}
+{% endif %}
+{% schema %}
+{
+ "name":"KOHI · Capítulos","limit":1,
+ "settings":[
+ {"type":"text","id":"eyebrow","label":"Etiqueta","default":"KOHI & CHA / El universo"},
+ {"type":"text","id":"title","label":"Título","default":"La vida alrededor de una taza."},
+ {"type":"richtext","id":"intro","label":"Introducción","default":"<p>Tres caminos para descubrir el matcha: nuestra filosofía, el placer de aprender y la libertad de crear.</p>"},
+ {"type":"text","id":"more","label":"Abrir capítulo","default":"Leer el capítulo"}
+ ],
+ "blocks":[{"type":"chapter","name":"Capítulo","settings":[
+ {"type":"text","id":"label","label":"Etiqueta"},
+ {"type":"text","id":"title","label":"Título"},
+ {"type":"richtext","id":"copy","label":"Entradilla"},
+ {"type":"richtext","id":"details","label":"Texto ampliado"},
+ {"type":"image_picker","id":"photo","label":"Fotografía"},
+ {"type":"text","id":"alt","label":"Texto alternativo"},
+ {"type":"select","id":"scene","label":"Imagen editorial","default":"cuenco","options":[{"value":"cuenco","label":"Cuenco"},{"value":"batido","label":"Batido"},{"value":"fresa","label":"Fresa"},{"value":"postre","label":"Postre"}]},
+ {"type":"text","id":"destination","label":"Identificador de página"},
+ {"type":"text","id":"anchor","label":"Ancla alternativa","default":"kc-explore"},
+ {"type":"text","id":"cta","label":"Acción"}
+ ]}],"max_blocks":7,"presets":[{"name":"KOHI · Capítulos"}]
+}
+{% endschema %}

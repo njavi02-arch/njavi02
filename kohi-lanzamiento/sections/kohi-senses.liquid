@@ -1,0 +1,70 @@
+{%- comment -%}
+  The matcha ritual gesture by gesture: a gallery that moves sideways, with photographs and quiet films.
+  @example templates/index.json
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="kc kc-senses" aria-labelledby="kc-senses-{{ section.id }}">
+  <header>
+    <h2 id="kc-senses-{{ section.id }}">{% render 'kohi-title', text: s.title %}</h2>
+    <div>
+      <p>{{ s.copy | escape }}</p>
+      {% if s.cta != blank and s.link != blank %}<a class="kc-more" href="{{ s.link }}">{{ s.cta | escape }}</a>{% endif %}
+    </div>
+  </header>
+  <ul class="kc-senses__rail" role="list" tabindex="0" aria-labelledby="kc-senses-{{ section.id }}">
+    {% for block in section.blocks %}
+      {% assign b = block.settings %}
+      <li {{ block.shopify_attributes }}>
+        <div class="kc-senses__pic">
+          {% if b.film != blank %}
+            {% render 'kohi-film', video: b.film, alt: b.alt, sizes: '(min-width: 750px) 40vw, 90vw' %}
+          {% elsif b.photo != blank %}
+            {% assign alt = b.alt | default: b.photo.alt %}
+            {{ b.photo | image_url: width: 1080 | image_tag: loading: 'lazy', widths: '360,540,750,1080', sizes: '(min-width: 990px) 28vw, (min-width: 750px) 36vw, 78vw', alt: alt }}
+          {% endif %}
+        </div>
+        <h3>{{ b.name | escape }}</h3>
+        <p>{{ b.copy | escape }}</p>
+      </li>
+    {% endfor %}
+  </ul>
+  {% if s.note != blank %}<p class="kc-senses__note">{{ s.note | escape }}</p>{% endif %}
+</section>
+{% stylesheet %}
+  .kc-senses { padding-block: var(--kc-rhythm); overflow: hidden; }
+  .kc-senses > header { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px clamp(32px, 6vw, 96px); align-items: end; padding-inline: var(--kc-rail); }
+  .kc.kc-senses header p { max-width: 42ch; margin: 0 0 6px; font-size: 1.125rem; line-height: 1.55; }
+  .kc-senses__rail { display: flex; gap: clamp(14px, 1.8vw, 28px); margin: clamp(28px, 4vw, 56px) 0 0; padding: 0 var(--kc-rail) 18px; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--kc-rail); scrollbar-width: thin; scrollbar-color: rgb(32 61 48 / 0.45) transparent; }
+  .kc-senses__rail:focus-visible { outline: 2px solid var(--kc-tea); outline-offset: -4px; }
+  .kc-senses__rail > li { flex: 0 0 clamp(16rem, 25vw, 23rem); scroll-snap-align: start; }
+  .kc-senses__pic { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--kc-linen); }
+  .kc-senses__pic > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .kc-senses__pic > .kohi-film { width: 100%; height: 100%; aspect-ratio: auto; }
+  .kc-senses h3 { margin: 16px 0 4px; font: 500 1.625rem/1.15 var(--kc-book); }
+  .kc.kc-senses li p { max-width: 30ch; margin: 0; line-height: 1.5; }
+  .kc.kc-senses .kc-senses__note { max-width: none; margin: 14px 0 0; padding-inline: var(--kc-rail); font-size: 0.9375rem; }
+  @media screen and (min-width: 990px) { .kc-senses__rail > li:nth-child(even) { margin-block-start: clamp(32px, 4.5vw, 72px); } }
+  @media screen and (max-width: 989px) { .kc-senses__rail > li { flex-basis: 36vw; } }
+  @media screen and (max-width: 749px) { .kc-senses > header { grid-template-columns: minmax(0, 1fr); } .kc-senses__rail > li { flex-basis: 70vw; } }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Ritual en gestos",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título", "info": "Las palabras entre asteriscos salen en cursiva." },
+    { "type": "textarea", "id": "copy", "label": "Texto" },
+    { "type": "text", "id": "cta", "label": "Enlace" },
+    { "type": "url", "id": "link", "label": "Destino" },
+    { "type": "text", "id": "note", "label": "Nota" }
+  ],
+  "max_blocks": 8,
+  "blocks": [{ "type": "gesture", "name": "Gesto", "settings": [
+    { "type": "text", "id": "name", "label": "Nombre" },
+    { "type": "textarea", "id": "copy", "label": "Texto" },
+    { "type": "image_picker", "id": "photo", "label": "Fotografía" },
+    { "type": "video", "id": "film", "label": "Vídeo", "info": "Sustituye a la fotografía." },
+    { "type": "text", "id": "alt", "label": "Texto alternativo" }
+  ] }],
+  "presets": [{ "name": "KOHI · Ritual en gestos" }]
+}
+{% endschema %}

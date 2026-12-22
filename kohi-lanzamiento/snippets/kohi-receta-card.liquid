@@ -1,0 +1,23 @@
+{%- doc -%}
+  One recipe in a list: photograph, family, name, time and one line.
+  @param {object} entry - Metaobject kohi_receta
+  @param {string} [sizes] - Sizes of the photograph
+  @param {string} [level] - Heading level, h3 by default
+  @example
+  {% render 'kohi-receta-card', entry: entry %}
+{%- enddoc -%}
+{%- liquid
+  assign sizes = sizes | default: '(min-width: 990px) 31vw, (min-width: 600px) 46vw, 92vw'
+  assign level = level | default: 'h3'
+  assign link = entry.system.url
+  if link == blank
+    assign link = '#'
+  endif
+  assign wait = entry.espera.value | default: 0
+-%}
+<li class="kx-card" data-familia="{{ entry.familia.value | escape }}">
+  <a class="kx-card__pic" href="{{ link }}" tabindex="-1" aria-hidden="true">{%- if entry.foto.value != blank -%}{{ entry.foto.value | image_url: width: 1440 | image_tag: loading: 'lazy', widths: '300,450,600,900,1200,1440', sizes: sizes, alt: '' }}{%- endif -%}</a>
+  <{{ level }}><a href="{{ link }}">{{ entry.nombre.value | escape }}</a></{{ level }}>
+  <p>{{ entry.frase.value | escape }}</p>
+  <p class="kx-meta">{{ entry.familia.value | escape }}, {{ entry.minutos.value }} min{% if wait >= 60 %} y {{ wait | divided_by: 60 }} h de nevera{% endif %}</p>
+</li>

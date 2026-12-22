@@ -1,0 +1,89 @@
+{%- comment -%}
+  Customer area. This prints the frame, the navigation, the recipes and the data; assets/kohi-cuenta.js writes each part
+  when its address (#pedidos, #favoritos…) is opened. Favourites, lists and recipes work without an account; the rest asks to sign in.
+  Ritual Club and reviews only show in the private preview, marked as not active, until settings.kc_cuenta_club is on.
+  @example templates/index.kc-cuenta.json
+{%- endcomment -%}
+{%- liquid
+  assign trial = false
+  if settings.kc_demo_on
+    if request.design_mode or content_for_header contains 'Shopify.previewMode = true'
+      assign trial = true
+    endif
+  endif
+  assign groups = 'Tus compras>inicio:Inicio,pedidos:Mis pedidos,favoritos:Mis favoritos,listas:Mi lista de deseos,suscripciones:Mis suscripciones|Ventajas>descuentos:Mis descuentos,saldo:Saldo y tarjetas regalo|Para ti>recomendaciones:Mis recomendaciones,lanzamientos:Próximos lanzamientos,recetas:Mis recetas guardadas,notificaciones:Mis notificaciones|Tu cuenta>datos:Mis datos personales,direcciones:Mis direcciones,pagos:Métodos de pago,privacidad:Privacidad y preferencias,ayuda:Ayuda' | split: '|'
+-%}
+<div class="kc kq" data-kq data-sesion="espera">
+  {%- if trial -%}
+    <div class="kq-trial" data-prueba>
+      <p><strong>Vista privada.</strong> <span data-prueba-texto>Elige un cliente de prueba para ver el área por dentro. Sus pedidos y datos son inventados y no salen de este navegador.</span></p>
+      <label><span class="visually-hidden">Cliente de prueba</span><select data-prueba-quien><option value="">Sin cliente de prueba</option></select></label>
+      <label class="kq-check"><input type="checkbox" data-prueba-fallo> <span>Simular un fallo de conexión</span></label>
+    </div>
+  {%- endif -%}
+  <div class="kq-in">
+    <nav class="kq-nav" aria-label="Mi cuenta">
+      {%- for group in groups -%}
+        {%- assign half = group | split: '>' -%}
+        {%- assign links = half[1] | split: ',' -%}
+        <div>
+          <p id="kq-g{{ forloop.index }}">{{ half[0] }}</p>
+          <ul role="list" aria-labelledby="kq-g{{ forloop.index }}">
+            {%- for link in links -%}{%- assign pair = link | split: ':' -%}<li><a href="#{{ pair[0] }}" data-ir="{{ pair[0] }}">{{ pair[1] }}{% if pair[0] == 'notificaciones' %} <i data-sin-leer hidden></i>{% endif %}</a></li>{%- endfor -%}
+            {%- if forloop.index == 2 and trial or forloop.index == 2 and settings.kc_cuenta_club -%}<li><a href="#club" data-ir="club">Ritual Club{% unless settings.kc_cuenta_club %} <small>Sin activar</small>{% endunless %}</a></li>{%- endif -%}
+            {%- if forloop.index == 4 and trial -%}<li><a href="#valoraciones" data-ir="valoraciones">Mis valoraciones <small>Sin activar</small></a></li>{%- endif -%}
+            {%- if forloop.last -%}<li data-solo-dentro hidden><button type="button" data-hacer="salir">Cerrar sesión</button></li>{%- endif -%}
+          </ul>
+        </div>
+      {%- endfor -%}
+    </nav>
+    <div class="kq-view" data-vista aria-live="off">
+      <h1>Mi cuenta</h1>
+      <noscript><p>Para usar esta página necesitas JavaScript. También puedes ver tus pedidos en <a href="https://shopify.com/{{ shop.id }}/account">tu cuenta de Shopify</a>.</p></noscript>
+    </div>
+  </div>
+  {%- if settings.kc_pb_on -%}
+    <aside class="kq-news" aria-labelledby="kq-news"><h2 id="kq-news">Recetas y novedades por correo</h2>{% render 'kohi-news', from: 'cuenta' %}</aside>
+  {%- endif -%}
+  <nav class="kq-tabs" aria-label="Accesos rápidos de mi cuenta">
+    <a href="#pedidos" data-ir="pedidos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 8 8-4 8 4v8.5l-8 4-8-4V8Zm0 0 8 4 8-4M12 12v8.5"/></svg>Pedidos</a>
+    <a href="#favoritos" data-ir="favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2S3.6 15.3 3.6 9.3A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.4 2.6c0 6-8.4 10.9-8.4 10.9Z"/></svg>Favoritos</a>
+    <a href="#descuentos" data-ir="descuentos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v3.4a1.6 1.6 0 0 0 0 3.2V17H4v-3.4a1.6 1.6 0 0 0 0-3.2V7Zm10 0v10" /></svg>Descuentos</a>
+    <a href="#suscripciones" data-ir="suscripciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 0 1 12-5l2 2m0-4v4h-4M19 12a7 7 0 0 1-12 5l-2-2m0 4v-4h4"/></svg>Suscripción</a>
+    <a href="#menu" data-ir="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 8.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM5 20c.4-4 3.3-6.5 7-6.5s6.6 2.5 7 6.5"/></svg>Cuenta</a>
+  </nav>
+  <dialog class="kq-dialog" data-ventana aria-labelledby="kq-ventana"><button type="button" class="kq-dialog__close" data-hacer="cerrar" aria-label="Cerrar">{{ 'icon-close.svg' | inline_asset_content }}</button><div data-ventana-cuerpo></div></dialog>
+  <script type="application/json" data-kq-config>{
+    "account":"https://shopify.com/{{ shop.id }}/account","trial":{{ trial | json }},"club":{{ settings.kc_cuenta_club | default: false | json }},"plansOpen":{{ settings.kc_club_live | default: false | json }},"dose":{{ settings.kc_prem_dose | default: 2 | json }},
+    "consent":{{ settings.kc_lanz_consent | json }},"photo":{% if section.settings.photo %}{{ section.settings.photo | image_url: width: 1600 | json }}{% else %}""{% endif %},"perks":{{ settings.kc_cuenta_ventajas | json }},
+    "to":{"catalogo":{% capture u %}{% render 'kohi-route', destination: 'catalogo' %}{% endcapture %}{{ u | json }},"tienda":{{ routes.root_url | append: '?view=kc-tienda' | json }},"planes":{% capture u %}{% render 'kohi-route', destination: 'suscripcion' %}{% endcapture %}{{ u | json }},"club":{% capture u %}{% render 'kohi-route', destination: 'club' %}{% endcapture %}{{ u | json }},"recetas":{% capture u %}{% render 'kohi-route', destination: 'recetas-matcha' %}{% endcapture %}{{ u | json }},"profesional":{% capture u %}{% render 'kohi-route', destination: 'professional' %}{% endcapture %}{{ u | json }},"lanzamientos":{% capture u %}{% render 'kohi-route', destination: 'lanzamientos' %}{% endcapture %}{{ u | json }},"avisos":{% capture u %}{% render 'kohi-route', destination: 'mis-lanzamientos' %}{% endcapture %}{{ u | json }},"desistimiento":{% capture u %}{% render 'kohi-route', destination: 'desistimiento' %}{% endcapture %}{{ u | json }},"devoluciones":{% capture u %}{% render 'kohi-route', destination: 'devoluciones' %}{% endcapture %}{{ u | json }},"envios":{% capture u %}{% render 'kohi-route', destination: 'envios' %}{% endcapture %}{{ u | json }},"privacidad":{% capture u %}{% render 'kohi-route', destination: 'privacidad' %}{% endcapture %}{{ u | json }},"cancelar":{% capture u %}{% render 'kohi-route', destination: 'cancelar-suscripcion' %}{% endcapture %}{{ u | json }},"preguntas":{% capture u %}{% render 'kohi-route', destination: 'preguntas-frecuentes' %}{% endcapture %}{{ u | json }},"encuentra":{% capture u %}{% render 'kohi-route', destination: 'formatos' %}{% endcapture %}{{ u | append: '#encuentra' | json }},"preparar":{% capture u %}{% render 'kohi-route', destination: 'como-preparar-matcha' %}{% endcapture %}{{ u | json }},"contacto":"/pages/contact","carrito":{{ routes.cart_url | json }}}
+  }</script>
+  {%- unless trial -%}<script type="application/json" data-kq-catalogo>{% render 'kohi-cuenta-datos' %}</script>{%- endunless -%}
+  <script type="application/json" data-kq-recetas>[{%- assign library = metaobjects.kohi_receta.values | sort: 'orden' -%}{%- if library.size > 0 -%}{%- for r in library -%}{"id":{{ r.system.handle | json }},"n":{{ r.nombre.value | json }},"cat":{{ r.familia.value | json }},"url":{{ r.system.url | json }},"img":{% if r.foto.value != blank %}{{ r.foto.value | image_url: width: 900 | json }}{% else %}""{% endif %},"intro":{{ r.frase.value | json }},"ing":{{ r.ingredientes.value | newline_to_br | strip_newlines | split: '<br />' | json }},"pasos":{{ r.pasos.value | newline_to_br | strip_newlines | split: '<br />' | json }},"tip":{{ r.consejo.value | default: '' | json }},"prod":{{ r.productos.value | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}{%- else -%}{%- for block in section.blocks -%}{%- assign r = block.settings -%}{"id":{{ r.title | handleize | json }},"n":{{ r.title | json }},"cat":{{ r.kind | json }},"img":{% if r.photo %}{{ r.photo | image_url: width: 900 | json }}{% else %}""{% endif %},"intro":{{ r.intro | json }},"ing":{{ r.ingredients | newline_to_br | strip_newlines | split: '<br />' | json }},"pasos":{{ r.steps | newline_to_br | strip_newlines | split: '<br />' | json }},"tip":{{ r.tip | json }},"prod":{{ r.products | remove: ' ' | split: ',' | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}{%- endif -%}]</script>
+</div>
+{% render 'kohi-avisos-app' %}
+{{ 'kohi-cuenta.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'kohi-cuenta.js' | asset_url }}" defer="defer"></script>
+{% schema %}
+{
+  "name": "KOHI · Mi cuenta",
+  "settings": [{ "type": "image_picker", "id": "photo", "label": "Foto del saludo" }],
+  "blocks": [
+    {
+      "type": "receta",
+      "name": "Receta",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Nombre" },
+        { "type": "select", "id": "kind", "label": "Categoría", "options": [{ "value": "caliente", "label": "Calientes" }, { "value": "fria", "label": "Frías" }, { "value": "fruta", "label": "Con fruta" }, { "value": "cuchara", "label": "Con cuchara" }], "default": "caliente" },
+        { "type": "image_picker", "id": "photo", "label": "Foto" },
+        { "type": "text", "id": "intro", "label": "Frase" },
+        { "type": "textarea", "id": "ingredients", "label": "Ingredientes", "info": "Uno por línea." },
+        { "type": "textarea", "id": "steps", "label": "Pasos", "info": "Uno por línea." },
+        { "type": "textarea", "id": "tip", "label": "Consejo" },
+        { "type": "text", "id": "products", "label": "Productos relacionados", "info": "Identificadores (handle) separados por comas." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "KOHI · Mi cuenta" }]
+}
+{% endschema %}

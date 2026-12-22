@@ -1,0 +1,33 @@
+{%- comment -%}
+  Direct ways into the range, under the opening.
+  @example templates/index.json
+{%- endcomment -%}
+{% if section.blocks.size > 0 %}
+<nav class="kc kc-quick" aria-label="{{ section.settings.label | escape }}">
+  <ul role="list">
+    {% for block in section.blocks %}
+      {% if block.settings.text != blank and block.settings.link != blank %}
+        <li {{ block.shopify_attributes }}><a href="{{ block.settings.link }}">{{ block.settings.text | escape }}</a></li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</nav>
+{% endif %}
+{% stylesheet %}
+  .kc-quick { border-block-end: 1px solid var(--kc-line); }
+  .kc-quick ul { display: flex; justify-content: space-between; list-style: none; margin: 0; padding: 0 var(--kc-rail); overflow-x: auto; scrollbar-width: none; }
+  .kc-quick ul::-webkit-scrollbar { display: none; }
+  .kc-quick li { flex: none; }
+  .kc-quick a { display: flex; align-items: center; min-height: 64px; color: inherit; font-size: 1rem; font-weight: 500; text-decoration: none; }
+  .kc-quick a:hover { text-decoration: underline; text-underline-offset: 0.4em; }
+  .kc-quick a:focus-visible { outline: 2px solid var(--kc-ink); outline-offset: -4px; }
+  @media screen and (max-width: 749px) { .kc-quick ul { justify-content: flex-start; gap: 26px; padding-inline: clamp(20px, 5vw, 40px); } .kc-quick a { min-height: 54px; font-size: 0.9375rem; } }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Accesos rápidos",
+  "settings": [{ "type": "text", "id": "label", "label": "Nombre accesible", "default": "Accesos rápidos" }],
+  "blocks": [{ "type": "link", "name": "Acceso", "settings": [{ "type": "text", "id": "text", "label": "Texto" }, { "type": "url", "id": "link", "label": "Enlace" }] }],
+  "presets": [{ "name": "KOHI · Accesos rápidos" }]
+}
+{% endschema %}

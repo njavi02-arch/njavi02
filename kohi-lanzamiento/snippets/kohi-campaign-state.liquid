@@ -1,0 +1,57 @@
+{%- doc -%}
+  Single source for the campaign: prints its end as a Unix time while it may be shown, and nothing otherwise.
+  Prints 0 for a preview without an end date. A preview is the editor, /?view=kc-campana, or any page of a theme
+  that is not published, while settings.kc_camp_preview is on. Once published, only the real conditions count.
+  It never replaces the real discount, which lives in Shopify admin.
+  @param {boolean} [real] - Ignore previews: prints the end only when the campaign is really open
+  @example
+  {% capture ends %}{% render 'kohi-campaign-state' %}{% endcapture %}
+{%- enddoc -%}
+{%- liquid
+  assign now = 'now' | date: '%s' | plus: 0
+  assign starts = settings.kc_camp_start | date: '%s' | plus: 0
+  assign ends = settings.kc_camp_end | date: '%s' | plus: 0
+  assign open = false
+  if settings.kc_camp_on and settings.kc_camp_title != blank and settings.kc_camp_terms != blank
+    if ends > 1000000000 and ends > now
+      if settings.kc_camp_start == blank
+        assign open = true
+      elsif starts > 1000000000 and starts <= now
+        assign open = true
+      endif
+    endif
+  endif
+  comment
+    A campaign of gifts opens only while its gifts can really be given.
+  endcomment
+  unless settings.kc_camp_code_on
+    unless settings.kc_gift_on and settings.kc_g1_ready
+      assign open = false
+    endunless
+  endunless
+  assign preview = false
+  if template.suffix == 'kc-campana'
+    assign preview = true
+  elsif settings.kc_camp_preview
+    if request.design_mode or theme.role != 'main'
+      assign preview = true
+    endif
+  endif
+  if real
+    assign preview = false
+  endif
+  if preview and settings.kc_camp_title != blank
+    if ends > now
+      assign open = true
+    elsif settings.kc_camp_end == blank
+      assign open = true
+      assign ends = 0
+    endif
+  endif
+  if customer.b2b?
+    assign open = false
+  endif
+  if open
+    echo ends
+  endif
+-%}

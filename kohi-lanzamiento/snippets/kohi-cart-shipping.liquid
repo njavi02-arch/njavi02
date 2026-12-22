@@ -1,0 +1,31 @@
+{%- doc -%}
+  Free shipping progress. The goal must match the active Shopify shipping rate
+  for the configured country; it is off while the goal is empty.
+  @example
+  {% render 'kohi-cart-shipping' %}
+{%- enddoc -%}
+{%- liquid
+  assign goal = settings.kc_ship_goal | default: 0 | times: 100 | round
+  assign zone = settings.kc_ship_country | default: 'ES' | upcase
+  assign shippable = 0
+  for line in cart.items
+    if line.requires_shipping
+      assign shippable = shippable | plus: line.final_line_price
+    endif
+  endfor
+  assign counted = shippable | at_most: cart.total_price
+-%}
+{% if settings.kc_ship_on and goal > 0 and shippable > 0 and customer.b2b? != true and cart.currency.iso_code == shop.currency and localization.country.iso_code == zone %}
+  {% assign left = goal | minus: counted %}
+  {% assign left_money = left | money %}
+  <div class="kc-ship">
+    <p>
+      {%- if left > 0 -%}
+        {{ 'kc.ship_left_html' | t: amount: left_money, country: localization.country.name }}
+      {%- else -%}
+        {{ 'kc.ship_done' | t: country: localization.country.name }}
+      {%- endif -%}
+    </p>
+    <progress value="{{ counted | at_most: goal }}" max="{{ goal }}" aria-label="{{ 'kc.ship_label' | t | escape }}"></progress>
+  </div>
+{% endif %}

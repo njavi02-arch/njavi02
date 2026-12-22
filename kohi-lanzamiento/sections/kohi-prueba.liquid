@@ -1,0 +1,16 @@
+{%- comment -%}
+  Private shop walk-through. The layout prints the app (snippets/kohi-prueba-app.liquid) in previews only.
+  @example templates/index.kc-tienda.json
+{%- endcomment -%}
+{% render 'kohi-prueba-tienda' %}
+{% schema %}
+{
+  "name": "KOHI · Tienda de prueba",
+  "limit": 1,
+  "settings": [
+    { "type": "paragraph", "content": "Recorrido privado de compra. No aparece en el tema publicado ni crea pedidos. Se enciende en Configuración del tema > KOHI · Tienda de prueba." },
+    { "type": "paragraph", "content": "Reparte 50 kg de Matcha Premium entre todos los formatos." }
+  ],
+  "presets": [{ "name": "KOHI · Tienda de prueba" }]
+}
+{% endschema %}

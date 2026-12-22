@@ -1,0 +1,27 @@
+{
+  "sections": {
+    "lista": {
+      "type": "kohi-lanzamientos",
+      "settings": {
+        "film": "shopify://files/videos/kohi-v20-polvo.mp4",
+        "photo": "shopify://shop_images/kohi-v46-textura.webp",
+        "alt": "Matcha en polvo cayendo en un cuenco",
+        "title": "Próximos *lanzamientos*",
+        "copy": "Estamos preparando nuevas variedades. Elige las que te interesan y te escribiremos el día que se puedan comprar.",
+        "families": "Matcha Ceremonial | Para batir con agua y tomarlo solo.\nMatcha Ecológico | Tres ecológicos, del más versátil al más delicado.\nMatcha Japonés | Dos variedades pendientes de su documentación de origen.\nMatcha Culinario | El que aguanta el horno.\nMatcha Collagen | Matcha y colágeno marino en el mismo tarro.\nMatcha Lattes | Listos en un minuto. Tú pones la leche.\nMatcha Protein | Proteína de arroz, matcha y cinco sabores.\nAccesorios | Para llevártelo de paseo.\nEdiciones especiales | Pequeñas tiradas que no se repiten igual."
+      }
+    },
+    "kc_news": {
+      "type": "kohi-news",
+      "settings": {
+        "title": "Entérate *antes de que llegue.*",
+        "copy": "Los avisos de cada producto se piden en su ficha. Aquí te apuntas a las novedades de toda la casa.",
+        "from": "lanzamientos"
+      }
+    }
+  },
+  "order": [
+    "lista",
+    "kc_news"
+  ]
+}

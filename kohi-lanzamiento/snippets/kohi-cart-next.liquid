@@ -1,0 +1,177 @@
+{% comment %} KOHI V1.2: contextual retail recommendations and single-pack refill, never automatic additions. {% endcomment %}
+{% assign recommendation = settings.kc_v3_retail %}
+{% assign retail_context = true %}
+{% assign has_matcha = false %}
+{% assign kc_v9_seen = '|' %}
+{% assign kc_v9_retail_source = false %}
+{% assign kc_v16_refill_grams = 0 %}
+{% assign kc_v16_mixed_formats = false %}
+{% assign kc_pure_handles = 'kohi-cha-matcha-premium-30g,kohi-cha-matcha-premium-1kg-profesional,kohi-cha-matcha-ceremonial,kohi-cha-premium-tarros,kohi-cha-culinario,kohi-cha-ceremonial-ecologico,kohi-cha-premium-ecologico,kohi-cha-ceremonial-ecologico-top-grade,kohi-cha-ceremonial-japones-ecologico,kohi-cha-japones-ecologico' | split: ',' %}
+{% if customer.b2b? or cart.empty? or cart.total_price <= 0 %}
+  {% assign retail_context = false %}
+{% endif %}
+{% for line in cart.items %}
+  {% if line.properties._kc_gift != blank or line.product.type == 'Edición digital' %}{% continue %}{% endif %}
+  {%- capture kc_line_state -%}{%- render 'kohi-offer-state', item: line.product, choice: line.variant -%}{%- endcapture -%}
+  {% if kc_line_state == 'hold' or kc_line_state == 'restricted' %}{% assign retail_context = false %}{% break %}{% endif %}
+  {% assign kc_line_profile = line.product.metafields.kohi_packaging.personalization_v1.value %}
+  {% assign kc_v22_line_nutrition = line.product.metafields.kohi_packaging.nutrition_review_v1.value %}
+  {% assign kc_line_catalog = line.product.metafields.kohi_packaging.catalog_v2.value %}
+  {% assign kc_line_approved = false %}
+  {% if kc_line_profile.approved == true and kc_v22_line_nutrition.approved_for_publication == true and kc_line_profile.audiences contains 'Particular' %}
+    {% assign kc_line_approved = true %}
+    {% assign kc_v9_retail_source = true %}
+  {% endif %}
+  {% if kc_line_catalog != blank or kc_line_profile != blank or line.product.handle contains 'kohi-cha-' %}
+    {% unless kc_line_approved %}{% assign retail_context = false %}{% endunless %}
+  {% endif %}
+  {% if line.product.tags contains 'ENTREGA_PENDIENTE' or line.product.tags contains 'RITUAL_CLUB_PREPARACION' or line.product.tags contains 'B2B' or line.variant == blank %}
+    {% assign retail_context = false %}
+  {% endif %}
+  {% if line.product.tags contains 'NO_GO' or line.product.tags contains 'PRECIO_NETO_INTERNO' or line.product.tags contains 'Familia: Vending' or line.product.handle contains 'kohi-cha-vending-' or line.variant.title contains '1 kg' or line.variant.title contains '500 g' or line.product.handle == 'kohi-cha-matcha-premium-1kg-profesional' %}
+    {% assign retail_context = false %}
+  {% endif %}
+  {% if kc_line_approved and kc_pure_handles contains line.product.handle %}
+    {% assign kc_v16_weight = line.variant.title | split: ' · ' | first %}
+    {% if line.product.handle == 'kohi-cha-matcha-premium-30g' and line.product.has_only_default_variant %}{% assign kc_v16_weight = '30 g' %}{% endif %}
+    {% assign kc_v16_line_grams = 0 %}
+    {% if kc_line_profile.formats contains kc_v16_weight %}
+      {% case kc_v16_weight %}
+        {% when '30 g' %}{% assign kc_v16_line_grams = 30 %}
+        {% when '100 g' %}{% assign kc_v16_line_grams = 100 %}
+        {% when '250 g' %}{% assign kc_v16_line_grams = 250 %}
+      {% endcase %}
+    {% endif %}
+    {% if kc_v16_line_grams > 0 %}
+      {% assign has_matcha = true %}
+      {% if kc_v16_refill_grams > 0 and kc_v16_refill_grams != kc_v16_line_grams %}{% assign kc_v16_mixed_formats = true %}{% endif %}
+      {% assign kc_v16_refill_grams = kc_v16_line_grams %}
+    {% else %}
+      {% assign kc_v16_mixed_formats = true %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+{% unless kc_v9_retail_source %}{% assign retail_context = false %}{% endunless %}
+{% if retail_context %}
+  {% if request.design_mode and settings.kc_rewards_preview and cart.currency.iso_code == 'EUR' %}
+    {% render 'kohi-cart-gifts' %}
+  {% endif %}
+  {% comment %} KC V22 cart recommendation layout: one link per item; preserve all existing approval gates. {% endcomment %}
+  {%- capture kc_goal_rows -%}{%- render 'kohi-goals' -%}{%- endcapture -%}
+  {%- liquid
+    assign kc_left = 0
+    assign kc_goal_list = kc_goal_rows | strip | split: '~'
+    for row in kc_goal_list
+      assign part = row | split: '|'
+      if part[2] == 'open' and part[4] == 'amount'
+        assign kc_left = part[3] | plus: 0
+        break
+      endif
+    endfor
+    assign kc_accessories = settings.kc_v51_accessories | sort: 'price'
+  -%}
+  <aside class="kc-v3-cart-next" aria-label="{{ settings.kc_v3_cross_heading | escape }}">
+    {% assign shown = 0 %}
+    {% if has_matcha %}
+    {% for kc_pass in (1..2) %}
+    {% for accessory in kc_accessories %}
+      {% if kc_pass == 1 and accessory.price_min < kc_left %}{% continue %}{% endif %}
+      {% if shown >= 2 %}{% break %}{% endif %}
+      {% assign kc_accessory_profile = accessory.metafields.kohi_packaging.personalization_v1.value %}
+      {% assign kc_accessory_nutrition = accessory.metafields.kohi_packaging.nutrition_review_v1.value %}
+      {% assign kc_accessory_catalog = accessory.metafields.kohi_packaging.catalog_v2.value %}
+      {% assign kc_v22_accessory_token = accessory.id | prepend: "|" | append: "|" %}
+      {% if accessory.tags contains 'KC_REGALO_VALIDADO' or accessory.tags contains 'B2B' or accessory.tags contains 'RITUAL_CLUB_PREPARACION' or accessory.tags contains 'ENTREGA_PENDIENTE' or accessory.requires_selling_plan %}{% continue %}{% endif %}
+      {% if accessory.tags contains 'Familia: Vending' or accessory.handle contains 'kohi-cha-vending-' %}{% continue %}{% endif %}
+      {% if kc_v9_seen contains kc_v22_accessory_token %}{% continue %}{% endif %}
+      {%- capture kc_suggestion -%}{%- render 'kohi-offer-state', item: accessory -%}{%- endcapture -%}
+      {% if kc_suggestion == 'hold' or kc_suggestion == 'restricted' %}{% continue %}{% endif %}
+      {% if kc_accessory_profile != blank or kc_accessory_catalog != blank %}
+        {% unless kc_accessory_profile.approved == true and kc_accessory_nutrition.approved_for_publication == true and kc_accessory_profile.audiences contains 'Particular' %}{% continue %}{% endunless %}
+      {% endif %}
+      {% if accessory.available and accessory.price_min > 0 and accessory.handle != 'kohi-cha-matcha-premium-1kg-profesional' and accessory.handle != 'kohi-cha-matcha-premium-30g' %}
+        {% assign in_cart = false %}
+        {% for line in cart.items %}
+          {% if line.product.id == accessory.id %}
+            {% assign in_cart = true %}
+          {% endif %}
+        {% endfor %}
+        {% unless in_cart %}
+          {% if shown == 0 %}<h3 class="kc-cart-title">{{ settings.kc_v3_cross_heading | escape }}</h3>{% endif %}
+          {% render 'kohi-cart-rec', item: accessory, left: kc_left %}
+          {% assign shown = shown | plus: 1 %}
+          {% assign kc_v9_seen = kc_v9_seen | append: accessory.id | append: '|' %}
+        {% endunless %}
+      {% endif %}
+    {% endfor %}
+    {% endfor %}
+    {% endif %}
+    {% assign kc_retail_profile = recommendation.metafields.kohi_packaging.personalization_v1.value %}
+    {% assign kc_retail_nutrition = recommendation.metafields.kohi_packaging.nutrition_review_v1.value %}
+    {% if recommendation != blank and recommendation.requires_selling_plan != true and recommendation.handle == 'kohi-cha-matcha-premium-30g' and recommendation.available and recommendation.price_min > 0 and kc_retail_profile.approved == true and kc_retail_nutrition.approved_for_publication == true and kc_retail_profile.audiences contains "Particular" and shown < 2 %}
+      {%- capture kc_suggestion -%}{%- render 'kohi-offer-state', item: recommendation -%}{%- endcapture -%}
+      {% unless kc_suggestion == 'hold' or kc_suggestion == 'restricted' or recommendation.tags contains 'KC_REGALO_VALIDADO' or recommendation.tags contains 'B2B' or recommendation.tags contains 'RITUAL_CLUB_PREPARACION' or recommendation.tags contains 'ENTREGA_PENDIENTE' %}
+      {% assign already_in_cart = false %}
+      {% for line in cart.items %}
+        {% if line.product.id == recommendation.id %}
+          {% assign already_in_cart = true %}
+        {% endif %}
+      {% endfor %}
+      {% unless already_in_cart %}
+        {% if shown == 0 %}<h3 class="kc-cart-title">{{ settings.kc_v3_cross_heading | escape }}</h3>{% endif %}
+        {% render 'kohi-cart-rec', item: recommendation, left: kc_left %}
+        {% assign shown = shown | plus: 1 %}
+        {% assign kc_v9_seen = kc_v9_seen | append: recommendation.id | append: '|' %}
+      {% else %}
+        {% if settings.kc_v8_packs_link != blank %}<a href="{% render 'kohi-route', destination: 'catalogo' %}#familia-packs">{{ settings.kc_v8_packs_link | escape }}</a>{% else %}
+        <a href="{{ recommendation.url }}">{{ settings.kc_v3_more | escape }}</a>
+        {% endif %}
+      {% endunless %}
+      {% endunless %}
+    {% endif %}
+    {% if kc_v9_retail_source and shown < 2 %}
+      {% comment %} KC V9: contextual cross-sell, only approved retail links; never adds an item automatically. {% endcomment %}
+      {% for line in cart.items %}
+        {% if shown >= 2 %}{% break %}{% endif %}
+        {% assign kc_profile = line.product.metafields.kohi_packaging.personalization_v1.value %}
+        {% assign kc_v22_source_nutrition = line.product.metafields.kohi_packaging.nutrition_review_v1.value %}
+        {% if kc_profile.approved == true and kc_v22_source_nutrition.approved_for_publication == true and kc_profile.audiences contains 'Particular' %}
+          {% for kc_handle in kc_profile.related_b2c %}
+            {% if shown >= 2 %}{% break %}{% endif %}
+            {% assign kc_matches = collections.all.products | where: 'handle', kc_handle %}
+            {% assign kc_candidate = kc_matches | first %}
+            {% if kc_candidate.tags contains 'KC_REGALO_VALIDADO' or kc_candidate.tags contains 'B2B' or kc_candidate.tags contains 'RITUAL_CLUB_PREPARACION' or kc_candidate.tags contains 'ENTREGA_PENDIENTE' or kc_candidate.requires_selling_plan %}{% continue %}{% endif %}
+            {% if kc_candidate.tags contains 'Familia: Vending' or kc_candidate.handle contains 'kohi-cha-vending-' or kc_candidate.handle == 'kohi-cha-matcha-premium-1kg-profesional' %}{% continue %}{% endif %}
+            {% assign kc_candidate_profile = kc_candidate.metafields.kohi_packaging.personalization_v1.value %}
+            {% assign kc_candidate_nutrition = kc_candidate.metafields.kohi_packaging.nutrition_review_v1.value %}
+            {% if kc_candidate == blank or kc_candidate.available == false or kc_candidate.price_min <= 0 %}{% continue %}{% endif %}
+            {% unless kc_candidate_profile.approved == true and kc_candidate_nutrition.approved_for_publication == true and kc_candidate_profile.audiences contains 'Particular' %}{% continue %}{% endunless %}
+            {%- capture kc_suggestion -%}{%- render 'kohi-offer-state', item: kc_candidate -%}{%- endcapture -%}
+            {% if kc_suggestion == 'hold' or kc_suggestion == 'restricted' %}{% continue %}{% endif %}
+            {% assign kc_token = kc_candidate.id | prepend: '|' | append: '|' %}
+            {% if kc_v9_seen contains kc_token %}{% continue %}{% endif %}
+            {% assign kc_in_cart = false %}
+            {% for existing in cart.items %}
+              {% if existing.product.id == kc_candidate.id %}{% assign kc_in_cart = true %}{% break %}{% endif %}
+            {% endfor %}
+            {% if kc_in_cart %}{% continue %}{% endif %}
+            {% if shown == 0 %}<h3 class="kc-cart-title">{{ settings.kc_v3_cross_heading | escape }}</h3>{% endif %}
+            {% render 'kohi-cart-rec', item: kc_candidate, left: kc_left %}
+            {% assign shown = shown | plus: 1 %}
+            {% assign kc_v9_seen = kc_v9_seen | append: kc_candidate.id | append: '|' %}
+          {% endfor %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+    {% if has_matcha and settings.kc_cart_club %}{% render 'kohi-cart-club' %}{% endif %}
+    <nav class="kc-v62-loyalty" aria-label="Tu ritual KOHI &amp; CHA">
+      {% if has_matcha and settings.kc_v3_refill != blank %}
+      <a href="{{ routes.root_url }}?view=kc-suscripcion{% if kc_v16_refill_grams > 0 and kc_v16_mixed_formats == false %}&amp;kc_refill={{ kc_v16_refill_grams }}{% endif %}#ritual-refill-planner">{{ settings.kc_v3_refill | escape }}</a>
+      {% endif %}
+      
+      {% if kc_v16_refill_grams > 0 and request.page_type != 'cart' %}
+        <a href="{% render 'kohi-route', destination: 'ediciones' %}">{{ 'kc.cart_more' | t }}</a>
+      {% endif %}
+    </nav>
+  </aside>
+{% endif %}

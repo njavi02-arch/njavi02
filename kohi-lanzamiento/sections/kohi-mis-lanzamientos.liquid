@@ -1,0 +1,38 @@
+{%- comment -%}
+  "Mis próximos lanzamientos": what the customer follows, what can already be bought and how we may write to them.
+  The cards are printed here once and assets/kohi-avisos.js puts each one in its group.
+  @example templates/index.kc-mis-lanzamientos.json
+{%- endcomment -%}
+{%- assign entries = metaobjects.kohi_lanzamiento.values | sort: 'orden' -%}
+<div class="kc kl kl-mine" data-kl-mis data-sesion="espera">
+  <header class="kl-mine__head"><h1>Mis próximos lanzamientos</h1><p data-saludo>Aquí verás los productos que sigues y cómo quieres que te avisemos.</p></header>
+  <div class="kl-mine__in" data-fuera>
+    <p>Entra con tu correo para ver tus avisos. No hace falta contraseña: te enviamos un código.</p>
+    <p class="kl-mine__do"><button type="button" class="kc-btn" data-entrar-cuenta>Entrar o crear una cuenta</button> <a class="kl-link" href="{% render 'kohi-route', destination: 'lanzamientos' %}">Ver los próximos lanzamientos</a></p>
+    <p class="kl-small">Crear una cuenta no significa aceptar correos comerciales. Eso lo decides tú, aparte.</p>
+    {%- if settings.kc_demo_on and content_for_header contains 'Shopify.previewMode = true' -%}<p class="kl-trial"><strong>Vista privada.</strong> <button type="button" class="kl-link" data-probar>Probar con un cliente de prueba</button> No se guarda en Shopify ni se envía nada.</p>{%- endif -%}
+  </div>
+  <div data-dentro hidden>
+    <section class="kl-fam" data-cuantas="varias" data-grupo="listos" hidden aria-labelledby="kl-g1"><div class="kl-fam__head"><h2 id="kl-g1">Ya se pueden comprar</h2><p>Los que seguías y ya han llegado.</p></div><ul role="list"></ul></section>
+    <section class="kl-fam" data-cuantas="varias" data-grupo="sigo" aria-labelledby="kl-g2"><div class="kl-fam__head"><h2 id="kl-g2">Los que sigues</h2><p data-cuenta></p></div><ul role="list"></ul><p class="kl-none" data-vacio>Todavía no sigues ningún lanzamiento. Elige los que te interesen aquí abajo.</p></section>
+    <section class="kl-prefs" aria-labelledby="kl-g3">
+      <h2 id="kl-g3">Cómo te avisamos</h2>
+      <div>
+        <label class="kl-check"><input type="checkbox" data-pref="correo"> <span><b>Avisos por correo</b> <span data-texto-permiso>{{ settings.kc_lanz_consent | escape }}</span></span></label>
+        <label class="kl-check"><input type="checkbox" data-pref="todos"> <span><b>Todos los próximos lanzamientos</b> También los que todavía no sigues uno a uno.</span></label>
+        <p class="kl-small" data-cuando></p>
+        <p class="kl-mine__do"><button type="button" class="kl-link" data-baja-total>Cancelar todos mis avisos</button> <button type="button" class="kl-link" data-salir>Cerrar la sesión</button></p>
+      </div>
+    </section>
+    <section class="kl-fam" data-cuantas="varias" data-grupo="otros" aria-labelledby="kl-g4"><div class="kl-fam__head"><h2 id="kl-g4">Añadir otros</h2><p>Lo que estamos preparando.</p></div><ul role="list">
+      {%- for entry in entries -%}
+        {%- capture state -%}{% render 'kohi-lanz-estado', entry: entry %}{%- endcapture -%}
+        {%- unless state == 'oculto' -%}{% render 'kohi-lanz-card', entry: entry, state: state, sizes: '(min-width: 990px) 30vw, 60vw' %}{%- endunless -%}
+      {%- endfor -%}
+    </ul></section>
+  </div>
+</div>
+{% render 'kohi-avisos-app' %}
+{% schema %}
+{ "name": "KOHI · Mis lanzamientos", "settings": [], "presets": [{ "name": "KOHI · Mis lanzamientos" }] }
+{% endschema %}

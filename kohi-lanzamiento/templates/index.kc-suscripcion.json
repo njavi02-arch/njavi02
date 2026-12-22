@@ -1,0 +1,234 @@
+{
+  "sections": {
+    "member": {
+      "type": "kohi-member",
+      "settings": {
+        "layout": "full",
+        "title": "Suscríbete a tu *matcha favorito*",
+        "copy": "Elige formato y recibe tu matcha cada mes, cada dos o cada tres, a mejor precio que en compra única.",
+        "soon": "Precios previstos por entrega, IVA incluido. La suscripción todavía no se puede contratar.",
+        "cta": "Comprar una vez",
+        "cta_url": "/?view=kc-formatos#premium",
+        "more": "Comparar las dos formas de comprar",
+        "more_url": "#kc-compara",
+        "eyebrow": "Suscripción"
+      },
+      "blocks": {
+        "gain_1": {
+          "type": "gain",
+          "settings": {
+            "text": "Elige 30 g, 100 g, 250 g o tres tarros de 100 g"
+          }
+        },
+        "gain_2": {
+          "type": "gain",
+          "settings": {
+            "text": "Recíbelo cada mes, cada dos o cada tres"
+          }
+        },
+        "gain_3": {
+          "type": "gain",
+          "settings": {
+            "text": "Paga solo el matcha de cada entrega"
+          }
+        }
+      },
+      "block_order": [
+        "gain_1",
+        "gain_2",
+        "gain_3"
+      ],
+      "disabled": true
+    },
+    "film": {
+      "type": "kohi-band",
+      "settings": {
+        "layout": "full",
+        "photo": "shopify://shop_images/kohi-v20-diario.webp",
+        "film": "shopify://files/videos/kohi-v20-latte.mp4",
+        "alt": "Matcha vertido sobre leche con hielo",
+        "title": "El mismo matcha, *a su tiempo.*",
+        "copy": "Lo único que cambia es el precio, y que no tienes que acordarte de pedirlo.",
+        "credit": ""
+      }
+    },
+    "compare": {
+      "type": "kohi-compare",
+      "settings": {
+        "title": "Compra puntual *o suscripción*",
+        "once": "Compra puntual",
+        "club": "Suscripción",
+        "note": ""
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "topic": "Precio",
+            "once": "El del formato que elijas.",
+            "club": "Menor en cada entrega: de 9 € a 49,90 €."
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "topic": "Formatos",
+            "once": "30 g, 100 g, 250 g, 500 g y 1 kg.",
+            "club": "30 g, 100 g, 250 g o tres tarros de 100 g."
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "topic": "Entrega",
+            "once": "Una vez.",
+            "club": "Cada mes (30 g), cada dos (100 g) o cada tres (250 g y 3 × 100 g)."
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "topic": "Cobro",
+            "once": "Una vez, al comprar.",
+            "club": "Con cada entrega. No hay cuota aparte."
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "topic": "Envío",
+            "once": "6,99 €, gratis desde 55 €.",
+            "club": "6,99 € en cada entrega de los planes actuales."
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "topic": "Renovación",
+            "once": "No se renueva.",
+            "club": "Automática, hasta que la canceles."
+          }
+        },
+        "row_7": {
+          "type": "row",
+          "settings": {
+            "topic": "Cancelar",
+            "once": "No hace falta.",
+            "club": "Desde tu cuenta de cliente."
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6",
+        "row_7"
+      ]
+    },
+    "faq": {
+      "type": "kohi-process",
+      "settings": {
+        "title": "Preguntas sobre la suscripción",
+        "copy": ""
+      },
+      "blocks": {
+        "q1": {
+          "type": "step",
+          "settings": {
+            "name": "¿Puedo suscribirme ya?",
+            "copy": "Todavía no. Puedes ver los planes y sus precios; no se cobra nada.",
+            "who": "none"
+          }
+        },
+        "q2": {
+          "type": "step",
+          "settings": {
+            "name": "¿Cuándo se cobra?",
+            "copy": "La primera vez, al suscribirte. Después, con cada entrega: cada uno, dos o tres meses según el plan.",
+            "who": "none"
+          }
+        },
+        "q3": {
+          "type": "step",
+          "settings": {
+            "name": "¿Cuándo llega cada entrega?",
+            "copy": "El pedido se prepara después de cada cobro. El de 30 g se repite cada mes; el de 100 g, cada dos; el de 250 g y el de tres tarros, cada tres.",
+            "who": "none"
+          }
+        },
+        "q4": {
+          "type": "step",
+          "settings": {
+            "name": "¿Por qué cambia la frecuencia?",
+            "copy": "Porque 30 g dan para unas 15 tazas de 2 g, 100 g para unas 50 y 250 g para unas 125. Así no se te acumula matcha en casa.",
+            "who": "none"
+          }
+        },
+        "q5": {
+          "type": "step",
+          "settings": {
+            "name": "¿Hay permanencia?",
+            "copy": "No hay un número mínimo de entregas en los planes actuales.",
+            "who": "none"
+          }
+        },
+        "q6": {
+          "type": "step",
+          "settings": {
+            "name": "¿Cómo la cambio o la cancelo?",
+            "copy": "Desde tu cuenta de cliente. Antes de contratar verás los plazos y las opciones.",
+            "who": "none"
+          }
+        },
+        "q7": {
+          "type": "step",
+          "settings": {
+            "name": "¿Cuánto cuesta el envío?",
+            "copy": "6,99 € en cada entrega. Es gratis desde 55 €, un importe al que no llega ninguno de los planes actuales.",
+            "who": "none"
+          }
+        },
+        "q8": {
+          "type": "step",
+          "settings": {
+            "name": "¿Es lo mismo que el KOHI & CHA Club?",
+            "copy": "No. La suscripción es el matcha que recibes. El Club es gratuito y va con tu cuenta, te suscribas o no.",
+            "who": "none"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7",
+        "q8"
+      ]
+    },
+    "planes": {
+      "type": "kohi-planes",
+      "settings": {
+        "title": "Tu ritual de matcha, *cada mes.*",
+        "copy": "El mismo Matcha Premium de la compra puntual, a mejor precio y sin tener que acordarte de pedirlo.",
+        "once": "Una sola entrega, sin compromiso\nLos cinco formatos, de 30 g a 1 kg\nPagas una vez, al comprar",
+        "plan": "Mejor precio en cada entrega\nCada mes, cada dos o cada tres, según lo que te dure\nPagas cada entrega, sin cuota aparte\nLa gestionas y la cancelas desde tu cuenta",
+        "plans_title": "Elige tu plan",
+        "soon": "La suscripción todavía no se puede contratar.",
+        "note": "Precios con IVA incluido. Los códigos de descuento no se aplican a las suscripciones."
+      }
+    }
+  },
+  "order": [
+    "planes",
+    "film",
+    "compare",
+    "faq",
+    "member"
+  ]
+}

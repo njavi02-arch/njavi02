@@ -1,0 +1,263 @@
+{% comment %}
+  Section contract. Retain the Growth picks and FAQ. Never serialize price settings or operational metafields.
+  @example Home, collection and product templates.
+{% endcomment %}
+{% liquid
+  assign s = section.settings
+  assign retail = s.retail_product
+  assign pro = s.professional_product
+  capture kc_retail_state
+    render 'kohi-offer-state', item: retail
+  endcapture
+  capture kc_pro_state
+    render 'kohi-offer-state', item: pro
+  endcapture
+  assign retail_allowed = false
+  if retail != blank and retail.available and kc_retail_state == 'open'
+    assign retail_allowed = true
+  endif
+  assign pro_allowed = false
+  if customer.b2b? and pro != blank and pro.available and kc_pro_state == 'open'
+    assign pro_allowed = true
+  endif
+  assign currency = cart.currency.iso_code | default: shop.currency
+%}
+{% if request.page_type != "product" or product.handle == "kohi-cha-matcha-premium-30g" or product.handle == "kohi-cha-matcha-premium-1kg-profesional" or product.handle == "kohi-cha-premium-tarros" %}
+<section class="kc kg-shell" data-kohi-growth id="formatos" aria-labelledby="kg-title-{{ section.id }}">
+  <div class="kc-wrap">
+    {% if template.suffix == 'kc-formatos' and retail_allowed == false and pro_allowed == false %}
+      {% render 'kohi-format-compare', guide: s, uid: section.id %}
+    {% else %}
+    <div class="kg-intro">
+      {% if template.suffix == 'kc-formatos' %}<h1 id="kg-title-{{ section.id }}">{{ s.heading | escape }}</h1>{% else %}<h2 id="kg-title-{{ section.id }}">{{ s.heading | escape }}</h2>{% endif %}
+      <div class="kc-body">{{ s.intro }}</div>
+    </div>
+    {% unless request.page_type == 'product' %}
+      <div class="kg-grid">
+        <article class="kg-card" id="kg-home-{{ section.id }}">
+          <p class="kc-kicker">{{ 'kohi_growth.home' | t }}</p>
+          {% if retail_allowed and retail.featured_image %}{{ retail.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '320,480,720,900', sizes: '(min-width: 750px) 40vw, 90vw' }}{% endif %}
+          {% if template.suffix == 'kc-formatos' %}<h2 class="kc-section-subtitle">{{ s.retail_heading | escape }}</h2>{% else %}<h3>{{ s.retail_heading | escape }}</h3>{% endif %}
+          {{ s.retail_copy }}
+          {% if retail_allowed %}
+            <a class="kc-btn" href="{{ retail.url }}">{{ 'kohi_growth.view_product' | t }} · {{ retail.price | money }}</a>
+          {% else %}
+            <p class="kc-fine">{{ 'kc.waiting' | t }}</p>
+          {% endif %}
+          <a class="kc-link" data-kg-pick="retail" href="#calculadora">{{ 'kohi_growth.calculate' | t }}</a>
+        </article>
+        <article class="kg-card" id="kg-pro-{{ section.id }}">
+          <p class="kc-kicker">{{ 'kohi_growth.professional' | t }}</p>
+          {% if pro_allowed and pro.featured_image %}{{ pro.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '320,480,720,900', sizes: '(min-width: 750px) 40vw, 90vw' }}{% endif %}
+          {% if template.suffix == 'kc-formatos' %}<h2 class="kc-section-subtitle">{{ s.pro_heading | escape }}</h2>{% else %}<h3>{{ s.pro_heading | escape }}</h3>{% endif %}
+          {{ s.pro_copy }}
+          {% if pro_allowed %}<a class="kc-btn" href="{{ pro.url }}">{{ 'kohi_growth.view_product' | t }}</a>{% else %}<p class="kc-fine">{{ 'kc.review' | t }}</p>{% endif %}
+          <a class="kc-link" data-kg-pick="professional" href="#calculadora">{{ 'kc.calcpro' | t }}</a>
+        </article>
+      </div>
+    {% endunless %}
+    {% if request.page_type == "index" or template.suffix == "kc-formatos" %}
+      <div class="kg-format-studies" aria-label="{{ s.study_title | escape }}">
+        <div><p class="kc-kicker">{{ "kc.study" | t }}</p>{% if template.suffix == 'kc-formatos' %}<h2 class="kc-section-subtitle">{{ s.study_title | escape }}</h2>{% else %}<h3>{{ s.study_title | escape }}</h3>{% endif %}{{ s.study_copy }}</div>
+        <div class="kg-format-studies__grid">
+          <article><span class="kg-format-studies__size">100 g</span><p>{{ s.study_100 | escape }}</p><a class="kc-link" data-kg-pick="100" href="#calculadora">{{ "kohi_growth.calculate" | t }}</a></article>
+          <article><span class="kg-format-studies__size">250 g</span><p>{{ s.study_250 | escape }}</p><a class="kc-link" data-kg-pick="250" href="#calculadora">{{ "kohi_growth.calculate" | t }}</a></article>
+        </div>
+      </div>
+    {% endif %}
+    {% endif %}
+    {% unless template.suffix == 'kc-formatos' %}
+    <div id="{% if template.suffix == 'kc-formatos' %}calculadora-negocio{% else %}calculadora{% endif %}" class="kg-calculator" tabindex="-1">
+      {% if template.suffix == 'kc-formatos' %}<h2 class="kc-section-subtitle">{{ 'kohi_growth.calculator' | t }}</h2>{% else %}<h3>{{ 'kohi_growth.calculator' | t }}</h3>{% endif %}
+      <kohi-serving-calculator data-currency="{{ currency | escape }}" data-locale="{{ request.locale.iso_code | escape }}"
+        data-invalid="{{ 'kc.invalid' | t | escape }}" data-days="{{ 'kohi_growth.days' | t | escape }}" data-recommend="{{ 'kohi_growth.recommendation' | t | escape }}"
+        data-empty="{{ 'kc.enter_cost' | t | escape }}">
+        <div class="kg-controls">
+          <label>{{ 'kohi_growth.format' | t }}
+            <select data-field="format">
+              {% liquid
+                assign kc_calc_retail = retail
+                if product.handle == 'kohi-cha-matcha-premium-30g'
+                  assign kc_calc_retail = product
+                endif
+                assign kc_calc_profile = kc_calc_retail.metafields.kohi_packaging.personalization_v1.value
+                assign kc_calc_nutrition = kc_calc_retail.metafields.kohi_packaging.nutrition_review_v1.value
+                assign kc_calc_cost_allowed = false
+                if customer.b2b? != true and kc_calc_retail.handle == 'kohi-cha-matcha-premium-30g' and kc_calc_retail.available and kc_calc_retail.has_only_default_variant and kc_calc_retail.price > 0 and kc_calc_profile.approved == true and kc_calc_nutrition.approved_for_publication == true and kc_calc_profile.audiences contains 'Particular' and kc_calc_profile.formats contains '30 g'
+                  capture kc_calc_state
+                    render 'kohi-offer-state', item: kc_calc_retail
+                  endcapture
+                  if kc_calc_state == 'open'
+                    assign kc_calc_cost_allowed = true
+                  endif
+                endif
+              %}
+              <option value="retail" data-grams="30"{% if kc_calc_cost_allowed %} data-cost="{{ kc_calc_retail.price }}"{% endif %}>30 g</option>
+              <option value="professional" data-grams="1000"{% if product.handle == 'kohi-cha-matcha-premium-1kg-profesional' %} selected{% endif %}>1 kg</option>
+              <option value="100" data-grams="100">100 g</option>
+              <option value="250" data-grams="250">250 g</option>
+              {% if customer.b2b? or request.design_mode %}
+              <option value="500" data-grams="500">500 g · {{ 'kc.study' | t }}</option>
+              <option value="25000" data-grams="25000">25 kg · {{ 'kc.study' | t }}</option>
+              {% endif %}
+            </select>
+          </label>
+          <label>{{ 'kohi_growth.dose' | t }}<input data-field="dose" type="number" min="1" max="5" step="0.1" value="2" inputmode="decimal" required></label>
+          <label>{{ 'kc.cups' | t }}<input data-field="cups" type="number" min="1" max="1000" step="1" value="1" inputmode="numeric" required></label>
+          <details class="kg-extra kc-wide">
+            <summary>{{ 'kc.margin' | t }}</summary>
+            <div class="kg-controls">
+          <label>{{ 'kc.cost' | t }} ({{ currency | escape }})
+            <input data-field="cost" type="number" step="0.01" min="0.01" max="999999" inputmode="decimal" placeholder="{{ 'kc.optional' | t | escape }}" autocomplete="off">
+          </label>
+              <label>{{ 'kc.sale' | t }} ({{ currency | escape }})<input data-field="sale" min="0.01" max="99999" step="0.01" type="number" inputmode="decimal" autocomplete="off"></label>
+              <label>{{ 'kc.extras' | t }} ({{ currency | escape }})<input data-field="extras" min="0" max="99999" step="0.01" value="0" type="number" inputmode="decimal" autocomplete="off"></label>
+            </div>
+            <p class="kc-fine">{{ 'kc.net' | t }}</p>
+          </details>
+        </div>
+        <div class="kg-metrics">
+          <div><strong data-output="servings">—</strong><span>{{ 'kohi_growth.servings' | t }}</span></div>
+          <div><strong data-output="duration">—</strong><span>{{ 'kohi_growth.duration' | t }}</span></div>
+          <div><strong data-output="unit">—</strong><span>{{ 'kc.unit' | t }}</span></div>
+          <div><strong data-output="monthly">—</strong><span>{{ 'kohi_growth.monthly' | t }}</span></div>
+          <div><strong data-output="gram">—</strong><span>{{ 'kc.gram' | t }}</span></div>
+          <div><strong data-output="profit">—</strong><span>{{ 'kc.contribution' | t }}</span></div>
+          <p class="kc-wide" data-output="status" role="status" aria-atomic="true"></p>
+        </div>
+      </kohi-serving-calculator>
+      <p class="kc-fine">{{ 'kc.note' | t }}</p>
+      <noscript>{{ 'kc.noscript' | t }}</noscript>
+    </div>
+    {% endunless %}
+    {% if section.blocks.size > 0 %}
+      <div id="preguntas" class="kg-faq">
+        {% if template.suffix == 'kc-formatos' %}<h2 class="kc-section-subtitle">{{ 'kohi_growth.faq' | t }}</h2>{% else %}<h3>{{ 'kohi_growth.faq' | t }}</h3>{% endif %}
+        <div>
+          {% for block in section.blocks %}
+            <details {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.question | escape }}</summary>
+              {{ block.settings.answer }}
+            </details>
+          {% endfor %}
+          {% if s.help_page != blank and s.help_page.published_at != blank %}<a class="kc-link" href="{{ s.help_page.url }}">{{ 'kohi_growth.more' | t }}</a>{% endif %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+<script src="{{ 'kohi-growth-v51.js' | asset_url }}" defer="defer"></script>
+{% endif %}
+{% schema %}
+{
+  "name": "KOHI Growth",
+  "settings": [
+    {"type":"image_picker","id":"guide_photo","label":"t:settings.image"},
+    {"type":"text","id":"study_title","label":"Título formatos en estudio","default":"Un ritual que crece contigo."},
+    {"type":"richtext","id":"study_copy","label":"Nota formatos en estudio","default":"<p>Dos propuestas de formato, todavía sin disponibilidad ni precio comercial confirmado. Compara su rendimiento antes de elegir.</p>"},
+    {"type":"text","id":"study_100","label":"Texto 100 g","default":"Para quienes desean explorar el matcha con frecuencia."},
+    {"type":"text","id":"study_250","label":"Texto 250 g","default":"Para un consumo más habitual o recetas compartidas."},
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.kohi_growth.heading",
+      "default": "Tu momento, a tu ritmo."
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "t:sections.kohi_growth.intro",
+      "default": "<p>El ritual del matcha, desde una taza en casa hasta una carta de cafetería.</p>"
+    },
+    {
+      "type": "product",
+      "id": "retail_product",
+      "label": "t:sections.kohi_growth.retail_product"
+    },
+    {
+      "type": "product",
+      "id": "professional_product",
+      "label": "t:sections.kohi_growth.professional_product"
+    },
+    {
+      "type": "text",
+      "id": "retail_heading",
+      "label": "t:sections.kohi_growth.retail_heading",
+      "default": "Matcha Premium · 30 g"
+    },
+    {
+      "type": "richtext",
+      "id": "retail_copy",
+      "label": "t:sections.kohi_growth.retail_copy",
+      "default": "<p>12–15 preparaciones orientativas con 2–2,5 g por taza. Para tu ritual en casa.</p>"
+    },
+    {
+      "type": "number",
+      "id": "retail_price",
+      "label": "t:sections.kohi_growth.retail_price"
+    },
+    {
+      "type": "text",
+      "id": "pro_heading",
+      "label": "t:sections.kohi_growth.pro_heading",
+      "default": "Matcha Professional · 1 kg"
+    },
+    {
+      "type": "richtext",
+      "id": "pro_copy",
+      "label": "t:sections.kohi_growth.pro_copy",
+      "default": "<p>400–500 preparaciones teóricas sin mermas. Formato profesional sujeto a confirmación.</p>"
+    },
+    {
+      "type": "number",
+      "id": "professional_price",
+      "label": "t:sections.kohi_growth.professional_price"
+    },
+    {
+      "type": "page",
+      "id": "help_page",
+      "label": "t:sections.kohi_growth.help_page"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "t:sections.kohi_growth.question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "t:sections.kohi_growth.answer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "KOHI Growth",
+      "blocks": [
+        {
+          "type": "faq",
+          "settings": {
+            "question": "¿Cuántas tazas salen de 30 g?",
+            "answer": "<p>Entre 12 y 15 con 2–2,5 g por preparación.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "¿Contiene cafeína?",
+            "answer": "<p>El matcha contiene cafeína de forma natural.</p>"
+          }
+        }
+      ]
+    }
+  ],
+  "limit": 1
+}
+{% endschema %}

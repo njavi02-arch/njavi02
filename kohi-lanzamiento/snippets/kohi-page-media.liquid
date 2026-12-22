@@ -1,0 +1,10 @@
+{% comment %} V11 editorial photography. Settings belong to main-page. {% endcomment %}
+{% if style != blank %}
+  <div class="kc-page__media">
+    {% case style %}
+      {% when 'story' %}{% render 'kohi-art', photo: settings.kc_story_photo, scene: 'cuenco', alt: settings.kc_story_alt %}
+      {% when 'learn' %}{% render 'kohi-art', photo: settings.kc_learn_photo, scene: 'batido', alt: settings.kc_learn_alt %}
+      {% when 'recipes' %}{% render 'kohi-art', photo: settings.kc_recipes_photo, scene: 'fresa', alt: settings.kc_recipes_alt %}
+    {% endcase %}
+  </div>
+{% endif %}

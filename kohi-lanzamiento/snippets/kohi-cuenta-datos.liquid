@@ -1,0 +1,30 @@
+{%- doc -%}
+  Products the customer area can show: the ones on sale and the coming launches. Real prices and stock, read from Shopify
+  each time. A held product is left out and a blocked format has "a":0, by the same rules as the product page.
+  In the private preview the area reads the trial catalogue instead (snippets/kohi-prueba-app.liquid).
+  @example
+  {% render 'kohi-cuenta-datos' %}
+{%- enddoc -%}
+{%- assign sep = '' -%}
+[
+{%- paginate collections.all.products by 250 -%}
+  {%- for item in collections.all.products -%}
+    {%- capture state -%}{% render 'kohi-offer-state', item: item %}{%- endcapture -%}
+    {%- if state == 'hold' -%}{%- continue -%}{%- endif -%}
+    {{ sep }}{"h":{{ item.handle | json }},"n":{{ item.title | json }},"k":{{ item.type | json }},"d":{{ item.description | strip_html | truncatewords: 20 | json }},"img":{% if item.featured_media %}{{ item.featured_media | image_url: width: 900 | json }}{% else %}""{% endif %},"url":{{ item.url | json }},"s":"{% if item.available %}venta{% else %}agotado{% endif %}","v":[
+    {%- for variant in item.variants -%}
+      {%- capture open -%}{% render 'kohi-offer-state', item: item, choice: variant %}{%- endcapture -%}
+      {"id":{{ variant.id }},"t":{% if item.has_only_default_variant %}""{% else %}{{ variant.title | json }}{% endif %},"c":{{ variant.price }},"a":{% if variant.available and open != 'restricted' %}1{% else %}0{% endif %}}{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}]}
+    {%- assign sep = ',' -%}
+  {%- endfor -%}
+{%- endpaginate -%}
+{%- for entry in metaobjects.kohi_lanzamiento.values -%}
+  {%- capture state -%}{% render 'kohi-lanz-estado', entry: entry %}{%- endcapture -%}
+  {%- if state == 'oculto' or state == 'disponible' or state == 'abierto' -%}{%- continue -%}{%- endif -%}
+  {%- capture url -%}{% render 'kohi-lanz-url', entry: entry %}{%- endcapture -%}
+  {%- assign photo = entry.foto_ambiente.value | default: entry.foto.value -%}
+  {{ sep }}{"h":{{ entry.system.handle | json }},"n":{{ entry.nombre.value | json }},"k":{{ entry.familia.value | json }},"d":{{ entry.frase.value | json }},"img":{% if photo %}{{ photo | image_url: width: 900 | json }}{% else %}""{% endif %},"url":{{ url | json }},"s":"proximo","v":[]}
+  {%- assign sep = ',' -%}
+{%- endfor -%}
+]

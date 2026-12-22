@@ -1,0 +1,72 @@
+{%- comment -%}
+  From the plant to the cup, step by step. Each step says who does it: the usual process of matcha, what the supplier
+  documents, or what KOHI & CHA does. Native details elements: it works without JavaScript and by keyboard.
+  @example templates/index.kc-origen.json
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="kc kc-steps" {% unless section.id contains "faq" or section.id contains "account" %}id="proceso"{% endunless %} aria-labelledby="kc-steps-{{ section.id }}">
+  <div class="kc-steps__side">
+    <h2 id="kc-steps-{{ section.id }}">{% render 'kohi-title', text: s.title %}</h2>
+    <p>{{ s.copy | escape }}</p>
+    {% if s.photo != blank %}<figure>{{ s.photo | image_url: width: 1080 | image_tag: loading: 'lazy', widths: '360,540,750,1080', sizes: '(min-width: 990px) 38vw, 100vw', alt: s.photo.alt }}<figcaption>{{ s.credit | escape }}</figcaption></figure>{% endif %}
+  </div>
+  <ol role="list">
+    {% for block in section.blocks %}
+      {% assign b = block.settings %}
+      <li{% if b.who == 'none' %} class="kc-steps__plain"{% endif %} {{ block.shopify_attributes }}>
+        <details name="kc-steps-{{ section.id }}"{% if forloop.first %} open{% endif %}>
+          <summary>{% if b.who != 'none' %}<span aria-hidden="true">{{ forloop.index }}</span>{% endif %}<b>{{ b.name | escape }}</b></summary>
+          <div>
+            <p>{{ b.copy | escape }}</p>
+            {% if b.who != 'none' %}<p class="kc-steps__who">{% case b.who %}{% when 'supplier' %}Según el catálogo de nuestro proveedor{% when 'house' %}Esto lo hacemos nosotros{% when 'you' %}Esto lo haces tú{% else %}Proceso habitual del matcha{% endcase %}{% if b.proof != blank %}. {{ b.proof | escape }}{% endif %}</p>{% endif %}
+          </div>
+        </details>
+      </li>
+    {% endfor %}
+  </ol>
+</section>
+{% stylesheet %}
+  .kc-steps { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; padding: var(--kc-rhythm) var(--kc-rail); background: var(--kc-linen); }
+  .kc-steps h2 { margin: 0; font: 500 var(--kc-title)/1.08 var(--kc-book); letter-spacing: -0.015em; text-wrap: balance; }
+  .kc.kc-steps .kc-steps__side > p { max-width: 46ch; margin: 16px 0 0; font-size: 1.125rem; line-height: 1.6; }
+  .kc-steps figure { margin: 28px 0 0; }
+  .kc-steps img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  .kc-steps figcaption { margin-block-start: 8px; font-size: 0.875rem; }
+  .kc-steps ol { margin: 0; padding: 0; list-style: none; border-block-start: 1px solid var(--kc-line); }
+  .kc-steps li { border-block-end: 1px solid var(--kc-line); }
+  .kc-steps summary { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) 14px; align-items: center; min-height: 64px; cursor: pointer; list-style: none; }
+  .kc.kc-steps details { border: 0; }
+  .kc.kc-steps summary { gap: 0; padding-block: 10px; }
+  .kc-steps .kc-steps__plain summary { grid-template-columns: minmax(0, 1fr) 14px; }
+  .kc-steps .kc-steps__plain details > div { padding-inline-start: 0; }
+  .kc-steps summary::-webkit-details-marker { display: none; }
+  .kc-steps summary::after { content: ''; width: 9px; height: 9px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) translate(-2px, -2px); transition: transform 0.2s ease; }
+  .kc-steps [open] summary::after { transform: rotate(-135deg) translate(-3px, -3px); }
+  .kc-steps summary span { font-variant-numeric: tabular-nums; }
+  .kc-steps summary b { font: 500 1.5rem/1.2 var(--kc-book); }
+  .kc-steps summary:focus-visible { outline: 2px solid var(--kc-tea); outline-offset: 2px; }
+  .kc-steps details > div { padding: 0 24px 22px 2.25rem; }
+  .kc.kc-steps li p { max-width: 58ch; margin: 0; font-size: 1.0625rem; line-height: 1.6; }
+  .kc.kc-steps .kc-steps__who { margin-block-start: 10px; font-size: 0.9375rem; font-weight: 500; color: var(--kc-tea); }
+  @media (prefers-reduced-motion: reduce) { .kc-steps summary::after { transition: none; } }
+  @media screen and (max-width: 989px) { .kc-steps { grid-template-columns: minmax(0, 1fr); } }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Proceso del matcha",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título" },
+    { "type": "textarea", "id": "copy", "label": "Texto" },
+    { "type": "image_picker", "id": "photo", "label": "Fotografía" },
+    { "type": "text", "id": "credit", "label": "Pie de foto" }
+  ],
+  "blocks": [{ "type": "step", "name": "Etapa", "settings": [
+    { "type": "text", "id": "name", "label": "Nombre" },
+    { "type": "textarea", "id": "copy", "label": "Texto" },
+    { "type": "select", "id": "who", "label": "Quién lo hace", "default": "usual", "options": [{ "value": "usual", "label": "Proceso habitual del matcha" }, { "value": "supplier", "label": "Documentado por el proveedor" }, { "value": "house", "label": "KOHI & CHA" }, { "value": "you", "label": "El cliente" }, { "value": "none", "label": "Sin indicar (preguntas)" }] },
+    { "type": "text", "id": "proof", "label": "Detalle documentado" }
+  ] }],
+  "max_blocks": 12,
+  "presets": [{ "name": "KOHI · Proceso del matcha" }]
+}
+{% endschema %}

@@ -1,0 +1,156 @@
+{%- comment -%}
+  The running promotion inside a page. On the home it is one block and exists only during a dated campaign; on its own page
+  it also explains the saving per format, the steps, the conditions and the questions. Prices come from
+  settings.kc_prem_formats and everything else from the promotion settings, so a new campaign needs no code.
+  @example templates/index.kc-campana.json
+{%- endcomment -%}
+{%- capture state -%}{%- render 'kohi-promo-state' -%}{%- endcapture -%}
+{%- capture premium -%}{%- render 'kohi-route', destination: 'formatos' -%}{%- endcapture -%}
+{%- liquid
+  assign s = section.settings
+  assign state = state | strip | split: '|'
+  assign slot = state[0]
+  assign photo = settings.kc_pb_photo
+  assign eye = settings.kc_pb_eyebrow
+  assign title = settings.kc_pb_title
+  assign pct = settings.kc_pb_pct
+  assign offer = settings.kc_pb_offer
+  assign copy = settings.kc_pb_copy
+  assign button = settings.kc_pb_button
+  assign terms = settings.kc_pb_terms
+  assign wine = settings.kc_pb_wine
+  if slot == 'a'
+    assign photo = settings.kc_pa_photo
+    assign eye = settings.kc_pa_eyebrow
+    assign title = settings.kc_pa_title
+    assign pct = settings.kc_pa_pct
+    assign offer = settings.kc_pa_offer
+    assign copy = settings.kc_pa_copy
+    assign button = settings.kc_pa_button
+    assign terms = settings.kc_pa_terms
+    assign wine = settings.kc_pa_wine
+  endif
+  assign copy = copy | replace: '{pct}', pct
+  assign button = button | replace: '{pct}', pct
+  assign rows = settings.kc_prem_formats | newline_to_br | strip_newlines | split: '<br />'
+  assign rest = 100 | minus: pct
+  assign level = 'h2'
+  if s.full
+    assign level = 'h1'
+  endif
+  assign show = false
+  if slot == 'a'
+    assign show = true
+  elsif slot == 'b' and s.full
+    assign show = true
+  endif
+-%}
+{%- if show -%}
+  <section class="kc kv"{% if slot == 'a' %} data-kp-only{% endif %} style="--kv-wine:{{ wine }}" aria-labelledby="kv-{{ section.id }}">
+    <div class="kv__pic">
+      {%- if photo != blank -%}{{ photo | image_url: width: 1664 | image_tag: loading: s.loading, widths: '480,750,1000,1300,1664', sizes: '(min-width: 990px) 46vw, 100vw', alt: photo.alt }}{%- endif -%}
+    </div>
+    <div class="kv__in">
+      <p class="kv__eye">{{ eye | escape }}</p>
+      <{{ level }} id="kv-{{ section.id }}">{% render 'kohi-title', text: title %}</{{ level }}>
+      <p class="kv__offer"><strong>−{{ pct }}&nbsp;%</strong> <span>{{ offer | escape }}</span></p>
+      <p>{{ copy | escape }}</p>
+      <div class="kv__go"><button type="button" class="kc-btn" data-kp-open="{% if s.full %}campana{% else %}portada{% endif %}">{{ button | escape }}</button><a href="{% if s.full %}{{ premium }}{% else %}{{ routes.root_url }}?view=kc-campana{% endif %}" data-kp-go>{% if s.full %}Ver Matcha Premium{% else %}Ver precios y condiciones{% endif %}</a></div>
+      {%- if slot == 'a' -%}<p class="kv__small">Hasta el {{ settings.kc_camp_end | date: '%-d/%-m/%Y' }}, incluido.</p>{%- endif -%}
+      {%- if state[1] != '1' -%}<p class="kv__small">Vista previa: los clientes todavía no ven esta campaña.</p>{%- endif -%}
+    </div>
+  </section>
+  {%- if s.full -%}
+    <div class="kc kv-more">
+      <section aria-labelledby="kv-price">
+        <h2 id="kv-price">Lo que pagas en tu primera compra</h2>
+        <table>
+          <thead><tr><th scope="col">Formato</th><th scope="col">Precio</th><th scope="col">Con −{{ pct }}&nbsp;%</th><th scope="col">Ahorras</th></tr></thead>
+          <tbody>
+            {%- for row in rows -%}
+              {%- liquid
+                assign part = row | split: '|'
+                assign grams = part[0] | strip | plus: 0
+                assign cents = part[1] | strip | remove: ',' | remove: '.' | plus: 0
+                assign saving = cents | times: pct | divided_by: 100.0 | round
+                assign final = cents | minus: saving
+              -%}
+              {%- if cents > 0 -%}<tr><th scope="row">{% if grams >= 1000 %}{{ grams | divided_by: 1000 }}&nbsp;kg{% else %}{{ grams }}&nbsp;g{% endif %}</th><td>{{ cents | money_without_currency }}&nbsp;€</td><td><strong>{{ final | money_without_currency }}&nbsp;€</strong></td><td>{{ saving | money_without_currency }}&nbsp;€</td></tr>{%- endif -%}
+            {%- endfor -%}
+          </tbody>
+        </table>
+        <p>Precios con IVA. El envío se calcula aparte.</p>
+      </section>
+      <section aria-labelledby="kv-how">
+        <h2 id="kv-how">Cómo funciona</h2>
+        <ol role="list">
+          {% if slot == 'a' and settings.kc_pa_form != true %}<li><h3>Coge tu código</h3><p>Pulsa el botón y {{ settings.kc_pa_code | escape }} se aplica solo al carrito.</p></li>{% else %}<li><h3>Déjanos tu correo</h3><p>Con él comprobamos que es tu primera compra. También recibirás nuestras novedades, hasta que tú quieras.</p></li>{% endif %}
+          <li><h3>Elige tu Matcha Premium</h3><p>El código sirve para todos los formatos, uno o varios en el mismo pedido.</p></li>
+          <li><h3>{% if slot == 'a' and settings.kc_pa_form != true %}Paga con tu correo{% else %}Paga con el mismo correo{% endif %}</h3><p>{% if slot == 'a' %}Shopify comprueba que es tu primera compra. {% endif %}El descuento se aplica solo a Matcha Premium, aunque lleves otros productos.</p></li>
+        </ol>
+      </section>
+      <section aria-labelledby="kv-ask">
+        <h2 id="kv-ask">Antes de comprar</h2>
+        <div>
+        <details><summary>¿Se suma a los regalos o al 3x2?</summary><p>No. Cada pedido lleva una sola promoción. Puedes quitar el código en el carrito y quedarte con la otra si te conviene más.</p></details>
+        <details><summary>¿Vale para la suscripción?</summary><p>No. La suscripción ya tiene su propio precio, más bajo que el de la compra única.</p></details>
+        <details><summary>Ya he comprado antes, ¿puedo usarlo?</summary><p>No, es solo para la primera compra. En tu cuenta verás los descuentos que sí puedes usar.</p></details>
+        <details><summary>¿Qué pasa si devuelvo parte del pedido?</summary><p>Te devolvemos lo que pagaste por esos productos, con el descuento ya restado.</p></details>
+        <details><summary>Condiciones completas</summary><p>{{ terms | escape | newline_to_br }}{% if slot == 'a' %} Hasta el {{ settings.kc_camp_end | date: '%-d/%-m/%Y' }}, incluido.{% endif %}</p></details>
+        </div>
+      </section>
+    </div>
+  {%- endif -%}
+{%- elsif s.full -%}
+  <section class="kc kv-none"><h1>Ahora no hay ninguna campaña</h1><p>Todo el catálogo sigue aquí, con sus precios de siempre.</p><a class="kc-btn" href="{{ premium }}">Ver Matcha Premium</a></section>
+{%- endif -%}
+{% stylesheet %}
+  .kv-none { display: grid; justify-items: start; gap: 18px; padding: clamp(48px, 7vw, 110px) var(--kc-rail); background: #faf7f0; color: #203d30; }
+  .kv-none :is(h1, p) { margin: 0; }
+  .kv-none h1 { padding: 0; font: 400 clamp(2.25rem, 1.6rem + 2.4vw, 3.75rem)/1.06 var(--kc-book, var(--font-heading--family)); letter-spacing: -0.02em; color: inherit; text-wrap: balance; }
+  .kv { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); background: #faf7f0; color: #203d30; }
+  .kv__pic { position: relative; min-height: clamp(520px, 50vw, 780px); background: #ebe3d5; }
+  .kv__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+  .kv__in { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(28px, 6vw, 110px); }
+  .kv p { max-width: 46ch; margin: 0; font-size: 1.0625rem; line-height: 1.5; }
+  .kv .kv__eye { color: var(--kv-wine); font-weight: 500; font-size: 0.8125rem; letter-spacing: 0.16em; text-transform: uppercase; }
+  .kv :is(h1, h2) { margin: 14px 0 0; padding: 0; font: 400 clamp(2.5rem, 1.7rem + 3vw, 4.5rem)/1.04 var(--kc-book, var(--font-heading--family)); letter-spacing: -0.02em; color: inherit; text-wrap: balance; }
+  .kv .kv__offer { display: flex; align-items: center; gap: 20px; max-width: 460px; width: 100%; margin-block: 22px 18px; padding-block: 14px; border-block: 1px solid #b99a5f; }
+  .kv__offer strong { flex: none; font: 400 clamp(5.25rem, 3.6rem + 4vw, 8rem)/0.74 var(--kc-book, var(--font-heading--family)); letter-spacing: -0.035em; font-variant-numeric: lining-nums; }
+  .kv__go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; margin-block: 24px 14px; }
+  .kv__go a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+  .kv .kv__small { font-size: 0.9375rem; }
+  .kv-more { display: grid; gap: clamp(56px, 7vw, 110px); padding: clamp(48px, 7vw, 110px) var(--kc-rail); background: #faf7f0; color: #203d30; }
+  .kv-more section { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 20px clamp(28px, 6vw, 96px); }
+  .kv-more section > h2 { grid-row: span 6; margin: 0; padding: 0; font: 400 clamp(2rem, 1.5rem + 1.8vw, 3.25rem)/1.08 var(--kc-book, var(--font-heading--family)); letter-spacing: -0.015em; color: inherit; text-wrap: balance; }
+  .kv-more section > :not(h2) { grid-column: 2; }
+  .kv-more p { max-width: 60ch; margin: 0; line-height: 1.5; }
+  .kv-more table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 1.0625rem; }
+  .kv-more :is(th, td) { padding: 14px 8px; border-block-end: 1px solid #cfc6b4; text-align: end; font-weight: 400; background: none; }
+  .kv-more :is(th, td):first-child { padding-inline-start: 0; text-align: start; }
+  .kv-more td strong { font-weight: 500; }
+  .kv-more ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 0; list-style: none; }
+  .kv-more h3 { margin: 0 0 8px; padding: 0; font: 400 1.5rem/1.15 var(--kc-book, var(--font-heading--family)); color: inherit; }
+  .kv-more details { border: 0; border-block-end: 1px solid #cfc6b4; }
+  .kv-more summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; font-size: 1.0625rem; cursor: pointer; list-style: none; }
+  .kv-more summary::after { content: '+'; font-size: 1.375rem; font-weight: 300; }
+  .kv-more [open] > summary::after { content: '−'; }
+  .kv-more details p { padding-block-end: 20px; }
+  @media screen and (max-width: 989px) {
+    .kv, .kv-more section, .kv-more ol { grid-template-columns: 1fr; }
+    .kv-more section > :not(h2) { grid-column: 1; }
+    .kv__pic { min-height: 0; aspect-ratio: 4 / 4.4; }
+    .kv__in { padding: 32px 20px 44px; }
+  }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Promoción",
+  "settings": [
+    { "type": "paragraph", "content": "La foto, los textos y el porcentaje están en Configuración del tema: KOHI · Promo temporal y KOHI · Promo newsletter." },
+    { "type": "checkbox", "id": "full", "label": "Página completa, con precios y condiciones", "default": false },
+    { "type": "select", "id": "loading", "label": "Carga de la foto", "options": [{ "value": "lazy", "label": "Al acercarse" }, { "value": "eager", "label": "Enseguida" }], "default": "lazy" }
+  ],
+  "presets": [{ "name": "KOHI · Promoción" }]
+}
+{% endschema %}

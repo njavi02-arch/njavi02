@@ -1,0 +1,11 @@
+{%- doc -%}
+  A heading with one phrase in the italic of the house: words between asterisks become <em>.
+  @param {string} text - Plain text of the heading, for example "Descubre *la diferencia.*"
+  @example
+  {% render 'kohi-title', text: section.settings.title %}
+{%- enddoc -%}
+{%- assign parts = text | escape | replace: 'KOHI &amp; CHA', 'KOHI&nbsp;&amp;&nbsp;CHA' | split: '*' -%}
+{%- for part in parts -%}
+  {%- assign turn = forloop.index0 | modulo: 2 -%}
+  {%- if turn == 1 -%}<em>{{ part }}</em>{%- else -%}{{ part }}{%- endif -%}
+{%- endfor -%}

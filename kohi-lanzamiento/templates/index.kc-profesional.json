@@ -1,0 +1,230 @@
+{
+  "sections": {
+    "kc_professional_v24": {
+      "type": "kohi-professional-studio",
+      "settings": {
+        "station": "shopify://shop_images/6390434a70e3_gemini_generated_image_44c1bb2c95d6f2c4.webp",
+        "consult": "shopify://shop_images/064bf774f64b_kohi-v24-consult.webp",
+        "station_alt": "Barista preparando un matcha latte en una cafetería"
+      },
+      "blocks": {
+        "cafe": {
+          "type": "sector",
+          "settings": {
+            "title": "Cafeterías y baristas",
+            "photo": "shopify://shop_images/86bd0c3f95c7_gemini_generated_image_02914cdfaf6d624b.webp",
+            "alt": "Barra de cafetería con bebidas de matcha",
+            "copy": "<p>Lattes calientes, bebidas frías y propuestas de temporada. Define una dosis por servicio y una receta reproducible para tu equipo.</p>",
+            "applications": "Bebidas de carta · Preparación en barra · Consumo diario"
+          }
+        },
+        "hotel": {
+          "type": "sector",
+          "settings": {
+            "title": "Hoteles y hospitality",
+            "show_hotel_formats": true,
+            "photo": "shopify://shop_images/kohi-v20-salon-te.webp",
+            "alt": "Salón de té de ambiente contemporáneo",
+            "copy": "<p>Explora desayunos, room service y experiencias de té. Estima la demanda por servicio y planifica la reposición según ocupación y estacionalidad.</p>",
+            "applications": "Desayunos · Lounges · Room service"
+          }
+        },
+        "restaurant": {
+          "type": "sector",
+          "settings": {
+            "title": "Restaurantes y gastronomía",
+            "photo": "shopify://shop_images/bd2d86e15e75_gemini_generated_image_66cf5e8e7e1ed4d1.webp",
+            "alt": "Profesional de cocina decorando un postre de matcha",
+            "copy": "<p>Incorpora el matcha a postres, bebidas sin alcohol y propuestas de degustación. Ajusta la dosis según la receta y contrasta el rendimiento.</p>",
+            "applications": "Postres de carta · Menús degustación · Bebidas"
+          }
+        },
+        "bakery": {
+          "type": "sector",
+          "settings": {
+            "title": "Obradores y pastelerías",
+            "photo": "shopify://shop_images/be43f6b7c248_gemini_generated_image_412c8a7f56d89d62.webp",
+            "alt": "Pastelería elaborada con matcha",
+            "copy": "<p>Estudia su aplicación en masas, cremas y rellenos. Calcula el consumo por lote y solicita documentación técnica antes de incorporar una referencia.</p>",
+            "applications": "Repostería · Producción por lotes · Desarrollo de recetas"
+          }
+        },
+        "herbolario": {
+          "type": "sector",
+          "settings": {
+            "title": "Herbolarios y tiendas",
+            "photo": "shopify://shop_images/de0111f1e966_gemini_generated_image_7561d83cd339a451.webp",
+            "alt": "Matcha en polvo junto a un batidor de bambú",
+            "copy": "<p>Tarros para el lineal y ayuda para explicar cada matcha. Empieza con pocas unidades y repón según vendas.</p>",
+            "applications": "Venta en tienda · Degustación · Cestas de regalo"
+          }
+        },
+        "gym": {
+          "type": "sector",
+          "settings": {
+            "title": "Gimnasios y wellness",
+            "photo": "shopify://shop_images/c68ad46ac36d_gemini_generated_image_1faa8b07701f4ee2.webp",
+            "alt": "Persona con ropa cómoda y una bebida fría de matcha",
+            "copy": "<p>Bebidas frías y batidos con matcha para la barra o la zona de descanso. Recetas cortas que cualquiera del equipo puede preparar.</p>",
+            "applications": "Barra de bebidas · Zona de descanso · Eventos"
+          }
+        },
+        "distribuidor": {
+          "type": "sector",
+          "settings": {
+            "title": "Distribuidores",
+            "photo": "shopify://shop_images/4356721daba9_gemini_generated_image_1736ad4e6f653360.webp",
+            "alt": "Textura del matcha en polvo",
+            "copy": "<p>Cuéntanos tu zona, tus clientes y el volumen que prevés. Las condiciones se acuerdan por escrito en cada caso.</p>",
+            "applications": "Hostelería · Tienda especializada · Vending"
+          }
+        }
+      },
+      "block_order": [
+        "cafe",
+        "hotel",
+        "restaurant",
+        "bakery",
+        "herbolario",
+        "gym",
+        "distribuidor"
+      ]
+    },
+    "kc_pro": {
+      "type": "kohi-professional",
+      "settings": {
+        "label": "KOHI & CHA Professional",
+        "heading": "Consultas profesionales",
+        "intro": "<p>Prepara una solicitud de muestra, documentación o suministro para tu negocio.</p>",
+        "action": "Preparar una solicitud",
+        "notice": "<p>El resumen se prepara en tu dispositivo. La disponibilidad, el alta y las condiciones privadas requieren revisión manual. Ninguna solicitud reserva producto.</p>",
+        "destination": "professional",
+        "contact": "shopify://pages/contact"
+      },
+      "blocks": {
+        "coffee": {
+          "type": "sector",
+          "settings": {
+            "title": "Cafeterías, hoteles y restaurantes",
+            "copy": "<p>Compara una taza al agua con el latte de tu carta. Registra la dosis y el tiempo de preparación para que cada turno pueda repetir la receta.</p>"
+          }
+        },
+        "bakery": {
+          "type": "sector",
+          "settings": {
+            "title": "Pastelerías y obradores",
+            "copy": "<p>Prueba el matcha en la masa y en el acabado por separado. Solicita primero la información de alérgenos y la ficha del lote.</p>"
+          }
+        },
+        "retail": {
+          "type": "sector",
+          "settings": {
+            "title": "Herbolarios y tiendas gourmet",
+            "copy": "<p>Consulta el etiquetado, la presentación del formato de 30 g y los requisitos de conservación para tu punto de venta.</p>"
+          }
+        },
+        "supply": {
+          "type": "sector",
+          "settings": {
+            "title": "Distribuidores, cadenas y fabricantes",
+            "copy": "<p>Indica la aplicación, la previsión de consumo y las especificaciones que necesita tu equipo de calidad. Los formatos de 500 g y 25 kg están en estudio.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "coffee",
+        "bakery",
+        "retail",
+        "supply"
+      ],
+      "disabled": true
+    },
+    "kohi_growth_v51": {
+      "type": "kohi-growth-v51",
+      "settings": {
+        "retail_product": "kohi-cha-matcha-premium-30g",
+        "professional_product": "kohi-cha-matcha-premium-1kg-profesional",
+        "help_page": "preguntas-frecuentes",
+        "heading": "Encuentra el formato de tu ritual.",
+        "intro": "<p>Una taza en casa o un servicio completo en barra. Compara los formatos según tu receta y el número de bebidas que preparas.</p>",
+        "retail_heading": "Matcha Premium · 30 g",
+        "retail_copy": "<p>De 12 a 15 tazas con una dosis de 2 a 2,5 g. Para probar distintas recetas en casa.</p>",
+        "pro_heading": "Matcha Premium · 1 kg",
+        "pro_copy": "<p>Entre 400 y 500 preparaciones de 2 a 2,5 g antes de mermas. Para organizar el servicio de barra.</p>"
+      },
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Cuántas tazas salen de 30 g?",
+            "answer": "<p>Entre 12 y 15 con 2–2,5 g por preparación. Usa la calculadora para ajustar el rendimiento.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Cómo preparo un matcha latte?",
+            "answer": "<p>Tamiza 2 g, añade unos 50 ml de agua a 70–80 °C, bate y completa con 150 ml de leche o bebida vegetal.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Contiene cafeína?",
+            "answer": "<p>El matcha contiene cafeína de forma natural.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Cómo se conserva?",
+            "answer": "<p>Guarda el envase bien cerrado en un lugar fresco y seco, lejos de la luz. Sigue las instrucciones de su etiqueta.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Qué documentación necesita un profesional?",
+            "answer": "<p>Antes de incorporar el matcha a tu carta, solicita la ficha técnica, la declaración de alérgenos y la trazabilidad del lote que vayas a utilizar.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5"
+      ],
+      "disabled": true
+    },
+    "service": {
+      "type": "kohi-band",
+      "settings": {
+        "layout": "full",
+        "photo": "shopify://shop_images/kohi-v20-cuenco-vertical.webp",
+        "film": "shopify://files/videos/kohi-v20-latte.mp4",
+        "alt": "Matcha servido sobre leche con hielo",
+        "title": "Una bebida que *se repite bien.*",
+        "copy": "Dosis fija, receta clara y formatos de 1 kg. Pide una muestra antes de llevarlo a tu carta.",
+        "cta": "Pedir muestra y condiciones",
+        "link": "#solicitud",
+        "credit": ""
+      }
+    },
+    "solicitud": {
+      "type": "kohi-b2b",
+      "settings": {
+        "title": "Pide *tu propuesta.*",
+        "copy": "Muestras, presupuestos, documentación o acceso a tarifas. Una sola solicitud y te contestamos por correo."
+      }
+    }
+  },
+  "order": [
+    "kc_professional_v24",
+    "service",
+    "solicitud",
+    "kc_pro",
+    "kohi_growth_v51"
+  ]
+}

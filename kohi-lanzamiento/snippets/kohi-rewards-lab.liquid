@@ -1,0 +1,23 @@
+{% comment %} V4: sandbox for cumulative incentives. Editor-only, no requests to cart or checkout. {% endcomment %}
+{% if request.design_mode and settings.kc_rewards_preview and cart.currency.iso_code == 'EUR' %}
+  {% assign g1 = settings.kc_reward_first | times: 100 %}
+  {% assign g2 = settings.kc_reward_second | times: 100 %}
+  {% assign g3 = settings.kc_reward_third | times: 100 %}
+  {% if g1 > 0 and g2 > g1 and g3 > g2 %}
+    <kohi-rewards-lab class="kc-v4-lab" data-goals="{{ g1 }},{{ g2 }},{{ g3 }}" data-initial="{{ cart.total_price | divided_by: 100.0 }}">
+      <details>
+        <summary>Ensayar regalos acumulativos</summary>
+        <p>Solo editor · selecciona los incentivos de prueba. No se añaden artículos, descuentos ni pedidos.</p>
+        <label class="kc-v4-amount">Carrito simulado (€)<input data-basket type="number" min="0" max="100000" step="0.01" value="{{ cart.total_price | divided_by: 100.0 }}"></label>
+        <progress value="0" max="{{ g3 }}" aria-label="Progreso simulado de regalos"></progress>
+        <div class="kc-v4-choices">
+          <label><input data-choice type="checkbox" disabled><span>{{ settings.kc_reward_name1 | escape }}<small>{{ g1 | money }} · <span data-state>Bloqueado</span></small></span></label>
+          <label><input data-choice type="checkbox" disabled><span>{{ settings.kc_reward_name2 | escape }}<small>{{ g2 | money }} · <span data-state>Bloqueado</span></small></span></label>
+          <label><input data-choice type="checkbox" disabled><span>{{ settings.kc_reward_name3 | escape }}<small>{{ g3 | money }} · <span data-state>Bloqueado</span></small></span></label>
+        </div>
+        <p data-lab-status role="status" aria-atomic="true"></p>
+        <button data-reset type="button">Restaurar importe del carrito</button>
+      </details>
+    </kohi-rewards-lab>
+  {% endif %}
+{% endif %}

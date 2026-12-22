@@ -1,0 +1,50 @@
+{%- comment -%}
+  Recipe library. Every recipe is an entry of the metaobject kohi_receta (Contenido > Metaobjetos) and has its own page:
+  a new entry appears here, in its page and in the customer area without touching the theme.
+  @example templates/index.kc-recetas.json
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign entries = metaobjects.kohi_receta.values | sort: 'orden'
+  assign families = 'Tradicional,Latte,Fría,Batido,Desayuno,Repostería' | split: ','
+  assign labels = 'Tradicionales,Lattes calientes,Fríos con hielo,Batidos,Desayuno,Repostería' | split: ','
+-%}
+<div class="kc kx" data-kx-lista>
+  <header class="kx-open">
+    <div class="kx-open__text">
+      <h1>{% render 'kohi-title', text: s.title %}</h1>
+      <p>{{ s.copy | escape }}</p>
+    </div>
+    <div class="kx-open__pic">{%- if s.photo != blank -%}{{ s.photo | image_url: width: 2000 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480,750,1080,1440,2000', sizes: '(min-width: 990px) 58vw, 100vw', alt: s.alt }}{%- endif -%}</div>
+  </header>
+  {%- if entries.size > 0 -%}
+    <div class="kx-filter" role="group" aria-label="Tipo de receta" data-kx-filtros hidden>
+      <button type="button" data-kx-familia="" aria-pressed="true">Todas</button>
+      {%- for family in families -%}
+        {%- assign any = false -%}
+        {%- for entry in entries -%}{%- if entry.familia.value == family -%}{%- assign any = true -%}{%- break -%}{%- endif -%}{%- endfor -%}
+        {%- if any -%}<button type="button" data-kx-familia="{{ family }}" aria-pressed="false">{{ labels[forloop.index0] }}</button>{%- endif -%}
+      {%- endfor -%}
+    </div>
+    <p class="visually-hidden" role="status" data-kx-cuantas></p>
+    <ul class="kx-grid" role="list">
+      {%- for entry in entries -%}{% render 'kohi-receta-card', entry: entry, level: 'h2' %}{%- endfor -%}
+    </ul>
+    <p class="kx-small">{{ s.note | escape }}</p>
+  {%- endif -%}
+</div>
+{{ 'kohi-recetas.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'kohi-recetas.js' | asset_url }}" defer="defer"></script>
+{% schema %}
+{
+  "name": "KOHI · Recetario",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título", "info": "Entre asteriscos, en cursiva.", "default": "Recetas con *matcha.*" },
+    { "type": "textarea", "id": "copy", "label": "Texto" },
+    { "type": "image_picker", "id": "photo", "label": "Foto" },
+    { "type": "text", "id": "alt", "label": "Descripción de la foto" },
+    { "type": "textarea", "id": "note", "label": "Nota al pie" }
+  ],
+  "presets": [{ "name": "KOHI · Recetario" }]
+}
+{% endschema %}

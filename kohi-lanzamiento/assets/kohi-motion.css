@@ -1,0 +1,47 @@
+/* KOHI & CHA motion. One easing, short distances, and nothing that delays a purchase.
+   html[data-kc-motion="play"] comes from kohi-film.js: the visitor's system setting and the switch in the footer. */
+:root{--kc-glide:cubic-bezier(.22,.8,.2,1)}
+html body [data-kc-in]{transition:opacity .5s var(--kc-glide),translate .6s var(--kc-glide),clip-path .7s var(--kc-glide);transition-delay:calc(var(--kc-n,0) * 60ms)}
+html body [data-kc-in=title]:not([data-kc-go]){clip-path:inset(-12% -6% 60% -6%);opacity:0;translate:0 .32em}
+html body [data-kc-in=title][data-kc-go]{clip-path:inset(-12% -6% -24% -6%)}
+html body [data-kc-in=pic]:not([data-kc-go]){clip-path:inset(9% 6% 9% 6%);opacity:0}
+html body [data-kc-in=pic][data-kc-go]{clip-path:inset(0)}
+html body [data-kc-in=pic] img{transition:scale .7s var(--kc-glide)}
+html body [data-kc-in=pic]:not([data-kc-go]) img{scale:1.08}
+html body [data-kc-in=item]:not([data-kc-go]){opacity:0;translate:0 22px}
+html body [data-kc-in]:focus-within{opacity:1;translate:none;clip-path:none}
+
+html[data-kc-motion=play] .kc-home .hero h1,
+html[data-kc-motion=play] .kc-home .hero :is(.text-block:has(p),.button,.button-secondary,.link){animation:kc-arrive .6s var(--kc-glide) both}
+html[data-kc-motion=play] .kc-home .hero .text-block:has(p){animation-delay:.12s}
+html[data-kc-motion=play] .kc-home .hero :is(.button,.button-secondary,.link){animation-delay:.2s}
+@keyframes kc-arrive{from{opacity:.01;translate:0 18px}}
+
+/* Depth while scrolling, only where the browser does it off the main thread. */
+@supports (animation-timeline:view()){
+ html[data-kc-motion=play] :is(.kc-band__pic,.kc-open__photo) img:not(.kohi-film__still){inset:-6% 0 auto;height:112%;animation:kc-drift linear both;animation-timeline:view()}
+ html[data-kc-motion=play] .kc-senses__pic>img{height:108%;margin-block-start:-4%;animation:kc-drift-small linear both;animation-timeline:view()}
+ html[data-kc-motion=play] .kc-home .hero :is(video,.hero__media img){animation:kc-leave linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+}
+@keyframes kc-drift{from{translate:0 -4.5%}to{translate:0 4.5%}}
+@keyframes kc-drift-small{from{translate:0 -2.5%}to{translate:0 2.5%}}
+@keyframes kc-leave{to{scale:1.07;opacity:.72}}
+
+/* Answers to the hand. */
+.kc .kc-btn,.kc.kt .kc-btn,.hero :is(.button,.button-secondary){transition:background-color .28s ease,color .28s ease,border-color .28s ease,scale .14s var(--kc-glide)}
+html[data-kc-motion=play] :is(.kc .kc-btn,.hero .button,.product-form-buttons button):active{scale:.975}
+.kc-more,.kc :is(.kc-open__more,.kc-member__more,.kc-tale__more,.kfr-link){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em;transition:text-underline-offset .28s var(--kc-glide),text-decoration-thickness .28s}
+.kc-more:hover,.kc :is(.kc-open__more,.kc-member__more,.kc-tale__more,.kfr-link):hover{text-underline-offset:.55em}
+.kc .kc-more{display:inline-flex;align-items:center;min-height:48px;color:inherit;font-weight:500}
+.kc-more:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+html[data-kc-motion=play] :is(.kfr-pic,.kc-senses__pic,.product-card__content) img{transition:scale .35s var(--kc-glide)}
+@media(hover:hover){html[data-kc-motion=play] :is(.kfr-item:hover .kfr-pic,.kc-senses li:hover .kc-senses__pic) img{scale:1.035}}
+.kc-tone__pick input:checked~dl{animation:none}
+html[data-kc-motion=play] .kc-tone__pick input:checked+label+dl{animation:kc-arrive .4s var(--kc-glide)}
+html[data-kc-motion=play] .kc-steps details[open]>div{animation:kc-arrive .4s var(--kc-glide)}
+@media print{html body [data-kc-in]{opacity:1!important;translate:none!important;clip-path:none!important}}
+
+/* The full menu needs room: below this width the logo is the way home. */
+.menu-list__list-item.kc-nav-home{display:none}
+/* The drawer already prints these two through snippets/kohi-menu.liquid. */
+.menu-drawer__list-item--flat:has(>#HeaderDrawer-inicio),.menu-drawer__list-item--flat:has(>#HeaderDrawer-contacto){display:none}

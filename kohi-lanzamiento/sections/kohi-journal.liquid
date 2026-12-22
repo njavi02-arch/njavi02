@@ -1,0 +1,67 @@
+{% comment %}
+  Section contract. A linked editorial gallery, usable without script. Only published articles get links.
+  @example Home under the format guide.
+{% endcomment %}
+<section id="diario" class="kc kc-journal" aria-labelledby="journal-{{ section.id }}">
+  <div class="kc-wrap">
+    <div class="kc-row">
+      <h2 id="journal-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      {% if section.settings.journal.articles_count > 0 %}
+        <a class="kc-link" href="{{ section.settings.journal.url }}">{{ 'kc.blog' | t }}</a>
+      {% endif %}
+    </div>
+    {% comment %} KC Editorial Experience: film first, archive preserved in a native disclosure. {% endcomment %}
+    {% if template.suffix == 'kc-recetas' %}
+      {% if section.settings.editorial_video != blank %}
+        <figure class="kc-editorial-film">{% render "kohi-editorial-film", video: section.settings.editorial_video, video_alt: section.settings.editorial_video_alt %}</figure>
+      {% endif %}
+      <details class="kc-editorial-archive"><summary>{{ section.settings.heading | escape }} · Galería</summary>
+    {% endif %}
+    <div class="kc-plates">
+      {% for block in section.blocks %}
+        <article class="kc-plate" {{ block.shopify_attributes }}>
+          <a class="kc-media" href="#recipe-{{ block.id }}" data-kc-zoom aria-label="{{ 'kc.enlarge' | t | escape }} · {{ block.settings.title | escape }}">
+            {% render 'kohi-art', photo: block.settings.photo, scene: block.settings.scene, alt: block.settings.alt, responsive_sizes: '(min-width: 1440px) 420px, (min-width: 750px) 30vw, calc(100vw - 40px)' %}
+          </a>
+          <details id="recipe-{{ block.id }}">
+            <summary>{{ block.settings.title | escape }}</summary>
+            {% if request.design_mode %}
+              {{ block.settings.copy }}
+            {% if block.settings.story != blank and block.settings.story.published_at != blank %}
+              <a class="kc-link" href="{{ block.settings.story.url }}">{{ 'kc.read' | t }}</a>
+            {% endif %}
+            {% else %}
+              <a class="kc-link" href="{% render 'kohi-route', destination: 'ediciones' %}">{{ 'kc.journal_link' | t }}</a>
+            {% endif %}
+          </details>
+        </article>
+      {% endfor %}
+    </div>
+    {% if template.suffix == 'kc-recetas' %}</details>{% endif %}
+    {% if section.settings.editorial_video != blank and template.suffix != 'kc-recetas' %}
+      <figure class="kc-editorial-film">
+        {% render "kohi-editorial-film", video: section.settings.editorial_video, video_alt: section.settings.editorial_video_alt %}
+      </figure>
+    {% endif %}
+    <dialog class="kc-lightbox" aria-label="{{ 'kc.gallery' | t | escape }}">
+      <button type="button" class="kc-close" aria-label="{{ 'kc.close' | t | escape }}">×</button>
+      <figure></figure>
+      <div class="kc-row"><button type="button" data-step="-1" aria-label="{{ 'kc.prev' | t | escape }}">←</button><span role="status"></span><button type="button" data-step="1" aria-label="{{ 'kc.next' | t | escape }}">→</button></div>
+    </dialog>
+  </div>
+</section>
+{% schema %}
+{
+  "name":"t:kc.journal","limit":1,"enabled_on":{"templates":["index"]},
+  "settings":[{"type":"text","id":"heading","label":"t:kc.title","default":"Diario de matcha"},{"type":"blog","id":"journal","label":"t:kc.journal"},{"type":"video","id":"editorial_video","label":"t:settings.video"},{"type":"text","id":"editorial_video_alt","label":"t:kc.alt"}],
+  "blocks":[{"type":"recipe","name":"t:kc.recipe","settings":[
+    {"type":"text","id":"title","label":"t:kc.title"},
+    {"type":"richtext","id":"copy","label":"t:kc.copy"},
+    {"type":"select","id":"scene","label":"t:kc.scene","default":"cuenco","options":[{"value":"cuenco","label":"t:kc.bowl"},{"value":"fresa","label":"t:kc.berry"},{"value":"postre","label":"t:kc.dessert"}]},
+    {"type":"image_picker","id":"photo","label":"t:kc.photo"},
+    {"type":"text","id":"alt","label":"t:kc.alt"},
+    {"type":"article","id":"story","label":"t:kc.article"}
+  ]}],"max_blocks":6,
+  "presets":[{"name":"t:kc.journal"}]
+}
+{% endschema %}

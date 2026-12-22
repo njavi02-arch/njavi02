@@ -1,0 +1,48 @@
+{%- doc -%}
+  Money breakdown of the cart. Discounts and the value of gifts are separate rows and each amount counts once.
+  @example
+  {% render 'kohi-cart-breakdown' %}
+{%- enddoc -%}
+{%- liquid
+  assign products = 0
+  assign gift_value = 0
+  assign gift_units = 0
+  for line in cart.items
+    if line.properties._kc_gift != blank and line.final_line_price == 0
+      assign gift_value = gift_value | plus: line.original_line_price
+      assign gift_units = gift_units | plus: line.quantity
+    else
+      assign products = products | plus: line.original_line_price
+    endif
+  endfor
+  assign rest = cart.total_discount | minus: gift_value
+-%}
+<dl class="kc-rows">
+  <div><dt>Productos</dt><dd data-testid="cart-subtotal-value">{{ products | money }}</dd></div>
+  {%- if rest > 0 -%}
+    {%- for discount in cart.discount_applications -%}
+      {%- liquid
+        assign off = discount.total_allocated_amount
+        for line in cart.items
+          if line.properties._kc_gift != blank and line.final_line_price == 0
+            for part in line.line_level_discount_allocations
+              if part.discount_application.title == discount.title and part.discount_application.type == discount.type
+                assign off = off | minus: part.amount
+              endif
+            endfor
+          endif
+        endfor
+      -%}
+      {%- if off > 0 -%}
+        <div><dt>{% if discount.type == 'discount_code' %}Código {% endif %}{{ discount.title | escape }}</dt><dd>−{{ off | money }}</dd></div>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+  {%- if gift_units > 0 -%}
+    <div><dt>{% if gift_units == 1 %}1 regalo{% else %}{{ gift_units }} regalos{% endif %} <small>valor {{ gift_value | money }}</small></dt><dd>{{ 0 | money }}</dd></div>
+  {%- endif -%}
+  {%- if cart.requires_shipping -%}
+    {%- capture goals -%}{%- render 'kohi-goals' -%}{%- endcapture -%}
+    <div><dt>Envío</dt><dd>{% if goals contains '|ship|won' %}Gratuito{% else %}Se calcula al pagar{% endif %}</dd></div>
+  {%- endif -%}
+</dl>

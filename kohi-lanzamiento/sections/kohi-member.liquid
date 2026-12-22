@@ -1,0 +1,160 @@
+{%- comment -%}
+  KOHI & CHA Premium: what a subscription costs beside the single purchase, format by format.
+  Rows come from settings.kc_club_plans (name | grams | units | planned price | months | gifts | handle) and
+  settings.kc_prem_formats (single price). When Shopify has a selling plan for that exact format, its real price
+  and a way to subscribe replace the planned one. Without plans it says so and never offers to subscribe.
+  @example templates/index.json (brief) and templates/index.kc-premium.json (full)
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign rows = settings.kc_club_plans | newline_to_br | strip_newlines | split: '<br />'
+  assign singles = settings.kc_prem_formats | newline_to_br | strip_newlines | split: '<br />'
+  assign real = 0
+  assign best = 0
+-%}
+{%- capture table -%}
+  {%- for row in rows -%}
+    {%- liquid
+      assign part = row | split: '|'
+      assign grams = part[1] | strip | times: 1
+      assign units = part[2] | strip | times: 1
+      assign price = part[3] | strip | replace: ',', '.' | times: 100 | round
+      assign months = part[4] | strip | times: 1
+      assign handle = part[6] | strip
+      if grams <= 0 or units <= 0 or price <= 0
+        continue
+      endif
+      assign once = 0
+      for line in singles
+        assign bit = line | split: '|'
+        assign size = bit[0] | strip | times: 1
+        if size == grams
+          assign once = bit[1] | strip | replace: ',', '.' | times: 100 | round | times: units
+          break
+        endif
+      endfor
+      assign label = grams | append: ' g'
+      if grams >= 1000
+        assign label = grams | divided_by: 1000 | append: ' kg'
+      endif
+      assign every = 'Cada mes'
+      if months > 1
+        assign every = 'Cada ' | append: months | append: ' meses'
+      endif
+      assign way = blank
+      assign tea = blank
+      if handle != blank
+        assign tea = all_products[handle]
+      endif
+      if units == 1 and tea != blank and settings.kc_club_live and customer.b2b? != true
+        for variant in tea.variants
+          assign size = variant.title | split: ' · ' | first | strip
+          if tea.has_only_default_variant or size == label
+            assign allocation = variant.selling_plan_allocations | first
+            if allocation and variant.available
+              capture gate
+                render 'kohi-offer-state', item: tea, choice: variant
+              endcapture
+              assign gate = gate | strip
+              if gate == 'open' or gate == 'mixed'
+                assign way = variant.url
+                assign once = variant.price
+                assign price = allocation.per_delivery_price | default: allocation.price
+                assign every = 'Tú eliges cada cuánto'
+                assign real = real | plus: 1
+              endif
+            endif
+            break
+          endif
+        endfor
+      endif
+      assign saved = once | minus: price
+      assign rate = 0
+      if once > 0 and saved > 0
+        assign rate = saved | times: 100.0 | divided_by: once | round
+        if rate > best
+          assign best = rate
+        endif
+      endif
+    -%}
+    <tr>
+      <th scope="row">{% if units > 1 %}{{ units }} × {% endif %}{{ label }}<small>{{ every }}</small></th>
+      <td data-in="Compra única">{% if once > 0 %}{{ once | money_without_currency | append: ' €' }}{% endif %}</td>
+      <td data-in="Suscripción"><strong>{{ price | money_without_currency | append: ' €' }}</strong></td>
+      <td data-in="Ahorras">{% if saved > 0 %}{{ saved | money_without_currency | append: ' €' }} <span>({{ rate }} %)</span>{% endif %}{% if way != blank %}<a href="{{ way }}">Suscribirme</a>{% endif %}</td>
+    </tr>
+  {%- endfor -%}
+{%- endcapture -%}
+<section class="kc kc-member kc-member--{{ s.layout }}" id="premium-precios" aria-labelledby="kc-member-{{ section.id }}">
+  <div class="kc-member__in">
+    <header>
+      {% if s.eyebrow != blank %}<p class="kc-eyebrow">{{ s.eyebrow | escape | replace: 'KOHI &amp; CHA', 'KOHI&nbsp;&amp;&nbsp;CHA' }}</p>{% endif %}
+      {% if s.layout == 'full' %}<h1 id="kc-member-{{ section.id }}">{% render 'kohi-title', text: s.title %}</h1>{% else %}<h2 id="kc-member-{{ section.id }}">{% render 'kohi-title', text: s.title %}</h2>{% endif %}
+      {% if s.copy != blank %}<p>{{ s.copy | escape }}</p>{% endif %}
+      {% if section.blocks.size > 0 %}
+        <ul role="list">{% for block in section.blocks %}<li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>{% endfor %}</ul>
+      {% endif %}
+    </header>
+    <div class="kc-member__prices">
+      <table>
+        <caption>Matcha Premium{% if best > 0 %}: ahorra hasta un {{ best }} %{% endif %}</caption>
+        <thead><tr><th scope="col">Formato</th><th scope="col">Compra única</th><th scope="col">Suscripción</th><th scope="col">Ahorras</th></tr></thead>
+        <tbody>{{ table }}</tbody>
+      </table>
+      <p class="kc-member__note">{% if real > 0 %}Precio por entrega, IVA incluido. Se cobra con cada entrega, sin cuota aparte.{% else %}{{ s.soon | escape }}{% endif %}</p>
+      {% if s.cta != blank and s.cta_url != blank %}<div class="kc-member__go"><a class="kc-btn" href="{{ s.cta_url }}">{{ s.cta | escape }}</a>{% if s.more != blank and s.more_url != blank %}<a class="kc-member__more" href="{{ s.more_url }}">{{ s.more | escape }}</a>{% endif %}</div>{% endif %}
+    </div>
+  </div>
+</section>
+{% stylesheet %}
+  .kc-member { background: var(--kc-tea); color: #faf7f0; --kc-line: rgb(250 247 240 / 0.3); }
+  .kc-member__in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: center; padding: var(--kc-rhythm) var(--kc-rail); }
+  .kc-member :is(h1, h2) { margin: 0; color: inherit; font: 500 var(--kc-title)/1.08 var(--kc-book); letter-spacing: -0.015em; text-wrap: balance; }
+  .kc.kc-member p:not(.kc-eyebrow) { margin: 0; color: inherit; }
+  .kc.kc-member header p:not(.kc-eyebrow) { max-width: 42ch; margin-block-start: 16px; font-size: 1.125rem; line-height: 1.55; }
+  .kc-member header ul { display: grid; gap: 0; margin: 24px 0 0; padding: 0; list-style: none; }
+  .kc-member header li { padding-block: 12px; border-block-start: 1px solid var(--kc-line); line-height: 1.5; }
+  .kc-member table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .kc-member caption { padding-block-end: 12px; text-align: start; font-size: 1.125rem; font-weight: 500; }
+  .kc-member :is(th, td) { padding: 16px 14px 16px 0; border-block-end: 1px solid var(--kc-line); text-align: start; vertical-align: baseline; font-weight: 400; color: inherit; }
+  .kc-member thead th { padding-block: 8px; font-size: 0.9375rem; }
+  .kc-member tbody th { font-size: 1.125rem; font-weight: 500; }
+  .kc-member small { display: block; font-size: 0.9375rem; font-weight: 400; }
+  .kc-member td strong { font-size: 1.375rem; font-weight: 500; }
+  .kc-member td a { display: block; min-height: 32px; color: inherit; text-underline-offset: 0.3em; }
+  .kc.kc-member p.kc-member__note.kc-member__note { margin-block-start: 16px; font-size: 0.9375rem; line-height: 1.5; max-width: 60ch; }
+  .kc-member__go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; margin-block-start: 24px; }
+  .kc-member .kc-member__go .kc-btn { margin: 0; background: #faf7f0; border-color: #faf7f0; color: #203d30; }
+  .kc-member .kc-member__go .kc-btn:hover { background: transparent; color: #faf7f0; }
+  .kc-member__more { display: inline-flex; align-items: center; min-height: 48px; color: inherit; font-weight: 500; text-underline-offset: 0.35em; }
+  .kc-member a:focus-visible { outline: 2px solid #faf7f0; outline-offset: 3px; }
+  @media screen and (max-width: 989px) { .kc-member__in { grid-template-columns: minmax(0, 1fr); } }
+  @media screen and (max-width: 549px) {
+    .kc-member :is(th, td) { padding: 14px 8px 14px 0; }
+    .kc-member thead th { font-size: 0.875rem; }
+    .kc-member tbody th { font-size: 1rem; }
+    .kc-member small { font-size: 0.875rem; }
+    .kc-member td strong { font-size: 1.125rem; }
+    .kc-member td span { display: block; }
+    .kc-member__go .kc-btn { width: 100%; justify-content: center; }
+  }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Hazte Premium",
+  "settings": [
+    { "type": "paragraph", "content": "Los precios se editan en Ajustes del tema: KOHI · Suscripción Premium y KOHI · Matcha Premium." },
+    { "type": "select", "id": "layout", "label": "Presentación", "default": "brief", "options": [{ "value": "brief", "label": "Resumen de portada" }, { "value": "full", "label": "Página Premium" }] },
+    { "type": "text", "id": "eyebrow", "label": "Antetítulo" },
+    { "type": "text", "id": "title", "label": "Título", "default": "Hazte Premium y ahorra en tu matcha." },
+    { "type": "textarea", "id": "copy", "label": "Texto" },
+    { "type": "textarea", "id": "soon", "label": "Aviso mientras no haya planes reales", "default": "Precios previstos por entrega. La suscripción todavía no se puede contratar." },
+    { "type": "text", "id": "cta", "label": "Botón" },
+    { "type": "url", "id": "cta_url", "label": "Destino" },
+    { "type": "text", "id": "more", "label": "Enlace" },
+    { "type": "url", "id": "more_url", "label": "Destino del enlace" }
+  ],
+  "blocks": [{ "type": "gain", "name": "Ventaja", "settings": [{ "type": "text", "id": "text", "label": "Texto" }] }],
+  "presets": [{ "name": "KOHI · Hazte Premium" }]
+}
+{% endschema %}
