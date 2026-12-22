@@ -19,7 +19,7 @@ const go=async(p,h)=>{await p.evaluate(h=>{location.hash=h},h);await p.waitForTi
 const cart=p=>t(p,'[data-cesta]'),gifts=p=>p.locator('.kt-drawer .kt-line--gift .kt-line__name').allInnerTexts();
 const closed=async p=>{if(await p.locator('[data-cesta][open]').count())await p.locator('[data-cerrar]').click()};
 const buy=async(p,h,f,n=1)=>{await closed(p);await go(p,'#/p/'+h);if(f)await p.locator('.kt-formats label',{hasText:f}).first().click();for(let i=1;i<n;i++)await p.locator('[data-cantidad="1"]').click();await p.locator('[data-comprar]').click();await p.waitForTimeout(80)};
-for(const[w,h,nm]of[[390,844,'movil'],[1440,900,'escritorio']]){const L=m=>nm+' '+m;let p=await ctx(w,h),x;
+for(const[w,h,nm]of[[390,844,'movil'],[1440,900,'escritorio']].filter(v=>!process.env.V||v[2]===process.env.V)){const L=m=>nm+' '+m;let p=await ctx(w,h),x;
  ok(await p.locator('.kt-card').count()==40,L('40 fichas en el catálogo'));if(nm=='movil'||1)await p.screenshot({path:O+'t-catalogo-'+nm+'.png'});
  for(const f of['matcha','accesorios','packs','digital','regalos','professional','proximo']){await go(p,'#/catalogo/'+f);ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),L('desborde '+f));ok(f=='accesorios'?/Todavía no hay accesorios/.test(await t(p,'[data-vista]')):await p.locator('.kt-card').count()>0,L('familia '+f))}
  const all=JSON.parse(html.match(/data-catalogo>([\s\S]*?)<\/script>/)[1].replace(/{%[\s\S]*?%}/g,''));
