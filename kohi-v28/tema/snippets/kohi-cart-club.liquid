@@ -1,0 +1,9 @@
+{%- doc -%}
+  Quiet invitation to Premium. It opens the club page and never changes the order.
+  @example
+  {% render 'kohi-cart-club' %}
+{%- enddoc -%}
+<div class="kc-cart-club">
+  <p><strong>{{ settings.kc_cart_club_title | default: 'Convierte tu compra en un ritual' | escape }}</strong><span>{{ settings.kc_cart_club_copy | default: 'Recibe tu matcha cada tres meses con Premium.' | escape }}</span></p>
+  <a href="{% render 'kohi-route', destination: 'club' %}#kc-compara">Comparar con la compra única</a>
+</div>

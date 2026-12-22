@@ -1,0 +1,57 @@
+{%- doc -%}
+  One-time purchase or subscription, inside a product form. Every option is a selling plan that exists in Shopify
+  for that exact variant: without plans it prints nothing, so it can never offer a subscription that is not real.
+  The chosen plan travels as selling_plan with the form, and Shopify keeps it in the cart and at checkout.
+  Use it instead of the subscription app's own block, never next to it.
+  @param {product} product - Product of the form
+  @param {string} uid - Unique identifier
+  @example
+  {% render 'kohi-purchase-options', product: product, uid: section.id %}
+{%- enddoc -%}
+{%- if product.selling_plan_groups.size > 0 and customer.b2b? != true -%}
+  {%- assign now = product.selected_or_first_available_variant -%}
+  {%- capture plans -%}
+    {%- for variant in product.variants -%}
+      {%- for allocation in variant.selling_plan_allocations -%}
+        {"v":{{ variant.id }},"p":{{ allocation.selling_plan.id }},"n":{{ allocation.selling_plan.name | json }},"c":{{ allocation.price | json }},"u":{{ allocation.per_delivery_price | default: allocation.price | json }},"o":{{ variant.price | json }}},
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- capture prices -%}{%- for variant in product.variants -%}"{{ variant.id }}":{{ variant.price }},{%- endfor -%}{%- endcapture -%}
+  <kohi-purchase class="kc-way" data-locale="{{ request.locale.iso_code }}" data-currency="{{ cart.currency.iso_code }}" data-only="{{ product.requires_selling_plan }}">
+    <fieldset>
+      <legend>Cómo quieres recibirlo</legend>
+      {% unless product.requires_selling_plan %}
+        <label class="kc-way__row"><input type="radio" name="kc-way-{{ uid }}" value="once" form="" checked><span><b>Compra única</b><small>Lo recibes una vez.</small></span><strong data-once>{{ now.price | money }}</strong></label>
+      {% endunless %}
+      <label class="kc-way__row"><input type="radio" name="kc-way-{{ uid }}" value="plan" form=""{% if product.requires_selling_plan %} checked{% endif %}><span><b>Suscríbete y ahorra</b><small data-saving></small></span><strong data-each></strong></label>
+    </fieldset>
+    <div class="kc-way__plan" data-plan hidden>
+      <label for="kc-way-plan-{{ uid }}">Cada cuánto lo recibes</label>
+      <select id="kc-way-plan-{{ uid }}" name="selling_plan" disabled></select>
+      <p data-terms></p>
+    </div>
+    <noscript><p>Activa JavaScript para elegir una suscripción.</p></noscript>
+    <script type="application/json" data-plans>{"plans":[{{ plans | strip | append: '#' | remove: ',#' | remove: '#' }}],"once":{ {{- prices | append: '#' | remove: ',#' | remove: '#' -}} }}</script>
+  </kohi-purchase>
+  <script type="module" src="{{ 'kohi-purchase.js' | asset_url }}"></script>
+{%- endif -%}
+{% stylesheet %}
+  .kc-way { display: block; width: 100%; margin-block: 4px 16px; color: var(--kc-ink); font: 400 1rem/1.45 var(--font-body--family); }
+  .kc-way[hidden] { display: none; }
+  .kc-way fieldset { margin: 0; padding: 0; border: 0; }
+  .kc-way legend, .kc-way__plan label { padding: 0; margin-block-end: 8px; font-size: 0.9375rem; font-weight: 500; }
+  .kc-way__row { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 60px; padding: 12px 14px; border: 1px solid var(--kc-line); cursor: pointer; }
+  .kc-way__row + .kc-way__row { margin-block-start: -1px; }
+  .kc-way__row:has(:checked) { position: relative; border-color: var(--kc-tea); background: var(--kc-linen); }
+  .kc-way__row:has(:focus-visible) { outline: 2px solid var(--kc-tea); outline-offset: 2px; }
+  .kc-way__row input { width: 20px; height: 20px; margin: 0; accent-color: var(--kc-tea); }
+  .kc-way__row :is(b, small) { display: block; }
+  .kc-way__row b, .kc-way__row strong { font-weight: 500; }
+  .kc-way__row strong { font-variant-numeric: tabular-nums; }
+  .kc-way__row small { font-size: 0.875rem; }
+  .kc-way__plan { padding-block-start: 14px; }
+  .kc-way__plan label { display: block; }
+  .kc-way__plan select { width: 100%; min-height: 48px; padding: 8px 12px; border: 1px solid var(--kc-ink); border-radius: 0; background: transparent; color: inherit; font: inherit; }
+  .kc-way__plan p { margin: 10px 0 0; font-size: 0.9375rem; }
+{% endstylesheet %}

@@ -1,0 +1,43 @@
+{%- comment -%}
+  Chapters of the house, one thought each, and an invitation at the end.
+  @example templates/index.kc-historia.json
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="kc kc-tale" aria-labelledby="kc-tale-{{ section.id }}">
+  <h2 id="kc-tale-{{ section.id }}">{% render 'kohi-title', text: s.title %}</h2>
+  <div class="kc-tale__list">
+    {% for block in section.blocks %}<article {{ block.shopify_attributes }}><h3>{{ block.settings.title | escape }}</h3>{{ block.settings.copy }}</article>{% endfor %}
+  </div>
+  <div class="kc-tale__end"><h2>{% render 'kohi-title', text: s.end %}</h2><p>{{ s.end_copy | escape }}</p>{% if s.cta != blank and s.link != blank %}<a class="kc-btn" href="{{ s.link }}">{{ s.cta | escape }}</a>{% endif %}{% if s.more != blank and s.more_link != blank %}<a class="kc-tale__more" href="{{ s.more_link }}">{{ s.more | escape }}</a>{% endif %}</div>
+</section>
+{% stylesheet %}
+  .kc-tale > h2 { max-width: 18ch; margin: 0; padding: var(--kc-rhythm) var(--kc-rail) 0; box-sizing: content-box; }
+  .kc-tale h2 { font: 500 var(--kc-title)/1.08 var(--kc-book); letter-spacing: -0.015em; text-wrap: balance; }
+  .kc-tale__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px) clamp(32px, 7vw, 112px); padding: clamp(28px, 4vw, 56px) var(--kc-rail) var(--kc-rhythm); }
+  .kc-tale h3 { margin: 0 0 10px; font: 500 1.75rem/1.15 var(--kc-book); }
+  .kc.kc-tale p { max-width: 56ch; margin: 0 0 0.9em; font-size: 1.0625rem; line-height: 1.65; }
+  .kc-tale__end { padding: var(--kc-rhythm) var(--kc-rail); background: var(--kc-tea); color: #faf7f0; }
+  .kc-tale__end h2 { margin: 0 0 14px; color: inherit; }
+  .kc-tale__end .kc-btn { margin: 12px 0 0; background: #faf7f0; border-color: #faf7f0; color: #203d30; }
+  .kc-tale__end .kc-btn:hover { background: transparent; color: #faf7f0; }
+  .kc-tale__more { display: inline-flex; align-items: center; min-height: 48px; margin-inline-start: 26px; color: inherit; font-weight: 500; text-underline-offset: 0.35em; }
+  .kc-tale a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  @media screen and (max-width: 749px) { .kc-tale__list { grid-template-columns: minmax(0, 1fr); } .kc-tale__more { margin-inline-start: 0; } .kc-tale__end :is(.kc-btn, .kc-tale__more) { display: flex; } }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Capítulos",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título" },
+    { "type": "text", "id": "end", "label": "Título de la invitación" },
+    { "type": "textarea", "id": "end_copy", "label": "Invitación" },
+    { "type": "text", "id": "cta", "label": "Botón" },
+    { "type": "url", "id": "link", "label": "Destino" },
+    { "type": "text", "id": "more", "label": "Enlace" },
+    { "type": "url", "id": "more_link", "label": "Destino del enlace" }
+  ],
+  "blocks": [{ "type": "chapter", "name": "Capítulo", "settings": [{ "type": "text", "id": "title", "label": "Título" }, { "type": "richtext", "id": "copy", "label": "Texto" }] }],
+  "max_blocks": 10,
+  "presets": [{ "name": "KOHI · Capítulos" }]
+}
+{% endschema %}

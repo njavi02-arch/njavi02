@@ -1,0 +1,118 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "catalogo": {
+      "type": "kohi-catalog",
+      "blocks": {
+        "matcha": {
+          "type": "family",
+          "settings": {
+            "name": "Matcha",
+            "collection": "kohi-cha-matcha",
+            "image": "shopify://shop_images/77cf19eb6762_kohi-cha-ceremonial-catalogo-referencia.webp",
+            "status": "En preparación",
+            "copy": "Para batir con agua, preparar un latte o cocinar.",
+            "destination": "formatos"
+          }
+        },
+        "lattes": {
+          "type": "family",
+          "settings": {
+            "name": "Lattes",
+            "collection": "kohi-cha-lattes",
+            "image": "shopify://shop_images/kohi-v46-lattes.webp",
+            "status": "En preparación",
+            "copy": "Mezclas con azúcar de flor de coco para tomar con leche o bebida vegetal."
+          }
+        },
+        "accesorios": {
+          "type": "family",
+          "settings": {
+            "name": "Accesorios",
+            "collection": "kohi-cha-accesorios",
+            "image": "shopify://shop_images/kohi-v46-utensilios.webp",
+            "status": "En preparación",
+            "copy": "Las piezas que acompañan a la taza."
+          }
+        },
+        "packs": {
+          "type": "family",
+          "settings": {
+            "name": "Packs",
+            "collection": "kohi-cha-packs",
+            "image": "shopify://shop_images/8ad388592266_user-a8us9nbgnaaqiazo7omk17zv52b0a96dbede4264ae5eefa3c2c503dbmntdatafilesmuestras_premium_de_matcha_en_frascos.png",
+            "status": "En preparación",
+            "copy": "Para empezar o para regalar."
+          }
+        },
+        "digital": {
+          "type": "family",
+          "settings": {
+            "name": "Productos digitales",
+            "collection": "kohi-cha-digital-experiences",
+            "image": "shopify://shop_images/kohi-v46-recetario-portada.webp",
+            "status": "En preparación",
+            "copy": "Libros y experiencias para aprender a tu ritmo.",
+            "destination": "ediciones"
+          }
+        },
+        "protein": {
+          "type": "family",
+          "settings": {
+            "name": "Protein",
+            "collection": "kohi-cha-protein",
+            "image": "shopify://shop_images/7e3511b3e74e_kohi-protein-kiwi.webp",
+            "status": "Próximamente",
+            "copy": "Cinco sabores para el shaker.",
+            "destination": "protein"
+          }
+        },
+        "professional": {
+          "type": "family",
+          "settings": {
+            "name": "Professional",
+            "image": "shopify://shop_images/064bf774f64b_kohi-v24-consult.webp",
+            "status": "Consulta para negocios",
+            "copy": "Para cafeterías, hoteles y máquinas de vending.",
+            "destination": "professional"
+          }
+        },
+        "club": {
+          "type": "family",
+          "settings": {
+            "name": "Premium",
+            "image": "shopify://shop_images/kohi-v46-club.webp",
+            "status": "En preparación",
+            "copy": "Tu matcha favorito, de forma periódica.",
+            "destination": "club"
+          }
+        }
+      },
+      "block_order": [
+        "matcha",
+        "lattes",
+        "accesorios",
+        "packs",
+        "digital",
+        "protein",
+        "professional",
+        "club"
+      ],
+      "settings": {
+        "title": "Catálogo",
+        "copy": "Matcha, lattes, utensilios y ediciones digitales. Cada referencia se abre a la venta cuando su ficha está completa."
+      }
+    }
+  },
+  "order": [
+    "catalogo"
+  ]
+}

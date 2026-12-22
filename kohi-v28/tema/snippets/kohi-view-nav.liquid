@@ -1,0 +1,33 @@
+{% comment %} KC Navigation Studio: a single location breadcrumb, not a second primary menu. {% endcomment %}
+{% assign kc_current = template.suffix %}
+{% if kc_current == blank %}
+  {% case page.handle %}
+    {% when 'sobre-nosotros' %}{% assign kc_current = 'kc-historia' %}
+    {% when 'descubre-el-matcha' %}{% assign kc_current = 'kc-descubrir' %}
+    {% when 'como-preparar-matcha' %}{% assign kc_current = 'kc-ritual' %}
+    {% when 'recetas-matcha' %}{% assign kc_current = 'kc-ediciones' %}
+    {% when 'professional' %}{% assign kc_current = 'kc-profesional' %}
+    {% when 'preguntas-frecuentes' %}{% assign kc_current = 'kc-formatos' %}
+  {% endcase %}
+{% endif %}
+{% assign kc_views = 'kc-formatos,kc-ritual,kc-descubrir,kc-historia,kc-ediciones,kc-recetas,kc-profesional,kc-protein,kc-club,kc-premium,kc-origen' | split: ',' %}
+{% if kc_views contains kc_current %}
+  {% assign kc_titles = 'Matcha,Ritual,Descubrir,Nuestra historia,Ediciones digitales,Ediciones digitales,Profesionales,Protein,Hazte Premium,Hazte Premium,Origen y calidad' | split: ',' %}
+  <nav class="kc-view-nav kc-view-nav--compact" aria-label="Ruta de navegación">
+    <a class="kc-view-nav__home" href="{{ routes.root_url }}">Inicio</a>
+    <span aria-hidden="true">/</span>
+    {% for item in kc_views %}{% if item == kc_current %}<span aria-current="page">{{ kc_titles[forloop.index0] | escape }}</span>{% endif %}{% endfor %}
+  </nav>
+{% elsif kc_current contains "kc-legal" or kc_current == "kc-desistimiento" or kc_current == "kc-catalogo" %}
+  <nav class="kc-view-nav kc-view-nav--compact" aria-label="Ruta de navegación">
+    <a class="kc-view-nav__home" href="{{ routes.root_url }}">Inicio</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{% if kc_current == "kc-catalogo" %}Catálogo{% else %}Información legal{% endif %}</span>
+  </nav>
+{% elsif request.page_type == 'product' or request.page_type == 'collection' or request.page_type == 'cart' %}
+  <nav class="kc-view-nav kc-view-nav--compact" aria-label="Ruta de navegación">
+    <a class="kc-view-nav__home" href="{{ routes.root_url }}">Inicio</a>
+    <span aria-hidden="true">/</span>
+    {% if request.page_type == 'product' %}<a href="{{ routes.all_products_collection_url }}">Catálogo</a><span aria-hidden="true">/</span><span aria-current="page">{{ product.title | escape }}</span>{% elsif request.page_type == 'collection' %}<span aria-current="page">{{ collection.title | escape }}</span>{% else %}<span aria-current="page">Carrito</span>{% endif %}
+  </nav>
+{% endif %}

@@ -1,0 +1,279 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "member": {
+      "type": "kohi-member",
+      "settings": {
+        "layout": "full",
+        "title": "Hazte Premium. Disfruta más. *Ahorra en cada entrega.*",
+        "copy": "Tu matcha en casa cada dos o tres meses, a mejor precio. Eliges el formato y no tienes que volver a pedirlo.",
+        "soon": "Precios previstos por entrega, IVA incluido. La suscripción todavía no se puede contratar.",
+        "cta": "Comprar matcha",
+        "cta_url": "/?view=kc-formatos#premium",
+        "more": "Comparar con la compra única",
+        "more_url": "#kc-compara",
+        "eyebrow": "KOHI & CHA Premium"
+      },
+      "blocks": {
+        "gain_1": {
+          "type": "gain",
+          "settings": {
+            "text": "Elige 100 g, 250 g o tres tarros de 100 g"
+          }
+        },
+        "gain_2": {
+          "type": "gain",
+          "settings": {
+            "text": "Recíbelo cada dos o tres meses"
+          }
+        },
+        "gain_3": {
+          "type": "gain",
+          "settings": {
+            "text": "Paga solo el matcha de cada entrega"
+          }
+        }
+      },
+      "block_order": [
+        "gain_1",
+        "gain_2",
+        "gain_3"
+      ]
+    },
+    "photo": {
+      "type": "kohi-band",
+      "settings": {
+        "photo": "shopify://shop_images/8ad388592266_user-a8us9nbgnaaqiazo7omk17zv52b0a96dbede4264ae5eefa3c2c503dbmntdatafilesmuestras_premium_de_matcha_en_frascos.png",
+        "credit": "Tarros de muestra de 30 g. El envase de cada formato puede cambiar.",
+        "title": "Siempre *Matcha Premium.*",
+        "copy": "Redondo y versátil: para la taza diaria, el latte y también la cocina. Es el mismo matcha que en compra única.",
+        "cta": "Ver Matcha Premium",
+        "link": "/?view=kc-formatos#premium",
+        "flip": false,
+        "layout": "spread",
+        "detail": "shopify://shop_images/f9490737f908_gemini_generated_image_29680a8238a4debb.webp"
+      }
+    },
+    "compare": {
+      "type": "kohi-compare",
+      "settings": {
+        "title": "Compra única *o Premium*",
+        "once": "Compra única",
+        "club": "Premium",
+        "note": "Los códigos de descuento no se aplican a las suscripciones."
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "topic": "Precio",
+            "once": "El del formato que elijas.",
+            "club": "Menor en cada entrega, según la tabla."
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "topic": "Se repite",
+            "once": "No. Compras una vez.",
+            "club": "Sí, cada dos o tres meses."
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "topic": "Cobro",
+            "once": "Una vez, al comprar.",
+            "club": "Con cada entrega, sin cuota aparte."
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "topic": "Envío",
+            "once": "6,99 €, gratis desde 55 €.",
+            "club": "6,99 €, gratis desde 55 €."
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "topic": "Regalos",
+            "once": "Los de la campaña vigente.",
+            "club": "Se anunciarán cuando estén confirmados."
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "topic": "Cancelar",
+            "once": "No hace falta.",
+            "club": "Las opciones y los plazos se verán antes de contratar."
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6"
+      ]
+    },
+    "perks": {
+      "type": "kohi-perks",
+      "settings": {
+        "title": "Las ventajas *Premium*",
+        "copy": ""
+      },
+      "blocks": {
+        "perk_1": {
+          "type": "perk",
+          "settings": {
+            "name": "Precio reducido",
+            "copy": "Cada entrega cuesta menos que el mismo formato en compra única. Lo ves en la tabla.",
+            "state": "planned"
+          }
+        },
+        "perk_2": {
+          "type": "perk",
+          "settings": {
+            "name": "Entregas que se repiten",
+            "copy": "Tu matcha llega cada dos o tres meses, según el formato.",
+            "state": "planned"
+          }
+        },
+        "perk_3": {
+          "type": "perk",
+          "settings": {
+            "name": "Gestión desde tu cuenta",
+            "copy": "Verás la próxima entrega y las opciones para cambiar, pausar o cancelar antes de contratar.",
+            "state": "planned"
+          }
+        },
+        "perk_4": {
+          "type": "perk",
+          "settings": {
+            "name": "Guías digitales de regalo",
+            "copy": "El recetario con cualquier Matcha Premium y The 28 Day Ritual desde 25 €, hasta el 31 de enero de 2027. En compra única.",
+            "state": "season"
+          }
+        },
+        "perk_5": {
+          "type": "perk",
+          "settings": {
+            "name": "Matcha sorpresa",
+            "copy": "Una muestra en algunas entregas. Falta decidir condiciones y existencias.",
+            "state": "study"
+          }
+        },
+        "perk_6": {
+          "type": "perk",
+          "settings": {
+            "name": "Acceso anticipado",
+            "copy": "Conocer antes los lanzamientos y las promociones.",
+            "state": "study"
+          }
+        },
+        "perk_7": {
+          "type": "perk",
+          "settings": {
+            "name": "Retos y calendario de Adviento",
+            "copy": "Propuestas de temporada para suscriptores.",
+            "state": "study"
+          }
+        },
+        "perk_8": {
+          "type": "perk",
+          "settings": {
+            "name": "Accesorios y contenido exclusivo",
+            "copy": "Recetas y utensilios solo para Premium.",
+            "state": "study"
+          }
+        },
+        "perk_9": {
+          "type": "perk",
+          "settings": {
+            "name": "Ventajas por fidelidad",
+            "copy": "Algo especial después de varias entregas.",
+            "state": "study"
+          }
+        }
+      },
+      "block_order": [
+        "perk_1",
+        "perk_2",
+        "perk_3",
+        "perk_4",
+        "perk_5",
+        "perk_6",
+        "perk_7",
+        "perk_8",
+        "perk_9"
+      ]
+    },
+    "faq": {
+      "type": "kohi-process",
+      "settings": {
+        "title": "Preguntas sobre Premium",
+        "copy": ""
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "name": "¿Qué significa hacerse Premium?",
+            "copy": "Recibir tu matcha de forma periódica, a un precio menor que en compra única.",
+            "who": "none"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "name": "¿Hay una cuota aparte?",
+            "copy": "No. Se paga solo el matcha de cada entrega, con sus gastos de envío cuando correspondan.",
+            "who": "none"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "name": "¿Cuánto cuesta el envío?",
+            "copy": "6,99 € en España, y gratis desde 55 €.",
+            "who": "none"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "name": "¿Puedo comprar sin suscribirme?",
+            "copy": "Sí. La compra única está siempre disponible y no se repite.",
+            "who": "none"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ]
+    }
+  },
+  "order": [
+    "member",
+    "photo",
+    "compare",
+    "perks",
+    "faq"
+  ]
+}

@@ -1,0 +1,42 @@
+{%- doc -%}
+  One line about the campaign beside a product it covers: the gift, the end and the conditions.
+  Prints nothing while no campaign is open, and the browser removes it when the time ends.
+  @param {string} [handle] - Product handle. Left out, the caller already knows the product is covered
+  @param {boolean} [brief] - Only the gift, for a product card
+  @example
+  {% render 'kohi-campaign-note', handle: product.handle %}
+{%- enddoc -%}
+{%- capture ends -%}{%- render 'kohi-campaign-state' -%}{%- endcapture -%}
+{%- liquid
+  assign ends = ends | strip
+  assign covered = false
+  if handle == blank or handle == settings.kc_camp_product
+    assign covered = true
+  else
+    assign rows = settings.kc_prem_formats | newline_to_br | strip_newlines | split: '<br />'
+    for row in rows
+      assign known = row | split: '|' | last | strip
+      if known == handle
+        assign covered = true
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if ends != '' and covered -%}
+  <p class="kc-gift-note{% if brief %} kc-gift-note--brief{% endif %}" data-kc-ends="{{ ends }}">
+    <strong>{{ settings.kc_camp_name | default: settings.kc_camp_title | escape }}</strong>
+    <span>{{ settings.kc_camp_short | default: settings.kc_camp_offer | escape }}</span>
+    {%- unless brief %}
+      <span>{% if ends != '0' %}Hasta el {{ ends | date: '%d/%m/%Y' }}. {% endif %}<a href="{% render 'kohi-route', destination: 'promociones' %}">Condiciones</a></span>
+    {%- endunless -%}
+  </p>
+{%- endif -%}
+{% stylesheet %}
+  .kc-gift-note { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6em; margin: 0 0 18px; padding: 10px 14px; border-inline-start: 2px solid var(--kc-tea); background: var(--kc-linen); color: var(--kc-ink); font: 400 0.9375rem/1.5 var(--font-body--family); }
+  .kc-gift-note strong { font-weight: 500; color: var(--kc-tea); }
+  .kc-gift-note a { color: inherit; text-underline-offset: 0.3em; }
+  .kc-gift-note a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .kc-gift-note--brief { display: block; margin: 8px 0 0; padding: 0; border: 0; background: none; font-size: 0.875rem; }
+  .kc-gift-note--brief strong { display: none; }
+{% endstylesheet %}

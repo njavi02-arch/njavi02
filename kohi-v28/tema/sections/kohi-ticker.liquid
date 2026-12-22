@@ -1,0 +1,122 @@
+{%- comment -%}
+  Continuous band of messages. The list is written twice so the loop has no seam; the copy is hidden from readers.
+  It moves only while kohi-film.js allows motion (html[data-kc-motion="play"]). Otherwise it is a still band that scrolls by hand.
+  Conditions keep unapproved offers out of the page.
+  Tokens: {importe} free shipping goal, {campana}, {oferta}, {codigo}, {regalo}.
+  @example sections/header-group.json
+{%- endcomment -%}
+{%- capture ends -%}{%- render 'kohi-campaign-state' -%}{%- endcapture -%}
+{%- assign ends = ends | strip -%}
+{%- capture messages -%}
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign b = block.settings
+      assign show = false
+      case b.when
+        when 'always'
+          assign show = true
+        when 'shipping'
+          if settings.kc_ship_on and settings.kc_ship_goal > 0 and localization.country.iso_code == settings.kc_ship_country and customer.b2b? != true
+            assign show = true
+          endif
+        when 'campaign'
+          if ends != ''
+            assign show = true
+          endif
+        when 'club'
+          if settings.kc_club_live or theme.role != 'main' or request.design_mode
+            assign show = true
+          endif
+        when 'gift'
+          if ends != '' and settings.kc_camp_gift != blank
+            assign show = true
+          endif
+      endcase
+      if b.text == blank
+        assign show = false
+      endif
+    -%}
+    {%- if show -%}
+      {%- liquid
+        assign short = settings.kc_camp_short | default: settings.kc_camp_offer
+        assign goal = settings.kc_ship_goal | times: 100 | money_without_currency | remove: ',00' | append: ' €'
+        assign line = b.text | escape | replace: '{importe}', goal | replace: '{campana}', settings.kc_camp_name | replace: '{oferta}', short | replace: '{codigo}', settings.kc_camp_code | replace: '{regalo}', settings.kc_camp_gift
+      -%}
+      <li{% if b.when == 'campaign' or b.when == 'gift' %} data-kc-ends="{{ ends }}"{% endif %}>
+        {%- if b.icon != 'none' -%}<svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true">{% render 'icon', icon: b.icon %}</svg>{%- endif -%}
+        {%- if b.link != blank -%}<a href="{{ b.link }}">{{ line }}</a>{%- else -%}<span>{{ line }}</span>{%- endif -%}
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if section.settings.on and messages != blank -%}
+  <div class="kc-tick kc-tick--{{ section.settings.mark }}" data-kc-tick role="region" aria-label="Avisos de KOHI &amp; CHA"
+    style="--tick-s:{{ section.settings.seconds }}s;--tick-bg:{{ section.settings.bg }};--tick-fg:{{ section.settings.fg }}">
+    <div class="kc-tick__track">
+      <ul role="list">{{ messages }}</ul>
+      <ul aria-hidden="true" inert>{{ messages }}</ul>
+    </div>
+    <button type="button" class="kc-tick__stop" data-kc-tick-stop aria-label="Pausar avisos"><svg viewBox="0 0 12 12" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/><path d="M2.5 1 11 6l-8.5 5z"/></svg></button>
+  </div>
+{%- endif -%}
+{% stylesheet %}
+  .kc-tick { position: relative; background: var(--tick-bg); color: var(--tick-fg); overflow-x: auto; scrollbar-width: none; font: 400 0.9375rem/1.3 var(--font-body--family); letter-spacing: 0.01em; }
+  .kc-tick::-webkit-scrollbar { display: none; }
+  .kc-tick__track { display: flex; width: max-content; min-width: 100%; }
+  .kc-tick ul { display: flex; flex: none; min-width: 100vw; justify-content: space-around; list-style: none; margin: 0; padding: 0; }
+  .kc-tick ul[aria-hidden] { display: none; }
+  .kc-tick li { display: flex; align-items: center; gap: 0.5em; white-space: nowrap; }
+  .kc-tick li > :is(a, span) { display: flex; align-items: center; min-height: 40px; color: inherit; text-decoration: none; }
+  .kc-tick li > a:hover { text-decoration: underline; text-underline-offset: 0.35em; }
+  .kc-tick li > a:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+  .kc-tick li svg { flex: none; }
+  .kc-tick li::after { content: ''; flex: none; margin-inline: clamp(18px, 2.4vw, 36px); width: 5px; height: 5px; }
+  .kc-tick--dot li::after { border-radius: 50%; background: currentColor; opacity: 0.55; }
+  .kc-tick--line li::after { width: 30px; height: 1px; background: currentColor; opacity: 0.45; }
+  .kc-tick__stop { position: absolute; z-index: 1; inset-block: 0; inset-inline-end: 0; display: grid; place-items: center; width: 44px; padding: 0; border: 0; background: var(--tick-bg); color: inherit; cursor: pointer; }
+  .kc-tick__stop::before { content: ''; position: absolute; inset: 0 100% 0 auto; width: 32px; background: linear-gradient(to left, var(--tick-bg), transparent); pointer-events: none; }
+  .kc-tick__stop:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+  .kc-tick:not(.is-stopped) .kc-tick__stop path + path, .kc-tick.is-stopped .kc-tick__stop path:first-child { display: none; }
+  html[data-kc-motion='play'] .kc-tick { overflow: hidden; }
+  html[data-kc-motion='play'] .kc-tick ul[aria-hidden] { display: flex; }
+  html[data-kc-motion='play'] .kc-tick__track { animation: kc-tick var(--tick-s) linear infinite; will-change: transform; }
+  html:not([data-kc-motion='play']) .kc-tick__stop { display: none; }
+  .kc-tick:hover .kc-tick__track, .kc-tick:focus-within .kc-tick__track, .kc-tick.is-stopped .kc-tick__track { animation-play-state: paused; }
+  @keyframes kc-tick { to { transform: translate3d(-50%, 0, 0); } }
+  @media screen and (max-width: 749px) { .kc-tick { font-size: 0.875rem; } .kc-tick li > :is(a, span) { min-height: 38px; } }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Franja animada",
+  "enabled_on": { "groups": ["header"] },
+  "max_blocks": 12,
+  "settings": [
+    { "type": "checkbox", "id": "on", "label": "Mostrar la franja", "default": true },
+    { "type": "range", "id": "seconds", "label": "Duración de una vuelta", "min": 20, "max": 120, "step": 5, "unit": "s", "default": 50, "info": "Más segundos, más despacio." },
+    { "type": "select", "id": "mark", "label": "Separador", "default": "dot", "options": [{ "value": "dot", "label": "Punto" }, { "value": "line", "label": "Línea" }, { "value": "none", "label": "Espacio" }] },
+    { "type": "color", "id": "bg", "label": "Fondo", "default": "#203d30" },
+    { "type": "color", "id": "fg", "label": "Texto", "default": "#faf7f0" }
+  ],
+  "blocks": [
+    {
+      "type": "message", "name": "Mensaje",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Texto", "info": "Puedes usar {importe}, {campana}, {oferta}, {codigo} y {regalo}." },
+        { "type": "url", "id": "link", "label": "Enlace" },
+        { "type": "select", "id": "when", "label": "Cuándo se muestra", "default": "hidden", "options": [
+          { "value": "always", "label": "Siempre" },
+          { "value": "shipping", "label": "Con envío gratuito activo" },
+          { "value": "campaign", "label": "Con campaña vigente" },
+          { "value": "gift", "label": "Con campaña y regalo" },
+          { "value": "club", "label": "Con la suscripción Premium abierta" },
+          { "value": "hidden", "label": "Oculto" }
+        ] },
+        { "type": "select", "id": "icon", "label": "Icono", "default": "none", "options": [
+          { "value": "none", "label": "Ninguno" }, { "value": "leaf", "label": "Hoja" }, { "value": "truck", "label": "Envío" }, { "value": "box", "label": "Caja" }, { "value": "snowflake", "label": "Invierno" }, { "value": "heart", "label": "Corazón" }
+        ] }
+      ]
+    }
+  ],
+  "presets": [{ "name": "KOHI · Franja animada" }]
+}
+{% endschema %}

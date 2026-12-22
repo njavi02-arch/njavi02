@@ -1,0 +1,390 @@
+{% comment %} V23: page-specific editorial recipe journal. No data collection, apps or purchase actions. {% endcomment %}
+{% if page.handle == 'recetas-matcha' or template.suffix == 'kc-recetas' %}
+  {% assign s = section.settings %}
+  {% assign learn = pages['descubre-el-matcha'] %}
+  {% assign learn_url = routes.root_url | append: '?view=kc-descubrir' %}
+  {% if learn != blank and learn.published_at != blank %}{% assign learn_url = learn.url %}{% endif %}
+{% style %}
+.kc-journal23 .kc-link{display:inline-flex;align-items:center;min-height:46px;gap:8px;text-underline-offset:4px;color:inherit}
+.kc-journal23 .kc-editions{border-block-start:1px solid var(--kc-line)}
+.kc-editions article{border-block-start:1px solid var(--kc-line);margin-block:12px}
+{% endstyle %}
+  <div class="kc-journal23" data-kohi-journal-v23>
+    <header class="kc-journal23__intro">
+      <p class="kc-journal23__eyebrow">{{ s.eyebrow | escape }}</p>
+      <h1>{{ s.title | escape }}</h1>
+      {{ s.intro }}
+      <nav class="kc-journal23__nav" aria-label="{{ s.title | escape }}">
+        <a href="#kc-recipes">{{ 'kc.journal_index' | t }}</a>
+        <a href="#kc-ediciones">{{ 'kc.cart_more' | t }}</a>
+        <a href="{{ learn_url }}">{{ s.learn_label | escape }}</a>
+        <a href="{% render 'kohi-route', destination: 'formatos' %}">{{ s.formats_label | escape }}</a>
+      </nav>
+    </header>
+    <section class="kc-journal23__collection" id="kc-recipes" aria-label="{{ s.title | escape }}">
+      <div class="kc-journal23__filters" data-journal-enhance hidden>
+        <div><label for="kc-journal-search-{{ section.id }}">{{ s.search_label | escape }}</label><input id="kc-journal-search-{{ section.id }}" type="search" data-journal-search placeholder="{{ s.search_placeholder | escape }}"></div>
+        <div><label for="kc-journal-cat-{{ section.id }}">{{ s.category_label | escape }}</label><select id="kc-journal-cat-{{ section.id }}" data-journal-category>
+          <option value="">{{ s.all_label | escape }}</option>
+          <option value="bebidas">{{ s.drinks_label | escape }}</option>
+          <option value="postres">{{ s.desserts_label | escape }}</option>
+          <option value="reposteria">{{ s.baking_label | escape }}</option>
+          <option value="desayunos">{{ s.breakfast_label | escape }}</option>
+        </select></div>
+        <button type="button" data-journal-reset>{{ s.reset_label | escape }}</button>
+      </div>
+      <p class="kc-journal23__status" data-journal-status role="status" aria-live="polite" aria-atomic="true" data-count="{{ s.count_label | escape }}" data-empty="{{ s.empty_label | escape }}"></p>
+      <div class="kc-journal23__grid">
+        {% for block in section.blocks %}
+          {% assign r = block.settings %}
+          {% case r.category %}
+            {% when 'bebidas' %}{% assign category_name = s.drinks_label %}
+            {% when 'postres' %}{% assign category_name = s.desserts_label %}
+            {% when 'reposteria' %}{% assign category_name = s.baking_label %}
+            {% when 'desayunos' %}{% assign category_name = s.breakfast_label %}
+          {% endcase %}
+          <article class="kc-journal23__card" data-journal-card data-category="{{ r.category | escape }}" data-base="{{ r.base }}" id="kc-journal-{{ block.id }}" {{ block.shopify_attributes }}>
+            {% if r.photo != blank %}
+              <figure>{{ r.photo | image_url: width: 766 | image_tag: loading: 'lazy', widths: '320,480,640,766', sizes: '(min-width: 990px) 30vw, (min-width: 750px) 45vw, 100vw', alt: r.alt }}</figure>
+            {% endif %}
+            <div class="kc-journal23__body">
+              <p class="kc-journal23__meta">{{ category_name | escape }} · {{ r.duration | escape }}</p>
+              <h2>{{ r.title | escape }}</h2>
+              <p>{{ r.intro | escape }}</p>
+              {% if request.design_mode %}<details class="kc-journal23__details">
+                <summary>{{ s.recipe_label | escape }}</summary>
+                <div class="kc-journal23__servings" data-journal-enhance hidden><label for="kc-journal-servings-{{ section.id }}-{{ block.id }}">{{ s.serving_label | escape }}</label>
+                  <select id="kc-journal-servings-{{ section.id }}-{{ block.id }}" data-journal-servings>
+                    {% for n in (1..16) %}<option value="{{ n }}"{% if n == r.base %} selected{% endif %}>{{ n }}</option>{% endfor %}
+                  </select>
+                </div>
+                <h3>{{ s.ingredients_label | escape }}</h3>
+                <ul role="list">
+                  {% assign rows = r.ingredients | split: ';' %}
+                  {% for ingredient in rows %}
+                    {% assign parts = ingredient | split: '|' %}
+                    {% if parts.size == 3 %}
+                      <li><span data-journal-amount="{{ parts[0] | strip | escape }}">{{ parts[0] | strip | replace: '.', ',' | escape }}</span> {{ parts[1] | strip | escape }} {{ parts[2] | strip | escape }}</li>
+                    {% endif %}
+                  {% endfor %}
+                </ul>
+                <h3>{{ s.method_label | escape }}</h3>
+                {{ r.method }}
+                {% if r.allergens != blank %}<p class="kc-journal23__allergens"><strong>{{ s.allergens_label | escape }}:</strong> {{ r.allergens | escape }}</p>{% endif %}
+              </details>
+              {% else %}
+                {% if r.allergens != blank %}<p class="kc-journal23__allergens"><strong>{{ s.allergens_label | escape }}</strong> · {{ r.allergens | escape }}</p>{% endif %}
+                <a class="kc-link" href="#kc-ediciones">{{ 'kc.journal_link' | t }}</a>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+      <div class="kc-journal23__notes">{{ s.note }}</div>
+    </section>
+    <section class="kc-journal23__collection kc-editions" id="kc-ediciones" tabindex="-1" aria-labelledby="kc-editions-{{ section.id }}">
+      <h2 id="kc-editions-{{ section.id }}">{{ s.edition_title | escape }}</h2>
+      <div class="kc-journal23__grid">
+        <article><h3>The Matcha Recipe Book</h3><p>{{ s.edition_recipes | escape }}</p></article>
+        <article><h3>The Art of Matcha</h3><p>{{ s.edition_guide | escape }}</p></article>
+        <article><h3>The 28-Day Matcha Ritual</h3><p>{{ s.edition_challenge | escape }}</p></article>
+      </div>
+      <a class="kc-link" href="{% render 'kohi-route', destination: 'club' %}#kc-plan-heading">{{ 'kc.club_explore' | t }}</a>
+    </section>
+    <footer class="kc-journal23__end">
+      <a href="{{ learn_url }}">{{ s.learn_label | escape }}</a>
+      <a href="{% render 'kohi-route', destination: 'formatos' %}">{{ s.formats_label | escape }}</a>
+
+    </footer>
+  </div>
+  <script src="{{ 'kohi-journal-v23.js' | asset_url }}" defer="defer"></script>
+{% endif %}
+{% stylesheet %}
+.kc-journal23{--j-paper:#FAF7F0;--j-ink:#352820;--j-tea:#203D30;--j-gutter:clamp(20px,5vw,76px);background:var(--j-paper);color:var(--j-ink)}
+.kc-journal23 [hidden]{display:none!important}
+.kc-journal23__intro{text-align:center;background:var(--j-tea);color:var(--j-paper);padding:clamp(42px,8vw,110px) var(--j-gutter)}
+.kc-journal23 h1,.kc-journal23 h2,.kc-journal23 h3{font-family:var(--font-heading--family);font-weight:400;line-height:1.08;letter-spacing:-.015em;color:inherit;text-wrap:balance;margin:0 0 .45em}
+.kc-journal23 h1{font-size:clamp(48px,8vw,104px)}
+.kc-journal23 h2{font-size:clamp(25px,2.7vw,39px)}
+.kc-journal23 h3{font-size:23px;margin-top:22px}
+.kc-journal23 p{line-height:1.65}
+.kc-journal23__intro p{max-width:60ch;margin-inline:auto}
+.kc-journal23__eyebrow{font-size:14px;}
+.kc-journal23__nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;margin-top:24px}
+.kc-journal23__nav a,.kc-journal23__end a{color:inherit;text-underline-offset:5px;min-height:44px;display:inline-flex;align-items:center}
+.kc-journal23__collection{max-width:1440px;margin:auto;padding:clamp(28px,5vw,76px) var(--j-gutter);scroll-margin-top:110px}
+.kc-journal23__filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:16px;align-items:end;border-bottom:1px solid #D7CFC1;padding-bottom:24px}
+.kc-journal23 label{display:block;font-size:14px;margin-bottom:6px}
+.kc-journal23 input,.kc-journal23 select,.kc-journal23 button{min-height:46px;font:inherit;border:1px solid currentColor;border-radius:0;color:inherit;background:var(--j-paper);padding:10px 12px}
+.kc-journal23 input,.kc-journal23 select{width:100%;min-width:0}
+.kc-journal23 button{cursor:pointer;background:var(--j-tea);color:var(--j-paper)}
+.kc-journal23__status{font-size:14px;min-height:1.5em;margin:12px 0 24px}
+.kc-journal23__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,48px) clamp(16px,3vw,36px);align-items:start}
+.kc-journal23__card{min-width:0;scroll-margin-top:110px;border-bottom:1px solid #D7CFC1}
+.kc-journal23__card figure{margin:0;overflow:hidden}
+.kc-journal23__card img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.kc-journal23__body{padding:18px 0 12px}
+.kc-journal23__meta{font-size:14px;margin:0 0 10px;color:var(--j-tea)}
+.kc-journal23__details{border-top:1px solid #D7CFC1;margin-top:18px;padding-block:4px 12px}
+.kc-journal23 summary{cursor:pointer;min-height:44px;padding-block:12px;color:inherit;line-height:1.4;font-weight:500}
+.kc-journal23__servings{max-width:200px;margin-block:8px 18px}
+.kc-journal23__details ul,.kc-journal23__details ol{padding-inline-start:20px;line-height:1.55}
+.kc-journal23__details li{margin-block:7px}
+.kc-journal23__allergens,.kc-journal23__notes{font-size:14px;line-height:1.6}
+.kc-journal23__notes{margin-top:32px;max-width:80ch}
+.kc-journal23__end{background:#EBE3D5;padding:clamp(28px,5vw,64px) var(--j-gutter);display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:center}
+.kc-journal23__end details{width:100%;max-width:760px}
+.kc-journal23 :is(a,button,input,select,summary):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:989px){.kc-journal23__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:749px){.kc-journal23__grid,.kc-journal23__filters{grid-template-columns:1fr}.kc-journal23__nav{gap:4px 16px}.kc-journal23__filters{gap:10px}.kc-journal23__card{max-width:620px;width:100%;margin-inline:auto}.kc-journal23__end{justify-content:flex-start}}
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Matcha Journal",
+  "limit": 1,
+  "enabled_on": {
+    "templates": [
+      "page", "index"
+    ]
+  },
+  "settings": [
+    {"type": "text", "id": "edition_title", "label": "t:kc.title", "default": "Ediciones digitales · Próximamente"},
+    {"type": "text", "id": "edition_recipes", "label": "t:kc.journal", "default": "Treinta recetas con cantidades, tiempos, preparación y alérgenos."},
+    {"type": "text", "id": "edition_guide", "label": "t:kc.guide", "default": "Una guía para elegir utensilios, ajustar el batido y mejorar la textura de cada taza."},
+    {"type": "text", "id": "edition_challenge", "label": "t:kc.ritual", "default": "Un calendario digital con una propuesta para cada día del reto."},
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "The Matcha Journal"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Etiqueta",
+      "default": "KOHI & CHA / Recetas y rituales"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Introducción",
+      "default": "<p>Descubre las propuestas del recetario. Las cantidades y los pasos se reservan para la edición digital.</p>"
+    },
+    {
+      "type": "text",
+      "id": "search_label",
+      "label": "Etiqueta de búsqueda",
+      "default": "Buscar una receta"
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Ejemplo de búsqueda",
+      "default": "Fresa, coco, chocolate…"
+    },
+    {
+      "type": "text",
+      "id": "category_label",
+      "label": "Etiqueta categoría",
+      "default": "Categoría"
+    },
+    {
+      "type": "text",
+      "id": "all_label",
+      "label": "Todas las categorías",
+      "default": "Todas"
+    },
+    {
+      "type": "text",
+      "id": "drinks_label",
+      "label": "Bebidas",
+      "default": "Bebidas"
+    },
+    {
+      "type": "text",
+      "id": "desserts_label",
+      "label": "Postres",
+      "default": "Postres"
+    },
+    {
+      "type": "text",
+      "id": "baking_label",
+      "label": "Repostería",
+      "default": "Repostería"
+    },
+    {
+      "type": "text",
+      "id": "breakfast_label",
+      "label": "Desayunos",
+      "default": "Desayunos"
+    },
+    {
+      "type": "text",
+      "id": "count_label",
+      "label": "Resultados",
+      "default": "Recetas encontradas:"
+    },
+    {
+      "type": "text",
+      "id": "empty_label",
+      "label": "Sin resultados",
+      "default": "No encontramos recetas. Cambia la búsqueda o la categoría."
+    },
+    {
+      "type": "text",
+      "id": "reset_label",
+      "label": "Restablecer filtros",
+      "default": "Ver todas"
+    },
+    {
+      "type": "text",
+      "id": "recipe_label",
+      "label": "Acción receta",
+      "default": "Ver ingredientes y preparación"
+    },
+    {
+      "type": "text",
+      "id": "serving_label",
+      "label": "Etiqueta raciones",
+      "default": "Raciones / unidades"
+    },
+    {
+      "type": "text",
+      "id": "ingredients_label",
+      "label": "Título ingredientes",
+      "default": "Ingredientes"
+    },
+    {
+      "type": "text",
+      "id": "method_label",
+      "label": "Título preparación",
+      "default": "Preparación"
+    },
+    {
+      "type": "text",
+      "id": "allergens_label",
+      "label": "Etiqueta alérgenos",
+      "default": "Alérgenos orientativos"
+    },
+    {
+      "type": "richtext",
+      "id": "note",
+      "label": "Nota orientativa",
+      "default": "<p>Fotografías ilustrativas generadas. Las recetas están pendientes de prueba en cocina. Comprueba siempre los ingredientes y alérgenos en cada envase.</p>"
+    },
+    {
+      "type": "text",
+      "id": "learn_label",
+      "label": "Enlace guía",
+      "default": "Aprender a preparar el matcha"
+    },
+    {
+      "type": "text",
+      "id": "formats_label",
+      "label": "Enlace formatos",
+      "default": "Explorar formatos"
+    },
+    {
+      "type": "text",
+      "id": "original_label",
+      "label": "Contenido anterior",
+      "default": "Más inspiración y consejos"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "recipe",
+      "name": "Receta",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Título",
+          "default": "Receta de matcha"
+        },
+        {
+          "type": "select",
+          "id": "category",
+          "label": "Categoría",
+          "options": [
+            {
+              "value": "bebidas",
+              "label": "Bebidas"
+            },
+            {
+              "value": "postres",
+              "label": "Postres"
+            },
+            {
+              "value": "reposteria",
+              "label": "Repostería"
+            },
+            {
+              "value": "desayunos",
+              "label": "Desayunos"
+            }
+          ],
+          "default": "bebidas"
+        },
+        {
+          "type": "text",
+          "id": "duration",
+          "label": "Tiempo",
+          "default": "5 min"
+        },
+        {
+          "type": "range",
+          "id": "base",
+          "label": "Raciones o unidades de la receta base",
+          "min": 1,
+          "max": 16,
+          "step": 1,
+          "default": 1
+        },
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Fotografía"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Descripción alternativa",
+          "default": "Receta con matcha"
+        },
+        {
+          "type": "text",
+          "id": "intro",
+          "label": "Descripción breve",
+          "default": "Una nueva forma de disfrutar del matcha."
+        },
+        {
+          "type": "textarea",
+          "id": "ingredients",
+          "label": "Ingredientes",
+          "info": "Cada ingrediente: cantidad|unidad|nombre. Separa ingredientes con punto y coma. Usa punto decimal.",
+          "default": "2|g|matcha;60|ml|agua"
+        },
+        {
+          "type": "richtext",
+          "id": "method",
+          "label": "Preparación",
+          "default": "<p>Tamiza, añade el agua y bate.</p>"
+        },
+        {
+          "type": "textarea",
+          "id": "allergens",
+          "label": "Alérgenos y precauciones",
+          "default": "Consulta el etiquetado de cada ingrediente."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "KOHI · Matcha Journal"
+    }
+  ]
+}
+{% endschema %}

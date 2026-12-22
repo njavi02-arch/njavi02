@@ -1,0 +1,28 @@
+{% comment %} V11 visual discovery navigation with native dialog and anchor fallback. {% endcomment %}
+<dialog class="kc-mega-panel" data-kc-mega aria-label="Descubre KOHI &amp; CHA">
+  <div class="kc-mega-panel__top">
+    <strong>El universo KOHI &amp; CHA</strong>
+    <button type="button" data-kc-mega-close aria-label="Cerrar navegación">Cerrar ×</button>
+  </div>
+  <div class="kc-mega-panel__grid">
+    {% assign handles = 'sobre-nosotros,descubre-el-matcha,como-preparar-matcha' | split: ',' %}
+    {% for handle in handles %}
+      {% case handle %}
+        {% when 'sobre-nosotros' %}{% assign title = 'Nuestra historia' %}{% assign scene = 'cuenco' %}{% assign anchor = 'kc-story' %}
+        {% when 'descubre-el-matcha' %}{% assign title = 'Descubre el matcha' %}{% assign scene = 'batido' %}{% assign anchor = 'kc-family-guide' %}
+        {% when 'como-preparar-matcha' %}{% assign title = 'El ritual' %}{% assign scene = 'fresa' %}{% assign anchor = 'ritual' %}
+      {% endcase %}
+      {% assign destination = pages[handle] %}
+      <a href="{% render 'kohi-route', destination: handle %}">
+        {% render 'kohi-art', scene: scene, alt: '' %}
+        <span>{{ title | escape }}</span>
+      </a>
+    {% endfor %}
+  </div>
+  <nav class="kc-mega-panel__links" aria-label="Más opciones">
+    <a href="{% render 'kohi-route', destination: 'formatos' %}">Explorar formatos</a>
+    <a href="{% render 'kohi-route', destination: 'professional' %}">Profesionales</a>
+    <a href="{% render 'kohi-route', destination: 'protein' %}">Matcha Protein, próximamente</a>
+    <a href="{% render 'kohi-route', destination: 'club' %}">Hazte Premium</a>
+  </nav>
+</dialog>

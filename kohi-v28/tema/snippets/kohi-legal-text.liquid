@@ -1,0 +1,219 @@
+{%- doc -%}
+  Text of each legal page.
+  @param {string} doc - Handle of the page
+  @example
+  {% render 'kohi-legal-text', doc: 'envios' %}
+{%- enddoc -%}
+{%- capture envios_url -%}{%- render 'kohi-route', destination: 'envios' -%}{%- endcapture -%}
+{%- capture devoluciones_url -%}{%- render 'kohi-route', destination: 'devoluciones' -%}{%- endcapture -%}
+{%- capture desistir_url -%}{%- render 'kohi-route', destination: 'desistimiento' -%}{%- endcapture -%}
+{%- capture privacidad_url -%}{%- render 'kohi-route', destination: 'privacidad' -%}{%- endcapture -%}
+{%- capture suscripciones_url -%}{%- render 'kohi-route', destination: 'suscripciones' -%}{%- endcapture -%}
+{%- capture digitales_url -%}{%- render 'kohi-route', destination: 'productos-digitales' -%}{%- endcapture -%}
+{%- case doc -%}
+{%- when 'aviso-legal' -%}
+<h2>Quién está detrás de esta tienda</h2>
+<dl>
+  <div><dt>Titular</dt><dd>{% render 'kohi-fact', key: 'name' %}</dd></div>
+  <div><dt>Nombre comercial</dt><dd>KOHI &amp; CHA</dd></div>
+  <div><dt>NIF</dt><dd>{% render 'kohi-fact', key: 'nif' %}</dd></div>
+  <div><dt>Domicilio</dt><dd>{% render 'kohi-fact', key: 'address' %}</dd></div>
+  <div><dt>Registro</dt><dd>{% render 'kohi-fact', key: 'registry' %}</dd></div>
+  <div><dt>Correo</dt><dd>{% render 'kohi-fact', key: 'email' %}</dd></div>
+  <div><dt>Teléfono</dt><dd>{% render 'kohi-fact', key: 'phone' %}</dd></div>
+</dl>
+<h2>Uso de la web</h2>
+<p>Puedes visitar esta web libremente. Úsala de forma lícita y sin perjudicar su funcionamiento ni los derechos de otras personas.</p>
+<h2>Contenidos y marca</h2>
+<p>Los textos, las fotografías, los vídeos, el logotipo y el diseño pertenecen a KOHI &amp; CHA o se usan con permiso. Puedes compartir enlaces a nuestras páginas. Para reproducir los contenidos con fines comerciales, pídenos autorización.</p>
+<h2>Enlaces a otras webs</h2>
+<p>Si enlazamos páginas de terceros, sus titulares responden de lo que publican en ellas.</p>
+<h2>Ley aplicable</h2>
+<p>Se aplica la ley española. Si compras como consumidor, puedes acudir a los tribunales de tu domicilio.</p>
+{%- when 'privacidad' -%}
+<h2>Responsable de tus datos</h2>
+<p>{% render 'kohi-fact', key: 'name' %}, NIF {% render 'kohi-fact', key: 'nif' %}, {% render 'kohi-fact', key: 'address' %}. Para cualquier asunto de privacidad, escribe a {% render 'kohi-fact', key: 'email' %}.</p>
+<h2>Para qué los usamos</h2>
+<table>
+  <thead><tr><th scope="col">Finalidad</th><th scope="col">Datos</th><th scope="col">Base legal</th></tr></thead>
+  <tbody>
+    <tr><td>Gestionar tu pedido, el envío y la factura</td><td>Nombre, dirección, correo, teléfono y compra</td><td>Contrato y obligación legal</td></tr>
+    <tr><td>Tramitar desistimientos, devoluciones y reclamaciones</td><td>Nombre, correo, número de pedido, fecha y contenido de la solicitud</td><td>Obligación legal</td></tr>
+    <tr><td>Mantener tu cuenta y tus suscripciones</td><td>Correo, pedidos y preferencias</td><td>Contrato</td></tr>
+    <tr><td>Responder a tus consultas</td><td>Contacto y mensaje</td><td>Tu petición o interés legítimo</td></tr>
+    <tr><td>Enviarte novedades</td><td>Correo</td><td>Tu consentimiento, que puedes retirar cuando quieras</td></tr>
+    <tr><td>Prevenir fraudes y proteger la web</td><td>Datos técnicos y de la compra</td><td>Interés legítimo</td></tr>
+  </tbody>
+</table>
+<p>El pago lo gestionan proveedores especializados. No recibimos ni guardamos el número completo de tu tarjeta.</p>
+<h2>Con quién los compartimos</h2>
+<p>Con Shopify, que aloja la tienda; con los proveedores de pago y de transporte necesarios para tu pedido; y con las administraciones cuando la ley lo exige. No vendemos tus datos.</p>
+<p>Algún proveedor puede tratar datos fuera del Espacio Económico Europeo. En ese caso debe existir una decisión de adecuación o las cláusulas contractuales tipo de la Comisión Europea.</p>
+<h2>Cuánto tiempo los guardamos</h2>
+<p>Los datos de compra se conservan mientras dure la relación y, después, bloqueados durante los plazos fiscales, mercantiles y de reclamación. Los de las novedades, hasta que retires tu consentimiento.</p>
+<h2>Tus derechos</h2>
+<p>Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a {% render 'kohi-fact', key: 'email' %}. Solo te pediremos acreditar tu identidad si tenemos dudas razonables. También puedes reclamar ante la <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
+{%- when 'cookies' -%}
+<h2>Qué guardamos en tu dispositivo</h2>
+<table>
+  <thead><tr><th scope="col">Tipo</th><th scope="col">Para qué sirve</th><th scope="col">Permiso</th></tr></thead>
+  <tbody>
+    <tr><td>Necesarias</td><td>Carrito, pago, acceso a tu cuenta, seguridad y tus preferencias de privacidad</td><td>No hace falta</td></tr>
+    <tr><td>Preferencias</td><td>Recordar tu selección de Premium si la guardas y si has pausado el vídeo de portada</td><td>Se guardan solo cuando usas esa opción</td></tr>
+    <tr><td>Analíticas</td><td>Medir visitas y mejorar la tienda</td><td>Solo si aceptas</td></tr>
+    <tr><td>Publicidad</td><td>Medir campañas y mostrar anuncios relevantes</td><td>Solo si aceptas</td></tr>
+  </tbody>
+</table>
+<h2>Cambiar tu decisión</h2>
+<p>Rechazar debe ser tan sencillo como aceptar. Puedes cambiar de opinión en cualquier momento.</p>
+<p><button type="button" class="kc-btn" data-kc-cookies hidden>Configurar cookies</button></p>
+<p>También puedes borrar las cookies desde tu navegador. Sin las necesarias, el carrito y el pago no funcionan.</p>
+<p><mark>[Pendiente: lista de cookies con nombre, titular y duración, que se obtiene al revisar la tienda ya configurada]</mark></p>
+{%- when 'condiciones-de-compra' -%}
+<h2>A quién compras</h2>
+<p>Vende {% render 'kohi-fact', key: 'name' %}, NIF {% render 'kohi-fact', key: 'nif' %}, con domicilio en {% render 'kohi-fact', key: 'address' %}. Contacto: {% render 'kohi-fact', key: 'email' %} y {% render 'kohi-fact', key: 'phone' %}.</p>
+<p>Estas condiciones se aplican a las compras de consumidores. Las empresas tienen <a href="{% render 'kohi-route', destination: 'condiciones-profesionales' %}">sus propias condiciones</a>.</p>
+<h2>Productos</h2>
+<p>Cada ficha indica formato, ingredientes, alérgenos y conservación. Lee siempre la etiqueta del envase antes de consumirlo. Si tienes una alergia o una condición médica, consulta antes con un profesional sanitario.</p>
+<h2>Precio</h2>
+<p>Los precios están en euros e incluyen el IVA. Verás el envío y el total antes de pagar. Se aplica el precio que aparece al confirmar el pedido.</p>
+<h2>Cómo se hace el pedido</h2>
+<ol><li>Elige los productos y revisa el carrito.</li><li>Indica la dirección y el tipo de entrega.</li><li>Comprueba el total y paga. Hasta ese momento puedes corregir cualquier dato.</li><li>Recibirás la confirmación por correo.</li></ol>
+<h2>Si algo se agota</h2>
+<p>Te avisaremos sin demora. Podrás esperar, elegir otro producto o recuperar tu dinero.</p>
+<h2>Entrega, desistimiento y garantía</h2>
+<p>Consulta <a href="{{ envios_url }}">Envíos</a> y <a href="{{ devoluciones_url }}">Devoluciones</a>. Los bienes tienen una garantía legal de 3 años y los contenidos digitales, de 2 años. En los alimentos, la garantía no amplía la fecha de consumo indicada en la etiqueta.</p>
+<h2>Reclamaciones</h2>
+<p>Escríbenos y buscaremos una solución. También puedes pedir una hoja de reclamaciones o acudir a los servicios de consumo de tu comunidad.</p>
+<h2>Cambios y ley aplicable</h2>
+<p>A cada pedido se le aplica la versión vigente el día de la compra. Se aplica la ley española y conservas la protección que te reconoce como consumidor.</p>
+{%- when 'envios' -%}
+<h2>Dónde y cuánto</h2>
+<table>
+  <thead><tr><th scope="col">Destino</th><th scope="col">Envío estándar</th><th scope="col">Gratis desde</th></tr></thead>
+  <tbody>
+    <tr><td>Península y Baleares</td><td>6,99 €</td><td>55 €</td></tr>
+    <tr><td>Canarias, Ceuta y Melilla</td><td>6,99 €</td><td>55 €</td></tr>
+  </tbody>
+</table>
+<p>Verás el importe final antes de pagar.</p>
+<h2>Plazos</h2>
+<p>{% render 'kohi-fact', key: 'times' %}</p>
+<p>En todo caso, entregaremos tu pedido sin demora y en un máximo de 30 días naturales desde la compra.</p>
+<h2>Canarias, Ceuta y Melilla</h2>
+<p>Estos territorios no aplican el IVA. El envío pasa por aduana y puede generar impuestos locales: IGIC en Canarias e IPSI en Ceuta y Melilla.</p>
+<p>{% render 'kohi-fact', key: 'islands' %}</p>
+<h2>Seguimiento y retrasos</h2>
+<p>Si tu pedido no llega a tiempo, escríbenos a {% render 'kohi-fact', key: 'email' %} y lo reclamaremos al transportista. Puedes darnos un plazo adicional razonable. Si tampoco lo cumplimos, puedes resolver la compra y recuperar lo pagado.</p>
+<p>Respondemos del pedido hasta que lo recibas tú o la persona que indiques.</p>
+<h2>Si llega dañado o incompleto</h2>
+<p>Envíanos el número de pedido y, si puedes, unas fotos. Avisar pronto ayuda a resolverlo antes, pero no es una condición para ejercer tus derechos.</p>
+<h2>Dirección incorrecta o entrega fallida</h2>
+<p>Si el paquete vuelve a nosotros, te escribiremos para acordar un nuevo envío. No haremos ningún cargo sin tu aceptación.</p>
+{%- when 'devoluciones' -%}
+<p><a class="kc-btn" href="{{ desistir_url }}">Desistir del contrato aquí</a></p>
+<h2>Tienes 14 días para cambiar de opinión</h2>
+<p>Puedes desistir en 14 días naturales desde que recibes el pedido, sin explicar el motivo. Si llega en varias entregas, el plazo cuenta desde la última.</p>
+<h2>Según el tipo de producto</h2>
+<table>
+  <thead><tr><th scope="col">Producto</th><th scope="col">Desistimiento</th></tr></thead>
+  <tbody>
+    <tr><td>Matcha y otros alimentos precintados</td><td>Sí, mientras el precinto siga intacto. Una vez abiertos no se admite, por salud e higiene.</td></tr>
+    <tr><td>Accesorios</td><td>Sí. Puedes probarlos como lo harías en una tienda.</td></tr>
+    <tr><td>Productos digitales</td><td>Sí, salvo que hayas pedido acceder de inmediato y aceptado perder este derecho. <a href="{{ digitales_url }}">Más detalles</a>.</td></tr>
+    <tr><td>Suscripciones</td><td>Sí, desde la primera entrega. <a href="{{ suscripciones_url }}">Más detalles</a>.</td></tr>
+  </tbody>
+</table>
+<p>Estas excepciones nunca se aplican a un producto defectuoso, dañado o equivocado.</p>
+<h2>Cómo devolverlo</h2>
+<p>Tienes 14 días naturales desde que nos comunicas tu decisión para enviarlo a {% render 'kohi-fact', key: 'returns' %}.</p>
+<p>El coste directo de la devolución corre por tu cuenta. Lo pagamos nosotros si el producto es defectuoso, llegó dañado o nos equivocamos.</p>
+<h2>Cuándo recibes el dinero</h2>
+<p>Te devolvemos el precio y el envío estándar inicial en un máximo de 14 días naturales desde tu comunicación, con el mismo medio de pago y sin coste. Podemos esperar a recibir el producto o a que nos demuestres que lo has enviado.</p>
+<p>Si elegiste un envío más caro que el estándar, no devolvemos la diferencia. Si el producto vuelve con un uso mayor del necesario para examinarlo, podremos descontar su pérdida de valor.</p>
+<h2>Producto defectuoso, dañado o equivocado</h2>
+<p>Escribe a {% render 'kohi-fact', key: 'email' %} con el número de pedido. Podrás elegir entre reparación, si es posible, y sustitución, sin coste. Si no son viables, podrás pedir una rebaja o la devolución del dinero.</p>
+<h2>Cancelar antes del envío</h2>
+<p>Escríbenos cuanto antes. Si el pedido no ha salido, te devolveremos el importe completo.</p>
+{%- when 'suscripciones' -%}
+<p class="kl-note">Premium está en preparación y todavía no se puede contratar.</p>
+<h2>Qué verás antes de suscribirte</h2>
+<ul><li>Los productos y el precio de cada entrega.</li><li>La frecuencia y la fecha del siguiente cargo.</li><li>La duración mínima, si la hubiera.</li><li>El precio del envío.</li><li>Cómo cambiar, pausar o cancelar.</li></ul>
+<h2>Cobro</h2>
+<p>Cada entrega se cobra al prepararla, con el medio de pago que autorices. Nunca añadiremos una suscripción a tu carrito sin que la elijas.</p>
+<h2>Cambios de precio</h2>
+<p>Te avisaremos antes de cualquier cambio. Podrás cancelar sin coste antes de que se aplique.</p>
+<h2>Desistimiento</h2>
+<p>Tienes 14 días naturales desde la primera entrega. Los alimentos deben volver con el precinto intacto. <a href="{{ desistir_url }}">Desistir del contrato aquí</a>.</p>
+<h2>Regalos del club</h2>
+<p>Solo se añaden cuando están disponibles y se cumplen sus condiciones, que se mostrarán antes de comprar.</p>
+<p><mark>[Pendiente: planes, contenido, frecuencias y duración mínima definitivos]</mark></p>
+{%- when 'cancelar-suscripcion' -%}
+<h2>Antes de cada renovación</h2>
+<p>Si tu suscripción se renueva al terminar un periodo, te avisaremos al menos 15 días antes del cobro. El aviso dirá la fecha, el importe, cómo cancelar y qué ocurre si no lo haces.</p>
+<h2>Cómo cancelar</h2>
+<ol><li>Entra en tu cuenta.</li><li>Abre tu suscripción.</li><li>Elige «Cancelar» y confirma.</li></ol>
+<p>También puedes escribir a {% render 'kohi-fact', key: 'email' %}. No hace falta explicar el motivo.</p>
+<h2>Qué pasa después</h2>
+<p>No habrá más cargos. Si ya habías pagado una entrega, la recibirás o podrás ejercer tu derecho de desistimiento. Te confirmaremos la cancelación por correo.</p>
+<h2>Pausar o cambiar</h2>
+<p>Podrás pausar, saltar una entrega o cambiar de producto antes de que preparemos la siguiente.</p>
+<p><mark>[Pendiente: fecha límite para cambiar cada entrega, según el sistema de suscripción elegido]</mark></p>
+{%- when 'productos-digitales' -%}
+<p class="kl-note">Los productos digitales están en preparación y todavía no se pueden comprar.</p>
+<h2>Qué compras</h2>
+<p>The 28-Day Matcha Ritual, The Matcha Recipe Book y The Art of Matcha son ediciones digitales para uso personal. No se envía ningún producto físico.</p>
+<h2>Entrega</h2>
+<p>Recibirás el acceso en el correo que indiques al comprar. Si no llega, escribe a {% render 'kohi-fact', key: 'email' %}.</p>
+<h2>Desistimiento</h2>
+<p>Tienes 14 días naturales desde la compra. Pierdes este derecho solo si se cumplen tres condiciones:</p>
+<ol><li>Pides acceder antes de que termine el plazo.</li><li>Aceptas expresamente que así pierdes el derecho a desistir.</li><li>Te lo confirmamos por correo.</li></ol>
+<h2>Uso y garantía</h2>
+<p>Puedes descargarlos e imprimirlos para ti. No puedes revenderlos ni publicarlos. Tienen una garantía legal de 2 años.</p>
+<h2>Alimentación</h2>
+<p>Las recetas indican sus alérgenos y no sustituyen el consejo de un profesional sanitario.</p>
+{%- when 'promociones' -%}
+{%- capture ends -%}{%- render 'kohi-campaign-state' -%}{%- endcapture -%}{%- assign ends = ends | strip -%}
+{%- if ends != '' -%}
+<h2>{{ settings.kc_camp_name | default: settings.kc_camp_title | escape }}</h2>
+<p>{{ settings.kc_camp_terms | escape | newline_to_br }}</p>
+{%- if ends != '0' -%}<p>{% if settings.kc_camp_start != blank %}Desde el {{ settings.kc_camp_start | date: '%d/%m/%Y, %H:%M' }}. {% endif %}Hasta el {{ settings.kc_camp_end | date: '%d/%m/%Y, %H:%M' }}.</p>{%- endif -%}
+{%- endif -%}
+<h2>Descuentos</h2>
+<p>Cuando anunciemos una rebaja, el precio anterior será el más bajo aplicado en los 30 días previos. Cada promoción indicará su duración, los productos incluidos y si se puede combinar con otras.</p>
+<h2>Regalos</h2>
+<p>Un regalo se añade solo si está disponible y tu pedido cumple las condiciones en el momento del pago. Antes de comprar podrás consultar sus ingredientes y alérgenos.</p>
+<h2>Mystery Matcha</h2>
+<p>Es un matcha sorpresa de 30 g. Está en preparación y ahora mismo no se entrega con ningún pedido.</p>
+<h2>Si devuelves parte del pedido</h2>
+<p>Si la devolución hace que ya no se cumplan las condiciones de una promoción, podremos pedir el regalo sin abrir o ajustar el descuento. Lo indicaremos en sus condiciones antes de comprar. Nunca impedirá que ejerzas tu derecho de desistimiento.</p>
+<h2>Códigos</h2>
+<p>Los códigos no se canjean por dinero. Los errores evidentes en una promoción se corregirán y podrás cancelar tu pedido sin coste.</p>
+{%- when 'condiciones-profesionales' -%}
+<h2>A quién se aplican</h2>
+<p>A empresas y autónomos que compran para su actividad. Necesitamos el nombre fiscal, el NIF y la dirección de facturación.</p>
+<h2>Presupuesto y precios</h2>
+<p>Los precios para profesionales se muestran sin IVA. El presupuesto aceptado fija el producto, la cantidad, el precio, el plazo y la forma de pago.</p>
+<h2>Documentación</h2>
+<p>Pide antes de comprar la ficha técnica, los alérgenos y la trazabilidad del lote. No uses el producto en tu carta sin haberlos revisado.</p>
+<h2>Entrega y revisión</h2>
+<p>Revisa la mercancía al recibirla y comunica cualquier falta o daño cuanto antes. Los plazos son los previstos en el presupuesto y en la legislación mercantil.</p>
+<h2>Devoluciones</h2>
+<p>El derecho de desistimiento de 14 días protege a los consumidores y no se aplica a compras profesionales. Si el producto es defectuoso o no es el pedido, lo resolveremos.</p>
+<h2>Reventa y marca</h2>
+<p>Para usar nuestra marca, fotografías o textos, pide autorización por escrito.</p>
+<p><mark>[Pendiente: pedido mínimo, medios de pago y plazos para profesionales]</mark></p>
+{%- when 'desistimiento' -%}
+<h2>Qué ocurre después</h2>
+<ol><li>Devuelves el producto en un máximo de 14 días naturales a {% render 'kohi-fact', key: 'returns' %}.</li><li>Te reembolsamos en un máximo de 14 días naturales desde tu comunicación. Podemos esperar a recibir el producto o a que demuestres que lo has enviado.</li></ol>
+<p>Los alimentos abiertos no se pueden devolver por desistimiento. Consulta <a href="{{ devoluciones_url }}">todas las condiciones</a>.</p>
+<h2>¿Prefieres otro medio?</h2>
+<p>También puedes escribir a {% render 'kohi-fact', key: 'email' %} o enviar este modelo:</p>
+<blockquote>
+  <p>A la atención de {% render 'kohi-fact', key: 'name' %}, {% render 'kohi-fact', key: 'address' %}, {% render 'kohi-fact', key: 'email' %}:</p>
+  <p>Comunico que desisto de mi contrato de venta de los siguientes productos: ________</p>
+  <p>Pedido el / recibido el: ________<br>Número de pedido: ________<br>Nombre: ________<br>Domicilio: ________<br>Fecha: ________<br>Firma (solo en papel): ________</p>
+</blockquote>
+<h2>Tus datos</h2>
+<p>Usamos los datos del formulario solo para tramitar tu solicitud y cumplir la ley. Más información en <a href="{{ privacidad_url }}">Privacidad</a>.</p>
+{%- endcase -%}

@@ -1,0 +1,452 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "section": {
+      "type": "section",
+      "blocks": {
+        "text_tqQTNE": {
+          "type": "text",
+          "name": "t:names.title",
+          "settings": {
+            "text": "<h1>{{ closest.collection.title }}</h1>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "text_twGGkJ": {
+          "type": "text",
+          "name": "t:names.description",
+          "settings": {
+            "text": "{{ closest.collection.description }}",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "rte",
+            "font": "var(--font-body--family)",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "text_tqQTNE",
+        "text_twGGkJ"
+      ],
+      "name": "t:names.heading",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "{{ settings.color_palette.background }}",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 36,
+        "padding-block-end": 32
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "blocks": {
+        "filters": {
+          "type": "filters",
+          "static": true,
+          "settings": {
+            "enable_filtering": true,
+            "filter_style": "horizontal",
+            "filter_width": "centered",
+            "text_label_case": "default",
+            "show_swatch_label": false,
+            "show_filter_label": false,
+            "enable_sorting": true,
+            "enable_grid_density": false,
+            "padding-block-start": 8,
+            "padding-block-end": 8,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "facets_margin_bottom": 8,
+            "facets_margin_right": 20
+          },
+          "blocks": {}
+        },
+        "product-card": {
+          "type": "_product-card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 12,
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "card-gallery": {
+              "type": "_product-card-gallery",
+              "settings": {
+                "image_ratio": "portrait",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_title_4nY4eT": {
+              "type": "product-title",
+              "name": "t:names.product_title",
+              "settings": {
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "price_EzJzMm": {
+              "type": "price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "h6",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "card-gallery",
+            "product_title_4nY4eT",
+            "price_EzJzMm"
+          ]
+        }
+      },
+      "settings": {
+        "layout_type": "grid",
+        "product_card_size": "large",
+        "mobile_product_card_size": "small",
+        "product_grid_width": "centered",
+        "full_width_on_mobile": false,
+        "columns_gap_horizontal": 24,
+        "columns_gap_vertical": 40,
+        "padding-inline-start": 0,
+        "padding-inline-end": 0,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 0,
+        "padding-block-end": 32
+      }
+    },
+    "kohi_growth_v51": {
+      "type": "kohi-growth-v51",
+      "settings": {
+        "retail_product": "kohi-cha-matcha-premium-30g",
+        "professional_product": "kohi-cha-matcha-premium-1kg-profesional",
+        "help_page": "preguntas-frecuentes",
+        "heading": "¿Cuánto matcha necesitas?",
+        "intro": "<p>Una taza en casa o un servicio completo en barra. Compara los formatos según tu receta y el número de bebidas que preparas.</p>",
+        "retail_heading": "Matcha Premium · 30 g",
+        "retail_copy": "<p>De 12 a 15 tazas con una dosis de 2 a 2,5 g. Para probar distintas recetas en casa.</p>",
+        "pro_heading": "Matcha Premium · 1 kg",
+        "pro_copy": "<p>Entre 400 y 500 preparaciones de 2 a 2,5 g antes de mermas. Para organizar el servicio de barra.</p>"
+      },
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Cuántas tazas salen de 30 g?",
+            "answer": "<p>Entre 12 y 15 con 2–2,5 g por preparación. Usa la calculadora para ajustar el rendimiento.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Cómo preparo un matcha latte?",
+            "answer": "<p>Tamiza 2 g, añade unos 50 ml de agua a 70–80 °C, bate y completa con 150 ml de leche o bebida vegetal.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Contiene cafeína?",
+            "answer": "<p>El matcha contiene cafeína de forma natural.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Cómo se conserva?",
+            "answer": "<p>Guarda el envase bien cerrado en un lugar fresco y seco, lejos de la luz. Sigue las instrucciones de su etiqueta.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Qué documentación necesita un profesional?",
+            "answer": "<p>Antes de incorporar el matcha a tu carta, solicita la ficha técnica, la declaración de alérgenos y la trazabilidad del lote que vayas a utilizar.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5"
+      ],
+      "disabled": true
+    },
+    "kc_protein_preview": {
+      "type": "kohi-protein-preview",
+      "settings": {},
+      "blocks": {
+        "kiwi": {
+          "type": "flavour",
+          "settings": {
+            "flavour": "Kiwi",
+            "profile": "Fresco y afrutado",
+            "protein": "18 g",
+            "tint": "#C5D5A5",
+            "photo": "shopify://shop_images/7e3511b3e74e_kohi-protein-kiwi.webp"
+          }
+        },
+        "naranja": {
+          "type": "flavour",
+          "settings": {
+            "flavour": "Naranja",
+            "profile": "Cítrico y afrutado",
+            "protein": "18 g",
+            "tint": "#E6BA90",
+            "photo": "shopify://shop_images/2f11c35174a6_kohi-protein-naranja.jpg"
+          }
+        },
+        "melocoton": {
+          "type": "flavour",
+          "settings": {
+            "flavour": "Melocotón",
+            "profile": "Suave y afrutado",
+            "protein": "18 g",
+            "tint": "#E7B3A1",
+            "photo": "shopify://shop_images/9466240506b8_kohi-protein-melocoton.jpg"
+          }
+        },
+        "maracuya": {
+          "type": "flavour",
+          "settings": {
+            "flavour": "Maracuyá",
+            "profile": "Tropical y afrutado",
+            "protein": "18 g",
+            "tint": "#E4D27D",
+            "photo": "shopify://shop_images/7bea6424eba0_kohi-protein-maracuya.jpg"
+          }
+        },
+        "vainilla_fresa": {
+          "type": "flavour",
+          "settings": {
+            "flavour": "Vainilla y Fresa",
+            "profile": "Dulzor de fresa y vainilla",
+            "protein": "17 g",
+            "tint": "#E7C3CE",
+            "photo": "shopify://shop_images/3db8575cce11_kohi-protein-vainilla-fresa.webp"
+          }
+        }
+      },
+      "block_order": [
+        "kiwi",
+        "naranja",
+        "melocoton",
+        "maracuya",
+        "vainilla_fresa"
+      ]
+    },
+    "kc_find": {
+      "type": "kohi-find-ritual",
+      "blocks": {
+        "ceremonial": {
+          "type": "ref",
+          "settings": {
+            "product": "kohi-cha-matcha-ceremonial",
+            "image": "shopify://shop_images/77cf19eb6762_kohi-cha-ceremonial-catalogo-referencia.webp",
+            "name": "Matcha Ceremonial",
+            "note": "Para tomarlo solo, batido con agua.",
+            "why": "Textura fina y sabor suave, con notas umami. Es el que mejor se aprecia solo con agua.",
+            "uses": "agua, latte",
+            "strength": 1,
+            "pure": true,
+            "formats": "30, 100, 250, 1000"
+          }
+        },
+        "premium": {
+          "type": "ref",
+          "settings": {
+            "product": "kohi-cha-premium-tarros",
+            "image": "shopify://shop_images/8ad388592266_user-a8us9nbgnaaqiazo7omk17zv52b0a96dbede4264ae5eefa3c2c503dbmntdatafilesmuestras_premium_de_matcha_en_frascos.png",
+            "name": "Matcha Premium",
+            "note": "Para la taza diaria y el latte.",
+            "why": "El más versátil: sirve para la taza diaria, el latte y también alguna receta.",
+            "uses": "latte, agua, cocina",
+            "strength": 2,
+            "pure": true,
+            "formats": "30, 100, 250, 500, 1000"
+          }
+        },
+        "culinario": {
+          "type": "ref",
+          "settings": {
+            "product": "kohi-cha-culinario",
+            "image": "shopify://shop_images/328ab76be3ac_kohi-cha-culinario-catalogo-referencia.webp",
+            "name": "Matcha Culinario",
+            "note": "Para postres, desayunos y masas.",
+            "why": "Intenso y robusto, para que el sabor se note entre otros ingredientes.",
+            "uses": "cocina, latte",
+            "strength": 3,
+            "pure": true,
+            "formats": "30, 100, 250, 1000"
+          }
+        },
+        "vainilla": {
+          "type": "ref",
+          "settings": {
+            "product": "kohi-cha-latte-vainilla",
+            "image": "shopify://shop_images/907c106b6baf_kohi-cha-latte-vainilla-catalogo-referencia.webp",
+            "name": "Latte Vainilla",
+            "note": "Preparado dulce con vainilla.",
+            "why": "Un preparado dulce de matcha con vainilla, para mezclar con leche o bebida vegetal.",
+            "uses": "sabor",
+            "strength": 1,
+            "pure": false,
+            "formats": "30, 100, 250, 1000"
+          }
+        },
+        "fresa": {
+          "type": "ref",
+          "settings": {
+            "product": "kohi-cha-latte-fresa",
+            "image": "shopify://shop_images/86f0bd39189f_kohi-cha-latte-fresa-catalogo-referencia.webp",
+            "name": "Latte Fresa",
+            "note": "Preparado dulce con fresa.",
+            "why": "Un preparado dulce de matcha con sabor a fresa, para tomar frío o caliente.",
+            "uses": "sabor",
+            "strength": 1,
+            "pure": false,
+            "formats": "30, 100, 250, 1000"
+          }
+        },
+        "mango": {
+          "type": "ref",
+          "settings": {
+            "product": "kohi-cha-latte-mango",
+            "image": "shopify://shop_images/d3ca48f3d4f9_kohi-cha-latte-mango-catalogo-referencia.webp",
+            "name": "Latte Mango",
+            "note": "Preparado dulce con mango.",
+            "why": "Un preparado dulce de matcha con sabor a mango, para servir con hielo.",
+            "uses": "sabor",
+            "strength": 1,
+            "pure": false,
+            "formats": "30, 100, 250, 1000"
+          }
+        }
+      },
+      "block_order": [
+        "ceremonial",
+        "premium",
+        "culinario",
+        "vainilla",
+        "fresa",
+        "mango"
+      ],
+      "settings": {
+        "layout": "range",
+        "only_empty": true,
+        "heading": "Conoce la gama.",
+        "intro": "<p>Compara cada matcha por su uso y su intensidad mientras preparamos la tienda.</p>",
+        "cta": "Encuentra el tuyo en cinco preguntas"
+      }
+    }
+  },
+  "order": [
+    "section",
+    "main",
+    "kc_find",
+    "kohi_growth_v51",
+    "kc_protein_preview"
+  ]
+}

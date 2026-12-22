@@ -1,0 +1,52 @@
+{%- comment -%}
+  Where the tea comes from: only facts a document supports, and what is still missing, said as such.
+  @example templates/index.kc-origen.json
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="kc kc-from" aria-labelledby="kc-from-{{ section.id }}">
+  <div class="kc-from__pic">{% if s.photo != blank %}{{ s.photo | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '360,540,750,1080,1600', sizes: '(min-width: 990px) 50vw, 100vw', alt: s.photo.alt }}{% endif %}</div>
+  <div class="kc-from__text">
+    <h1 id="kc-from-{{ section.id }}">{% render 'kohi-title', text: s.title %}</h1>
+    <p>{{ s.copy | escape }}</p>
+  </div>
+  <dl>
+    {% for block in section.blocks %}
+      <div {{ block.shopify_attributes }}><dt>{{ block.settings.topic | escape }}</dt><dd>{{ block.settings.copy | escape }}{% if block.settings.pending %}<small>Pendiente de acreditar</small>{% endif %}</dd></div>
+    {% endfor %}
+  </dl>
+  {% if s.note != blank %}<p class="kc-from__note">{{ s.note | escape }}</p>{% endif %}
+</section>
+{% stylesheet %}
+  .kc-from { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+  .kc-from__pic { position: relative; align-self: stretch; min-height: clamp(20rem, 38vw, 36rem); background: var(--kc-linen); }
+  .kc-from__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .kc-from__text { padding: clamp(32px, 6vw, 96px); }
+  .kc-from h1 { margin: 0; font: 500 clamp(2.5rem, 1.7rem + 3vw, 4.5rem)/1.04 var(--kc-book); letter-spacing: -0.015em; text-wrap: balance; }
+  .kc.kc-from .kc-from__text p { max-width: 48ch; margin: 20px 0 0; font-size: 1.125rem; line-height: 1.6; }
+  .kc-from dl { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 64px); margin: 0; padding: var(--kc-rhythm) var(--kc-rail) 0; }
+  .kc-from dl div { padding-block: 20px; border-block-start: 1px solid var(--kc-line); }
+  .kc-from dt { font-weight: 500; }
+  .kc-from dd { margin: 6px 0 0; line-height: 1.55; }
+  .kc-from small { display: block; margin-block-start: 6px; font-size: 0.9375rem; font-weight: 500; color: var(--kc-tea); }
+  .kc.kc-from .kc-from__note { grid-column: 1 / -1; max-width: 76ch; margin: 0; padding: 12px var(--kc-rail) var(--kc-rhythm); box-sizing: content-box; font-size: 0.9375rem; line-height: 1.55; }
+  @media screen and (max-width: 989px) { .kc-from dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media screen and (max-width: 749px) { .kc-from, .kc-from dl { grid-template-columns: minmax(0, 1fr); } .kc-from__pic { min-height: 0; aspect-ratio: 4 / 3; } .kc-from__text { padding: 32px 20px 8px; } .kc.kc-from .kc-from__note { box-sizing: border-box; } }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Origen del matcha",
+  "settings": [
+    { "type": "image_picker", "id": "photo", "label": "Fotografía" },
+    { "type": "text", "id": "title", "label": "Título" },
+    { "type": "textarea", "id": "copy", "label": "Texto" },
+    { "type": "textarea", "id": "note", "label": "Nota" }
+  ],
+  "blocks": [{ "type": "fact", "name": "Dato", "settings": [
+    { "type": "text", "id": "topic", "label": "Tema" },
+    { "type": "textarea", "id": "copy", "label": "Texto" },
+    { "type": "checkbox", "id": "pending", "label": "Pendiente de acreditar", "default": false }
+  ] }],
+  "max_blocks": 18,
+  "presets": [{ "name": "KOHI · Origen del matcha" }]
+}
+{% endschema %}

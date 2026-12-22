@@ -1,0 +1,40 @@
+{%- doc -%}
+  Campaign bar in the cart. Says nothing while no campaign is open. The button puts the code in Shopify's own
+  discount field, so Shopify decides whether it applies.
+  @param {boolean} [demo] - Labelled example: the bar only copies the code
+  @param {boolean} [demo_applied] - The example shows the code as applied
+  @example
+  {% render 'kohi-cart-campaign' %}
+{%- enddoc -%}
+{%- capture ends -%}{%- render 'kohi-campaign-state' -%}{%- endcapture -%}
+{%- if demo -%}{%- assign ends = '0' -%}{%- endif -%}
+{%- if ends != blank and settings.kc_camp_code_on and settings.kc_camp_code != blank -%}
+  {%- liquid
+    assign code = settings.kc_camp_code | upcase
+    assign applied = demo_applied | default: false
+    unless demo
+      for item in cart.discount_applications
+        assign title = item.title | upcase
+        if title == code
+          assign applied = true
+        endif
+      endfor
+    endunless
+  -%}
+  <div class="kc-camp-cart"{% unless demo %} data-kc-ends="{{ ends | strip }}"{% endunless %}>
+    <p><strong>{{ settings.kc_camp_title | escape }}</strong><span>{{ settings.kc_camp_short | default: settings.kc_camp_offer | escape }}</span></p>
+    {% if applied %}
+      <p class="kc-camp-cart__on">Código {{ settings.kc_camp_code | escape }} aplicado</p>
+    {% else %}
+      <div class="kc-camp-cart__do">
+        {% render 'kohi-campaign-code' %}
+        <button type="button" {% if demo %}data-kc-demo-code{% else %}data-kc-apply="{{ settings.kc_camp_code | escape }}"{% endif %}>Aplicar</button>
+      </div>
+    {% endif %}
+    {% if settings.kc_gift_with_code != true %}{% if demo or settings.kc_gift_on %}<p class="kc-camp-cart__note">El código y los regalos no se acumulan.</p>{% endif %}{% endif %}
+    {% unless demo %}<a href="{% render 'kohi-route', destination: 'promociones' %}">Condiciones</a>{% endunless %}
+  </div>
+{%- endif -%}
+{%- if demo != true and ends != blank and settings.kc_camp_code_on != true -%}
+  {% render 'kohi-campaign-note' %}
+{%- endif -%}
