@@ -1,0 +1,310 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "origin": {
+      "type": "kohi-origin",
+      "settings": {
+        "photo": "shopify://shop_images/341592c23b57_kohi-v22-hojas.webp",
+        "title": "El origen de *nuestro matcha*",
+        "copy": "Te contamos lo que sabemos, quién lo dice y lo que aún nos falta por acreditar.",
+        "note": "KOHI & CHA no tiene plantaciones ni molinos propios: seleccionamos matcha de un proveedor especializado."
+      },
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "topic": "País de cultivo",
+            "copy": "China, según el catálogo del proveedor, para Premium, Ceremonial, Culinario y la gama ecológica.",
+            "pending": true
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "topic": "Envasado",
+            "copy": "Letonia, según el catálogo del proveedor.",
+            "pending": true
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "topic": "Región",
+            "copy": "Todavía no tenemos el documento que la acredita. Cuando llegue, la publicaremos aquí.",
+            "pending": true
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "topic": "Matcha japonés",
+            "copy": "Dos referencias figuran como de origen japonés. Seguirán en verificación hasta recibir la documentación del lote.",
+            "pending": true
+          }
+        },
+        "fact_5": {
+          "type": "fact",
+          "settings": {
+            "topic": "Variedad de la planta",
+            "copy": "El matcha procede de la planta del té, Camellia sinensis. No conocemos el cultivar exacto.",
+            "pending": true
+          }
+        },
+        "fact_6": {
+          "type": "fact",
+          "settings": {
+            "topic": "Grado comercial",
+            "copy": "Ceremonial, premium y culinario orientan sobre el uso. No son una categoría oficial.",
+            "pending": false
+          }
+        },
+        "fact_7": {
+          "type": "fact",
+          "settings": {
+            "topic": "Sabor",
+            "copy": "Ceremonial es suave y vegetal. Premium, redondo y versátil. Culinario, intenso y robusto.",
+            "pending": false
+          }
+        },
+        "fact_8": {
+          "type": "fact",
+          "settings": {
+            "topic": "Preparación",
+            "copy": "De 2 a 2,5 g, 60 ml de agua entre 70 y 80 °C, y batir hasta que haga espuma.",
+            "pending": false
+          }
+        },
+        "fact_9": {
+          "type": "fact",
+          "settings": {
+            "topic": "Conservación",
+            "copy": "Bien cerrado, en un lugar fresco y seco, lejos de la luz y el calor.",
+            "pending": false
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4",
+        "fact_5",
+        "fact_6",
+        "fact_7",
+        "fact_8",
+        "fact_9"
+      ]
+    },
+    "process": {
+      "type": "kohi-process",
+      "settings": {
+        "title": "De la hoja *a la taza*",
+        "copy": "Nueve pasos. En cada uno verás si describe el proceso habitual del matcha o un dato de nuestro proveedor.",
+        "photo": "shopify://shop_images/kohi-v46-textura.webp",
+        "credit": ""
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "name": "Cultivo",
+            "copy": "La planta del té crece durante meses. El clima, el suelo y la poda influyen en el sabor.",
+            "who": "usual",
+            "proof": ""
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "name": "Sombreado",
+            "copy": "Las plantas se cubren unas semanas antes de la cosecha. Con menos luz, la hoja concentra clorofila y aminoácidos.",
+            "who": "usual",
+            "proof": ""
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "name": "Recolección",
+            "copy": "Se recogen las hojas más tiernas, a menudo en primavera.",
+            "who": "usual",
+            "proof": ""
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "name": "Tratamiento",
+            "copy": "La hoja se calienta poco después de cosecharla para frenar la oxidación y conservar el verde.",
+            "who": "usual",
+            "proof": ""
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "name": "Secado",
+            "copy": "Se seca sin enrollar. Después se separan los tallos y las nervaduras.",
+            "who": "usual",
+            "proof": ""
+          }
+        },
+        "step_6": {
+          "type": "step",
+          "settings": {
+            "name": "Selección",
+            "copy": "Las hojas se clasifican por color, aroma y textura.",
+            "who": "usual",
+            "proof": ""
+          }
+        },
+        "step_7": {
+          "type": "step",
+          "settings": {
+            "name": "Molienda",
+            "copy": "La hoja limpia se muele hasta obtener un polvo muy fino. Por eso se bebe entera.",
+            "who": "usual",
+            "proof": ""
+          }
+        },
+        "step_8": {
+          "type": "step",
+          "settings": {
+            "name": "Envasado",
+            "copy": "El matcha se protege de la luz, el aire y la humedad.",
+            "who": "supplier",
+            "proof": "Envasado en Letonia"
+          }
+        },
+        "step_9": {
+          "type": "step",
+          "settings": {
+            "name": "Preparación",
+            "copy": "Tamiza, añade el agua y bate. El último paso ocurre en tu cocina.",
+            "who": "you",
+            "proof": ""
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5",
+        "step_6",
+        "step_7",
+        "step_8",
+        "step_9"
+      ]
+    },
+    "colour": {
+      "type": "kohi-colour",
+      "settings": {
+        "layout": "full",
+        "title": "El color cuenta *una historia.*",
+        "copy": "Elige un tono y mira qué suele indicar. Son tendencias generales: el origen, la molienda y la conservación también influyen.",
+        "note": "Los tonos son una guía de color, no muestras de nuestros productos. El color orienta, pero no demuestra por sí solo la calidad."
+      },
+      "blocks": {
+        "tone_1": {
+          "type": "tone",
+          "settings": {
+            "name": "Verde intenso",
+            "tone": "#5f8a2c",
+            "why": "Suele venir de hojas jóvenes, sombreadas y bien protegidas de la luz.",
+            "aroma": "Fresco, a hierba recién cortada",
+            "texture": "Fina y sedosa",
+            "bitter": "Bajo",
+            "umami": "Alto",
+            "uses": "Solo con agua"
+          }
+        },
+        "tone_2": {
+          "type": "tone",
+          "settings": {
+            "name": "Verde equilibrado",
+            "tone": "#7f9a45",
+            "why": "Habitual en matcha pensado para el día a día.",
+            "aroma": "Vegetal y suave",
+            "texture": "Fina",
+            "bitter": "Medio",
+            "umami": "Medio",
+            "uses": "Agua, latte y alguna receta"
+          }
+        },
+        "tone_3": {
+          "type": "tone",
+          "settings": {
+            "name": "Verde oliva",
+            "tone": "#8d8f49",
+            "why": "Puede venir de hojas más maduras o de menos días de sombra.",
+            "aroma": "Más tostado, a heno",
+            "texture": "Algo menos fina",
+            "bitter": "Medio o alto",
+            "umami": "Bajo",
+            "uses": "Latte, repostería y desayunos"
+          }
+        },
+        "tone_4": {
+          "type": "tone",
+          "settings": {
+            "name": "Verde amarillento",
+            "tone": "#a59c52",
+            "why": "Puede indicar hoja madura, o un matcha que ha recibido luz, aire o calor.",
+            "aroma": "Apagado",
+            "texture": "Variable",
+            "bitter": "Alto",
+            "umami": "Bajo",
+            "uses": "Cocina, con otros sabores"
+          }
+        }
+      },
+      "block_order": [
+        "tone_1",
+        "tone_2",
+        "tone_3",
+        "tone_4"
+      ]
+    },
+    "end": {
+      "type": "kohi-band",
+      "settings": {
+        "photo": "shopify://shop_images/kohi-v46-utensilios.webp",
+        "credit": "Los utensilios no van incluidos.",
+        "title": "Pruébalo *a tu manera.*",
+        "copy": "Empieza por Matcha Premium de 30 g o encuentra el que mejor encaja con cómo lo tomas.",
+        "cta": "Comprar matcha",
+        "link": "/?view=kc-catalogo",
+        "flip": true
+      }
+    },
+    "powder": {
+      "type": "kohi-band",
+      "settings": {
+        "layout": "full",
+        "film": "shopify://files/videos/gemini_generated_video_a4c7bd93.mp4",
+        "alt": "Matcha en polvo cayendo sobre una piedra oscura",
+        "title": "Un polvo tan fino *que se bebe entero.*",
+        "copy": "La hoja no se infusiona ni se cuela: se muele, se bate y va completa a la taza.",
+        "credit": "",
+        "flip": false
+      }
+    }
+  },
+  "order": [
+    "origin",
+    "process",
+    "powder",
+    "colour",
+    "end"
+  ]
+}

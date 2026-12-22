@@ -1,0 +1,140 @@
+{%- comment -%}
+  Catalogue. In the private preview it is the trial shop; once the theme is live, each family lists the products
+  of its Shopify collection that kohi-offer-state allows, and a photo tile stands in for the families still closed.
+  @example templates/index.kc-catalogo.json
+{%- endcomment -%}
+{%- if settings.kc_demo_on -%}{% render 'kohi-prueba-tienda' %}{%- endif -%}
+<div data-kt-native>
+{%- capture families -%}
+  {%- for block in section.blocks -%}
+    {%- capture cards -%}
+      {%- liquid
+        assign shelf = block.settings.collection
+        assign jars = all_products['kohi-cha-premium-tarros']
+        assign sample = all_products['kohi-cha-matcha-premium-30g']
+        assign jars_open = false
+        if jars.available
+          capture gate
+            render 'kohi-offer-state', item: jars
+          endcapture
+          assign gate = gate | strip
+          if gate == 'open' or gate == 'mixed'
+            assign jars_open = true
+          endif
+        endif
+      -%}
+      {%- if shelf != blank and customer.b2b? != true -%}
+        {%- for item in shelf.products -%}
+          {%- liquid
+            assign extra = blank
+            assign name = blank
+            if item.handle == 'kohi-cha-premium-tarros' and jars_open
+              assign extra = sample
+              assign name = 'KOHI & CHA Matcha Premium'
+            elsif item.handle == 'kohi-cha-matcha-premium-30g' and jars_open
+              continue
+            elsif item.handle == 'red-smile-matcha-premium-1kg'
+              continue
+            endif
+            render 'kohi-catalog-card', item: item, extra: extra, name: name
+          -%}
+        {%- endfor -%}
+      {%- endif -%}
+    {%- endcapture -%}
+    {%- assign cards = cards | strip -%}
+    {%- if cards != blank -%}
+      <section class="kg-family" id="familia-{{ block.id }}" aria-labelledby="kg-{{ block.id }}" {{ block.shopify_attributes }}>
+        <h2 id="kg-{{ block.id }}">{{ block.settings.name | escape }}</h2>
+        {%- capture parts -%}{%- for part in block.settings.parts -%}{%- if part.products_count > 0 -%}<li><a href="{{ part.url }}">{{ part.title | split: ' · ' | last | escape }}</a></li>{%- endif -%}{%- endfor -%}{%- endcapture -%}
+        {%- if parts != blank %}<ul class="kg-parts" role="list">{{ parts }}</ul>{% endif -%}
+        <ul class="kg-grid" role="list">{{ cards }}</ul>
+      </section>
+    {%- else -%}
+      <li class="kg-tile" id="familia-{{ block.id }}" {{ block.shopify_attributes }}>
+        {%- if block.settings.destination != blank %}<a href="{% render 'kohi-route', destination: block.settings.destination %}">{% else %}<div>{% endif -%}
+          <span class="kg-card__pic">{% if block.settings.image %}{{ block.settings.image | image_url: width: 1080 | image_tag: widths: '240, 480, 720, 1080', sizes: '(min-width: 990px) 24vw, 46vw', loading: 'lazy', alt: '' }}{% endif %}</span>
+          <strong>{{ block.settings.name | escape }}</strong>
+          {% if block.settings.copy != blank %}<span>{{ block.settings.copy | escape }}</span>{% endif %}
+          {% if block.settings.status != blank %}<small>{{ block.settings.status | escape }}</small>{% endif %}
+        {%- if block.settings.destination != blank %}</a>{% else %}</div>{% endif -%}
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- liquid
+  assign pieces = families | split: '<li class="kg-tile"'
+  assign tiles = ''
+  assign shelves = pieces[0]
+  for piece in pieces offset: 1
+    assign tail = piece | split: '</li>'
+    assign tile = tail[0] | prepend: '<li class="kg-tile"' | append: '</li>'
+    assign tiles = tiles | append: tile
+    assign first = tail[0] | append: '</li>'
+    assign rest = piece | remove_first: first
+    assign shelves = shelves | append: rest
+  endfor
+-%}
+<div class="kc kg">
+  <header class="kg-head">
+    <h1>{{ section.settings.title | escape }}</h1>
+    {% if section.settings.copy != blank %}<p>{{ section.settings.copy | escape }}</p>{% endif %}
+  </header>
+  {{ shelves }}
+  {% if tiles != blank %}<ul class="kg-grid" role="list">{{ tiles }}</ul>{% endif %}
+  {% if section.settings.note != blank %}<p class="kg-note">{{ section.settings.note | escape }}</p>{% endif %}
+</div>
+{%- if families contains 'data-kc-compra' %}<script src="{{ 'kohi-compra-rapida.js' | asset_url }}" type="module"></script>{% endif -%}
+</div>
+{% stylesheet %}
+  .kg { padding: clamp(40px, 5vw, 72px) var(--kc-rail) clamp(64px, 8vw, 120px); }
+  .kg-head { max-width: 720px; margin-block-end: clamp(28px, 3.5vw, 48px); }
+  body:not(.kc-home) #MainContent .kg h1 { margin: 0 0 0.4em; }
+  .kg-family { scroll-margin-block-start: 110px; margin-block-end: clamp(56px, 7vw, 104px); }
+  .kg-family h2 { margin: 0 0 0.6em; font: 400 clamp(1.875rem, 1.5rem + 1.5vw, 3rem)/1.1 var(--kc-book); letter-spacing:-.015em; }
+  .kg-parts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
+  .kg-parts a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--kc-line); color: inherit; text-decoration: none; }
+  .kg-parts a:hover { border-color: currentColor; }
+  .kg-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(32px, 3.6vw, 56px) clamp(14px, 1.8vw, 28px); margin: 0; padding: 0; list-style: none; }
+  .kg-card { display: flex; flex-direction: column; min-width: 0; }
+  .kg-card__pic { display: block; aspect-ratio: 4 / 5; margin-block-end: 14px; background: var(--kc-linen); overflow: hidden; }
+  .kg-card__pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .kg-card__name, .kg-tile strong { display: block; color: inherit; font: 400 clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem)/1.15 var(--kc-book); letter-spacing: -0.01em; text-decoration: none; }
+  .kc .kg-card__kind { margin: 3px 0 8px; font-size: 0.875rem; }
+  .kc .kg-card__copy { margin: 0; font-size: 0.9375rem; line-height: 1.45; }
+  .kg-card__buy { display: grid; gap: 8px; margin-block-start: auto; padding-block-start: 14px; }
+  .kg-card__buy select, .kg-card__qty input { width: 100%; min-height: 48px; padding: 8px 12px; border: 1px solid var(--kc-line); border-radius: 0; background: transparent; color: inherit; font: 400 1rem/1.3 var(--font-body--family); font-variant-numeric: tabular-nums; }
+  .kg-card__qty { display: grid; grid-template-columns: 1fr 84px; align-items: center; gap: 12px; }
+  .kc .kg-card__one, .kc .kg-card__say { margin: 0; }
+  .kg-card__buy .kc-btn { width: 100%; min-height: 50px; }
+  .kg-tile :is(a, div) { display: block; color: inherit; text-decoration: none; }
+  .kg-tile a:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .kg-tile :is(span:not(.kg-card__pic), small) { display: block; margin-block-start: 6px; font-size: 0.9375rem; line-height: 1.45; }
+  .kg-tile small { font-weight: 500; }
+  .kg :is(a, button, select, input):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .kc .kg-note { max-width: 65ch; margin: 40px 0 0; font-size: 0.9375rem; }
+  @media screen and (max-width: 989px) { .kg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Catálogo completo",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título", "default": "Catálogo" },
+    { "type": "textarea", "id": "copy", "label": "Presentación" },
+    { "type": "textarea", "id": "note", "label": "Nota final" }
+  ],
+  "blocks": [
+    {
+      "type": "family", "name": "Familia",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Nombre" },
+        { "type": "collection", "id": "collection", "label": "Colección", "info": "Los productos aparecen solos cuando están publicados, aprobados y con existencias." },
+        { "type": "collection_list", "id": "parts", "label": "Subfamilias", "limit": 8 },
+        { "type": "image_picker", "id": "image", "label": "Foto mientras la familia está cerrada" },
+        { "type": "text", "id": "status", "label": "Estado mientras está cerrada" },
+        { "type": "textarea", "id": "copy", "label": "Descripción" },
+        { "type": "text", "id": "destination", "label": "Página de destino" }
+      ]
+    }
+  ]
+}
+{% endschema %}

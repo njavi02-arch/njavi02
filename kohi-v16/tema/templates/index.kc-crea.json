@@ -1,0 +1,109 @@
+{
+  "sections": {
+    "crea": {
+      "type": "kohi-crea-ritual",
+      "blocks": {
+        "tea_kohi_cha_premium_tarros": {
+          "type": "tea",
+          "settings": {
+            "product": "kohi-cha-premium-tarros"
+          }
+        },
+        "tea_kohi_cha_matcha_ceremonial": {
+          "type": "tea",
+          "settings": {
+            "product": "kohi-cha-matcha-ceremonial"
+          }
+        },
+        "tea_kohi_cha_premium_ecologico": {
+          "type": "tea",
+          "settings": {
+            "product": "kohi-cha-premium-ecologico"
+          }
+        },
+        "tea_kohi_cha_culinario": {
+          "type": "tea",
+          "settings": {
+            "product": "kohi-cha-culinario"
+          }
+        },
+        "bowl": {
+          "type": "tool",
+          "settings": {
+            "name": "Cuenco",
+            "help": "Ancho, para batir sin salpicar."
+          }
+        },
+        "whisk": {
+          "type": "tool",
+          "settings": {
+            "name": "Batidor",
+            "help": "De bambú, para la espuma."
+          }
+        },
+        "spoon": {
+          "type": "tool",
+          "settings": {
+            "name": "Cucharilla",
+            "help": "Para medir el matcha de cada taza."
+          }
+        },
+        "cup": {
+          "type": "tool",
+          "settings": {
+            "name": "Vaso térmico ThermoWave",
+            "help": "Para llevar tu latte. Precio pendiente de confirmar."
+          }
+        },
+        "extra_kohi_cha_latte_vainilla": {
+          "type": "extra",
+          "settings": {
+            "product": "kohi-cha-latte-vainilla"
+          }
+        },
+        "extra_kohi_cha_latte_coco": {
+          "type": "extra",
+          "settings": {
+            "product": "kohi-cha-latte-coco"
+          }
+        },
+        "extra_kohi_cha_latte_fresa": {
+          "type": "extra",
+          "settings": {
+            "product": "kohi-cha-latte-fresa"
+          }
+        },
+        "extra_kohi_cha_latte_mango": {
+          "type": "extra",
+          "settings": {
+            "product": "kohi-cha-latte-mango"
+          }
+        }
+      },
+      "block_order": [
+        "tea_kohi_cha_premium_tarros",
+        "tea_kohi_cha_matcha_ceremonial",
+        "tea_kohi_cha_premium_ecologico",
+        "tea_kohi_cha_culinario",
+        "bowl",
+        "whisk",
+        "spoon",
+        "cup",
+        "extra_kohi_cha_latte_vainilla",
+        "extra_kohi_cha_latte_coco",
+        "extra_kohi_cha_latte_fresa",
+        "extra_kohi_cha_latte_mango"
+      ],
+      "settings": {
+        "title": "Crea tu *propio ritual*",
+        "copy": "Elige tu matcha, el formato y lo que quieras añadir. El total cambia contigo.",
+        "photo": "shopify://shop_images/kohi-v20-bandeja.webp",
+        "photo_alt": "Bandeja con cuenco, batidor y cucharilla de bambú",
+        "credit": "Los utensilios no van incluidos."
+      }
+    }
+  },
+  "order": [
+    "crea"
+  ]
+}

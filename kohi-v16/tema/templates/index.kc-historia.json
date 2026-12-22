@@ -1,0 +1,223 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "t:names.title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {},
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 40,
+        "padding-block-end": 80,
+        "kc_ab_video": "shopify://files/videos/kohi-v46-your-daily-ritual.mp4",
+        "kc_ab_hero": "shopify://shop_images/kohi-v46-historia.webp",
+        "kc_ab_lifestyle": "shopify://shop_images/kohi-v20-lectura.webp",
+        "kc_ab_macro": "shopify://shop_images/51aa3ccd659a_gemini_generated_image_b5a10dcd7107baf0.webp",
+        "kc_ab_sieve": "shopify://shop_images/5bcbaacd51c2_a_highly_detailed_close_up_still_life_food_photog.png",
+        "kc_ab_powder": "shopify://shop_images/kohi-v46-textura.webp",
+        "kc_ab_pause": "shopify://shop_images/kohi-v20-pausa-hombre.webp",
+        "kc_ab_latte": "shopify://shop_images/f9490737f908_gemini_generated_image_29680a8238a4debb.webp",
+        "kc_ab_dessert": "shopify://shop_images/52235021a365_gemini_generated_image_ad30c0b1aa1457b6.webp",
+        "kc_ab_table": "shopify://shop_images/ba0f6c4da5e8_gemini_generated_image_8421d6dc6fb6b139.webp",
+        "kc_dis_leaf": "shopify://shop_images/341592c23b57_kohi-v22-hojas.webp",
+        "kc_dis_tools": "shopify://shop_images/ceae974a231e_gemini_generated_image_7ba0e28f776a68aa.webp",
+        "kc_dis_storage": "shopify://shop_images/c07b107a0f0f_kohi-v22-conservacion.webp",
+        "kc_dis_water": "shopify://shop_images/b8424616283e_kohi-v22-agua.webp",
+        "kc_ab_hero_alt": "Manos batiendo matcha en un cuenco de cerámica junto a una ventana",
+        "kc_ab_macro_alt": "Detalle de la espuma verde del matcha en un cuenco de cerámica",
+        "kc_ab_powder_alt": "Matcha en polvo y cucharilla de bambú, de cerca",
+        "kc_ab_pause_alt": "Un hombre disfruta de un cuenco de matcha junto a una ventana",
+        "kc_ab_dessert_alt": "Postre individual de matcha servido en un plato de cerámica",
+        "kc_dis_tools_alt": "Cuenco de matcha, batidor de bambú, soporte y cucharilla",
+        "kc_ab_latte_alt": "Vaso de matcha latte frío con hielo, sobre piedra natural",
+        "kc_ab_table_alt": "",
+        "kc_ab_eyebrow": "Nuestra esencia",
+        "kc_ab_title": "No es solo matcha. *Es tu momento.*",
+        "kc_ab_intro": "<p>Una taza, unos minutos y las manos ocupadas en algo sencillo. KOHI &amp; CHA nace de ahí: de tratar con cuidado un gesto que se repite cada día.</p>",
+        "kc_ab_philosophy": "Una pausa con sus propios gestos.",
+        "kc_ab_philosophy_copy": "<p>El matcha es té verde molido muy fino. No se infusiona: se bate con agua y se bebe entero. Por eso importan la temperatura, la cantidad y el movimiento de la muñeca.</p><p>Hay quien lo toma solo, quien lo prefiere con leche y quien lo lleva a la cocina. Te ayudamos a encontrar tu manera, con instrucciones claras y sin solemnidad.</p><p>También queremos contar bien de dónde viene. Según el catálogo de nuestro proveedor, el té de Matcha Premium se cultiva en China y se envasa en Letonia. Estamos reuniendo la documentación que lo acredita.</p>",
+        "kc_ab_credit": "Imágenes de ambiente, algunas creadas con IA. No muestran nuestras instalaciones ni plantaciones.",
+        "kc_ab_closing": "",
+        "kc_ab_ritual": "El valor de los pequeños gestos.",
+        "kc_ab_lifestyle_alt": "Una mujer lee junto a una ventana con un cuenco de matcha"
+      }
+    },
+    "tale": {
+      "type": "kohi-story",
+      "settings": {
+        "title": "Lo que hay detrás *de cada taza*",
+        "end": "Haz tuyo *este momento.*",
+        "end_copy": "Empieza con una taza y compártela con quien quieras.",
+        "cta": "Comprar matcha",
+        "link": "/?view=kc-catalogo",
+        "more": "Conoce nuestro origen",
+        "more_link": "/?view=kc-origen"
+      },
+      "blocks": {
+        "chapter_1": {
+          "type": "chapter",
+          "settings": {
+            "title": "Cómo nace",
+            "copy": "<p>KOHI &amp; CHA nace de una idea sencilla: que preparar una taza pueda ser el mejor rato del día. Sin prisa, sin protocolo y sin necesidad de saberlo todo.</p>"
+          }
+        },
+        "chapter_2": {
+          "type": "chapter",
+          "settings": {
+            "title": "Cómo entendemos el matcha",
+            "copy": "<p>Es té verde en polvo, y se bebe entero. Por eso nos importa lo que hay dentro del envase y lo contamos con palabras claras.</p>"
+          }
+        },
+        "chapter_3": {
+          "type": "chapter",
+          "settings": {
+            "title": "Un ritual para cada día",
+            "copy": "<p>Medir, tamizar y batir lleva unos minutos. Puede ser una taza a solas por la mañana o un latte frío por la tarde.</p>"
+          }
+        },
+        "chapter_4": {
+          "type": "chapter",
+          "settings": {
+            "title": "Lo que nos guía",
+            "copy": "<p>Calma, sencillez y honestidad. Preferimos decir que algo está pendiente de confirmar antes que adornarlo.</p>"
+          }
+        },
+        "chapter_5": {
+          "type": "chapter",
+          "settings": {
+            "title": "Tradición y presente",
+            "copy": "<p>Respetamos la técnica del cuenco y el batidor de bambú, y también cabe la leche, la fruta o un postre.</p>"
+          }
+        },
+        "chapter_6": {
+          "type": "chapter",
+          "settings": {
+            "title": "Compromiso con la calidad",
+            "copy": "<p>Pedimos la documentación de cada matcha y publicamos lo que podemos acreditar. Lo que falta también lo decimos.</p>"
+          }
+        },
+        "chapter_7": {
+          "type": "chapter",
+          "settings": {
+            "title": "Hacia dónde vamos",
+            "copy": "<p>Queremos que cada persona encuentre su matcha: en casa, con la suscripción Premium y en la carta de una cafetería.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "chapter_1",
+        "chapter_2",
+        "chapter_3",
+        "chapter_4",
+        "chapter_5",
+        "chapter_6",
+        "chapter_7"
+      ]
+    },
+    "table": {
+      "type": "kohi-band",
+      "settings": {
+        "layout": "full",
+        "photo": "shopify://shop_images/kohi-v20-galeria.webp",
+        "alt": "Galería de madera abierta a un jardín",
+        "title": "Un lugar en calma, *esté donde esté.*",
+        "credit": "",
+        "flip": false,
+        "copy": "Una mesa de cocina sirve. Lo importante es parar un rato."
+      }
+    },
+    "fields": {
+      "type": "kohi-band",
+      "settings": {
+        "layout": "full",
+        "photo": "shopify://shop_images/kohi-v20-colinas.webp",
+        "film": "shopify://files/videos/kohi-v20-campos.mp4",
+        "alt": "Amanecer sobre colinas de té",
+        "title": "El té empieza *mucho antes de la taza.*",
+        "copy": "Sombra, hojas tiernas y un molido lento. El matcha pide tiempo desde el principio.",
+        "credit": "Imagen de ambiente. No muestra nuestras plantaciones ni nuestras instalaciones."
+      }
+    },
+    "leaf": {
+      "type": "kohi-band",
+      "settings": {
+        "layout": "half",
+        "photo": "shopify://shop_images/kohi-v20-brote.webp",
+        "film": "shopify://files/videos/kohi-v20-hoja.mp4",
+        "alt": "Brote de té de cerca",
+        "title": "La hoja *entera*",
+        "copy": "El matcha no se infusiona: la hoja molida se bate con agua y se bebe. Por eso cada detalle se nota.",
+        "cta": "Origen y calidad",
+        "link": "/?view=kc-origen",
+        "flip": false,
+        "credit": "Imagen de ambiente. No muestra nuestras plantaciones ni nuestras instalaciones."
+      }
+    },
+    "whisk": {
+      "type": "kohi-band",
+      "settings": {
+        "layout": "half",
+        "photo": "shopify://shop_images/kohi-v20-cuenco-vapor.webp",
+        "film": "shopify://files/videos/kohi-v20-batido.mp4",
+        "alt": "Matcha batido en un cuenco",
+        "title": "Preparar *con atención*",
+        "copy": "Tamizar, añadir el agua y batir. Tres minutos en los que solo haces una cosa.",
+        "cta": "Cómo se prepara",
+        "link": "/?view=kc-ritual",
+        "flip": true,
+        "credit": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "fields",
+    "leaf",
+    "whisk",
+    "table",
+    "tale"
+  ]
+}

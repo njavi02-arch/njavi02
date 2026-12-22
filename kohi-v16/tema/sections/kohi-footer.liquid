@@ -1,0 +1,50 @@
+{% comment %}
+  Section contract. Compact editorial footer with independent destinations and existing customer routes.
+  @example Footer section group.
+{% endcomment %}
+<div class="kc kc-end kc-end--studio">
+  <div class="kc-wrap">
+    <a class="kc-seal" href="{{ routes.root_url }}" aria-label="{{ 'kc.brand' | t | escape }}">
+      {% if section.settings.seal %}
+        {{ section.settings.seal | image_url: width: 400 | image_tag: loading: 'lazy', widths: '140,240,400', sizes: '126px' }}
+      {% else %}
+        <img src="{{ 'kohi-sello.webp' | asset_url }}" alt="" width="260" height="236" loading="lazy">
+      {% endif %}
+    </a>
+    <nav aria-label="{{ 'kc.explore' | t | escape }}">
+      <h2 class="kc-footer-heading">El universo</h2>
+      <a href="{% render 'kohi-route', destination: 'formatos' %}">Matcha</a>
+      <a href="{% render 'kohi-route', destination: 'catalogo' %}">Catálogo completo</a>
+      <a href="{% render 'kohi-route', destination: 'sobre-nosotros' %}">Nuestra esencia</a>
+      <a href="{% render 'kohi-route', destination: 'como-preparar-matcha' %}">{{ 'kc.guide' | t }}</a>
+      <a href="{% render 'kohi-route', destination: 'origen' %}">Origen y calidad</a>
+      <a href="{% render 'kohi-route', destination: 'descubre-el-matcha' %}">Descubre el matcha</a>
+      <a href="{% render 'kohi-route', destination: 'ediciones' %}">Ediciones digitales</a>
+      <a href="{% render 'kohi-route', destination: 'protein' %}">Matcha Protein, próximamente</a>
+    </nav>
+    <nav aria-label="{{ 'kc.service' | t | escape }}">
+      <h2 class="kc-footer-heading">Atención y servicios</h2>
+      <a href="{{ routes.all_products_collection_url }}">{{ 'kc.shop' | t }}</a>
+      <a href="{% render 'kohi-route', destination: 'professional' %}">{{ 'kohi_growth.professional' | t }}</a>
+      <a href="{% render 'kohi-route', destination: 'suscripcion' %}">Suscripción</a>
+      <a href="{% render 'kohi-route', destination: 'club' %}">Club Premium</a>
+      <a href="{% render 'kohi-route', destination: 'crear' %}">Crea tu propio ritual</a>
+      <a href="{% render 'kohi-route', destination: 'preguntas-frecuentes' %}">{{ 'kohi_growth.faq' | t }}</a>
+      {% if section.settings.contact != blank and section.settings.contact.published_at != blank %}<a href="{{ section.settings.contact.url }}">{{ 'kc.contact' | t }}</a>{% endif %}
+      {% if shop.customer_accounts_enabled %}<a href="{{ routes.account_url }}">{{ 'kc.account' | t }}</a>{% endif %}
+    </nav>
+    <nav aria-label="{{ 'kc.legal' | t | escape }}">
+      <h2 class="kc-footer-heading">{{ 'kc.legal' | t }}</h2>
+      {% for link in section.settings.links.links %}<a href="{{ link.url | escape }}">{{ link.title | escape }}</a>{% endfor %}
+      {% render 'kohi-legal-nav', short: true %}
+    </nav>
+  </div>
+  <div class="kc-film-row">{% render 'kohi-motion-switch' %}</div>
+</div>
+{% schema %}
+{
+  "name":"t:kc.footer","limit":1,"enabled_on":{"groups":["footer"]},
+  "settings":[{"type":"image_picker","id":"seal","label":"t:kc.seal"},{"type":"page","id":"contact","label":"t:kc.contact"},{"type":"link_list","id":"links","label":"t:kc.legal"}],
+  "presets":[{"name":"t:kc.footer"}]
+}
+{% endschema %}

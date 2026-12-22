@@ -1,0 +1,180 @@
+{% if page.handle == "sobre-nosotros" or template.suffix == "kc-historia" %}
+  {% render "kohi-about-studio", s: section.settings, section_id: section.id %}
+{% elsif page.handle == "descubre-el-matcha" or template.suffix == "kc-descubrir" %}
+  {% render "kohi-discover-studio", s: section.settings %}
+{% elsif page.handle == "recetas-matcha" %}
+  {% comment %} Content is preserved in the dedicated journal section. {% endcomment %}
+{% elsif page.handle == "professional" %}
+  {% comment %} Professional page content is preserved in the V24 studio. {% endcomment %}
+{% else %}
+
+
+{% liquid
+  if section.settings.background_color != blank
+    render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
+  endif
+%}
+
+<div
+  class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
+></div>
+{% assign kc_page_style = empty %}{% case page.handle %}{% when "sobre-nosotros" %}{% assign kc_page_style = "story" %}{% when "descubre-el-matcha" %}{% assign kc_page_style = "learn" %}{% when "recetas-matcha" %}{% assign kc_page_style = "recipes" %}{% endcase %}
+<div class="section page-width-content{% if kc_page_style != blank %} kc-page kc-page--{{ kc_page_style }}{% endif %}{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}">
+  {% render "kohi-page-media", style: kc_page_style, settings: section.settings %}
+  <div
+    class="
+      spacing-style
+      layout-panel-flex
+      layout-panel-flex--column
+      section-content-wrapper
+      mobile-column
+    "
+    style="
+      {% render 'layout-panel-style', settings: section.settings %}
+      {% render 'spacing-style', settings: section.settings %}
+    "
+  >
+    {% content_for 'blocks' %}
+  </div>
+</div>
+
+{% endif %}
+{% schema %}
+{
+  "name": "t:names.page",
+  "class": "section-wrapper",
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    },
+    {
+      "type": "_divider"
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {"type":"image_picker","id":"kc_dis_leaf","label":"Descubre — leaf"},
+    {"type":"text","id":"kc_dis_leaf_alt","label":"Texto alternativo leaf","default":"Hojas de té y matcha en polvo sobre platos de cerámica"},
+    {"type":"image_picker","id":"kc_dis_tools","label":"Descubre — tools"},
+    {"type":"text","id":"kc_dis_tools_alt","label":"Texto alternativo tools","default":"Batidor de bambú, cuchara, colador y cuenco"},
+    {"type":"image_picker","id":"kc_dis_storage","label":"Descubre — storage"},
+    {"type":"text","id":"kc_dis_storage_alt","label":"Texto alternativo storage","default":"Recipiente opaco cerrado para conservar té"},
+    {"type":"image_picker","id":"kc_dis_water","label":"Descubre — water"},
+    {"type":"text","id":"kc_dis_water_alt","label":"Texto alternativo water","default":"Agua vertida sobre matcha en un cuenco"},
+    {"type":"text","id":"kc_dis_title","label":"Título","default":"Aprende a mirar el verde."},
+    {"type":"richtext","id":"kc_dis_intro","label":"Introducción","default":"<p>Del polvo a la taza. Descubre qué distingue al matcha, cómo preparar tu primera bebida y cómo conservarlo para disfrutar de su sabor.</p>"},
+    {"type":"text","id":"kc_dis_leaf_title","label":"Título del té","default":"No es una infusión cualquiera."},
+    {"type":"richtext","id":"kc_dis_leaf_copy","label":"Descripción del té","default":"<p>El matcha es té verde finamente molido. A diferencia de una infusión de hojas, el polvo se mezcla con el agua y se consume en la bebida.</p><p>El color, el aroma, la textura y el sabor ayudan a apreciar sus diferencias, pero no demuestran por sí solos su origen o grado.</p>"},
+    {"type":"text","id":"kc_dis_tools_title","label":"Título utensilios","default":"Cuatro utensilios, un ritual."},
+    {"type":"text","id":"kc_dis_storage_title","label":"Título conservación","default":"Protege el sabor."},
+    {"type":"richtext","id":"kc_dis_storage_copy","label":"Descripción conservación","default":"<p>Cierra bien el envase tras cada uso. Protege el matcha del aire, la humedad, el calor y la luz directa. Sigue siempre las instrucciones del fabricante.</p>"},
+    {"type":"text","id":"kc_dis_water_title","label":"Título preparación","default":"Tu primera taza, paso a paso."},
+    {"type":"richtext","id":"kc_dis_water_copy","label":"Descripción preparación","default":"<p>Como punto de partida, tamiza 2 g de matcha, añade 60 ml de agua a unos 80 °C y bate hasta que la mezcla sea uniforme. Ajusta la intensidad a tu gusto.</p>"},
+    {"type":"text","id":"kc_dis_credit","label":"Nota editorial"},
+    {"type":"image_picker","id":"kc_ab_hero","label":"Sobre nosotros — hero"},
+    {"type":"text","id":"kc_ab_hero_alt","label":"Texto alternativo — hero","default":"Cuenco de matcha y utensilios sobre piedra iluminada por el sol"},
+    {"type":"image_picker","id":"kc_ab_lifestyle","label":"Sobre nosotros — lifestyle"},
+    {"type":"text","id":"kc_ab_lifestyle_alt","label":"Texto alternativo — lifestyle","default":"Manos preparando matcha en una cocina luminosa"},
+    {"type":"image_picker","id":"kc_ab_macro","label":"Sobre nosotros — macro"},
+    {"type":"text","id":"kc_ab_macro_alt","label":"Texto alternativo — macro","default":"Detalle de la espuma verde y un batidor de bambú"},
+    {"type":"image_picker","id":"kc_ab_sieve","label":"Sobre nosotros — sieve"},
+    {"type":"text","id":"kc_ab_sieve_alt","label":"Texto alternativo — sieve","default":"Matcha tamizado sobre un cuenco de cerámica"},
+    {"type":"image_picker","id":"kc_ab_powder","label":"Sobre nosotros — powder"},
+    {"type":"text","id":"kc_ab_powder_alt","label":"Texto alternativo — powder","default":"Polvo de matcha cayendo sobre un cuenco"},
+    {"type":"image_picker","id":"kc_ab_pause","label":"Sobre nosotros — pause"},
+    {"type":"text","id":"kc_ab_pause_alt","label":"Texto alternativo — pause","default":"Una persona disfrutando de una taza de matcha"},
+    {"type":"image_picker","id":"kc_ab_latte","label":"Sobre nosotros — latte"},
+    {"type":"text","id":"kc_ab_latte_alt","label":"Texto alternativo — latte","default":"Vaso de matcha latte con hielo"},
+    {"type":"image_picker","id":"kc_ab_dessert","label":"Sobre nosotros — dessert"},
+    {"type":"text","id":"kc_ab_dessert_alt","label":"Texto alternativo — dessert","default":"Porción de tarta de matcha"},
+    {"type":"image_picker","id":"kc_ab_table","label":"Sobre nosotros — table"},
+    {"type":"text","id":"kc_ab_table_alt","label":"Texto alternativo — table","default":"Vista cenital de una mesa con cuenco, matcha y utensilios"},
+    {"type":"text","id":"kc_ab_eyebrow","label":"Etiqueta de portada","default":"Sobre nosotros"},
+    {"type":"text","id":"kc_ab_title","label":"Título de portada","default":"El arte de disfrutar del verde."},
+    {"type":"richtext","id":"kc_ab_intro","label":"Introducción","default":"<p>Una taza, un gesto, una forma de hacer tuyo el momento. KOHI &amp; CHA acerca el matcha a la vida cotidiana y a las posibilidades de la gastronomía.</p>"},
+    {"type":"text","id":"kc_ab_philosophy","label":"Título filosofía","default":"No hay una única manera de disfrutarlo."},
+    {"type":"richtext","id":"kc_ab_philosophy_copy","label":"Texto filosofía","default":"<p>Nos mueve la curiosidad por el sabor y por todo lo que puedes crear con matcha. Desde el primer cuenco en casa hasta una bebida en la carta de una cafetería.</p><p>Queremos que aprender a prepararlo resulte tan atractivo como disfrutarlo.</p>"},
+    {"type":"text","id":"kc_ab_ritual","label":"Título ritual","default":"El valor de los pequeños gestos."},
+    {"type":"richtext","id":"kc_ab_ritual_copy","label":"Texto ritual","default":"<p>Medir, tamizar y batir. Tres gestos sencillos que permiten explorar la textura y la intensidad de cada preparación.</p>"},
+    {"type":"text","id":"kc_ab_sieve_title","label":"Título tamizado","default":"El comienzo del ritual"},
+    {"type":"richtext","id":"kc_ab_sieve_copy","label":"Texto tamizado","default":"<p>Tamiza el polvo antes de incorporar el agua para facilitar una mezcla uniforme.</p>"},
+    {"type":"text","id":"kc_ab_powder_title","label":"Título dosis","default":"Encuentra tu medida"},
+    {"type":"richtext","id":"kc_ab_powder_copy","label":"Texto dosis","default":"<p>Empieza con una dosis pequeña y ajústala a tu gusto y a la receta.</p>"},
+    {"type":"text","id":"kc_ab_gallery","label":"Título galería","default":"Tres maneras de hacerlo tuyo."},
+    {"type":"text","id":"kc_ab_pause_title","label":"Título taza","default":"Un momento para ti"},
+    {"type":"richtext","id":"kc_ab_pause_copy","label":"Texto taza","default":"<p>Disfruta del matcha al agua y explora su intensidad con calma.</p>"},
+    {"type":"text","id":"kc_ab_latte_title","label":"Título latte","default":"Tu próxima bebida favorita"},
+    {"type":"richtext","id":"kc_ab_latte_copy","label":"Texto latte","default":"<p>Combina el matcha batido con hielo y leche o bebida vegetal.</p>"},
+    {"type":"text","id":"kc_ab_dessert_title","label":"Título gastronomía","default":"Más allá del cuenco"},
+    {"type":"richtext","id":"kc_ab_dessert_copy","label":"Texto gastronomía","default":"<p>Experimenta con el matcha en postres, cremas y nuevas recetas.</p>"},
+    {"type":"text","id":"kc_ab_closing","label":"Título cierre","default":"El siguiente ritual empieza contigo."},
+    {"type":"richtext","id":"kc_ab_closing_copy","label":"Texto cierre","default":"<p>Aprende a preparar tu taza, descubre los formatos o explora cómo llevar el matcha a una carta profesional.</p>"},
+    {"type":"text","id":"kc_ab_credit","label":"Nota de imágenes"},
+    {"type":"video","id":"kc_ab_video","label":"Vídeo editorial opcional"},
+    {"type":"image_picker","id":"kc_story_photo","label":"KOHI — Foto historia"},
+    {"type":"text","id":"kc_story_alt","label":"Texto alternativo historia","default":"Cuenco de matcha"},
+    {"type":"image_picker","id":"kc_learn_photo","label":"KOHI — Foto aprendizaje"},
+    {"type":"text","id":"kc_learn_alt","label":"Texto alternativo aprendizaje","default":"Preparación de matcha"},
+    {"type":"image_picker","id":"kc_recipes_photo","label":"KOHI — Foto recetas"},
+    {"type":"text","id":"kc_recipes_alt","label":"Texto alternativo recetas","default":"Matcha con fresa"},
+    {
+      "type": "select",
+      "id": "content_direction",
+      "label": "t:settings.direction",
+      "options": [
+        {
+          "value": "column",
+          "label": "t:options.vertical"
+        }
+      ],
+      "default": "column",
+      "visible_if": "{{ section.settings.gap < 0 }}"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "t:settings.gap",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:settings.background_color",
+      "placeholder": "t:settings.default"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ]
+}
+{% endschema %}

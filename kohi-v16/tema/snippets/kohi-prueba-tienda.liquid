@@ -1,0 +1,13 @@
+{%- doc -%}
+  Place of the private trial shop in a page: its bar and the area where it draws. Hidden unless the layout turned it on.
+  @example
+  {% render 'kohi-prueba-tienda' %}
+{%- enddoc -%}
+<style>html:not(.kt-on) .kt-shop { display: none; }</style>
+<div class="kc kt kt-shop">
+  <div class="kt-bar">
+    <p><strong>Vista privada.</strong> <span>Puedes llenar el carrito: no se cobra ni se crea ningún pedido.</span></p>
+    <button type="button" data-abrir>Tu carrito (<span data-unidades>0</span>)</button>
+  </div>
+  <div class="kt-view" data-kt-mount="tienda"><noscript>Activa JavaScript para probar la tienda.</noscript></div>
+</div>

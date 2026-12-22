@@ -1,0 +1,164 @@
+{%- comment -%}
+  Subscription page: the two ways to buy and, for each plan, everything that has to be known before choosing.
+  Prices come from settings.kc_club_plans and settings.kc_prem_formats, so they are written in one place only.
+  There is no button to subscribe: until settings.kc_club_live is on it says so. In the private preview the plan can be put in the trial cart.
+  @example templates/index.kc-suscripcion.json
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign rows = settings.kc_club_plans | newline_to_br | strip_newlines | split: '<br />'
+  assign singles = settings.kc_prem_formats | newline_to_br | strip_newlines | split: '<br />'
+  assign ship = settings.kc_club_ship | default: 6.99 | times: 100 | round
+  assign goal = settings.kc_ship_goal | default: 55 | times: 100 | round
+  assign dose = settings.kc_prem_dose | default: 2
+  assign best = 0
+  assign from = 0
+-%}
+{%- capture cards -%}
+  {%- for row in rows -%}
+    {%- liquid
+      assign part = row | split: '|'
+      assign name = part[0] | strip
+      assign grams = part[1] | strip | times: 1
+      assign units = part[2] | strip | times: 1
+      assign price = part[3] | strip | replace: ',', '.' | times: 100 | round
+      assign months = part[4] | strip | times: 1
+      if grams <= 0 or units <= 0 or price <= 0
+        continue
+      endif
+      assign once = 0
+      for line in singles
+        assign bit = line | split: '|'
+        assign size = bit[0] | strip | times: 1
+        if size == grams
+          assign once = bit[1] | strip | replace: ',', '.' | times: 100 | round | times: units
+          break
+        endif
+      endfor
+      assign label = grams | append: ' g'
+      if units > 1
+        assign label = units | append: ' × ' | append: label
+      endif
+      assign saved = once | minus: price
+      assign rate = 0
+      if once > 0 and saved > 0
+        assign rate = saved | times: 100.0 | divided_by: once | round
+      endif
+      if rate > best
+        assign best = rate
+      endif
+      if from == 0 or price < from
+        assign from = price
+      endif
+      assign total = grams | times: units
+      assign cups = total | divided_by: dose | floor
+      assign hundred = price | times: 100.0 | divided_by: total | round
+      assign days = cups
+      assign every = 'Cada mes'
+      if months > 1
+        assign every = 'Cada ' | append: months | append: ' meses'
+      endif
+    -%}
+    <li class="kc-planes__card">
+      <h3>{{ label }}</h3>
+      <p class="kc-planes__every">{{ every }}</p>
+      <p class="kc-planes__price"><strong>{{ price | money_without_currency }} €</strong> <span>por entrega</span></p>
+      <p class="kc-planes__save">{% if saved > 0 %}Ahorras {{ saved | money_without_currency }}&nbsp;€ ({{ rate }} %) frente a {{ once | money_without_currency }}&nbsp;€ en compra puntual.{% endif %}</p>
+      <dl>
+        <div><dt>Cantidad</dt><dd>{{ total }}&nbsp;g, unas {{ cups }}&nbsp;tazas</dd></div>
+        <div><dt>Precio por 100 g</dt><dd>{{ hundred | money_without_currency }} €</dd></div>
+        <div><dt>Envío</dt><dd>{% if price >= goal %}Gratis{% else %}{{ ship | money_without_currency }} € por entrega{% endif %}</dd></div>
+        <div><dt>Renovación</dt><dd>{{ every }}, hasta que canceles</dd></div>
+      </dl>
+      <div class="kc kt kc-planes__try"><button type="button" class="kc-btn" data-anadir="club|{{ name | escape }}" data-abre aria-label="Ver el plan de {{ label }} en el carrito">Ver en el carrito</button></div>
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+<section class="kc kc-planes" aria-labelledby="kc-planes-{{ section.id }}">
+  <header>
+    <h1 id="kc-planes-{{ section.id }}">{% render 'kohi-title', text: s.title %}</h1>
+    {% if s.copy != blank %}<p>{{ s.copy | escape }}</p>{% endif %}
+  </header>
+  <div class="kc-planes__ways">
+    <article>
+      <h2>Compra puntual</h2>
+      <p class="kc-planes__big">Desde {{ singles[0] | split: '|' | slice: 1, 1 | join: '' | strip }} €</p>
+      <ul role="list">{% assign points = s.once | newline_to_br | strip_newlines | split: '<br />' %}{% for point in points %}<li>{{ point | escape }}</li>{% endfor %}</ul>
+      <a class="kc-btn kc-btn--line" href="{% render 'kohi-route', destination: 'formatos' %}#premium">Comprar una vez</a>
+    </article>
+    <article class="kc-planes__best">
+      <h2>Suscríbete y ahorra</h2>
+      <p class="kc-planes__big">Hasta un {{ best }} % menos</p>
+      <ul role="list">{% assign points = s.plan | newline_to_br | strip_newlines | split: '<br />' %}{% for point in points %}<li>{{ point | escape }}</li>{% endfor %}</ul>
+      <a class="kc-btn" href="#planes">Elegir mi plan</a>
+    </article>
+  </div>
+  <h2 class="kc-planes__title" id="planes" tabindex="-1">{{ s.plans_title | escape }}</h2>
+  <ul class="kc-planes__cards" role="list">{{ cards }}</ul>
+  <p class="kc-planes__note">{% unless settings.kc_club_live %}{{ s.soon | escape }} {% endunless %}{{ s.note | escape }} Tazas calculadas con {{ dose }}&nbsp;g cada una.</p>
+  <noscript><style>.kc-planes__try { display: none; }</style></noscript>
+</section>
+{% stylesheet %}
+  .kc-planes { padding: clamp(32px, 4.5vw, 72px) var(--kc-rail) var(--kc-rhythm); }
+  .kc-planes header { max-width: 860px; margin-block-end: clamp(28px, 3.4vw, 52px); }
+  body:not(.kc-home) #MainContent .kc-planes h1 { margin: 0; font: 400 clamp(2.5rem, 1.7rem + 3.2vw, 5rem)/1.02 var(--kc-book); letter-spacing: -0.02em; text-wrap: balance; }
+  .kc.kc-planes p { margin: 0; }
+  .kc.kc-planes header p { max-width: 52ch; margin-block-start: 18px; font-size: 1.125rem; line-height: 1.55; }
+  .kc-planes h2, .kc-planes h3 { margin: 0; font-family: var(--kc-book); font-weight: 400; letter-spacing: -0.015em; line-height: 1.1; }
+  .kc-planes ul { margin: 0; padding: 0; list-style: none; }
+  .kc-planes__ways { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .kc-planes__ways article { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(24px, 3vw, 48px); background: var(--kc-linen); }
+  .kc-planes__ways .kc-planes__best { background: var(--kc-tea); color: #faf7f0; --kc-line: rgb(250 247 240 / 0.3); }
+  .kc-planes__ways h2 { font-size: clamp(1.875rem, 1.4rem + 1.5vw, 2.75rem); }
+  .kc.kc-planes .kc-planes__big { margin-block: 10px 18px; font-size: 1.25rem; font-weight: 500; color: inherit; font-variant-numeric: tabular-nums; }
+  .kc-planes__ways ul { width: 100%; margin-block-end: 26px; }
+  .kc-planes__ways li { padding-block: 11px; border-block-start: 1px solid var(--kc-line); }
+  .kc-planes__ways .kc-btn { margin-block-start: auto; min-width: 220px; }
+  .kc .kc-btn.kc-btn--line { background: transparent; border-color: var(--kc-tea); color: var(--kc-tea); }
+  .kc .kc-btn.kc-btn--line:hover { background: var(--kc-tea); color: #faf7f0; }
+  .kc-planes__best .kc-btn.kc-btn { background: #faf7f0; border-color: #faf7f0; color: var(--kc-tea); }
+  .kc-planes__best .kc-btn.kc-btn:hover { background: transparent; color: #faf7f0; }
+  .kc-planes__title { padding-block: clamp(48px, 6vw, 88px) clamp(18px, 2vw, 30px); font-size: var(--kc-title); scroll-margin-block-start: 70px; }
+  .kc-planes__title:focus { outline: 0; }
+  .kc-planes__cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(18px, 2.2vw, 40px); }
+  .kc-planes__card { display: grid; grid-template-rows: subgrid; grid-row: span 6; gap: 0; padding-block: 22px; border-block: 1px solid var(--kc-line); }
+  .kc-planes__card h3 { font-size: 2.25rem; font-variant-numeric: lining-nums; }
+  .kc.kc-planes .kc-planes__price { margin-block: 14px 4px; }
+  .kc-planes__price strong { font-size: 2rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .kc.kc-planes .kc-planes__save { color: var(--kc-tea); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .kc-planes dl { margin: 16px 0 0; }
+  .kc-planes dl div { display: flex; justify-content: space-between; gap: 16px; padding-block: 9px; border-block-start: 1px solid var(--kc-line); font-variant-numeric: tabular-nums; }
+  .kc-planes dt { flex: none; }
+  .kc-planes dd { margin: 0; text-align: end; }
+  .kc-planes__try.kt { background: none; padding-block-start: 16px; }
+  html:not(.kt-on) .kc-planes__try { display: none; }
+  .kc.kc-planes .kc-planes__try .kc-btn { width: 100%; }
+  .kc.kc-planes .kc-planes__note { max-width: 70ch; margin-block-start: 22px; font-size: 0.9375rem; }
+  @media screen and (max-width: 1199px) { .kc-planes__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media screen and (max-width: 749px) {
+    .kc-planes__cards { grid-template-columns: minmax(0, 1fr); }
+    .kc-planes__card { grid-template-rows: none; grid-row: auto; }
+    .kc-planes__card + .kc-planes__card { border-block-start: 0; }
+  }
+  @media screen and (max-width: 749px) {
+    .kc-planes__ways { grid-template-columns: minmax(0, 1fr); }
+    .kc-planes__ways .kc-planes__best { order: -1; }
+    .kc-planes__ways .kc-btn { width: 100%; }
+  }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Planes",
+  "settings": [
+    { "type": "paragraph", "content": "Los precios se editan en Ajustes del tema: KOHI · Suscripción Premium y KOHI · Matcha Premium." },
+    { "type": "text", "id": "title", "label": "Título", "default": "Tu ritual de matcha, *cada mes.*" },
+    { "type": "textarea", "id": "copy", "label": "Texto" },
+    { "type": "textarea", "id": "once", "label": "Compra puntual, una ventaja por línea" },
+    { "type": "textarea", "id": "plan", "label": "Suscripción, una ventaja por línea" },
+    { "type": "text", "id": "plans_title", "label": "Título de los planes", "default": "Elige tu plan" },
+    { "type": "text", "id": "soon", "label": "Aviso mientras no se pueda contratar", "default": "La suscripción todavía no se puede contratar." },
+    { "type": "textarea", "id": "note", "label": "Nota final" }
+  ],
+  "presets": [{ "name": "KOHI · Planes" }]
+}
+{% endschema %}
