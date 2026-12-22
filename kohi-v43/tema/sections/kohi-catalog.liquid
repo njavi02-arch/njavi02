@@ -1,0 +1,77 @@
+{%- comment -%}
+  Full catalogue by family. Names and planned formats only: prices and purchase stay on each approved product.
+  @example templates/index.kc-catalogo.json
+{%- endcomment -%}
+<div class="kc kg">
+  <header class="kg-head">
+    <h1>{{ section.settings.title | escape }}</h1>
+    <p>{{ section.settings.copy | escape }}</p>
+    {% if settings.kc_demo_on and theme.role != 'main' and customer.b2b? != true %}<p class="kg-try"><a href="{{ routes.root_url }}?view=kc-tienda#/catalogo/todo">Probar la compra con todo el catálogo</a></p>{% endif %}
+    <nav aria-label="Familias"><ul role="list">{% for block in section.blocks %}<li><a href="#familia-{{ block.settings.name | handle }}">{{ block.settings.name | escape }}</a></li>{% endfor %}</ul></nav>
+  </header>
+  {% for block in section.blocks %}
+    {% if block.type == 'family' %}
+      {% assign lines = block.settings.items | newline_to_br | strip_newlines | split: '<br />' %}
+      <section class="kg-family" id="familia-{{ block.settings.name | handle }}" aria-labelledby="kg-{{ block.id }}" {{ block.shopify_attributes }}>
+        <div class="kg-side">
+          <h2 id="kg-{{ block.id }}">{{ block.settings.name | escape }}</h2>
+          {% if block.settings.status != blank %}<p class="kg-status">{{ block.settings.status | escape }}</p>{% endif %}
+          {% if block.settings.copy != blank %}<p>{{ block.settings.copy | escape }}</p>{% endif %}
+          {% if block.settings.destination != blank %}<p><a href="{% render 'kohi-route', destination: block.settings.destination %}">{{ block.settings.cta | escape }}</a></p>{% endif %}
+        </div>
+        <ul class="kg-list" role="list">
+          {% for line in lines %}
+            {% assign parts = line | split: '|' %}
+            {% if parts.size > 0 %}<li><span class="kg-name">{{ parts[0] | strip | escape }}</span><span class="kg-formats">{{ parts[1] | strip | escape }}</span></li>{% endif %}
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+  {% endfor %}
+  {% if section.settings.note != blank %}<p class="kg-note">{{ section.settings.note | escape }}</p>{% endif %}
+</div>
+{% stylesheet %}
+  .kg { padding: clamp(40px, 5vw, 72px) var(--kc-rail) clamp(64px, 8vw, 120px); }
+  .kg-head { max-width: 720px; margin-block-end: clamp(32px, 4vw, 56px); }
+  .kg-head ul { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .kg-head a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-underline-offset: 0.35em; }
+  .kg-family { scroll-margin-block-start: 110px; }
+  body:not(.kc-home) #MainContent .kg h1 { margin: 0 0 0.4em; }
+  .kg-family { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 20px clamp(40px, 7vw, 120px); padding-block: clamp(28px, 3.5vw, 48px); border-block-start: 1px solid var(--kc-line); }
+  .kg-family h2 { font: 400 clamp(1.625rem, 1.3rem + 1.2vw, 2.375rem)/1.15 var(--kc-book); letter-spacing: -0.015em; margin: 0 0 0.4em; }
+  .kc .kg-side p { margin: 0 0 0.6em; max-width: 40ch; }
+  .kc .kg-status { font-weight: 500; }
+  .kg-side a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 0.35em; }
+  .kg-list { list-style: none; margin: 0; padding: 0; }
+  .kg-list li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 24px; padding-block: 14px; border-block-end: 1px solid var(--kc-line); }
+  .kg-list li:first-child { padding-block-start: 6px; }
+  .kg-list li:last-child { border-block-end: 0; }
+  .kg-name { font-weight: 500; }
+  .kc .kg-note { max-width: 65ch; margin: 24px 0 0; font-size: 0.9375rem; }
+  @media screen and (max-width: 749px) {
+    .kg-family, .kg-list li { grid-template-columns: minmax(0, 1fr); }
+  }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Catálogo completo",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título", "default": "Catálogo completo" },
+    { "type": "textarea", "id": "copy", "label": "Presentación" },
+    { "type": "textarea", "id": "note", "label": "Nota final" }
+  ],
+  "blocks": [
+    {
+      "type": "family", "name": "Familia",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Nombre" },
+        { "type": "text", "id": "status", "label": "Estado" },
+        { "type": "textarea", "id": "copy", "label": "Descripción" },
+        { "type": "textarea", "id": "items", "label": "Referencias", "info": "Una por línea: nombre | formatos" },
+        { "type": "text", "id": "destination", "label": "Página de destino" },
+        { "type": "text", "id": "cta", "label": "Texto del enlace" }
+      ]
+    }
+  ]
+}
+{% endschema %}

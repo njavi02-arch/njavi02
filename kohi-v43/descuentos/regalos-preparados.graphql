@@ -1,0 +1,15 @@
+# PREPARADO, SIN EJECUTAR. Estrategia «Solo regalos» (22/12/2026). El código RITUAL sigue apagado.
+# Tres descuentos automáticos «compra X y llévate Y» que no se combinan entre sí. Cada nivel incluye los regalos anteriores,
+# porque Shopify no deja que el mismo artículo sirva para varios descuentos. Shopify aplica el más ventajoso.
+# Faltan: PREMIUM (colección con los formatos autorizados), FISICOS (colección de productos físicos) y las fechas.
+mutation Nivel1 { discountAutomaticBxgyCreate(automaticBxgyDiscount: {
+  title: "Recetario con Matcha Premium", startsAt: "FECHA", endsAt: "2027-01-31T22:59:59Z", usesPerOrderLimit: "1",
+  combinesWith: { productDiscounts: false, orderDiscounts: false, shippingDiscounts: true },
+  customerBuys: { value: { quantity: "1" }, items: { collections: { add: ["PREMIUM"] } }, isOneTimePurchase: true, isSubscription: false },
+  customerGets: { items: { products: { productsToAdd: ["gid://shopify/Product/16187077394815"] } },
+    value: { discountOnQuantity: { quantity: "1", effect: { percentage: 1.0 } } } }
+}) { automaticDiscountNode { id } userErrors { field message } } }
+# Nivel 2, desde 25 €: value { amount: "25.00" }, colección FISICOS, quantity "2", productos 16187077394815 y 16187077329279.
+# Nivel 3, desde 65 €: amount "65.00", quantity "3", los dos anteriores y 16188694364543 (Masterclass, sin terminar).
+# Riesgo por resolver antes de activar: con 25 € sin Matcha Premium, el nivel 2 también regalaría el recetario.
+# Ritual Club: mismos regalos con isSubscription: true e isOneTimePurchase: false. No hay planes de suscripción creados.

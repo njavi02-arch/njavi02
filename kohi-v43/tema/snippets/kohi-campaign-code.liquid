@@ -1,0 +1,8 @@
+{%- doc -%}
+  Campaign code; pressing it copies it. The caller checks kohi-campaign-state first.
+  @example
+  {% render 'kohi-campaign-code' %}
+{%- enddoc -%}
+{%- if settings.kc_camp_code_on and settings.kc_camp_code != blank -%}
+  <span class="kc-code"><button type="button" data-kc-copy="{{ settings.kc_camp_code | escape }}" aria-label="Copiar el código {{ settings.kc_camp_code | escape }}">Código: <strong>{{ settings.kc_camp_code | escape }}</strong></button><span role="status" data-kc-copied></span></span>
+{%- endif -%}

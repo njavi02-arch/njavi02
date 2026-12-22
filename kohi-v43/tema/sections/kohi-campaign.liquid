@@ -1,0 +1,114 @@
+{%- comment -%}
+  Home opening. The section settings are the permanent version; the campaign in the theme settings takes its place
+  only while kohi-campaign-state is open, and gives way again when its time ends.
+  @example templates/index.json
+{%- endcomment -%}
+{%- capture ends -%}{%- render 'kohi-campaign-state' -%}{%- endcapture -%}
+{%- liquid
+  assign ends = ends | strip
+  assign s = section.settings
+  assign photo = s.photo
+  assign photo_small = s.photo_mobile
+  if ends != ''
+    if settings.kc_camp_photo != blank
+      assign photo = settings.kc_camp_photo
+      assign photo_small = settings.kc_camp_photo_mobile
+    endif
+  endif
+  assign photo_small = photo_small | default: photo
+-%}
+{%- capture resting -%}
+  <h1>{{ s.title | escape }}</h1>
+  {% if s.copy != blank %}<p class="kc-open__copy">{{ s.copy | escape }}</p>{% endif %}
+  <div class="kc-open__go">
+    {% if s.cta != blank and s.cta_url != blank %}<a class="kc-btn" href="{{ s.cta_url }}">{{ s.cta | escape }}</a>{% endif %}
+    {% if s.more != blank and s.more_url != blank %}<a class="kc-open__more" href="{{ s.more_url }}">{{ s.more | escape }}</a>{% endif %}
+  </div>
+{%- endcapture -%}
+<section class="kc kc-open" aria-label="{{ s.title | escape }}">
+  <div class="kc-open__text">
+    <div class="kc-open__in"{% if ends != '' %} data-kc-ends="{{ ends }}"{% endif %}>
+      {% if ends != '' %}
+        {% if template.suffix == 'kc-campana' %}<p class="kc-open__draft">Vista previa. La campaña no está activa.</p>{% endif %}
+        {% if settings.kc_camp_eyebrow != blank %}<p class="kc-open__eye">{{ settings.kc_camp_eyebrow | escape }}</p>{% endif %}
+        <h1>{{ settings.kc_camp_title | escape }}</h1>
+        {% if settings.kc_camp_copy != blank %}<p class="kc-open__copy">{{ settings.kc_camp_copy | escape }}</p>{% endif %}
+        {% if settings.kc_camp_offer != blank %}
+          <p class="kc-open__offer"><strong>{{ settings.kc_camp_offer | escape }}</strong>{% if settings.kc_camp_note != blank %} <span>{{ settings.kc_camp_note | escape }}</span>{% endif %}</p>
+        {% endif %}
+        {% if settings.kc_camp_gift != blank %}<p class="kc-open__small">Con regalo: {{ settings.kc_camp_gift | escape }}.</p>{% endif %}
+        {% if settings.kc_camp_code_on and settings.kc_camp_code != blank %}<p class="kc-open__small">{% render 'kohi-campaign-code' %}</p>{% endif %}
+        <div class="kc-open__go">
+          {% liquid
+            assign shelf = settings.kc_camp_collection.url | default: s.cta_url
+            capture gate
+              render 'kohi-offer-state', item: settings.kc_camp_product
+            endcapture
+            assign gate = gate | strip
+            if gate == 'open' or gate == 'mixed'
+              assign shelf = settings.kc_camp_product.url | default: shelf
+            endif
+          %}
+          {% if shelf != blank %}<a class="kc-btn" href="{{ shelf }}">{{ settings.kc_camp_cta | default: 'Comprar ahora' | escape }}</a>{% endif %}
+          <a class="kc-open__more" href="{% render 'kohi-route', destination: 'promociones' %}">Condiciones</a>
+        </div>
+        <template data-kc-after>{{ resting }}</template>
+      {% else %}
+        {{ resting }}
+      {% endif %}
+    </div>
+  </div>
+  <div class="kc-open__photo">
+    {% if photo != blank %}
+      <picture>
+        <source media="(max-width: 749px)" srcset="{{ photo_small | image_url: width: 480 }} 480w, {{ photo_small | image_url: width: 750 }} 750w, {{ photo_small | image_url: width: 964 }} 964w" sizes="100vw" width="{{ photo_small.width }}" height="{{ photo_small.height }}">
+        {{ photo | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '640,964,1280,1600', sizes: '(min-width: 750px) 54vw, 100vw', alt: photo.alt }}
+      </picture>
+    {% endif %}
+  </div>
+</section>
+{% stylesheet %}
+  .kc-open { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); background: var(--kc-linen); color: var(--kc-ink); min-height: clamp(30rem, 74svh, 48rem); }
+  .kc-open__text { display: flex; align-items: center; padding: clamp(40px, 5vw, 80px) clamp(24px, 4vw, 64px) clamp(40px, 5vw, 80px) var(--kc-rail); }
+  .kc-open h1 { margin: 0; max-width: 9ch; font: 400 clamp(3.25rem, 1.4rem + 5vw, 6.25rem)/0.98 var(--kc-book); letter-spacing: -0.032em; text-wrap: balance; }
+  .kc-open p { margin: 0; }
+  .kc-open .kc-open__eye { margin-block-end: 14px; font-size: 0.9375rem; font-weight: 500; }
+  .kc-open .kc-open__copy { margin-block-start: clamp(16px, 1.8vw, 26px); max-width: 34ch; font-size: clamp(1.0625rem, 0.98rem + 0.36vw, 1.3125rem); line-height: 1.5; }
+  .kc-open .kc-open__offer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5em; margin-block-start: 22px; }
+  .kc-open__offer strong { flex: 0 0 100%; font: 400 clamp(2rem, 1.6rem + 1.4vw, 3rem)/1.1 var(--kc-book); color: var(--kc-tea); }
+  .kc-open .kc-open__draft { margin-block-end: 18px; padding: 6px 12px; width: fit-content; border: 1px solid currentColor; font-size: 0.875rem; }
+  .kc-open .kc-open__small { margin-block-start: 8px; }
+  .kc-open__go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; margin-block-start: clamp(24px, 2.6vw, 38px); }
+  .kc-open .kc-open__go .kc-btn { margin: 0; padding-inline: 30px; }
+  .kc-open__more { display: inline-flex; align-items: center; min-height: 48px; color: inherit; font-weight: 500; text-underline-offset: 0.35em; }
+  .kc-open__more:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .kc-open__photo { position: relative; min-height: 100%; background: var(--kc-ink); overflow: hidden; }
+  .kc-open__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+  @media screen and (max-width: 749px) {
+    .kc-open { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .kc-open__photo { order: -1; min-height: 0; height: clamp(15rem, 40svh, 24rem); }
+    .kc-open__photo img { object-position: 50% 60%; }
+    .kc-open__text { padding: 28px clamp(20px, 5vw, 40px) 32px; }
+    .kc-open h1 { max-width: none; font-size: clamp(2.75rem, 13vw, 4rem); }
+    .kc-open .kc-open__copy { margin-block-start: 12px; }
+    .kc-open__go { margin-block-start: 20px; }
+  }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Portada comercial",
+  "limit": 1,
+  "settings": [
+    { "type": "paragraph", "content": "Esta es la versión permanente, sin ofertas. La versión de campaña se edita en Configuración del tema > KOHI · Campaña." },
+    { "type": "text", "id": "title", "label": "Titular", "default": "El arte del matcha" },
+    { "type": "textarea", "id": "copy", "label": "Subtítulo" },
+    { "type": "text", "id": "cta", "label": "Botón principal" },
+    { "type": "url", "id": "cta_url", "label": "Enlace principal" },
+    { "type": "text", "id": "more", "label": "Enlace secundario" },
+    { "type": "url", "id": "more_url", "label": "Destino secundario" },
+    { "type": "image_picker", "id": "photo", "label": "Imagen de escritorio" },
+    { "type": "image_picker", "id": "photo_mobile", "label": "Imagen de móvil" }
+  ],
+  "presets": [{ "name": "KOHI · Portada comercial" }]
+}
+{% endschema %}

@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "kc_tienda": {
+      "type": "kohi-prueba",
+      "settings": {
+        "pool": 50
+      }
+    }
+  },
+  "order": [
+    "kc_tienda"
+  ]
+}

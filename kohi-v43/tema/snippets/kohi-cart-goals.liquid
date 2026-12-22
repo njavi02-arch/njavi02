@@ -1,0 +1,193 @@
+{%- doc -%}
+  Progress line of the cart: what the order already enjoys and how far the next benefit is.
+  @param {number} [demo] - Cents of a labelled example cart
+  @param {boolean} [coded] - The example has a discount code applied
+  @param {boolean} [quiet] - Only the gift order, while a line needs attention
+  @example
+  {% render 'kohi-cart-goals' %}
+{%- enddoc -%}
+{%- capture records -%}{%- render 'kohi-goals', demo: demo, coded: coded -%}{%- endcapture -%}
+{%- liquid
+  assign rows = records | strip | split: '~'
+  assign top = 0
+  assign base = 0
+  assign next_amount = 0
+  assign next_left = 0
+  assign next_copy = ''
+  assign last_won = ''
+  assign shown = 0
+  assign done = 0
+  assign before = 0
+  assign floor = 0
+  assign hint = ''
+  for row in rows
+    assign part = row | split: '|'
+    assign amount = part[0] | plus: 0
+    if amount > top
+      assign top = amount
+    endif
+    if part[4] == 'premium' and part[2] == 'open'
+      assign key_hint = 'kc_g' | append: part[1] | append: '_name'
+      assign hint = settings[key_hint]
+    endif
+    if part[4] == 'premium' and part[2] == 'won'
+      assign shown = shown | plus: 1
+      assign key_won = 'kc_g' | append: part[1] | append: '_name'
+      assign last_won = settings[key_won]
+      assign last_slot = part[1]
+      continue
+    endif
+    if part[2] == 'replaced' or amount == 0
+      continue
+    endif
+    assign shown = shown | plus: 1
+    assign key = 'kc_g' | append: part[1]
+    if part[1] == 'ship'
+      assign phrase = 'disfrutar del envío gratuito'
+      assign name = 'el envío gratuito'
+    else
+      assign key_phrase = key | append: '_phrase'
+      assign key_name = key | append: '_name'
+      assign name = settings[key_name]
+      assign phrase = settings[key_phrase]
+      if phrase == blank
+        assign phrase = 'recibir ' | append: name
+      endif
+    endif
+    if part[2] == 'open'
+      if next_amount == 0
+        assign next_amount = amount
+        assign next_left = part[3] | plus: 0
+        assign next_copy = phrase
+        assign done = shown | minus: 1
+        assign floor = before
+      elsif next_amount == amount
+        assign next_copy = next_copy | append: ' y ' | append: phrase
+      endif
+    else
+      assign last_won = name
+      assign last_slot = part[1]
+    endif
+    if next_amount == 0
+      assign before = amount
+    endif
+    assign base = amount | minus: part[3]
+    if part[2] == 'open'
+      assign reached = base
+    endif
+  endfor
+  if next_amount == 0
+    assign fill = 100
+  else
+    assign span = next_amount | minus: floor | at_least: 1
+    assign fill = reached | minus: floor | times: 1.0 | divided_by: span | at_most: 1 | at_least: 0 | plus: done | times: 100.0 | divided_by: shown | round: 2
+  endif
+-%}
+{%- if settings.kc_goals_on and shown > 0 and quiet != true -%}
+  <section class="kc-goals" aria-label="Ventajas de tu pedido">
+    <p class="kc-goals__next" role="status">
+      {%- if next_amount > 0 -%}
+        Te faltan <strong>{{ next_left | money }}</strong> para {{ next_copy | escape }}.
+      {%- elsif last_slot == 'ship' and shown == 1 -%}
+        Tu pedido ya disfruta del envío gratuito.
+      {%- else -%}
+        Tu pedido ya disfruta de todas las ventajas.
+      {%- endif -%}
+    </p>
+    {%- if hint != blank -%}<p class="kc-goals__hint">Con cualquier Matcha Premium te regalamos {{ hint | escape }}. <a href="{% render 'kohi-route', destination: 'formatos' %}">Ver formatos</a></p>{%- endif -%}
+    <div class="kc-goals__line" style="--kc-fill:{{ fill }}%">
+      <ol role="list">
+        {%- assign step = 0 -%}
+        {%- for row in rows -%}
+          {%- liquid
+            assign part = row | split: '|'
+            assign amount = part[0] | plus: 0
+            if part[4] == 'premium' and part[2] == 'won'
+              assign amount = 0
+            elsif part[2] == 'replaced' or amount == 0
+              continue
+            endif
+            assign step = step | plus: 1
+            assign spot = step | times: 100.0 | divided_by: shown | round: 2
+            if part[1] == 'ship'
+              assign icon = 'ship'
+              assign name = 'Envío gratis'
+            else
+              assign key_icon = 'kc_g' | append: part[1] | append: '_icon'
+              assign key_short = 'kc_g' | append: part[1] | append: '_short'
+              assign key_name = 'kc_g' | append: part[1] | append: '_name'
+              assign icon = settings[key_icon]
+              assign name = settings[key_short] | default: settings[key_name]
+            endif
+          -%}
+          <li style="--kc-spot:{{ spot }}%"{% if part[2] == 'won' %} data-won{% endif %}>
+            <span class="kc-goals__dot">{% render 'kohi-goal-icon', name: icon %}</span>
+            <span class="kc-goals__name">{{ name | escape }}</span>
+            <span class="kc-goals__amount"><span class="visually-hidden">{% if part[2] == 'won' %}Conseguido{% else %}Pendiente{% endif %}{% if amount > 0 %}, desde{% endif %} </span>{% if amount > 0 %}{{ amount | money_without_trailing_zeros }}{% else %}Premium{% endif %}</span>
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+    {%- if settings.kc_gift_terms != blank -%}
+      {%- if demo or settings.kc_gift_on -%}
+        <details class="kc-goals__terms"><summary>Condiciones de los regalos</summary>{{ settings.kc_gift_terms | escape | newline_to_br }}</details>
+      {%- endif -%}
+    {%- endif -%}
+  </section>
+{%- endif -%}
+{%- comment -%} Work order for kohi-gifts.js. Shopify decides the price; a gift that is not free is taken out. {%- endcomment -%}
+{%- unless demo -%}
+  {%- liquid
+    assign winners = '|'
+    for row in rows
+      assign part = row | split: '|'
+      if part[2] == 'won' and part[1] != 'ship'
+        assign winners = winners | append: part[1] | append: '|'
+      endif
+    endfor
+    assign drop = ''
+    assign held = '|'
+    assign bought = '|'
+    assign paid = 0
+    for line in cart.items
+      assign slot = line.properties._kc_gift
+      if slot == blank
+        assign bought = bought | append: line.product.id | append: '|'
+        assign paid = paid | plus: line.final_line_price
+        continue
+      endif
+      assign token = '|' | append: slot | append: '|'
+      if winners contains token and line.final_line_price == 0 and line.quantity == 1
+        unless held contains token
+          assign held = held | append: slot | append: '|'
+          continue
+        endunless
+      endif
+      assign drop = drop | append: slot | append: '=' | append: line.key | append: ' '
+    endfor
+    assign add = ''
+    for row in rows
+      assign part = row | split: '|'
+      if part[2] != 'won' or part[1] == 'ship'
+        continue
+      endif
+      assign token = '|' | append: part[1] | append: '|'
+      if held contains token
+        continue
+      endif
+      assign key_product = 'kc_g' | append: part[1] | append: '_product'
+      assign gift = settings[key_product]
+      assign gift_token = '|' | append: gift.id | append: '|'
+      if bought contains gift_token
+        continue
+      endif
+      assign add = add | append: part[1] | append: '=' | append: gift.selected_or_first_available_variant.id | append: ' '
+    endfor
+  -%}
+  {%- if drop != blank or add != blank or held != '|' -%}
+    <div class="kc-gift-plan" data-kc-gifts data-drop="{{ drop | strip | escape }}" data-add="{{ add | strip | escape }}" data-base="{{ paid }}">
+      <button type="button" data-kc-gift-back hidden>Recuperar mis regalos</button>
+      <p role="status" data-kc-gift-said></p>
+    </div>
+  {%- endif -%}
+{%- endunless -%}

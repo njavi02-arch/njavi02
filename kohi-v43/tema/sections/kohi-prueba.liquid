@@ -1,0 +1,234 @@
+{%- comment -%}
+  Private shop walk-through with the full catalogue. Prints nothing on the published theme or with the switch off.
+  The order lives in the browser (assets/kohi-prueba.js): no cart, stock, discount or checkout is used.
+  @example templates/index.kc-tienda.json
+{%- endcomment -%}
+{%- if settings.kc_demo_on and theme.role != 'main' -%}
+{%- capture gifts -%}
+  {%- for slot in (1..4) -%}
+    {%- liquid
+      assign key = 'kc_g' | append: slot
+      assign k_on = key | append: '_on'
+      assign k_name = key | append: '_name'
+      assign k_short = key | append: '_short'
+      assign k_kind = key | append: '_kind'
+      assign k_phrase = key | append: '_phrase'
+      assign k_icon = key | append: '_icon'
+      assign k_rule = key | append: '_rule'
+      assign k_amount = key | append: '_amount'
+      assign k_ref = key | append: '_ref'
+      assign k_image = key | append: '_image'
+      assign amount = settings[k_amount] | default: 0 | times: 100 | round
+      assign ref = settings[k_ref] | default: 0 | times: 100 | round
+      assign image = blank
+      if settings[k_image] != blank
+        assign image = settings[k_image] | image_url: width: 360
+      endif
+      case slot
+        when 1
+          assign handle = 'kohi-cha-matcha-recipe-book'
+        when 2
+          assign handle = 'kohi-cha-28-day-matcha-ritual'
+        when 3
+          assign handle = 'kohi-cha-matcha-masterclass'
+        when 4
+          assign handle = 'kohi-cha-art-of-matcha'
+      endcase
+    -%}
+    {%- unless forloop.first -%},{%- endunless -%}
+    {"slot":"{{ slot }}","on":{{ settings[k_on] | json }},"handle":{{ handle | json }},"name":{{ settings[k_name] | json }},"short":{{ settings[k_short] | json }},"kind":{{ settings[k_kind] | json }},"phrase":{{ settings[k_phrase] | json }},"icon":{{ settings[k_icon] | json }},"rule":{{ settings[k_rule] | json }},"cents":{{ amount }},"ref":{{ ref }},"photo":{{ image | default: '' | json }}}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- capture plans -%}
+  {%- assign rows = settings.kc_club_plans | newline_to_br | strip_newlines | split: '<br />' -%}
+  {%- for row in rows -%}
+    {%- liquid
+      assign part = row | split: '|'
+      assign name = part[0] | strip
+      assign cents = part[3] | strip | replace: ',', '.' | times: 100 | round
+      assign slots = part[5] | remove: ' ' | split: ','
+    -%}
+    {%- unless forloop.first -%},{%- endunless -%}
+    {"name":{{ name | json }},"grams":{{ part[1] | strip | times: 1 }},"units":{{ part[2] | strip | times: 1 }},"cents":{{ cents }},"months":{{ part[4] | strip | times: 1 }},"gifts":{{ slots | json }}}
+  {%- endfor -%}
+{%- endcapture -%}
+<div class="kc kt" data-kc-prueba>
+  <script type="application/json" data-config>{"cdn":"https://cdn.shopify.com/s/files/1/1057/6651/9167/files/","shipGoal":{{ settings.kc_ship_goal | default: 55 | times: 100 | round }},"shipPrice":{{ settings.kc_club_ship | default: 6.99 | times: 100 | round }},"pool":{{ section.settings.pool | times: 1000 }},"dose":{{ settings.kc_prem_dose | default: 2 }},"gifts":[{{ gifts }}],"plans":[{{ plans }}]}</script>
+  <script type="application/json" data-catalogo>{% render 'kohi-prueba-datos' %}</script>
+  {%- assign icons = 'book,calendar,play,cup,gift,ship' | split: ',' -%}
+  {%- for icon in icons -%}<template data-icono="{{ icon }}">{% render 'kohi-goal-icon', name: icon %}</template>{%- endfor -%}
+  <div class="kt-bar">
+    <p><strong>Modo de prueba.</strong> <span>Precios previstos, sin cobros ni pedidos.</span></p>
+    <nav aria-label="Tienda de prueba"><a href="#/catalogo/todo">Catálogo</a><a href="#/p/matcha-premium">Matcha Premium</a><a href="#/club">Ritual Club</a></nav>
+    <button type="button" data-abrir>Tu ritual (<span data-unidades>0</span>)</button>
+  </div>
+  <div class="kt-view" data-vista><noscript>Activa JavaScript para probar la tienda.</noscript></div>
+  <dialog class="kt-drawer" data-cesta aria-labelledby="kt-cesta">
+    <div class="kt-drawer__in">
+      <header><h2 id="kt-cesta" tabindex="-1">Tu ritual</h2><button type="button" data-cerrar aria-label="Cerrar la cesta">{{ 'icon-close.svg' | inline_asset_content }}</button></header>
+      <div class="kt-drawer__body" data-cesta-cuerpo></div>
+      <footer data-cesta-pago></footer>
+    </div>
+  </dialog>
+  <p class="visually-hidden" role="status" data-aviso></p>
+</div>
+{{ 'kohi-cesta.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'kohi-prueba.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+{% stylesheet %}
+  .kt { --kc-win: #203d30; --kc-cart-bg: #faf7f0; background: #faf7f0; color: var(--kc-ink); font: 400 1rem/1.5 var(--font-body--family); }
+  .kt [hidden] { display: none !important; }
+  .kc.kt p { margin: 0; }
+  .kt ul { list-style: none; margin: 0; padding: 0; }
+  .kt img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .kt :is(a, button, summary, input, [tabindex='0']):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .kt h1:focus, .kt h2:focus { outline: 0; }
+  .kt :is(h1, h2, h3) { margin: 0; font-family: var(--kc-book); font-weight: 400; letter-spacing: -0.02em; line-height: 1.08; color: inherit; text-wrap: balance; }
+  .kt h1 { font-size: clamp(2.5rem, 1.8rem + 2.6vw, 4.25rem); }
+  .kt .kc-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; margin: 0; padding: 12px 26px; border: 1px solid var(--kc-win); border-radius: 0; background: var(--kc-win); color: #faf7f0; font: 500 1rem/1.3 var(--font-body--family); text-decoration: none; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+  .kt .kc-btn:hover { background: transparent; color: var(--kc-win); }
+  .kt-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; cursor: pointer; }
+  .kt-small { font-size: 0.9375rem; }
+  .kt-bar { position: sticky; inset-block-start: var(--header-height, 0px); z-index: 3; display: flex; align-items: center; gap: 4px 32px; padding: 6px var(--kc-rail); background: var(--kc-win); color: #faf7f0; font-size: 0.9375rem; }
+  .kt-bar nav { display: flex; gap: 0 24px; margin-inline-start: auto; }
+  .kt-bar :is(a, button) { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; white-space: nowrap; cursor: pointer; text-decoration: none; }
+  .kt-bar a:hover, .kt-bar a[aria-current] { text-decoration: underline; text-underline-offset: 0.35em; }
+  .kt-bar button { font-weight: 500; font-variant-numeric: tabular-nums; }
+  .kt-bar strong { font-weight: 500; }
+  .kt-view { min-height: 70vh; padding: clamp(28px, 4vw, 60px) var(--kc-rail) clamp(64px, 8vw, 120px); }
+  .kt-head { margin-block-end: clamp(24px, 3vw, 44px); }
+  .kc.kt .kt-head p { max-width: 56ch; margin-block-start: 14px; }
+  .kt-head nav ul { display: flex; flex-wrap: wrap; gap: 0 26px; margin-block-start: 18px; }
+  .kt-head nav a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; }
+  .kt-head nav a:is(:hover, [aria-current]) { text-decoration: underline; text-underline-offset: 0.45em; }
+  .kt-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(32px, 3.6vw, 56px) clamp(14px, 1.8vw, 28px); }
+  .kt-card a { display: block; color: inherit; text-decoration: none; }
+  .kt-card__pic { display: block; aspect-ratio: 4 / 5; margin-block-end: 14px; background: var(--kc-linen); overflow: hidden; }
+  .kt-card__pic img { transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .kt-card a:hover .kt-card__pic > img { transform: scale(1.025); }
+  .kt-card :is(strong, a > span, small) { display: block; }
+  .kt-card strong { font: 400 clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem)/1.15 var(--kc-book); letter-spacing: -0.01em; margin-block-end: 4px; }
+  .kt-card small { font-size: 0.875rem; line-height: 1.4; }
+  .kt-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; width: 100%; height: 100%; }
+  .kt-trio img { min-height: 0; }
+  .kt-nopic { display: grid; place-items: center; width: 100%; height: 100%; padding: 12%; text-align: center; font: 400 clamp(1.125rem, 1rem + 0.8vw, 1.75rem)/1.15 var(--kc-book); }
+  .kt-line__pic .kt-nopic, .kt-recs__pic .kt-nopic { font-size: 0.8125rem; padding: 4px; }
+  .kt-empty { display: grid; justify-items: start; gap: 12px; padding-block: clamp(24px, 4vw, 56px); }
+  .kc.kt .kt-empty p { font: 400 clamp(1.75rem, 1.5rem + 1vw, 2.5rem)/1.15 var(--kc-book); }
+
+  .kt-product { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 88px); align-items: start; }
+  .kt-gallery { display: grid; gap: 10px; }
+  .kt-gallery__main, .kt-gallery > .kt-trio, .kt-gallery > .kt-nopic { aspect-ratio: 4 / 5; max-height: 82vh; width: 100%; background: var(--kc-linen); overflow: hidden; }
+  .kt-gallery__small { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .kt-gallery__small button { aspect-ratio: 1; padding: 0; border: 1px solid transparent; background: var(--kc-linen); cursor: pointer; overflow: hidden; }
+  .kt-gallery__small [aria-pressed='true'] { border-color: var(--kc-ink); }
+  .kt-buy { display: grid; gap: 20px; }
+  .kt-buy h1 { font-size: clamp(2.25rem, 1.7rem + 2vw, 3.5rem); }
+  .kt-buy__lead { max-width: 46ch; font-size: 1.0625rem; }
+  .kt fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .kt legend { padding: 0 0 8px; font-weight: 500; }
+  .kt :is(.kt-formats, .kt-mode) label { position: relative; display: block; border-block-start: 1px solid var(--kc-line); cursor: pointer; }
+  .kt :is(.kt-formats, .kt-mode) label:last-child { border-block-end: 1px solid var(--kc-line); }
+  .kt :is(.kt-formats, .kt-mode) input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+  .kt :is(.kt-formats, .kt-mode) label > span { display: flex; justify-content: space-between; align-items: center; gap: 4px 20px; min-height: 50px; padding: 8px 12px 8px 30px; font-variant-numeric: tabular-nums; }
+  .kt :is(.kt-formats, .kt-mode) label > span::before { content: ''; position: absolute; inset-inline-start: 2px; width: 14px; height: 14px; border: 1px solid currentColor; border-radius: 50%; }
+  .kt :is(.kt-formats, .kt-mode) input:checked + span::before { background: var(--kc-win); box-shadow: inset 0 0 0 3px #faf7f0; }
+  .kt :is(.kt-formats, .kt-mode) input:focus-visible + span { outline: 2px solid var(--kc-win); outline-offset: -2px; }
+  .kt :is(.kt-formats, .kt-mode) label:has(:disabled) { cursor: default; }
+  .kt :is(.kt-formats, .kt-mode) b { font-weight: 500; }
+  .kt :is(.kt-formats, .kt-mode) label:has(:disabled) span { font-size: 0.9375rem; }
+  .kt-mode label > span { flex-wrap: wrap; justify-content: flex-start; }
+  .kt-mode b { flex: 0 0 100%; }
+  .kt-mode label > span::before { inset-block-start: 14px; }
+  .kt-buy > [data-una], .kt-buy > [data-club] { display: grid; gap: 18px; }
+  .kt-buy__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+  .kt-buy__price strong { font: 400 2.25rem/1.1 var(--kc-book); font-variant-numeric: lining-nums; }
+  .kt-buy__go { display: flex; gap: 12px; }
+  .kt-buy__go .kc-btn { flex: 1; }
+  .kt-qty { display: inline-flex; align-items: center; border: 1px solid var(--kc-line); }
+  .kt-qty button { width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 400 1.25rem/1 var(--font-body--family); cursor: pointer; }
+  .kt-qty output { min-width: 26px; text-align: center; font-variant-numeric: tabular-nums; }
+  .kt-buy__go .kt-qty button { height: 52px; }
+  .kt-gift { padding-block: 14px; border-block: 1px solid var(--kc-line); }
+  .kt-part { margin-block-start: clamp(56px, 7vw, 104px); }
+  .kt-part h2 { margin-block-end: clamp(18px, 2.2vw, 32px); font-size: clamp(1.875rem, 1.5rem + 1.5vw, 3rem); }
+  .kt-scroll { overflow-x: auto; }
+  .kt-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .kt-table :is(th, td) { padding: 14px 20px 14px 0; border-block-end: 1px solid var(--kc-line); text-align: start; font-weight: 400; vertical-align: top; }
+  .kt-table thead th, .kt-table tbody th { font-weight: 500; }
+  .kt-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 48px); }
+  .kt-plans li { display: grid; grid-template-rows: subgrid; grid-row: span 5; gap: 12px; align-content: start; justify-items: start; padding-block: 24px; border-block: 1px solid var(--kc-line); }
+  .kt-plans h3 { font-size: 1.875rem; }
+  .kt-plans__price strong { display: block; font: 400 2.25rem/1.15 var(--kc-book); font-variant-numeric: lining-nums; }
+  .kt-plans__price span { display: block; font-size: 0.9375rem; }
+  .kt-plans--short { grid-template-columns: minmax(0, 1fr); }
+  .kt-plans--short li { grid-template-rows: none; grid-row: auto; gap: 8px; padding-block: 18px; }
+  .kt-plans--short li + li { border-block-start: 0; }
+
+  .kt-drawer { position: fixed; inset: 0 0 0 auto; width: min(100vw, 500px); max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: #faf7f0; color: var(--kc-ink); overscroll-behavior: contain; }
+  .kt-drawer::backdrop { background: rgb(28 24 20 / 0.5); }
+  .kt-drawer[open] { animation: kt-in 0.38s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  @keyframes kt-in { from { transform: translateX(100%); } }
+  .kt-drawer__in { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; }
+  .kt-drawer header { display: flex; justify-content: space-between; align-items: center; padding: 16px clamp(18px, 4vw, 28px) 10px; }
+  .kt-drawer h2 { font-size: 2.5rem; }
+  .kt-drawer header button { display: grid; place-items: center; width: 44px; height: 44px; margin-inline-end: -12px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+  .kt-drawer header svg { width: 18px; height: 18px; }
+  .kt-drawer__body { overflow-y: auto; padding: 6px clamp(18px, 4vw, 28px) 20px; }
+  .kt-drawer footer { padding: 12px clamp(18px, 4vw, 28px) calc(10px + env(safe-area-inset-bottom)); border-block-start: 1px solid var(--kc-line); }
+  .kt-drawer footer:empty { display: none; }
+  .kc.kt .kt-pay { display: flex; width: 100%; margin-block: 8px 6px; font-variant-numeric: tabular-nums; }
+  .kt-drawer footer .kt-small { text-align: center; font-size: 0.875rem; }
+  .kc.kt .kc-goals__hint { margin-block-start: 6px; }
+  .kc-goals__hint a { color: inherit; text-underline-offset: 0.3em; }
+  .kt-lines { margin-block-end: 22px; }
+  .kc.kt .kt-lines + .kc-cart-title { padding-block: 6px 14px; }
+  .kt-line { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 0 16px; padding-block: 16px; border-block-start: 1px solid var(--kc-line); font-size: 0.9375rem; }
+  .kt-lines .kt-line:last-child { border-block-end: 1px solid var(--kc-line); }
+  .kt-line__pic { display: block; aspect-ratio: 4 / 5; align-self: start; background: var(--kc-linen); overflow: hidden; color: inherit; text-decoration: none; }
+  .kt-line__name { font-size: 1rem; font-weight: 500; }
+  .kt-line__do { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-block-start: 8px; }
+  .kt-line__price { text-align: end; font-variant-numeric: tabular-nums; }
+  .kt-line__price :is(small, s) { display: block; font-size: 0.875rem; }
+  .kt-line__price strong { font-weight: 500; }
+  .kt-recs { margin-block: 26px 10px; }
+  .kt-recs li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 0 14px; padding-block: 12px; border-block-end: 1px solid var(--kc-line); font-size: 0.9375rem; line-height: 1.4; }
+  .kt-recs__pic { display: block; aspect-ratio: 4 / 5; background: var(--kc-linen); overflow: hidden; color: inherit; text-decoration: none; }
+  .kt-recs :is(strong, span:not(.kt-nopic, .kt-trio), small) { display: block; }
+  .kt-recs strong { font-weight: 500; }
+  .kt-recs small { font-size: 0.875rem; color: var(--kc-win); }
+  .kt-recs button { min-height: 44px; padding: 0 16px; border: 1px solid var(--kc-win); background: transparent; color: var(--kc-win); font: 500 0.9375rem/1 var(--font-body--family); cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+  .kt-recs button:hover { background: var(--kc-win); color: #faf7f0; }
+  .kt .kt-total { margin-block-start: 4px; padding-block-start: 10px; border-block-start: 1px solid var(--kc-line); font-size: 1.125rem; font-weight: 500; }
+  .kt-summary { display: grid; gap: 20px; max-width: 680px; margin-inline: auto; }
+  .kt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+  @media screen and (max-width: 989px) {
+    .kt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kt-plans { grid-template-columns: minmax(0, 1fr); }
+    .kt-plans li { grid-template-rows: none; grid-row: auto; }
+    .kt-plans li + li { border-block-start: 0; }
+    .kt-bar > p span { display: none; }
+  }
+  @media screen and (max-width: 749px) {
+    .kt-bar { flex-wrap: wrap; justify-content: space-between; gap: 0 16px; padding-inline: 20px; }
+    .kt-bar nav { order: 3; flex: 0 0 100%; justify-content: space-between; margin: 0; }
+    .kt-bar :is(a, button) { min-height: 44px; }
+    .kt-view { padding-inline: 20px; }
+    .kt-product { grid-template-columns: minmax(0, 1fr); }
+    .kt-gallery__main, .kt-gallery > :is(.kt-trio, .kt-nopic) { aspect-ratio: 1; }
+    .kt-head nav ul { flex-wrap: nowrap; margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scrollbar-width: none; }
+    .kt-head nav a { white-space: nowrap; }
+  }
+  @media (prefers-reduced-motion: reduce) { .kt-drawer[open] { animation: none; } .kt-card__pic img { transition: none; } }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Tienda de prueba",
+  "limit": 1,
+  "settings": [
+    { "type": "paragraph", "content": "Recorrido privado de compra. No aparece en el tema publicado ni crea pedidos. Se enciende en Configuración del tema > KOHI · Tienda de prueba." },
+    { "type": "number", "id": "pool", "label": "Matcha Premium disponible para la prueba (kg)", "default": 50 }
+  ],
+  "presets": [{ "name": "KOHI · Tienda de prueba" }]
+}
+{% endschema %}

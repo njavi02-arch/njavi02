@@ -1,0 +1,50 @@
+/* Recorridos A a N en la tienda de prueba, con los archivos reales del tema. Las fotos del CDN se sustituyen por imágenes locales. */
+process.argv[2]='ninguna';const K=require('./cesta.cjs');const {e,ok,shell,glob,shop,files}=K;const {chromium}=require('playwright');const fs=require('fs');
+const R=(process.env.TEMA||'/home/user/t36')+'/',O='out/';const cfg=JSON.parse(fs.readFileSync(R+'config/settings_data.json','utf8').replace(/^\s*\/\*[\s\S]*?\*\//,'')).current;
+e.registerFilter('stylesheet_tag',v=>'');files['kohi-prueba']=files['kohi-prueba'].replace(/<!--[\s\S]*?-->/g,'');
+const css=fs.readFileSync(R+'sections/kohi-prueba.liquid','utf8').match(/{% stylesheet %}([\s\S]*?){% endstylesheet %}/)[1]+fs.readFileSync(R+'assets/kohi-growth-v51.css','utf8').split('\n').filter(l=>/^\.kc \.kc-(link|btn)/.test(l)).join('');
+const real={premium:'kohi-batido',ceremonial:'kohi-cuenco',fresa:'kohi-fresa',culinario:'kohi-postre'};
+(async()=>{const b=await chromium.launch();
+const draw=(role,on=true)=>{const S=shop();S.settings={...cfg,kc_demo_on:on};for(const[k,n]of[[1,'recipe-book'],[2,'28-day-ritual'],[3,'masterclass'],[4,'art-of-matcha']])S.settings['kc_g'+k+'_image']={src:'https://p.test/cov/'+n};const g={...glob(S),theme:{role},section:{id:'t',settings:{pool:50}}};return e.renderFile('kohi-prueba',g,{globals:g})};
+ok(!/kt-bar/.test(await draw('main')),'nada en el tema publicado');ok(!/kt-bar/.test(await draw('unpublished',false)),'nada apagada');
+const html=await draw('unpublished');const malo=html.match(/.{20}(?:89[.,]?90 €|"c":8990|499[.,]50|49950|PRECIO|NO_GO|B2B|inventar|coste).{9}/);if(malo)console.log(malo[0]);ok(!malo||!/89[.,]?90|8990|499[.,]?50|49950|67950|PRECIO|NO_GO|B2B|inventar|coste/i.test(html),'sin precios netos ni datos internos');
+const ctx=async(w,h)=>{const c=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:w<500?2:1.5,reducedMotion:'reduce',hasTouch:w<500});const calls=[];await c.route('**/*',r=>{const u=r.request().url();if(r.request().method()!='GET')calls.push(u);
+ if(/kohi-prueba\.js/.test(u))return r.fulfill({contentType:'text/javascript',body:fs.readFileSync(R+'assets/kohi-prueba.js','utf8')});
+ if(/\/cov\//.test(u))return r.fulfill({contentType:'image/jpeg',body:fs.readFileSync('/home/user/cov/kohi-'+u.split('/cov/')[1].split('?')[0]+'.jpg')});
+ if(/cdn\.shopify/.test(u)){const p=u.match(/kohi-portada-([\w-]+)\.jpg/);if(p&&fs.existsSync('/home/user/cov/kohi-'+p[1]+'.jpg'))return r.fulfill({contentType:'image/jpeg',body:fs.readFileSync('/home/user/cov/kohi-'+p[1]+'.jpg')});const k=Object.keys(real).find(k=>u.includes(k));return r.fulfill({contentType:'image/webp',body:fs.readFileSync('/home/user/img/'+(k?real[k]:'kohi-cuenco')+'.webp')})}
+ return r.fulfill({contentType:'text/html',body:shell(`<style>${css}body{background:#faf7f0}</style>`+html)})});
+ const p=await c.newPage();p.on('pageerror',x=>ok(false,'JS '+x));p.on('console',m=>m.type()=='error'&&ok(false,'consola '+m.text()));await p.goto('https://p.test/?view=kc-tienda');p.calls=calls;return p};
+const t=async(p,s)=>(await p.locator(s).innerText()).replace(/\s+/g,' ');
+const go=async(p,h)=>{await p.evaluate(h=>{location.hash=h},h);await p.waitForTimeout(120)};
+const cart=p=>t(p,'[data-cesta]'),gifts=p=>p.locator('.kt-drawer .kt-line--gift .kt-line__name').allInnerTexts();
+const closed=async p=>{if(await p.locator('[data-cesta][open]').count())await p.locator('[data-cerrar]').click()};
+const buy=async(p,h,f,n=1)=>{await closed(p);await go(p,'#/p/'+h);if(f)await p.locator('.kt-formats label',{hasText:f}).first().click();for(let i=1;i<n;i++)await p.locator('[data-cantidad="1"]').click();await p.locator('[data-comprar]').click();await p.waitForTimeout(80)};
+for(const[w,h,nm]of[[390,844,'movil'],[1440,900,'escritorio']]){const L=m=>nm+' '+m;let p=await ctx(w,h),x;
+ ok(await p.locator('.kt-card').count()==40,L('40 fichas en el catálogo'));if(nm=='movil'||1)await p.screenshot({path:O+'t-catalogo-'+nm+'.png'});
+ for(const f of['matcha','accesorios','packs','digital','regalos','professional','proximo']){await go(p,'#/catalogo/'+f);ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),L('desborde '+f));ok(f=='accesorios'?/Todavía no hay accesorios/.test(await t(p,'[data-vista]')):await p.locator('.kt-card').count()>0,L('familia '+f))}
+ const all=JSON.parse(html.match(/data-catalogo>([\s\S]*?)<\/script>/)[1].replace(/{%[\s\S]*?%}/g,''));
+ for(const i of all){await go(p,'#/p/'+i.h);const can=await p.locator('[data-comprar]').count();ok(!!can==(i.s=='prueba'),L('compra '+i.h));if(!can)ok(!/€/.test(await t(p,'.kt-buy')),L('sin precio '+i.h));ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),L('desborde '+i.h));
+  if(can)for(const v of i.v.filter(v=>v.c)){if(!i.dig&&!i.pack)await p.locator(`input[value="${v.id}"]`).check({force:true});ok((await t(p,'[data-precio]')).replace(/\s/g,'')==(v.c/100).toLocaleString('es-ES',{minimumFractionDigits:2,useGrouping:v.c>=1e6}).replace(/\s/g,'')+'€',L('precio '+i.h+' '+v.t+' '+await t(p,'[data-precio]')))}}
+ await go(p,'#/p/matcha-premium');await p.screenshot({path:O+'t-premium-'+nm+'.png',fullPage:true});
+ await buy(p,'matcha-premium','30 g');x=await cart(p);ok(x.includes('12,00 €')&&(await gifts(p)).join()=='The Matcha Recipe Book'&&/9,90 € 0,00 €/.test(x),L('A 30 g '+x.slice(0,300)));ok(x.includes('Te faltan 13,00 € para recibir The 28 Day Ritual'),L('A progreso'));ok(x.includes('Total 18,99 €'),L('A total con envío'));await p.screenshot({path:O+'t-A-'+nm+'.png'});
+ await p.locator('[data-vaciar]').click();ok(/está vacío/.test(await cart(p)),L('L vacía'));
+ await buy(p,'matcha-premium','100 g');x=await cart(p);ok(x.includes('19,90 €')&&x.includes('Te faltan 5,10 €'),L('B 100 g'));
+ await buy(p,'matcha-premium','30 g');x=await cart(p);ok(x.includes('31,90 €')&&(await gifts(p)).length==2,L('C y E dos formatos, 25 €'));ok(x.includes('Te faltan 23,10 € para disfrutar del envío gratuito'),L('hacia envío'));await p.screenshot({path:O+'t-E-'+nm+'.png'});
+ const rec=p.locator('.kt-recs li').first(),rn=await rec.innerText();const before=await p.locator('.kt-lines:first-of-type > .kt-line:not(.kt-line--gift)').count();await rec.locator('button').click();await p.waitForTimeout(60);ok(await p.locator('.kt-line:not(.kt-line--gift)').count()==before+1,L('D recomendación '+rn.replace(/\n/g,' ')));console.log(nm,'recomienda',rn.replace(/\n/g,' '));
+ await p.locator('[data-vaciar]').click();await buy(p,'matcha-premium','250 g');await buy(p,'matcha-premium','100 g');x=await cart(p);ok(x.includes('Te faltan 2,20 €'),L('52,80'));
+ await p.locator('.kt-recs li button').first().click();x=await cart(p);ok(/Gratuito/.test(x),L('F envío gratis '+x.slice(0,160)));await p.screenshot({path:O+'t-F-'+nm+'.png'});
+ const plus=p.locator('[data-mas*="matcha-premium"]').first();await plus.click();x=await cart(p);ok((await gifts(p)).length==3&&x.includes('42,70 €'),L('G tres regalos'));ok(await p.evaluate(()=>document.activeElement.matches('[data-mas]')),L('foco conservado'));await p.locator('.kt-drawer__body').evaluate(n=>n.scrollTop=0);await p.screenshot({path:O+'t-G-'+nm+'.png'});await p.locator('.kt-drawer__body').evaluate(n=>n.scrollTop=1e5);await p.screenshot({path:O+'t-G2-'+nm+'.png'});
+ await p.locator('[data-quitar*="matcha-premium"]').first().click();x=await gifts(p);ok(!x.includes('The Matcha Masterclass'),L('H pierde Masterclass '+x));
+ await p.locator('[data-sin-regalo="1"]').click();ok(!(await gifts(p)).includes('The Matcha Recipe Book'),L('regalo rechazado'));await p.locator('[data-con-regalos]').click();ok((await gifts(p)).includes('The Matcha Recipe Book'),L('regalo recuperado'));
+ await p.locator('[data-vaciar]').click();await buy(p,'kohi-cha-art-of-matcha');x=await cart(p);ok(x.includes('7,90 €')&&!/Envío a España/.test(x)&&!(await gifts(p)).length,L('I digital sin envío ni regalo'));
+ await p.locator('[data-vaciar]').click();await buy(p,'pack-latte');x=await cart(p);ok(x.includes('23,70 €')&&x.includes('Matcha Latte Experience'),L('J pack'));ok(/Con cualquier Matcha Premium te regalamos/.test(x),L('invita a Premium'));
+ await p.locator('[data-vaciar]').click();await closed(p);await go(p,'#/club');ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),L('desborde club'));await p.screenshot({path:O+'t-club-'+nm+'.png',fullPage:true});await p.locator('[data-anadir="club|Ritual Signature"]').click();await p.waitForTimeout(80);x=await cart(p);ok(x.includes('29,90 €')&&/cada 3 meses/.test(x)&&(await gifts(p)).length==3&&/Incluido en tu plan/.test(x),L('K club '+x.slice(0,300)));await p.screenshot({path:O+'t-K-'+nm+'.png'});
+ ok(x.includes('Te faltan 25,10 € para disfrutar del envío')&&!/te regalamos/.test(x),L('club solo cuenta para el envío'));
+ await buy(p,'matcha-premium','1 kg',2);await p.reload();await p.waitForTimeout(150);ok(await t(p,'[data-unidades]')=='3',L('M recuerda la cesta'));await p.locator('[data-abrir]').first().click();
+ await p.locator('.kt-pay').click();await p.waitForTimeout(120);x=await t(p,'[data-vista]');ok(/Resumen de tu compra/.test(x)&&x.includes('189,70 €')&&/cada 3 meses/.test(x),L('N resumen '+x.slice(0,200)));await p.screenshot({path:O+'t-resumen-'+nm+'.png',fullPage:true});
+ for(let i=0;i<2;i++)await buy(p,'matcha-premium','1 kg',50);x=await t(p,'[data-stock]');ok(/Solo quedan 47,75 kg/.test(x),L('fondo de 50 kg '+x));
+ ok(p.calls.length==0,L('sin llamadas al carrito'));
+ await p.context().close()}
+{const p=await ctx(320,640);await buy(p,'matcha-premium','250 g',3);ok(await p.evaluate(()=>{const d=document.querySelector('.kt-drawer__body');return d.scrollWidth<=d.clientWidth&&document.documentElement.scrollWidth<=innerWidth}),'320 sin desborde');await p.screenshot({path:O+'t-320.png'});
+ await p.evaluate(()=>localStorage.setItem('kohi-tienda-prueba','{"lines":[{"k":"item|kohi-cha-vending-matcha|1","q":3},{"k":"x","q":-2}]}'));await p.reload();ok(await t(p,'[data-unidades]')=='0','cesta manipulada se limpia')}
+await b.close();K.count()})().catch(x=>{console.log(x);process.exit(1)});
