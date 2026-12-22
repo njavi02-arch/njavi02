@@ -1,0 +1,147 @@
+{%- comment -%}
+  Cups, cost per cup, duration and difference between formats of Matcha Premium, and what the subscription would save.
+  Prices: the shop's when kohi-offer-state allows the format; the planned ones, marked as such, only while
+  settings.kc_prem_planned is on. The table reads without JavaScript; assets/kohi-calculadora.js answers to the choices.
+  @example templates/index.kc-formatos.json
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign rows = settings.kc_prem_formats | newline_to_br | strip_newlines | split: '<br />'
+  assign plans = settings.kc_club_plans | newline_to_br | strip_newlines | split: '<br />'
+  assign planned = false
+  assign base = 0
+  assign dose = 2
+-%}
+{%- capture table -%}
+  {%- for row in rows -%}
+    {%- liquid
+      assign part = row | split: '|'
+      assign grams = part[0] | strip | times: 1
+      if grams <= 0
+        continue
+      endif
+      assign label = grams | append: ' g'
+      if grams >= 1000
+        assign label = grams | divided_by: 1000 | append: ' kg'
+      endif
+      assign handle = part[2] | strip
+      assign tea = blank
+      if handle != blank
+        assign tea = all_products[handle]
+      endif
+      assign price = 0
+      if customer.b2b? != true
+        for variant in tea.variants
+          assign size = variant.title | split: ' · ' | first | strip
+          if tea.has_only_default_variant or size == label
+            capture gate
+              render 'kohi-offer-state', item: tea, choice: variant
+            endcapture
+            assign gate = gate | strip
+            if gate == 'open' or gate == 'mixed'
+              assign price = variant.price
+            endif
+            break
+          endif
+        endfor
+        if price == 0 and settings.kc_prem_planned
+          assign price = part[1] | strip | replace: ',', '.' | times: 100 | round
+          assign planned = true
+        endif
+      endif
+      assign club = 0
+      assign months = 0
+      if settings.kc_club_planned or settings.kc_club_live
+        for plan in plans
+          assign bit = plan | split: '|'
+          assign plan_grams = bit[1] | strip | times: 1
+          assign plan_units = bit[2] | strip | times: 1
+          if plan_grams == grams and plan_units == 1
+            assign club = bit[3] | strip | replace: ',', '.' | times: 100 | round
+            assign months = bit[4] | strip | times: 1
+            break
+          endif
+        endfor
+      endif
+      assign cups = grams | divided_by: dose
+      assign gram = price | times: 1.0 | divided_by: grams
+      if base == 0
+        assign base = gram
+      endif
+      assign less = 0
+      if base > 0
+        assign less = gram | times: 100.0 | divided_by: base | round
+        assign less = 100 | minus: less
+      endif
+    -%}
+    <tr data-g="{{ grams }}" data-c="{{ price }}" data-club="{{ club }}" data-months="{{ months }}">
+      <th scope="row">{{ label }}</th>
+      <td data-cell="cups">{{ cups }}</td>
+      <td data-cell="lasts">{% if cups < 60 %}{{ cups }} días{% else %}{{ cups | divided_by: 30.4 | round }} meses{% endif %}</td>
+      {% if price > 0 %}<td>{{ price | money_without_currency }}&nbsp;€</td><td data-cell="cup">{{ gram | times: dose | round | money_without_currency }}&nbsp;€</td><td>{% if less > 0 %}{{ less }}&nbsp;% menos{% else %}Referencia{% endif %}</td>{% endif %}
+    </tr>
+  {%- endfor -%}
+{%- endcapture -%}
+<section class="kc kc-calc" id="calculadora" tabindex="-1" aria-labelledby="kc-calc-{{ section.id }}" data-kc-calc data-planned="{{ planned }}">
+  <header><h2 id="kc-calc-{{ section.id }}">{% render 'kohi-title', text: s.title %}</h2>{% if s.copy != blank %}<p>{{ s.copy | escape }}</p>{% endif %}</header>
+  <div class="kc-calc__app" data-app hidden>
+    <div class="kc-calc__ask">
+      <fieldset><legend>Formato</legend><div data-sizes></div></fieldset>
+      <label>Gramos por taza <output data-out="dose">2 g</output><input type="range" min="1" max="4" step="0.5" value="2" data-dose></label>
+      <label>Tazas al día <output data-out="day">1</output><input type="range" min="1" max="6" step="1" value="1" data-day></label>
+    </div>
+    <dl class="kc-calc__say" aria-live="polite">
+      <div><dt>Tazas</dt><dd data-say="cups"></dd></div>
+      <div data-price><dt>Cada taza</dt><dd data-say="cup"></dd></div>
+      <div><dt>Te dura</dt><dd data-say="lasts"></dd></div>
+      <div data-price><dt>Frente a 30 g</dt><dd data-say="less"></dd></div>
+    </dl>
+    <p class="kc-calc__club" data-say="club" hidden></p>
+  </div>
+  <div class="kc-calc__scroll" tabindex="0" role="region" aria-label="Todos los formatos">
+    <table><thead><tr><th scope="col">Formato</th><th scope="col">Tazas</th><th scope="col">Duración</th>{% if base > 0 %}<th scope="col">Precio</th><th scope="col">Por taza</th><th scope="col">Precio por gramo</th>{% endif %}</tr></thead><tbody>{{ table }}</tbody></table>
+  </div>
+  <p class="kc-calc__note">{% if planned %}Precios previstos, IVA incluido: todavía no están a la venta. {% endif %}Tazas y duración orientativas, según la cantidad que elijas.</p>
+</section>
+<script src="{{ 'kohi-calculadora.js' | asset_url }}" defer="defer"></script>
+{% stylesheet %}
+  .kc-calc { padding: var(--kc-rhythm) var(--kc-rail); background: var(--kc-linen); scroll-margin-block-start: 90px; }
+  .kc-calc h2 { margin: 0; font: 500 var(--kc-title)/1.08 var(--kc-book); letter-spacing: -0.015em; text-wrap: balance; }
+  .kc.kc-calc header p { max-width: 52ch; margin: 14px 0 0; font-size: 1.125rem; }
+  .kc-calc [hidden] { display: none !important; }
+  .kc-calc__app { margin-block-start: clamp(28px, 4vw, 48px); }
+  .kc-calc__ask { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px clamp(24px, 4vw, 56px); align-items: end; }
+  .kc-calc fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .kc-calc legend { margin-block-end: 10px; padding: 0; font-weight: 500; }
+  .kc-calc fieldset div { display: flex; flex-wrap: wrap; gap: 8px; }
+  .kc-calc fieldset label { position: relative; }
+  .kc-calc fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .kc-calc fieldset span { display: grid; place-items: center; min-width: 68px; min-height: 48px; padding: 0 14px; border: 1px solid var(--kc-ink); transition: background-color 0.2s ease, color 0.2s ease; }
+  .kc-calc fieldset input:checked + span { background: var(--kc-tea); border-color: var(--kc-tea); color: #faf7f0; }
+  .kc-calc fieldset input:focus-visible + span { outline: 2px solid var(--kc-tea); outline-offset: 3px; }
+  .kc-calc__ask > label { display: grid; grid-template-columns: 1fr auto; row-gap: 6px; font-weight: 500; }
+  .kc-calc__ask > label input { grid-column: 1 / -1; width: 100%; height: 44px; margin: 0; accent-color: var(--kc-tea); }
+  .kc-calc__say { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: clamp(24px, 3vw, 40px) 0 0; padding-block: 24px; border-block: 1px solid var(--kc-line); }
+  .kc-calc__say dt { font-size: 1rem; }
+  .kc-calc__say dd { margin: 4px 0 0; font: 500 clamp(1.875rem, 1.3rem + 1.8vw, 3rem)/1.05 var(--kc-book); font-variant-numeric: lining-nums tabular-nums; }
+  .kc.kc-calc .kc-calc__club { margin: 18px 0 0; font-size: 1.125rem; }
+  .kc-calc__scroll { overflow-x: auto; margin-block-start: clamp(28px, 4vw, 48px); }
+  .kc-calc table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .kc-calc :is(th, td) { padding: 13px 16px 13px 0; border-block-end: 1px solid var(--kc-line); text-align: start; font-weight: 400; white-space: nowrap; }
+  .kc-calc tbody th { font-weight: 500; }
+  .kc-calc tr[data-on] { box-shadow: inset 0 -2px 0 var(--kc-tea); }
+  .kc.kc-calc .kc-calc__note { margin: 16px 0 0; font-size: 0.9375rem; }
+  @media screen and (max-width: 749px) { .kc-calc__ask { grid-template-columns: minmax(0, 1fr); } .kc-calc__say { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kc-calc fieldset label { flex: 1 0 28%; } .kc-calc fieldset span { min-width: 0; } }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Calculadora",
+  "limit": 1,
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título", "default": "Cuánto cuesta *cada taza*" },
+    { "type": "textarea", "id": "copy", "label": "Texto" },
+    { "type": "paragraph", "content": "Formatos, precios y planes salen de Ajustes del tema: KOHI · Matcha Premium y KOHI · Suscripción Premium." }
+  ],
+  "presets": [{ "name": "KOHI · Calculadora" }]
+}
+{% endschema %}

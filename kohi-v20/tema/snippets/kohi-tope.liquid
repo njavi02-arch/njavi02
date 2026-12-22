@@ -1,0 +1,35 @@
+{%- doc -%}
+  Variants of Matcha Premium and their grams, for the limit of 5 kg per cart (assets/kohi-tope.js).
+  The formats come from settings.kc_prem_formats: grams | price | product handle.
+  @example
+  {% render 'kohi-tope' %}
+{%- enddoc -%}
+{%- liquid
+  assign rows = settings.kc_prem_formats | newline_to_br | strip_newlines | split: '<br />'
+  assign found = 0
+-%}
+{%- capture map -%}
+  {%- for row in rows -%}
+    {%- liquid
+      assign part = row | split: '|'
+      assign grams = part[0] | strip | times: 1
+      assign handle = part[2] | strip
+      assign tea = blank
+      if handle != blank
+        assign tea = all_products[handle]
+      endif
+      assign label = grams | append: ' g'
+      if grams >= 1000
+        assign label = grams | divided_by: 1000 | append: ' kg'
+      endif
+    -%}
+    {%- for variant in tea.variants -%}
+      {%- assign size = variant.title | split: ' · ' | first | split: ',' | first | strip -%}
+      {%- if tea.has_only_default_variant or size == label -%}{%- if found > 0 -%},{%- endif -%}"{{ variant.id }}":{{ grams }}{%- assign found = found | plus: 1 -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if found > 0 -%}
+  <script type="application/json" data-kc-tope>{"limit":{{ settings.kc_prem_limit | default: 5000 }},"formats":{ {{- map -}} }}</script>
+  <script src="{{ 'kohi-tope.js' | asset_url }}"></script>
+{%- endif -%}

@@ -1,0 +1,184 @@
+{
+  "sections": {
+    "member": {
+      "type": "kohi-member",
+      "settings": {
+        "layout": "full",
+        "title": "Suscríbete a tu *matcha favorito*",
+        "copy": "Elige formato y recibe tu matcha cada dos o tres meses, a mejor precio que en compra única.",
+        "soon": "Precios previstos por entrega, IVA incluido. La suscripción todavía no se puede contratar.",
+        "cta": "Comprar una vez",
+        "cta_url": "/?view=kc-formatos#premium",
+        "more": "Comparar las dos formas de comprar",
+        "more_url": "#kc-compara",
+        "eyebrow": "Suscripción"
+      },
+      "blocks": {
+        "gain_1": {
+          "type": "gain",
+          "settings": {
+            "text": "Elige 100 g, 250 g o tres tarros de 100 g"
+          }
+        },
+        "gain_2": {
+          "type": "gain",
+          "settings": {
+            "text": "Recíbelo cada dos o tres meses"
+          }
+        },
+        "gain_3": {
+          "type": "gain",
+          "settings": {
+            "text": "Paga solo el matcha de cada entrega"
+          }
+        }
+      },
+      "block_order": [
+        "gain_1",
+        "gain_2",
+        "gain_3"
+      ]
+    },
+    "film": {
+      "type": "kohi-band",
+      "settings": {
+        "layout": "full",
+        "photo": "shopify://shop_images/kohi-v20-diario.webp",
+        "film": "shopify://files/videos/kohi-v20-latte.mp4",
+        "alt": "Matcha vertido sobre leche con hielo",
+        "title": "El mismo matcha, *a su tiempo.*",
+        "copy": "Es el mismo Matcha Premium de la compra única. Cambian el precio y que no tienes que acordarte de pedirlo.",
+        "credit": "Imagen de ambiente creada con IA."
+      }
+    },
+    "compare": {
+      "type": "kohi-compare",
+      "settings": {
+        "title": "Compra única *o suscripción*",
+        "once": "Compra única",
+        "club": "Suscripción",
+        "note": "Los códigos de descuento no se aplican a las suscripciones."
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "topic": "Precio",
+            "once": "El del formato que elijas.",
+            "club": "Menor en cada entrega, según la tabla."
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "topic": "Se repite",
+            "once": "No. Compras una vez.",
+            "club": "Sí, cada dos o tres meses."
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "topic": "Cobro",
+            "once": "Una vez, al comprar.",
+            "club": "Con cada entrega, sin cuota aparte."
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "topic": "Envío",
+            "once": "6,99 €, gratis desde 55 €.",
+            "club": "6,99 €, gratis desde 55 €."
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "topic": "Regalos",
+            "once": "Los de la campaña vigente.",
+            "club": "Los de Premium, cuando estén confirmados."
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "topic": "Cancelar",
+            "once": "No hace falta.",
+            "club": "Las opciones y los plazos se verán antes de contratar."
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6"
+      ]
+    },
+    "faq": {
+      "type": "kohi-process",
+      "settings": {
+        "title": "Preguntas sobre la suscripción",
+        "copy": ""
+      },
+      "blocks": {
+        "q1": {
+          "type": "step",
+          "settings": {
+            "name": "¿Puedo suscribirme ya?",
+            "copy": "Todavía no. Los precios son los previstos y no se cobra nada.",
+            "who": "none"
+          }
+        },
+        "q2": {
+          "type": "step",
+          "settings": {
+            "name": "¿Por qué cada dos o tres meses?",
+            "copy": "Es lo que suele durar cada formato con una taza de 2 g al día: 100 g dan para unos 50 días y 250 g, para unos cuatro meses.",
+            "who": "none"
+          }
+        },
+        "q3": {
+          "type": "step",
+          "settings": {
+            "name": "¿Cuánto cuesta el envío?",
+            "copy": "6,99 € en España, y gratis desde 55 €.",
+            "who": "none"
+          }
+        },
+        "q4": {
+          "type": "step",
+          "settings": {
+            "name": "¿Cómo se cancela?",
+            "copy": "Desde tu cuenta de cliente. Verás los plazos y las opciones para cambiar, pausar o cancelar antes de contratar.",
+            "who": "none"
+          }
+        },
+        "q5": {
+          "type": "step",
+          "settings": {
+            "name": "¿Es lo mismo que hacerse Premium?",
+            "copy": "La suscripción es el matcha que recibes. Premium son las ventajas que lo acompañan, sin cuota aparte.",
+            "who": "none"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ]
+    }
+  },
+  "order": [
+    "member",
+    "film",
+    "compare",
+    "faq"
+  ]
+}

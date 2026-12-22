@@ -1,0 +1,190 @@
+{%- comment -%}
+  Promotional bar of the header: one row that travels from right to left without a seam.
+  The server prints the messages once. The script copies the group until it covers any screen plus one spare,
+  and the loop moves exactly one group, so the restart falls on an identical picture.
+  Shown only in the private preview while `preview_only` is on, and until the end of `end_date` in shop time.
+  @example sections/header-group.json
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign private = false
+  if theme.role != 'main' or request.design_mode
+    assign private = true
+  endif
+  assign show = s.enabled
+  if s.preview_only and private == false
+    assign show = false
+  endif
+  assign ends = 0
+  if s.end_date != blank
+    assign ends = s.end_date | strip | slice: 0, 10 | append: ' 23:59:59' | date: '%s' | plus: 0
+    assign now = 'now' | date: '%s' | plus: 0
+    if s.hide_when_expired and ends > 1000000000 and now > ends
+      assign show = false
+    endif
+  endif
+-%}
+{%- if show and section.blocks.size > 0 -%}
+  <kohi-anuncio class="kc-anun is-still" role="region" aria-label="{{ s.aria_label | escape }}" data-kc-tick
+    {% if s.hide_when_expired and ends > 1000000000 %}data-ends="{{ ends }}"{% endif %} data-seconds="{{ s.duration_seconds }}"
+    style="--an-bg:{{ s.bg_color }};--an-fg:{{ s.text_color }};--an-star:{{ s.star_color }};--an-h:{{ s.height_desktop }}px;--an-hm:{{ s.height_mobile }}px">
+    <div class="kc-anun__view">
+      <div class="kc-anun__track">
+        <ul role="list">
+          {%- for block in section.blocks -%}
+            {%- if block.settings.text != blank -%}
+              <li {{ block.shopify_attributes }}>
+                <svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M12 1.5 14.7 9.3 22.5 12l-7.8 2.7L12 22.5l-2.7-7.8L1.5 12l7.8-2.7z"/></svg>
+                {%- if block.settings.link != blank -%}
+                  <a href="{{ block.settings.link }}">{{ block.settings.text | escape }}</a>
+                {%- else -%}
+                  <span>{{ block.settings.text | escape }}</span>
+                {%- endif -%}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+    <button type="button" class="kc-anun__stop" aria-label="{{ s.pause_label | escape }}" data-pause="{{ s.pause_label | escape }}" data-play="{{ s.play_label | escape }}">
+      <svg viewBox="0 0 12 12" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M2 1h2.6v10H2zM7.4 1H10v10H7.4z"/><path d="M2.5 1 11 6l-8.5 5z"/></svg>
+    </button>
+  </kohi-anuncio>
+{%- endif -%}
+{% stylesheet %}
+  .kc-anun { display: block; position: relative; height: var(--an-h); background: var(--an-bg); color: var(--an-fg); overflow: hidden; }
+  .kc-anun__view { height: 100%; overflow: hidden; }
+  .kc-anun__track { display: flex; width: max-content; height: 100%; }
+  .kc-anun ul { display: flex; flex: none; height: 100%; margin: 0; padding: 0; list-style: none; }
+  .kc-anun li { display: flex; flex: none; align-items: center; white-space: nowrap; }
+  .kc-anun li svg { flex: none; color: var(--an-star); }
+  .kc-anun li > :is(a, span) { display: flex; align-items: center; height: 100%; padding-inline: 24px; color: inherit; font: 500 0.75rem/1 var(--font-body--family); letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; }
+  .kc-anun li > a:hover { text-decoration: underline; text-underline-offset: 5px; }
+  .kc-anun li > a:focus-visible, .kc-anun__stop:focus-visible { outline: 2px solid var(--an-star); outline-offset: -5px; }
+  .kc-anun__stop { position: absolute; inset-block: 0; inset-inline-end: 0; display: grid; place-items: center; width: 44px; padding: 0; border: 0; background: var(--an-bg); color: inherit; cursor: pointer; }
+  .kc-anun__stop::before { content: ''; position: absolute; inset-block: 0; inset-inline-end: 100%; width: 32px; background: linear-gradient(to left, var(--an-bg), transparent); pointer-events: none; }
+  .kc-anun__stop svg { opacity: 0.8; transition: opacity 0.2s; }
+  .kc-anun__stop:hover svg { opacity: 1; }
+  .kc-anun:not(.is-still) .kc-anun__stop path + path, .kc-anun.is-still .kc-anun__stop path:first-child { display: none; }
+  .kc-anun:not(.is-ready) .kc-anun__stop { visibility: hidden; }
+  .kc-anun.is-ready .kc-anun__track { animation: kc-anun var(--an-t) linear infinite; will-change: transform; }
+  .kc-anun.is-still .kc-anun__track, .kc-anun__track:focus-within { animation-play-state: paused; }
+  .kc-anun.is-still .kc-anun__view { overflow-x: auto; scrollbar-width: none; }
+  @media (hover: hover) { .kc-anun__track:hover { animation-play-state: paused; } }
+  @keyframes kc-anun { to { transform: translate3d(calc(-1 * var(--an-w)), 0, 0); } }
+  @media screen and (max-width: 749px) {
+    .kc-anun { height: var(--an-hm); }
+    .kc-anun li > :is(a, span) { padding-inline: 18px; font-size: 0.6875rem; }
+  }
+{% endstylesheet %}
+{% javascript %}
+  if (!customElements.get('kohi-anuncio')) {
+    customElements.define('kohi-anuncio', class extends HTMLElement {
+      #own = null;
+      #width = 0;
+      #watch = [];
+      #timer = 0;
+
+      connectedCallback() {
+        this.track = this.querySelector('.kc-anun__track');
+        this.group = this.track?.querySelector('ul');
+        this.button = this.querySelector('.kc-anun__stop');
+        if (!this.group || !this.button) return;
+        this.button.onclick = () => {
+          this.#own = this.classList.contains('is-still');
+          this.#state();
+        };
+        const size = new ResizeObserver(() => this.#fill());
+        size.observe(this);
+        size.observe(this.group);
+        /* The footer switch and the system preference arrive through html[data-kc-motion]. */
+        const page = new MutationObserver((changes) => {
+          if (changes.every((change) => change.oldValue === document.documentElement.dataset.kcMotion)) return;
+          this.#own = null;
+          this.#state();
+        });
+        page.observe(document.documentElement, { attributeFilter: ['data-kc-motion'], attributeOldValue: true });
+        this.#watch = [size, page];
+        this.#fill();
+        this.#state();
+        this.#expire();
+      }
+
+      disconnectedCallback() {
+        for (const observer of this.#watch) observer.disconnect();
+        clearTimeout(this.#timer);
+      }
+
+      #state() {
+        const moves = this.#own ?? document.documentElement.dataset.kcMotion === 'play';
+        this.classList.toggle('is-still', !moves);
+        this.button.setAttribute('aria-label', moves ? this.button.dataset.pause : this.button.dataset.play);
+        if (moves) this.querySelector('.kc-anun__view').scrollLeft = 0;
+      }
+
+      /* Enough copies to cover the screen after a whole turn, whatever its width. */
+      #fill() {
+        const width = this.group.getBoundingClientRect().width;
+        if (!width) return;
+        const copies = Math.ceil(this.clientWidth / width);
+        while (this.track.children.length < copies + 1) {
+          const copy = this.group.cloneNode(true);
+          copy.setAttribute('aria-hidden', 'true');
+          for (const item of copy.querySelectorAll('*')) {
+            item.removeAttribute('data-shopify-editor-block');
+            if (item.matches('a')) item.tabIndex = -1;
+          }
+          this.track.append(copy);
+        }
+        while (this.track.children.length > copies + 1) this.track.lastElementChild.remove();
+        if (width === this.#width) return;
+        this.#width = width;
+        this.style.setProperty('--an-w', `${width}px`);
+        this.style.setProperty('--an-t', `${this.dataset.seconds}s`);
+        this.classList.add('is-ready');
+      }
+
+      #expire() {
+        const left = Number(this.dataset.ends) * 1000 - Date.now();
+        if (!this.dataset.ends) return;
+        if (left <= 0) { this.remove(); return; }
+        this.#timer = setTimeout(() => this.#expire(), Math.min(left + 1000, 3600000));
+      }
+    });
+  }
+{% endjavascript %}
+{% schema %}
+{
+  "name": "KOHI · Barra promocional",
+  "enabled_on": { "groups": ["header"] },
+  "limit": 1,
+  "max_blocks": 10,
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Activar la barra", "default": true },
+    { "type": "checkbox", "id": "preview_only", "label": "Solo en la vista previa privada", "default": true, "info": "Mientras esté marcado, los clientes no la ven aunque se publique el tema." },
+    { "type": "text", "id": "end_date", "label": "Último día visible (AAAA-MM-DD)", "default": "2027-01-31", "info": "Se ve durante todo ese día, en el horario de la tienda." },
+    { "type": "checkbox", "id": "hide_when_expired", "label": "Ocultar al terminar", "default": true },
+    { "type": "header", "content": "Aspecto" },
+    { "type": "color", "id": "bg_color", "label": "Fondo", "default": "#233D2B" },
+    { "type": "color", "id": "text_color", "label": "Texto", "default": "#F3EEE3" },
+    { "type": "color", "id": "star_color", "label": "Estrellas", "default": "#C8AE7D" },
+    { "type": "range", "id": "height_desktop", "label": "Altura en ordenador", "min": 32, "max": 44, "step": 1, "unit": "px", "default": 36 },
+    { "type": "range", "id": "height_mobile", "label": "Altura en móvil", "min": 28, "max": 40, "step": 1, "unit": "px", "default": 34 },
+    { "type": "range", "id": "duration_seconds", "label": "Duración de una vuelta", "min": 15, "max": 90, "step": 1, "unit": "s", "default": 30, "info": "Más segundos, más despacio." },
+    { "type": "header", "content": "Accesibilidad" },
+    { "type": "text", "id": "aria_label", "label": "Nombre de la barra", "default": "Promociones de KOHI & CHA" },
+    { "type": "text", "id": "pause_label", "label": "Botón de pausa", "default": "Pausar las promociones" },
+    { "type": "text", "id": "play_label", "label": "Botón de reanudar", "default": "Reanudar las promociones" }
+  ],
+  "blocks": [
+    {
+      "type": "announcement", "name": "Mensaje promocional",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Texto", "default": "ESPECIAL NAVIDAD" },
+        { "type": "url", "id": "link", "label": "Página de destino" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "KOHI · Barra promocional", "blocks": [{ "type": "announcement" }] }]
+}
+{% endschema %}

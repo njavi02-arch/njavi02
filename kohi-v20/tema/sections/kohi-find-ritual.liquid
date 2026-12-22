@@ -1,0 +1,173 @@
+{% comment %}
+  Section contract. "Encuentra tu ritual": curated range and guided choice.
+  Reference blocks are editorial. A price, a cost per cup or a product link is
+  printed only when kohi-offer-state permits that exact format; otherwise the
+  reference is shown without price. Product handles, tags and metafields are
+  never written to the page.
+  @example Home (strip), Matcha guide (full) and an empty catalogue (range).
+{% endcomment %}
+{% liquid
+  assign s = section.settings
+  assign full = false
+  if s.layout == 'full'
+    assign full = true
+  endif
+  assign show = true
+  if s.only_empty and collection != blank and collection.products_count > 0
+    assign show = false
+  endif
+  assign guide_url = routes.root_url | append: '?view=kc-formatos'
+  capture ritual_url
+    render 'kohi-route', destination: 'como-preparar-matcha'
+  endcapture
+  assign ritual_url = ritual_url | strip
+  assign any_price = false
+%}
+{% if show %}
+{% if settings.kc_demo_on and s.layout == 'strip' %}<div class="kc kt" data-kt-mount="destacados" data-titulo="{{ s.heading | escape }}"></div>{% endif %}
+<section class="kc kfr kfr--{{ s.layout }}" aria-labelledby="kfr-{{ section.id }}"{% if full %} data-kfr{% endif %}{% if s.layout == 'strip' %} data-kt-native{% endif %}>
+  <div class="kfr-wrap">
+    <header class="kfr-head">
+      {% if full %}<h1 id="kfr-{{ section.id }}">{% render 'kohi-title', text: s.heading %}</h1>{% else %}<h2 id="kfr-{{ section.id }}">{% render 'kohi-title', text: s.heading %}</h2>{% endif %}
+      {{ s.intro }}
+      {% if full %}<a class="kc-btn" href="#encuentra">{{ s.cta | escape }}</a>{% else %}<a class="kfr-link" href="{% if s.cta_url != blank %}{{ s.cta_url }}{% else %}{{ guide_url }}#encuentra{% endif %}">{{ s.cta | escape }}</a>{% endif %}
+    </header>
+    <ul class="kfr-range" role="list"{% if s.layout == 'strip' %} tabindex="0" aria-label="{{ s.heading | remove: '*' | escape }}"{% endif %}>
+      {% for block in section.blocks %}
+        {% liquid
+          assign b = block.settings
+          assign tea = b.product
+          assign tea_url = ''
+          assign lowest = 0
+          assign sizes = b.formats | split: ','
+          assign home_sizes = ''
+          for size in sizes
+            assign grams = size | strip | plus: 0
+            if grams > 0 and grams < 500
+              assign home_sizes = home_sizes | append: grams | append: ','
+            endif
+          endfor
+        %}
+        {% capture prices %}
+          {%- if tea != blank and customer.b2b? != true -%}
+            {%- for variant in tea.variants -%}
+              {%- if variant.available and variant.price > 0 -%}
+                {%- capture gate -%}{%- render 'kohi-offer-state', item: tea, choice: variant -%}{%- endcapture -%}
+                {%- if gate == 'open' or gate == 'mixed' -%}
+                  {%- assign weight = variant.title | split: ' · ' | first | strip -%}
+                  {%- unless weight contains 'kg' -%}
+                    {%- assign grams = weight | remove: ' g' | plus: 0 -%}
+                    {%- if grams > 0 and grams < 500 -%}
+                      {%- assign tea_url = tea.url -%}
+                      {%- assign any_price = true -%}
+                      {%- if lowest == 0 or variant.price < lowest -%}{%- assign lowest = variant.price -%}{%- endif -%}
+                      {{- grams }}:{{ variant.price }},
+                    {%- endif -%}
+                  {%- endunless -%}
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+        {% endcapture %}
+        <li class="kfr-item" id="kfr-{{ block.id }}" {{ block.shopify_attributes }}
+          {% if full %}data-ref data-name="{{ b.name | escape }}" data-uses="{{ b.uses | escape }}" data-strength="{{ b.strength }}" data-pure="{{ b.pure }}" data-sizes="{{ home_sizes }}" data-prices="{{ prices | strip }}" data-url="{{ tea_url }}" data-why="{{ b.why | escape }}"{% endif %}>
+          <div class="kfr-pic">
+            {% if b.image != blank %}{{ b.image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '240,360,480,720,1000', sizes: '(min-width: 990px) 30vw, (min-width: 560px) 45vw, 72vw', alt: b.name }}{% endif %}
+          </div>
+          <h3>{% if tea_url != blank %}<a href="{{ tea_url }}">{{ b.name | escape }}</a>{% else %}{{ b.name | escape }}{% endif %}</h3>
+          <p>{{ b.note | escape }}</p>
+          <dl>
+            <div><dt>Intensidad</dt><dd>{% case b.strength %}{% when 1 %}Suave{% when 2 %}Equilibrada{% else %}Intensa{% endcase %}</dd></div>
+            <div><dt>Formatos</dt><dd>{% for size in sizes %}{% assign grams = size | strip | plus: 0 %}{% if grams >= 1000 %}{{ grams | divided_by: 1000 }}&nbsp;kg{% else %}{{ grams }}&nbsp;g{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</dd></div>
+            {% if lowest > 0 %}<div><dt>Precio</dt><dd>Desde {{ lowest | money_without_currency | append: ' €' }}</dd></div>{% endif %}
+          </dl>
+        </li>
+      {% endfor %}
+    </ul>
+    <p class="kfr-note">Imágenes de referencia del envase.{% unless any_price %} Los precios se mostrarán cuando abramos la venta.{% endunless %}</p>
+  </div>
+
+  {% if full %}
+  <div class="kfr-guide" id="encuentra" tabindex="-1">
+    <div class="kfr-guide__in">
+      <div class="kfr-guide__pic">
+        {% if s.photo != blank %}{{ s.photo | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '360,540,720,1000', sizes: '(min-width: 850px) 40vw, 100vw', alt: '' }}{% endif %}
+      </div>
+      <div class="kfr-guide__body">
+        <h2>{{ s.guide_title | escape }}</h2>
+        <noscript><p>Compara arriba el uso y la intensidad de cada matcha. La guía interactiva necesita JavaScript.</p></noscript>
+        <div data-steps hidden>
+          <p class="kfr-count" data-count aria-live="polite"></p>
+          {% liquid
+            assign asks = 'nivel;¿Has probado el matcha antes?;nuevo=Todavía no,poco=Alguna vez,habitual=Lo tomo a menudo|uso;¿Cómo quieres prepararlo?;agua=Solo con agua,latte=Con leche o bebida vegetal,sabor=Con un toque de vainilla o fruta,cocina=En postres y desayunos|fuerza;¿Qué intensidad buscas?;1=Suave,2=Equilibrada,3=Intensa,0=No lo sé|ritmo;¿Cuántas tazas tomarías a la semana?;2=Una o dos,5=Casi cada día,7=Una al día,14=Dos al día|gasto;¿Qué prefieres gastar ahora?;menos=Lo mínimo para probar,medio=Un punto intermedio,taza=Más cantidad y menos coste por taza' | split: '|'
+          %}
+          {% for ask in asks %}
+            {% assign part = ask | split: ';' %}
+            {% assign options = part[2] | split: ',' %}
+            <fieldset data-step="{{ part[0] }}"{% unless forloop.first %} hidden{% endunless %}>
+              <legend tabindex="-1">{{ part[1] }}</legend>
+              {% for option in options %}
+                {% assign pair = option | split: '=' %}
+                <button type="button" data-value="{{ pair[0] }}" aria-pressed="false">{{ pair[1] }}</button>
+              {% endfor %}
+            </fieldset>
+          {% endfor %}
+          <button type="button" class="kfr-back" data-back hidden>Volver a la pregunta anterior</button>
+        </div>
+        <div class="kfr-result" data-result data-ritual="{{ ritual_url | escape }}" data-club="{{ routes.root_url }}?view=kc-suscripcion" data-shop="{{ routes.root_url }}?view=kc-tienda" data-currency="{{ cart.currency.iso_code | default: shop.currency }}" data-locale="{{ request.locale.iso_code }}" hidden>
+          <p class="kfr-count">Tu matcha</p>
+          <div class="kfr-pick">
+            <div class="kfr-pick__pic" data-pic></div>
+            <div>
+              <h3 data-title tabindex="-1"></h3>
+              <p data-why></p>
+              <dl data-facts></dl>
+            </div>
+          </div>
+          <div class="kfr-actions">
+            <button type="button" class="kc-btn" data-add hidden>Añadir al carrito</button>
+            <a class="kc-btn" data-main></a>
+            <a class="kfr-link" data-second></a>
+          </div>
+          <p class="kfr-alt" data-alt></p>
+          <p class="kfr-note" data-tools></p>
+          <button type="button" class="kfr-back" data-restart>Empezar de nuevo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="{{ 'kohi-find-ritual.js' | asset_url }}" defer="defer"></script>
+  {% endif %}
+</section>
+{% endif %}
+{% schema %}
+{
+  "name": "KOHI · Gama y guía",
+  "enabled_on": {"templates": ["index", "collection", "page"]},
+  "settings": [
+    {"type": "select", "id": "layout", "label": "Presentación", "default": "full", "options": [{"value": "full", "label": "Gama y guía"}, {"value": "strip", "label": "Franja de portada"}, {"value": "range", "label": "Solo gama"}]},
+    {"type": "checkbox", "id": "only_empty", "label": "Mostrar solo si la colección está vacía", "default": false},
+    {"type": "text", "id": "heading", "label": "Título", "default": "Nuestro matcha."},
+    {"type": "richtext", "id": "intro", "label": "Introducción", "default": "<p>Compara cada matcha por su uso y su intensidad.</p>"},
+    {"type": "text", "id": "cta", "label": "Acción", "default": "Encuentra tu ritual"},
+    { "type": "url", "id": "cta_url", "label": "Enlace del botón" },
+    {"type": "text", "id": "guide_title", "label": "Título de la guía", "default": "Encuentra tu ritual"},
+    {"type": "image_picker", "id": "photo", "label": "Fotografía de la guía"}
+  ],
+  "blocks": [
+    {"type": "ref", "name": "Referencia", "settings": [
+      {"type": "product", "id": "product", "label": "Producto"},
+      {"type": "image_picker", "id": "image", "label": "Imagen"},
+      {"type": "text", "id": "name", "label": "Nombre"},
+      {"type": "text", "id": "note", "label": "Para qué es"},
+      {"type": "text", "id": "why", "label": "Motivo de la recomendación"},
+      {"type": "text", "id": "uses", "label": "Usos por prioridad", "info": "agua, latte, sabor, cocina"},
+      {"type": "range", "id": "strength", "label": "Intensidad", "min": 1, "max": 3, "step": 1, "default": 1},
+      {"type": "checkbox", "id": "pure", "label": "Matcha puro (calcula tazas de 2 g)", "default": true},
+      {"type": "text", "id": "formats", "label": "Formatos en gramos", "default": "30, 100, 250"}
+    ]}
+  ],
+  "max_blocks": 8,
+  "presets": [{"name": "KOHI · Gama y guía"}]
+}
+{% endschema %}

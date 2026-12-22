@@ -1,0 +1,164 @@
+{%- comment -%}
+  "Crea tu propio ritual": tea, format, utensils and extras, with the total as you choose.
+  Shoppers only see products that kohi-offer-state allows. In the private preview the choices come from the trial
+  catalogue (snippets/kohi-prueba-datos.liquid) and go to the trial cart. A utensil without product says so.
+  @example templates/index.kc-crea.json
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- capture goods -%}
+  {%- assign first = true -%}
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign item = block.settings.product
+      if item == blank or customer.b2b?
+        continue
+      endif
+      capture variants
+        for variant in item.variants
+          if variant.available and variant.price > 0
+            capture gate
+              render 'kohi-offer-state', item: item, choice: variant
+            endcapture
+            assign gate = gate | strip
+            if gate == 'open' or gate == 'mixed'
+              echo '{"id":'
+              echo variant.id
+              echo ',"t":'
+              echo variant.title | replace: 'Default Title', '' | json
+              echo ',"c":'
+              echo variant.price
+              echo '},'
+            endif
+          endif
+        endfor
+      endcapture
+      assign variants = variants | strip_newlines | strip
+      if variants == blank
+        continue
+      endif
+      assign size = variants.size | minus: 1
+      assign variants = variants | slice: 0, size
+    -%}
+    {%- unless first -%},{%- endunless -%}
+    {"slot":{{ block.type | json }},"tool":{{ block.settings.name | json }},"n":{{ item.title | json }},"img":{{ item.featured_image | image_url: width: 480 | json }},"url":{{ item.url | json }},"v":[{{ variants }}]}
+    {%- assign first = false -%}
+  {%- endfor -%}
+{%- endcapture -%}
+<section class="kc kc-crea" aria-labelledby="kc-crea-{{ section.id }}" data-kc-crea data-goal="{{ settings.kc_ship_goal | default: 55 | times: 100 | round }}" data-ship="{{ settings.kc_club_ship | default: 6.99 | times: 100 | round }}">
+  <header>
+    <div>
+      <h1 id="kc-crea-{{ section.id }}">{% render 'kohi-title', text: s.title %}</h1>
+      <p>{{ s.copy | escape }}</p>
+    </div>
+    {% if s.photo != blank %}<figure>{{ s.photo | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480,750,1080,1600', sizes: '(min-width: 990px) 50vw, 100vw', alt: s.photo_alt }}{% if s.credit != blank %}<figcaption>{{ s.credit | escape }}</figcaption>{% endif %}</figure>{% endif %}
+  </header>
+  <script type="application/json" data-goods>[{{ goods }}]</script>
+  <noscript><p>Para elegir tu ritual hace falta JavaScript. También puedes comprar cada producto desde el <a href="{% render 'kohi-route', destination: 'catalogo' %}">catálogo</a>.</p></noscript>
+  <div class="kc-crea__in" data-app hidden>
+    <form data-form>
+      <fieldset data-step="tea"><legend>Tu matcha</legend><div class="kc-crea__teas" data-teas></div></fieldset>
+      <fieldset data-step="size"><legend>El formato</legend><div class="kc-crea__sizes" data-sizes></div></fieldset>
+      <fieldset data-step="tools"><legend>Los utensilios</legend>
+        <ul role="list" class="kc-crea__tools" data-tool-list>
+          {%- for block in section.blocks -%}{%- if block.type == 'tool' -%}
+            <li data-tool="{{ block.settings.name | escape }}" {{ block.shopify_attributes }}><span><strong>{{ block.settings.name | escape }}</strong><small>{{ block.settings.help | escape }}</small></span><em data-state>No disponible</em></li>
+          {%- endif -%}{%- endfor -%}
+        </ul>
+      </fieldset>
+      <fieldset data-step="extras"><legend>Para completarlo</legend><div class="kc-crea__extras" data-extras></div></fieldset>
+    </form>
+    <aside aria-labelledby="kc-crea-sum-{{ section.id }}">
+      <h2 id="kc-crea-sum-{{ section.id }}">Tu ritual</h2>
+      <ul role="list" data-lines></ul>
+      <p class="kc-crea__total"><span>Total</span> <strong data-total aria-live="polite"></strong></p>
+      <p class="kc-crea__ship" data-ship-note></p>
+      <button type="button" class="kc-btn" data-add>Añadir al carrito</button>
+      <p class="kc-crea__say" role="status" data-say></p>
+    </aside>
+  </div>
+  <div class="kc-crea__closed" data-closed hidden><p>Podrás montar tu ritual en cuanto abramos la venta.</p><a class="kc-btn" href="{% render 'kohi-route', destination: 'catalogo' %}">Ver el catálogo</a></div>
+</section>
+<script src="{{ 'kohi-crea.js' | asset_url }}" type="module"></script>
+{% stylesheet %}
+  .kc-crea > header { container-type: inline-size; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; background: var(--kc-linen); }
+  .kc-crea > header > div { padding: clamp(32px, 5vw, 80px) clamp(24px, 5vw, 80px) clamp(32px, 5vw, 80px) max(clamp(1.25rem, 5vw, 5rem), calc(50cqw - 660px)); }
+  body:not(.kc-home) #MainContent .kc-crea h1 { margin: 0; font: 500 var(--kc-title)/1.06 var(--kc-book); letter-spacing: -0.015em; text-wrap: balance; }
+  .kc.kc-crea header p { max-width: 40ch; margin: 18px 0 0; font-size: 1.125rem; line-height: 1.55; }
+  .kc-crea figure { position: relative; margin: 0; align-self: stretch; min-height: clamp(18rem, 28vw, 27rem); }
+  .kc-crea figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .kc-crea figcaption { position: absolute; inset: auto 0 0 auto; padding: 6px 12px; background: rgb(250 247 240 / 0.9); font-size: 0.875rem; }
+  .kc-crea [hidden] { display: none !important; }
+  .kc-crea__in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(300px, 4fr); gap: clamp(32px, 6vw, 88px); align-items: start; padding: clamp(36px, 5vw, 72px) var(--kc-rail) var(--kc-rhythm); }
+  .kc-crea fieldset { min-width: 0; margin: 0 0 clamp(32px, 4vw, 52px); padding: 0; border: 0; }
+  .kc-crea legend { margin-block-end: 16px; padding: 0; font: 500 1.875rem/1.1 var(--kc-book); letter-spacing: -0.01em; }
+  .kc-crea__teas { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 24px 16px; }
+  .kc-crea__teas label, .kc-crea__sizes label { position: relative; display: block; cursor: pointer; }
+  .kc-crea__teas input, .kc-crea__sizes input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .kc-crea__teas img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--kc-linen); transition: box-shadow 0.2s ease; }
+  .kc-crea__teas b { display: block; margin-block-start: 10px; font-weight: 500; line-height: 1.3; }
+  .kc-crea__teas small { display: block; font-size: 0.9375rem; }
+  .kc-crea__teas input:checked ~ img { box-shadow: 0 0 0 2px var(--kc-paper), 0 0 0 4px var(--kc-tea); }
+  .kc-crea__teas input:focus-visible ~ img, .kc-crea__sizes input:focus-visible ~ span { outline: 2px solid var(--kc-tea); outline-offset: 6px; }
+  .kc-crea__sizes { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+  .kc-crea__sizes span { display: grid; gap: 2px; min-height: 76px; padding: 12px 14px; border: 1px solid var(--kc-line); transition: background-color 0.2s ease, color 0.2s ease; font-variant-numeric: tabular-nums; }
+  .kc-crea__sizes b { font-weight: 500; }
+  .kc-crea__sizes small { font-size: 0.875rem; }
+  .kc-crea__sizes input:checked ~ span { background: var(--kc-tea); border-color: var(--kc-tea); color: #faf7f0; }
+  .kc-crea__tools { margin: 0; padding: 0; list-style: none; border-block-start: 1px solid var(--kc-line); }
+  .kc-crea__tools li, .kc-crea__extras label { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding-block: 10px; border-block-end: 1px solid var(--kc-line); }
+  .kc-crea__tools strong, .kc-crea__extras b { display: block; font-weight: 500; }
+  .kc-crea small { line-height: 1.4; }
+  .kc-crea__tools small { display: block; font-size: 0.9375rem; }
+  .kc-crea__tools em { font-style: normal; font-size: 0.9375rem; text-align: end; }
+  .kc-crea__tools label { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+  .kc-crea__extras { border-block-start: 1px solid var(--kc-line); }
+  .kc.kc-crea .kc-crea__extras label { flex-flow: row nowrap; justify-content: flex-start; width: 100%; margin: 0; text-align: start; cursor: pointer; font-size: 1rem; }
+  .kc-crea__extras span { flex: 1; }
+  .kc-crea__extras small { display: block; font-size: 0.9375rem; }
+  .kc.kc-crea input[type='checkbox'] { flex: none; width: 22px; height: 22px; min-height: 0; margin: 0; accent-color: var(--kc-tea); }
+  .kc-crea aside { position: sticky; inset-block-start: calc(var(--header-height, 72px) + 20px); padding: 28px; background: var(--kc-linen); }
+  .kc-crea aside h2 { margin: 0 0 14px; font: 500 1.875rem/1.1 var(--kc-book); }
+  .kc-crea aside ul { margin: 0; padding: 0; list-style: none; }
+  .kc-crea aside li { display: flex; justify-content: space-between; gap: 16px; padding-block: 10px; border-block-start: 1px solid var(--kc-line); font-variant-numeric: tabular-nums; }
+  .kc-crea aside li small { display: block; font-size: 0.9375rem; }
+  .kc.kc-crea .kc-crea__total { display: flex; justify-content: space-between; align-items: baseline; margin: 0; padding-block: 16px 6px; border-block-start: 1px solid var(--kc-ink); }
+  .kc-crea__total strong { font-size: 1.625rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .kc.kc-crea .kc-crea__ship { margin: 0 0 18px; font-size: 0.9375rem; line-height: 1.45; }
+  .kc-crea aside .kc-btn { width: 100%; justify-content: center; margin: 0; }
+  .kc.kc-crea .kc-crea__say { margin: 10px 0 0; font-size: 0.9375rem; }
+  .kc.kc-crea .kc-crea__say:empty { display: none; }
+  .kc-crea__closed { padding: clamp(36px, 5vw, 72px) var(--kc-rail) var(--kc-rhythm); }
+  @media screen and (max-width: 989px) {
+    .kc-crea__in { grid-template-columns: minmax(0, 1fr); padding-block-end: 0; }
+    .kc-crea aside { inset-block: auto 0; z-index: 2; margin-inline: calc(-1 * var(--kc-rail)); padding: 14px var(--kc-rail) calc(14px + var(--kt-lift, 0px) + env(safe-area-inset-bottom)); }
+    .kc-crea aside :is(h2, ul, .kc-crea__ship) { display: none; }
+    .kc-crea aside .kc-crea__total.kc-crea__total { padding: 0 0 8px; border: 0; }
+    .kc-crea__total strong { font-size: 1.25rem; }
+  }
+  @media screen and (max-width: 749px) {
+    .kc-crea > header { grid-template-columns: minmax(0, 1fr); }
+    .kc-crea > header > div { padding: 32px 20px; }
+    .kc-crea figure { min-height: 0; aspect-ratio: 16 / 10; order: -1; }
+    .kc-crea__teas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kc-crea__sizes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Crea tu ritual",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título", "default": "Crea tu *propio ritual*" },
+    { "type": "textarea", "id": "copy", "label": "Texto" },
+    { "type": "image_picker", "id": "photo", "label": "Fotografía" },
+    { "type": "text", "id": "photo_alt", "label": "Texto alternativo" },
+    { "type": "text", "id": "credit", "label": "Pie de foto" }
+  ],
+  "blocks": [
+    { "type": "tea", "name": "Matcha", "settings": [{ "type": "product", "id": "product", "label": "Producto" }] },
+    { "type": "tool", "name": "Utensilio", "settings": [{ "type": "text", "id": "name", "label": "Nombre" }, { "type": "text", "id": "help", "label": "Para qué sirve" }, { "type": "product", "id": "product", "label": "Producto", "info": "Sin producto se muestra como pendiente." }] },
+    { "type": "extra", "name": "Complemento", "settings": [{ "type": "product", "id": "product", "label": "Producto" }] }
+  ],
+  "max_blocks": 30,
+  "presets": [{ "name": "KOHI · Crea tu ritual" }]
+}
+{% endschema %}

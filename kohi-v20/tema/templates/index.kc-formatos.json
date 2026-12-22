@@ -1,0 +1,229 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "kohi_growth_v51": {
+      "type": "kohi-growth-v51",
+      "settings": {
+        "retail_product": "kohi-cha-matcha-premium-30g",
+        "professional_product": "kohi-cha-matcha-premium-1kg-profesional",
+        "help_page": "preguntas-frecuentes",
+        "heading": "Elegir y conservar tu matcha",
+        "intro": "<p>Qué formato va mejor en casa y en barra, y las dudas más habituales.</p>",
+        "retail_heading": "Matcha Premium · 30 g",
+        "retail_copy": "<p>De 12 a 15 tazas con una dosis de 2 a 2,5 g. Para probar distintas recetas en casa.</p>",
+        "pro_heading": "Matcha Premium · 1 kg",
+        "pro_copy": "<p>Entre 400 y 500 preparaciones de 2 a 2,5 g antes de mermas. Para organizar el servicio de barra.</p>"
+      },
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Cuántas tazas salen de 30 g?",
+            "answer": "<p>Entre 12 y 15 con 2–2,5 g por preparación. Usa la calculadora para ajustar el rendimiento.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Cómo preparo un matcha latte?",
+            "answer": "<p>Tamiza 2 g, añade unos 50 ml de agua a 70–80 °C, bate y completa con 150 ml de leche o bebida vegetal.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Contiene cafeína?",
+            "answer": "<p>Sí, el matcha contiene cafeína de forma natural. Si estás embarazada, das el pecho, tomas medicación o eres sensible a la cafeína, consulta antes con un profesional sanitario.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Cómo se conserva?",
+            "answer": "<p>Guarda el envase bien cerrado en un lugar fresco y seco, lejos de la luz. Sigue las instrucciones de su etiqueta.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Qué documentación necesita un profesional?",
+            "answer": "<p>Antes de incorporar el matcha a tu carta, solicita la ficha técnica, la declaración de alérgenos y la trazabilidad del lote que vayas a utilizar.</p>"
+          }
+        },
+        "faq_grades": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Qué diferencia hay entre ceremonial, premium y culinario?",
+            "answer": "<p>El ceremonial es suave y se disfruta solo con agua. El premium es más versátil y funciona a diario y en lattes. El culinario es más intenso, para que se note en postres y desayunos. Son nombres comerciales, no una norma oficial.</p>"
+          }
+        },
+        "faq_cold": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Se puede preparar en frío?",
+            "answer": "<p>Sí. Tamiza el matcha, bátelo primero con un poco de agua templada para evitar grumos y añade después el hielo y la leche o el agua fría.</p>"
+          }
+        },
+        "faq_whisk": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Qué hago si no tengo batidor?",
+            "answer": "<p>Usa un espumador de mano, o agita el matcha con un poco de agua en un bote bien cerrado. El agua, templada y nunca hirviendo.</p>"
+          }
+        },
+        "faq_bitter": {
+          "type": "faq",
+          "settings": {
+            "question": "¿Cómo evito los grumos y el amargor?",
+            "answer": "<p>Tamiza el matcha antes de batirlo y usa agua por debajo de 80 °C: el agua hirviendo lo amarga. Si aun así te resulta intenso, pon menos cantidad o añade leche.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_grades",
+        "faq_1",
+        "faq_2",
+        "faq_whisk",
+        "faq_bitter",
+        "faq_cold",
+        "faq_3",
+        "faq_4",
+        "faq_5"
+      ]
+    },
+    "kc_find": {
+      "type": "kohi-find-ritual",
+      "blocks": {
+        "ceremonial": {
+          "type": "ref",
+          "settings": {
+            "product": "kohi-cha-matcha-ceremonial",
+            "image": "shopify://shop_images/77cf19eb6762_kohi-cha-ceremonial-catalogo-referencia.webp",
+            "name": "Matcha Ceremonial",
+            "note": "Para tomarlo solo, batido con agua.",
+            "why": "Textura fina y sabor suave, con notas umami. Es el que mejor se aprecia solo con agua.",
+            "uses": "agua, latte",
+            "strength": 1,
+            "pure": true,
+            "formats": "30, 100, 250, 1000"
+          }
+        },
+        "premium": {
+          "type": "ref",
+          "settings": {
+            "product": "kohi-cha-premium-tarros",
+            "image": "shopify://shop_images/8ad388592266_user-a8us9nbgnaaqiazo7omk17zv52b0a96dbede4264ae5eefa3c2c503dbmntdatafilesmuestras_premium_de_matcha_en_frascos.png",
+            "name": "Matcha Premium",
+            "note": "Para la taza diaria y el latte.",
+            "why": "El más versátil: sirve para la taza diaria, el latte y también alguna receta.",
+            "uses": "latte, agua, cocina",
+            "strength": 2,
+            "pure": true,
+            "formats": "30, 100, 250, 500, 1000"
+          }
+        },
+        "culinario": {
+          "type": "ref",
+          "settings": {
+            "product": "kohi-cha-culinario",
+            "image": "shopify://shop_images/328ab76be3ac_kohi-cha-culinario-catalogo-referencia.webp",
+            "name": "Matcha Culinario",
+            "note": "Para postres, desayunos y masas.",
+            "why": "Intenso y robusto, para que el sabor se note entre otros ingredientes.",
+            "uses": "cocina, latte",
+            "strength": 3,
+            "pure": true,
+            "formats": "30, 100, 250, 1000"
+          }
+        },
+        "vainilla": {
+          "type": "ref",
+          "settings": {
+            "product": "kohi-cha-latte-vainilla",
+            "image": "shopify://shop_images/907c106b6baf_kohi-cha-latte-vainilla-catalogo-referencia.webp",
+            "name": "Latte Vainilla",
+            "note": "Preparado dulce con vainilla.",
+            "why": "Un preparado dulce de matcha con vainilla, para mezclar con leche o bebida vegetal.",
+            "uses": "sabor",
+            "strength": 1,
+            "pure": false,
+            "formats": "30, 100, 250, 1000"
+          }
+        },
+        "fresa": {
+          "type": "ref",
+          "settings": {
+            "product": "kohi-cha-latte-fresa",
+            "image": "shopify://shop_images/86f0bd39189f_kohi-cha-latte-fresa-catalogo-referencia.webp",
+            "name": "Latte Fresa",
+            "note": "Preparado dulce con fresa.",
+            "why": "Un preparado dulce de matcha con sabor a fresa, para tomar frío o caliente.",
+            "uses": "sabor",
+            "strength": 1,
+            "pure": false,
+            "formats": "30, 100, 250, 1000"
+          }
+        },
+        "mango": {
+          "type": "ref",
+          "settings": {
+            "product": "kohi-cha-latte-mango",
+            "image": "shopify://shop_images/d3ca48f3d4f9_kohi-cha-latte-mango-catalogo-referencia.webp",
+            "name": "Latte Mango",
+            "note": "Preparado dulce con mango.",
+            "why": "Un preparado dulce de matcha con sabor a mango, para servir con hielo.",
+            "uses": "sabor",
+            "strength": 1,
+            "pure": false,
+            "formats": "30, 100, 250, 1000"
+          }
+        }
+      },
+      "block_order": [
+        "premium",
+        "ceremonial",
+        "culinario",
+        "vainilla",
+        "fresa",
+        "mango"
+      ],
+      "settings": {
+        "layout": "full",
+        "heading": "Nuestro matcha.",
+        "intro": "<p>Tres matchas puros y tres preparados con sabor. Compáralos por su uso y su intensidad.</p>",
+        "cta": "Encuentra tu matcha ideal",
+        "guide_title": "Encuentra tu matcha ideal",
+        "photo": "shopify://shop_images/52a9f9975010_gemini_generated_image_391853821877df55.webp"
+      }
+    },
+    "kc_premium": {
+      "type": "kohi-premium",
+      "settings": {
+        "photo": "shopify://shop_images/kohi-v46-textura.webp",
+        "title": "Matcha Premium, a tu medida",
+        "copy": "Elige cuánto pones en cada taza y cuántas tomas. Verás qué formato te conviene."
+      }
+    },
+    "kc_calc": {
+      "type": "kohi-calculadora",
+      "settings": {
+        "title": "Cuánto cuesta *cada taza*",
+        "copy": "Elige formato, cantidad y tazas al día. El total se ajusta con los precios de Matcha Premium."
+      }
+    }
+  },
+  "order": [
+    "kc_find",
+    "kc_premium",
+    "kc_calc",
+    "kohi_growth_v51"
+  ]
+}

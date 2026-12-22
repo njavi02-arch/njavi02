@@ -1,0 +1,223 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "t:names.header",
+  "sections": {
+    "header_announcements_9jGBFp": {
+      "type": "header-announcements",
+      "blocks": {
+        "announcement_BxgCk9": {
+          "type": "_announcement",
+          "settings": {
+            "text": "Welcome to our store",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.75rem",
+            "letter_spacing": "normal",
+            "case": "none"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "announcement_BxgCk9"
+      ],
+      "name": "t:names.announcement_bar",
+      "settings": {
+        "speed": 5,
+        "section_width": "page-width",
+        "background_color": "{{ settings.color_palette.background }}",
+        "divider_width": 1,
+        "divider_color": "{{ settings.color_palette.color2 }}",
+        "padding-block-start": 15,
+        "padding-block-end": 15
+      },
+      "disabled": true
+    },
+    "header_section": {
+      "type": "header",
+      "blocks": {
+        "header-logo": {
+          "type": "_header-logo",
+          "static": true,
+          "settings": {
+            "hide_logo_on_home_page": false,
+            "padding-block-start": 0,
+            "padding-block-end": 0
+          },
+          "blocks": {}
+        },
+        "header-menu": {
+          "type": "_header-menu",
+          "static": true,
+          "settings": {
+            "menu": "main-menu",
+            "type_font_primary_size": "1rem",
+            "menu_font_style": "inverse",
+            "type_font_primary_link": "body",
+            "type_case_primary_link": "none",
+            "menu_style": "featured_products",
+            "featured_products_aspect_ratio": "4 / 5",
+            "featured_collections_aspect_ratio": "16 / 9",
+            "image_border_radius": 0,
+            "navigation_bar": false,
+            "drawer_accordion": false,
+            "drawer_accordion_expand_first": false,
+            "drawer_dividers": false,
+            "kc_links": true
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "logo_position": "center",
+        "menu_position": "center",
+        "menu_row": "bottom",
+        "show_search": true,
+        "search_position": "right",
+        "search_row": "top",
+        "show_country": true,
+        "country_selector_style": false,
+        "show_language": true,
+        "localization_font": "heading",
+        "localization_font_size": "0.875rem",
+        "localization_position": "right",
+        "localization_row": "top",
+        "section_width": "page-width",
+        "section_height": "standard",
+        "enable_sticky_header": "always",
+        "divider_width": 0,
+        "divider_size": "page-width",
+        "border_width": 0,
+        "background_color_top": "{{ settings.color_palette.background }}",
+        "enable_transparent_header_home": false,
+        "enable_transparent_header_product": false,
+        "enable_transparent_header_collection": false
+      }
+    },
+    "kc_countdown": {
+      "type": "kohi-countdown",
+      "disabled": true,
+      "settings": {
+        "rest": "",
+        "rest_always": false
+      }
+    },
+    "kc_ticker": {
+      "type": "kohi-ticker",
+      "blocks": {
+        "message_1": {
+          "type": "message",
+          "settings": {
+            "text": "Descubre nuestro matcha.",
+            "when": "always",
+            "link": "/?view=kc-catalogo"
+          }
+        },
+        "message_2": {
+          "type": "message",
+          "settings": {
+            "text": "Promoción especial de Navidad: {oferta}.",
+            "when": "campaign",
+            "link": "/?view=kc-legal-promociones"
+          }
+        },
+        "message_3": {
+          "type": "message",
+          "settings": {
+            "text": "Hazte Premium y ahorra en tu matcha.",
+            "when": "club",
+            "link": "/?view=kc-premium"
+          }
+        },
+        "message_4": {
+          "type": "message",
+          "settings": {
+            "text": "Envío gratis en España desde {importe}.",
+            "when": "shipping",
+            "link": "/?view=kc-legal-envios"
+          }
+        }
+      },
+      "block_order": [
+        "message_1",
+        "message_2",
+        "message_3",
+        "message_4"
+      ],
+      "settings": {
+        "on": true,
+        "seconds": 40,
+        "mark": "dot",
+        "bg": "#203d30",
+        "fg": "#faf7f0"
+      },
+      "disabled": true
+    },
+    "kc_anuncio": {
+      "type": "kohi-anuncio",
+      "blocks": {
+        "promo_1": {
+          "type": "announcement",
+          "settings": {
+            "text": "ESPECIAL NAVIDAD",
+            "link": "/?view=kc-campana"
+          }
+        },
+        "promo_2": {
+          "type": "announcement",
+          "settings": {
+            "text": "RECETARIO GRATIS CON MATCHA PREMIUM",
+            "link": "/?view=kc-ediciones#the-matcha-recipe-book"
+          }
+        },
+        "promo_3": {
+          "type": "announcement",
+          "settings": {
+            "text": "RETO 28 DÍAS DE REGALO EN PEDIDOS DESDE 25 €",
+            "link": "/?view=kc-ediciones#the-28-day-ritual"
+          }
+        },
+        "promo_4": {
+          "type": "announcement",
+          "settings": {
+            "text": "PROMOCIÓN HASTA EL 31 DE ENERO DE 2027",
+            "link": "/?view=kc-legal-promociones"
+          }
+        }
+      },
+      "block_order": [
+        "promo_1",
+        "promo_2",
+        "promo_3",
+        "promo_4"
+      ],
+      "settings": {
+        "enabled": true,
+        "preview_only": true,
+        "end_date": "2027-01-31",
+        "hide_when_expired": true,
+        "bg_color": "#233d2b",
+        "text_color": "#f3eee3",
+        "star_color": "#c8ae7d",
+        "height_desktop": 36,
+        "height_mobile": 34,
+        "duration_seconds": 30
+      }
+    }
+  },
+  "order": [
+    "kc_anuncio",
+    "kc_ticker",
+    "header_announcements_9jGBFp",
+    "header_section",
+    "kc_countdown"
+  ]
+}

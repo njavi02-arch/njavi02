@@ -1,0 +1,168 @@
+{%- comment -%}
+  One idea, one photograph or film, and one way on. Three compositions: half and half, full bleed with the text
+  on the picture, and an asymmetric spread with a second detail.
+  @example templates/index.json
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign layout = s.layout | default: 'half'
+  assign load = 'lazy'
+  if s.first
+    assign load = 'eager'
+  endif
+  assign sizes = '(min-width: 750px) 50vw, 100vw'
+  if layout == 'full'
+    assign sizes = '100vw'
+  elsif layout == 'spread'
+    assign sizes = '(min-width: 750px) 58vw, 100vw'
+  endif
+-%}
+<section class="kc kc-band kc-band--{{ layout }}{% if s.flip %} kc-band--flip{% endif %}" aria-labelledby="kc-band-{{ section.id }}">
+  <figure class="kc-band__pic">
+    {%- if s.film != blank -%}
+      {% render 'kohi-film', video: s.film, alt: s.alt, sizes: sizes %}
+    {%- elsif s.photo != blank -%}
+      {%- assign alt = s.alt | default: s.photo.alt | default: '' -%}
+      {{ s.photo | image_url: width: 2400 | image_tag: loading: load, widths: '360,540,750,1080,1440,1920,2400', sizes: sizes, alt: alt }}
+    {%- endif -%}
+    {% if s.credit != blank %}<figcaption>{{ s.credit | escape }}</figcaption>{% endif %}
+  </figure>
+  {%- assign detail_alt = s.detail.alt | default: '' -%}
+  <div class="kc-band__text">
+    {%- assign level = 'h2' -%}{%- if s.first -%}{%- assign level = 'h1' -%}{%- endif -%}
+    <{{ level }} id="kc-band-{{ section.id }}">{% render 'kohi-title', text: s.title %}</{{ level }}>
+    {% if s.copy != blank %}<p>{{ s.copy | escape }}</p>{% endif %}
+    {% if s.cta != blank and s.link != blank %}<a class="kc-btn" href="{{ s.link }}">{{ s.cta | escape }}</a>{% endif %}
+    {% if layout == 'spread' and s.detail != blank %}<div class="kc-band__detail">{{ s.detail | image_url: width: 750 | image_tag: loading: 'lazy', widths: '360,540,750', sizes: '(min-width: 750px) 24vw, 60vw', alt: detail_alt }}</div>{% endif %}
+  </div>
+</section>
+{% stylesheet %}
+  .kc-band { container-type: inline-size; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; background: var(--kc-linen); }
+  .kc-band--flip .kc-band__pic { order: 2; }
+  .kc-band__pic { align-self: stretch; min-height: clamp(22rem, 40vw, 38rem); position: relative; overflow: hidden; }
+  .kc-band__pic > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .kc-band__pic > .kohi-film { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+  .kc-band figure { margin: 0; }
+  .kc-band figcaption { position: absolute; z-index: 1; inset: auto 0 0 0; padding: 8px 14px; background: rgb(250 247 240 / 0.9); color: var(--kc-ink); font-size: 0.875rem; line-height: 1.4; }
+  .kc-band__text { padding: clamp(36px, 6vw, 96px); }
+  .kc-band--flip .kc-band__text { padding-inline-start: max(clamp(1.25rem, 5vw, 5rem), calc(50cqw - 660px)); }
+  body:not(.kc-home) #MainContent .kc-band h1, .kc-band h2 { margin: 0; font: 500 var(--kc-title)/1.08 var(--kc-book); letter-spacing: -0.015em; text-wrap: balance; }
+  .kc.kc-band .kc-band__text p { max-width: 44ch; margin: 18px 0 26px; font-size: 1.125rem; line-height: 1.6; }
+  .kc-band .kc-btn { margin: 0; }
+  .kc-band--full { color: #faf7f0; background: #1c2a22; }
+  .kc-band--full > * { grid-area: 1 / 1 / 2 / -1; }
+  .kc-band--full .kc-band__pic { min-height: clamp(30rem, 48vw, 46rem); }
+  .kc-band--full .kc-band__pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(20 24 18 / 0.82), rgb(20 24 18 / 0.3) 52%, rgb(20 24 18 / 0) 80%); }
+  .kc-band--full .kc-band__text { position: relative; z-index: 1; align-self: end; max-width: 46rem; box-sizing: content-box; padding: clamp(40px, 5vw, 80px) max(clamp(1.25rem, 5vw, 5rem), calc(50cqw - 660px)); }
+  .kc-band--full .kc-btn { background: #faf7f0; border-color: #faf7f0; color: #203d30; }
+  .kc-band--full .kc-btn:hover { background: transparent; color: #faf7f0; }
+  .kc-band--full figcaption { inset: 0 0 auto auto; width: fit-content; }
+  .kc-band--spread { background: var(--kc-paper); grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); padding-block: var(--kc-rhythm); }
+  .kc-band--spread.kc-band--flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .kc-band--spread .kc-band__pic { min-height: clamp(28rem, 50vw, 46rem); }
+  .kc-band--spread .kc-band__detail { position: relative; z-index: 1; width: min(62%, 20rem); aspect-ratio: 4 / 5; margin-block-start: clamp(28px, 4vw, 56px); overflow: hidden; }
+  .kc-band--spread:not(.kc-band--flip) .kc-band__detail { margin-inline-start: calc(-1 * clamp(70px, 8.5vw, 130px)); }
+  .kc-band__detail img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @media screen and (max-width: 749px) {
+    .kc-band, .kc-band--spread.kc-band--flip { grid-template-columns: minmax(0, 1fr); }
+    .kc-band .kc-band__pic { order: -1; min-height: 0; aspect-ratio: 4 / 3; }
+    .kc-band .kc-band__text { padding: 32px 20px 44px; }
+    .kc-band--full .kc-band__pic { aspect-ratio: auto; min-height: 34rem; }
+    .kc-band--full .kc-band__text { padding: 40px 20px 44px; max-width: none; box-sizing: border-box; }
+    .kc-band--spread { padding-block: 0; }
+    .kc-band--spread .kc-band__pic { aspect-ratio: 4 / 5; }
+    .kc-band--spread .kc-band__detail, .kc-band--spread:not(.kc-band--flip) .kc-band__detail { width: 58%; margin-inline-start: auto; margin-block-start: 28px; }
+  }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Foto y texto",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Composición",
+      "default": "half",
+      "options": [
+        {
+          "value": "half",
+          "label": "Mitad y mitad"
+        },
+        {
+          "value": "full",
+          "label": "Foto a toda la pantalla"
+        },
+        {
+          "value": "spread",
+          "label": "Editorial, con detalle"
+        }
+      ]
+    },
+    {
+      "type": "image_picker",
+      "id": "photo",
+      "label": "Fotografía"
+    },
+    {
+      "type": "video",
+      "id": "film",
+      "label": "Vídeo",
+      "info": "Sustituye a la fotografía."
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "Texto alternativo"
+    },
+    {
+      "type": "image_picker",
+      "id": "detail",
+      "label": "Segunda foto",
+      "info": "Solo en la composición editorial."
+    },
+    {
+      "type": "text",
+      "id": "credit",
+      "label": "Pie de foto"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "info": "Las palabras entre asteriscos salen en cursiva."
+    },
+    {
+      "type": "textarea",
+      "id": "copy",
+      "label": "Texto"
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Botón"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Destino"
+    },
+    {
+      "type": "checkbox",
+      "id": "flip",
+      "label": "Foto a la derecha",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "first",
+      "label": "Es el título principal de la página",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "KOHI · Foto y texto"
+    }
+  ]
+}
+{% endschema %}

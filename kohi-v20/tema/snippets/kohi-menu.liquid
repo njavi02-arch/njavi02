@@ -1,0 +1,36 @@
+{% doc %}
+  Supplement the editable main menu with independent destinations.
+  @param {boolean} mobile - Use drawer classes
+{% enddoc %}
+{% comment %} KC Navigation Studio: primary destinations and secondary mobile disclosure. {% endcomment %}
+{% assign paths = 'inicio,catalogo,accesorios,packs,suscripcion,club,sobre-nosotros,professional' | split: ',' %}
+{% for path in paths %}
+  {% capture label %}{% case path %}{% when 'inicio' %}Inicio{% when 'catalogo' %}Comprar matcha{% when 'accesorios' %}Accesorios{% when 'packs' %}Packs y regalos{% when 'suscripcion' %}Suscripción{% when 'club' %}Hazte Premium{% when 'sobre-nosotros' %}Nuestra esencia{% else %}Profesionales y hoteles{% endcase %}{% endcapture %}
+  {% capture destination_url %}{% if path == 'inicio' %}{{ routes.root_url }}{% elsif path == 'accesorios' or path == 'packs' %}{% render 'kohi-route', destination: 'catalogo' %}#familia-{{ path }}{% else %}{% render 'kohi-route', destination: path %}{% endif %}{% endcapture %}
+  {% if mobile %}
+    <li class="menu-drawer__list-item--flat">
+      <a class="kc-menu-entry menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element" href="{{ destination_url | strip | escape }}">
+        <span class="menu-drawer__menu-item-text wrap-text">{{ label | escape }}</span>
+      </a>
+    </li>
+  {% else %}
+    <li class="menu-list__list-item{% if path == 'inicio' %} kc-nav-home{% endif %}" on:blur="/deactivate" on:pointerenter="/activate" on:pointerleave="/deactivate">
+      <a class="kc-menu-entry menu-list__link" ref="menuitem" href="{{ destination_url | strip | escape }}"><span class="menu-list__link-title">{% if path == 'professional' %}Profesionales<span class="kc-nav-long"> y hoteles</span>{% else %}{{ label | escape }}{% endif %}</span></a>
+    </li>
+  {% endif %}
+{% endfor %}
+{% if mobile %}
+  <li class="menu-drawer__list-item--flat">
+    <details class="kc-nav-more">
+      <summary>Más de KOHI &amp; CHA</summary>
+      <div class="kc-mobile-chapters">
+        <a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'formatos' %}#encuentra">Encuentra tu matcha ideal</a>
+        <a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'crear' %}">Crea tu propio ritual</a>
+        <a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'origen' %}">Origen y calidad</a>
+        <a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'como-preparar-matcha' %}">Cómo preparar matcha</a>
+        <a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'ediciones' %}">Guías digitales</a>
+        <a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'protein' %}">Matcha Protein, próximamente</a>
+      </div>
+    </details>
+  </li>
+{% endif %}

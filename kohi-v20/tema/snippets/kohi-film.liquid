@@ -1,0 +1,62 @@
+{%- doc -%}
+  Film: a muted loop that behaves like a photograph in motion. No player, no controls.
+  Every video of the theme goes through here; assets/kohi-film.js loads it near the screen and plays it on screen.
+  @param {object} video - Shopify video, product video media or external video media
+  @param {string} [class] - Extra classes
+  @param {string} [style] - Extra inline styles
+  @param {string} [attributes] - Extra HTML attributes
+  @param {string} [alt] - Alternative text of the still
+  @param {object} [cover] - Image to use instead of the first frame
+  @param {boolean} [still] - Set to false when the parent already shows the still
+  @param {string} [ratio] - Aspect ratio, only when the video has none
+  @param {string} [sizes] - Sizes of the still
+  @param {string} [loading] - Loading of the still, lazy by default
+  @param {string} [priority] - Fetch priority of the still
+  @param {string} [host] - 'youtube' or 'vimeo' when the video comes from a URL
+  @param {string} [external_id] - Identifier of the video in that service
+  @example
+  {% render 'kohi-film', video: section.settings.video, class: 'my-media' %}
+{%- enddoc -%}
+{%- liquid
+  assign host = host | default: video.host
+  assign external_id = external_id | default: video.external_id
+  assign picture = cover | default: video.preview_image
+  assign ratio = ratio | default: video.aspect_ratio | default: 1.7778
+  assign alt = alt | default: video.alt | default: ''
+  assign loading = loading | default: 'lazy'
+  assign sizes = sizes | default: '100vw'
+  if host == 'youtube'
+    assign player = 'https://www.youtube-nocookie.com/embed/' | append: external_id | append: '?autoplay=1&mute=1&loop=1&playlist=' | append: external_id | append: '&controls=0&disablekb=1&fs=0&rel=0&iv_load_policy=3&playsinline=1&enablejsapi=1'
+  elsif host == 'vimeo'
+    assign player = 'https://player.vimeo.com/video/' | append: external_id | append: '?background=1&autoplay=1&muted=1&loop=1&dnt=1'
+  endif
+-%}
+<kohi-film
+  class="kohi-film{% if class != blank %} {{ class }}{% endif %}"
+  style="--film-ratio: {{ ratio }}; {{ style | strip_newlines }}"
+  data-film="{{ video.id | default: external_id | escape }}"
+  {% if cover == blank %}data-blend{% endif %}
+  {{ attributes }}
+>
+  {%- unless still == false or picture == blank -%}
+    {{ picture | image_url: width: 1920 | image_tag: widths: '480, 750, 1080, 1280, 1920', sizes: sizes, alt: alt, loading: loading, fetchpriority: priority, class: 'kohi-film__still' }}
+  {%- endunless -%}
+  {%- if player != blank -%}
+    <iframe class="kohi-film__motion" data-src="{{ player | escape }}" data-host="{{ host }}" title="{{ alt | escape }}" allow="autoplay; encrypted-media" tabindex="-1" aria-hidden="true"></iframe>
+  {%- else -%}
+    <video class="kohi-film__motion" muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true">
+      {%- for file in video.sources -%}
+        <source data-src="{{ file.url }}" data-width="{{ file.width }}" type="{{ file.mime_type }}">
+      {%- endfor -%}
+    </video>
+  {%- endif -%}
+</kohi-film>
+{% stylesheet %}
+  :where(.kohi-film) { display: block; position: relative; overflow: hidden; width: 100%; aspect-ratio: var(--film-ratio, auto); }
+  .kohi-film > :is(.kohi-film__still, .kohi-film__motion) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; padding: inherit; border: 0; object-fit: var(--film-fit, cover); object-position: center; pointer-events: none; }
+  .kohi-film > .kohi-film__motion { opacity: 0; transition: opacity 0.7s linear; }
+  .kohi-film.is-live > .kohi-film__motion { opacity: 1; }
+  .kohi-film.is-live.is-closing > .kohi-film__motion { opacity: 0; }
+  .kohi-film.is-cut > .kohi-film__motion { transition: none; }
+  .kohi-film__motion::-webkit-media-controls, .kohi-film__motion::-webkit-media-controls-start-playback-button { display: none !important; }
+{% endstylesheet %}
