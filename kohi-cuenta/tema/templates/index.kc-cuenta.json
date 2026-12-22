@@ -1,0 +1,87 @@
+{
+  "sections": {
+    "cuenta": {
+      "type": "kohi-cuenta",
+      "blocks": {
+        "r1": {
+          "type": "receta",
+          "settings": {
+            "title": "Matcha con agua",
+            "kind": "caliente",
+            "photo": "shopify://shop_images/kohi-v20-cuenco-vapor.webp",
+            "intro": "El ritual más corto: matcha, agua y un batidor.",
+            "ingredients": "2 g de matcha\n60 ml de agua a 70–80 °C",
+            "steps": "Tamiza el matcha en un cuenco.\nAñade el agua. Que no llegue a hervir.\nBate en zigzag hasta deshacer los grumos.\nTómalo recién hecho.",
+            "tip": "Si te resulta intenso, añade un poco más de agua.",
+            "products": "matcha-premium,kohi-cha-matcha-ceremonial"
+          }
+        },
+        "r2": {
+          "type": "receta",
+          "settings": {
+            "title": "Matcha latte en casa",
+            "kind": "caliente",
+            "photo": "shopify://shop_images/kohi-v46-lattes.webp",
+            "intro": "Tu primer latte, sin cafetera.",
+            "ingredients": "1,5 a 2 g de matcha\n50 ml de agua a unos 75 °C\n150 ml de leche o bebida vegetal",
+            "steps": "Tamiza el matcha en un bol.\nAñade el agua y bate en zigzag hasta disolver los grumos.\nCalienta la leche y viértela en un vaso.\nIncorpora el matcha y ajusta la intensidad a tu gusto.",
+            "tip": "Evita el agua hirviendo: puede acentuar el amargor.",
+            "products": "matcha-premium,kohi-cha-latte-mix"
+          }
+        },
+        "r3": {
+          "type": "receta",
+          "settings": {
+            "title": "Iced matcha latte",
+            "kind": "fria",
+            "photo": "shopify://shop_images/kohi-v23-latte-alt.webp",
+            "intro": "El mismo latte, con mucho hielo.",
+            "ingredients": "1 a 2 g de matcha\n50 ml de agua a 70–80 °C\n150 ml de leche o bebida vegetal\nHielo",
+            "steps": "Tamiza el matcha y bátelo con el agua.\nLlena un vaso con hielo y leche.\nVierte el matcha por encima.",
+            "tip": "Remueve justo antes de beber.",
+            "products": "matcha-premium,kohi-cha-latte-vainilla"
+          }
+        },
+        "r4": {
+          "type": "receta",
+          "settings": {
+            "title": "Iced strawberry matcha latte",
+            "kind": "fruta",
+            "photo": "shopify://shop_images/kohi-v46-latte-fresa.webp",
+            "intro": "Fresa, leche y matcha en tres capas.",
+            "ingredients": "80 g de fresas lavadas\n150 ml de leche o bebida vegetal\n2 g de matcha\n50 ml de agua a unos 75 °C\nHielo y endulzante, si quieres",
+            "steps": "Tritura las fresas y vierte el puré en el fondo del vaso.\nAñade hielo y vierte la leche lentamente.\nTamiza y bate el matcha con el agua en otro recipiente.\nVierte el matcha sobre el hielo, despacio, para que se vean los colores.",
+            "tip": "También sale bien con fresas congeladas, ya descongeladas, o con parte de frambuesa.",
+            "products": "matcha-premium,kohi-cha-latte-fresa"
+          }
+        },
+        "r5": {
+          "type": "receta",
+          "settings": {
+            "title": "Matcha cremoso con yogur",
+            "kind": "cuchara",
+            "photo": "shopify://shop_images/kohi-v46-textura.webp",
+            "intro": "Para el desayuno o la merienda.",
+            "ingredients": "1 g de matcha\n150 g de yogur natural\nFruta fresca\nGranola",
+            "steps": "Tamiza el matcha sobre el yogur.\nMezcla hasta que el color sea uniforme.\nAjusta el dulzor a tu gusto.\nTermina con la fruta y la granola.",
+            "tip": "",
+            "products": "matcha-premium,kohi-cha-culinario"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5"
+      ],
+      "settings": {
+        "photo": "shopify://shop_images/kohi-v20-cuenco-vapor.webp"
+      }
+    }
+  },
+  "order": [
+    "cuenta"
+  ]
+}

@@ -1,0 +1,199 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "kc_open": {
+      "type": "kohi-campaign",
+      "settings": {
+        "title": "Ritual de Invierno",
+        "copy": "Una selección especial para descubrir KOHI & CHA.",
+        "cta": "Descubrir Matcha Premium",
+        "cta_url": "/?view=kc-formatos",
+        "more": "Ver todo el catálogo",
+        "more_url": "/?view=kc-catalogo",
+        "photo": "shopify://shop_images/kohi-campana-invierno.webp",
+        "photo_mobile": "shopify://shop_images/kohi-campana-invierno-movil.webp"
+      }
+    },
+    "kc_quick": {
+      "type": "kohi-quick",
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "text": "Matcha Premium",
+            "link": "/?view=kc-formatos"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "text": "Para empezar",
+            "link": "/?view=kc-formatos#encuentra"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "text": "Para latte",
+            "link": "/?view=kc-catalogo#familia-lattes"
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "text": "Premium",
+            "link": "/?view=kc-premium"
+          }
+        },
+        "link_5": {
+          "type": "link",
+          "settings": {
+            "text": "Guías digitales",
+            "link": "/?view=kc-catalogo#familia-digital"
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "link_5"
+      ],
+      "settings": {
+        "label": "Accesos rápidos"
+      }
+    },
+    "kc_find": {
+      "type": "kohi-find-ritual",
+      "blocks": {
+        "ceremonial": {
+          "type": "ref",
+          "settings": {
+            "product": "kohi-cha-matcha-ceremonial",
+            "image": "shopify://shop_images/77cf19eb6762_kohi-cha-ceremonial-catalogo-referencia.webp",
+            "name": "Matcha Ceremonial",
+            "note": "Para tomarlo solo, batido con agua.",
+            "why": "Textura fina y sabor suave, con notas umami. Es el que mejor se aprecia solo con agua.",
+            "uses": "agua, latte",
+            "strength": 1,
+            "pure": true,
+            "formats": "30, 100, 250"
+          }
+        },
+        "premium": {
+          "type": "ref",
+          "settings": {
+            "product": "kohi-cha-premium-tarros",
+            "image": "shopify://shop_images/8ad388592266_user-a8us9nbgnaaqiazo7omk17zv52b0a96dbede4264ae5eefa3c2c503dbmntdatafilesmuestras_premium_de_matcha_en_frascos.png",
+            "name": "Matcha Premium",
+            "note": "Para la taza diaria y el latte.",
+            "why": "El más versátil: sirve para la taza diaria, el latte y también alguna receta.",
+            "uses": "latte, agua, cocina",
+            "strength": 2,
+            "pure": true,
+            "formats": "30, 100, 250, 500"
+          }
+        },
+        "culinario": {
+          "type": "ref",
+          "settings": {
+            "product": "kohi-cha-culinario",
+            "image": "shopify://shop_images/328ab76be3ac_kohi-cha-culinario-catalogo-referencia.webp",
+            "name": "Matcha Culinario",
+            "note": "Para postres, desayunos y masas.",
+            "why": "Intenso y robusto, para que el sabor se note entre otros ingredientes.",
+            "uses": "cocina, latte",
+            "strength": 3,
+            "pure": true,
+            "formats": "30, 100, 250"
+          }
+        }
+      },
+      "block_order": [
+        "premium",
+        "ceremonial",
+        "culinario"
+      ],
+      "settings": {
+        "layout": "strip",
+        "heading": "Favoritos de KOHI & CHA",
+        "intro": "<p>Nuestra selección para empezar. Matcha Premium es el más versátil: solo, con leche o en la cocina.</p>",
+        "cta": "Ver todo el catálogo",
+        "cta_url": "/?view=kc-catalogo"
+      }
+    },
+    "kc_start": {
+      "type": "kohi-start",
+      "blocks": {
+        "need_1": {
+          "type": "need",
+          "settings": {
+            "need": "Es mi primera vez",
+            "answer": "Matcha Premium de 30 g, para descubrirlo.",
+            "link": "/?view=kc-formatos"
+          }
+        },
+        "need_2": {
+          "type": "need",
+          "settings": {
+            "need": "Lo tomo casi cada día",
+            "answer": "Matcha Premium de 100 o 250 g.",
+            "link": "/?view=kc-formatos"
+          }
+        },
+        "need_3": {
+          "type": "need",
+          "settings": {
+            "need": "Preparo muchas tazas",
+            "answer": "Matcha Premium de 500 g o 1 kg.",
+            "link": "/?view=kc-formatos"
+          }
+        },
+        "need_4": {
+          "type": "need",
+          "settings": {
+            "need": "Lo prefiero con leche",
+            "answer": "Mezclas para latte, también con sabor.",
+            "link": "/?view=kc-catalogo#familia-lattes"
+          }
+        },
+        "need_5": {
+          "type": "need",
+          "settings": {
+            "need": "Quiero aprender a prepararlo",
+            "answer": "El ritual, paso a paso.",
+            "link": "/?view=kc-ritual"
+          }
+        }
+      },
+      "block_order": [
+        "need_1",
+        "need_2",
+        "need_3",
+        "need_4",
+        "need_5"
+      ],
+      "settings": {
+        "title": "Encuentra tu primer matcha",
+        "copy": "Cinco preguntas sobre cómo lo tomas y cuánto quieres gastar. Al final, un matcha y un formato.",
+        "cta": "Responder cinco preguntas",
+        "cta_url": "/?view=kc-formatos#encuentra"
+      }
+    }
+  },
+  "order": [
+    "kc_open",
+    "kc_quick",
+    "kc_find",
+    "kc_start"
+  ]
+}

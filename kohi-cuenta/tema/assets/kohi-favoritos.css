@@ -1,0 +1,28 @@
+/* Hearts, count in the header and message line of the customer area. On every page. */
+.kq-fav { position: absolute; z-index: 2; inset-block-start: 8px; inset-inline-end: 8px; display: grid; place-items: center; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: rgb(250 247 240 / 0.92); color: #203d30; cursor: pointer; transition: background-color 0.2s ease; }
+.kq-fav:hover { background: #faf7f0; }
+.kq-fav svg path { transition: fill 0.2s ease; }
+.kq-fav[aria-pressed='true'] svg path { fill: currentColor; }
+.kq-fav:focus-visible, .kq-say :is(a, button):focus-visible, .kq-icon:focus-visible { outline: 2px solid #203d30; outline-offset: 2px; }
+.kq-has { position: relative; }
+.kq-fav--line { position: static; display: inline-flex; align-items: center; justify-self: start; gap: 10px; width: auto; min-height: 44px; height: auto; padding: 0; border-radius: 0; background: none; font: 400 1rem/1.4 var(--font-body--family); }
+.kq-fav--line:hover { background: none; text-decoration: underline; text-underline-offset: 0.3em; }
+.kq-fav--line:focus-visible { outline-offset: 4px; }
+@media (max-width: 749px) { .kl-card .kq-fav, .kt-card .kq-fav { inset: 6px 6px auto auto; } }
+
+header-actions .kq-icon { position: relative; display: grid; place-items: center; min-width: 44px; height: 44px; color: inherit; }
+header-actions .account-button[hidden] { display: none; }
+.kq-count { position: absolute; inset: 3px 1px auto auto; display: grid; place-items: center; min-width: 18px; height: 18px; padding-inline: 4px; border-radius: 9px; background: #203d30; color: #faf7f0; font: 500 0.6875rem/1 var(--font-body--family); font-variant-numeric: tabular-nums; pointer-events: none; }
+.kq-count:empty { display: none; }
+/* Four actions leave no room beside the name on a small phone; favourites are in the menu and in the account there. */
+@media (max-width: 749px) { header-actions .kq-icon { min-width: 40px; } }
+@media (max-width: 479px) { header-actions .kq-icon[href$='#favoritos'] { display: none; } }
+
+.kq-say { position: fixed; z-index: 60; inset: auto auto calc(24px + var(--kt-lift, 0px)) 50%; display: flex; align-items: center; gap: 4px 20px; width: max-content; max-width: min(92vw, 560px); padding: 8px 22px; background: #203d30; color: #faf7f0; font: 400 1rem/1.4 var(--font-body--family); opacity: 0; visibility: hidden; transform: translate(-50%, 12px); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s; }
+.kq-say[data-ve] { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity 0.25s ease, transform 0.25s ease; }
+.kq-say span { padding-block: 8px; }
+.kq-say :is(a, button) { flex: none; display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: 500 1rem/1.4 var(--font-body--family); text-decoration: underline; text-underline-offset: 0.3em; cursor: pointer; }
+.kq-say :is(a, button):focus-visible { outline-color: #faf7f0; }
+body:has(.kq-tabs) .kq-say { inset-block-end: calc(24px + var(--kt-lift, 0px)); }
+@media (max-width: 989px) { body:has(.kq-tabs) .kq-say { inset-block-end: calc(84px + var(--kt-lift, 0px) + env(safe-area-inset-bottom)); } }
+@media (prefers-reduced-motion: reduce) { .kq-say, .kq-fav svg path { transition: none; } }

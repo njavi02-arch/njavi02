@@ -1,0 +1,225 @@
+{
+  "sections": {
+    "kc_tienda": {
+      "type": "kohi-prueba"
+    },
+    "kc_ficha": {
+      "type": "kohi-ficha",
+      "blocks": {
+        "intro": {
+          "type": "intro",
+          "settings": {
+            "title": "Descubre nuestro *Matcha Premium*",
+            "copy": "Un matcha versátil y de sabor redondo, para la taza de todos los días. Solo tiene un ingrediente: té verde.",
+            "fact_1": "Té verde en polvo",
+            "fact_2": "Textura fina y delicada",
+            "fact_3": "Versatilidad en cada taza",
+            "photo": "shopify://shop_images/31210a887e83_gemini_generated_image_664a851ce2a07ede.webp",
+            "alt": "Cuenco de matcha con batidor y cuchara de bambú sobre piedra clara"
+          }
+        },
+        "arte": {
+          "type": "full",
+          "settings": {
+            "title": "El arte *del matcha*",
+            "copy": "El matcha es té verde molido hasta convertirse en polvo. No se infusiona: se bate con el agua y se bebe entero. Por eso cuentan tanto la textura, el agua y el gesto.",
+            "cta": "Aprender a distinguirlo",
+            "link": "/?view=kc-origen#color",
+            "photo": "shopify://shop_images/kohi-v20-terrazas.webp",
+            "alt": "Terrazas de té entre montañas",
+            "credit": "Imagen de ambientación. No muestra dónde se cultiva nuestro té."
+          }
+        },
+        "ritual": {
+          "type": "split",
+          "settings": {
+            "title": "Tu ritual *diario*",
+            "copy": "Unos minutos antes de empezar el día, o para bajar el ritmo a media tarde. El matcha pide poco: un cuenco, agua caliente y un momento tuyo.",
+            "cta": "Crear mi ritual",
+            "link": "/?view=kc-crea",
+            "film": "shopify://files/videos/kohi-v46-your-daily-ritual.mp4",
+            "alt": "Una persona disfruta de un cuenco de matcha junto a una ventana"
+          }
+        },
+        "pasos": {
+          "type": "steps",
+          "settings": {
+            "title": "Cómo *prepararlo*",
+            "step_1": "Mide | Empieza con 2 g de matcha y pásalo por un colador fino.",
+            "step_2": "Añade agua | Unos 60 ml, entre 70 y 80 °C. Que no llegue a hervir.",
+            "step_3": "Bate | En zigzag y sin apretar, hasta que salga una espuma fina.",
+            "step_4": "Disfruta | Solo, con leche o con hielo.",
+            "cta": "Ver el ritual paso a paso",
+            "link": "/?view=kc-ritual",
+            "film": "shopify://files/videos/kohi-v46-the-art-of-matcha.mp4",
+            "alt": "Preparación de un matcha latte: polvo en el cuenco, batidor de bambú y leche"
+          }
+        },
+        "formatos": {
+          "type": "formats",
+          "settings": {}
+        },
+        "recetas": {
+          "type": "recipes",
+          "settings": {
+            "title": "Descubre nuevas *recetas*",
+            "copy": "Con cantidades y pasos. Puedes guardar las que más te gusten.",
+            "cta": "Ver todas las recetas",
+            "link": "/?view=kc-cuenta#recetas"
+          }
+        },
+        "r1": {
+          "type": "recipe",
+          "settings": {
+            "name": "Matcha latte en casa",
+            "copy": "El clásico, caliente.",
+            "recipe": "Matcha latte en casa",
+            "photo": "shopify://shop_images/86bd0c3f95c7_gemini_generated_image_02914cdfaf6d624b.webp",
+            "alt": "Leche cayendo en un cuenco de matcha"
+          }
+        },
+        "r2": {
+          "type": "recipe",
+          "settings": {
+            "name": "Iced matcha latte",
+            "copy": "Con hielo, para los días de calor.",
+            "recipe": "Iced matcha latte",
+            "photo": "shopify://shop_images/cf0b747ab0d4_gemini_generated_image_aedfdbc990558a27.webp",
+            "alt": "Matcha latte con hielo en un vaso"
+          }
+        },
+        "r3": {
+          "type": "recipe",
+          "settings": {
+            "name": "Iced strawberry matcha latte",
+            "copy": "Con fresa natural en el fondo del vaso.",
+            "recipe": "Iced strawberry matcha latte",
+            "photo": "shopify://shop_images/bd70d1d4c02a_gemini_generated_image_f3d3e08ceeafe309.webp",
+            "alt": "Matcha latte con hielo y fresas"
+          }
+        },
+        "manera": {
+          "type": "ways",
+          "settings": {
+            "title": "Disfrútalo *a tu manera*",
+            "copy": "El mismo matcha, tres momentos.",
+            "cta": "Encontrar mi matcha",
+            "link": "/?view=kc-formatos#encuentra"
+          }
+        },
+        "m1": {
+          "type": "way",
+          "settings": {
+            "name": "Solo",
+            "copy": "Batido con agua, para notar todo su sabor.",
+            "photo": "shopify://shop_images/51aa3ccd659a_gemini_generated_image_b5a10dcd7107baf0.webp",
+            "alt": "Espuma verde del matcha en un cuenco de cerámica"
+          }
+        },
+        "m2": {
+          "type": "way",
+          "settings": {
+            "name": "Con leche y hielo",
+            "copy": "De vaca o vegetal. El color se abre despacio.",
+            "film": "shopify://files/videos/kohi-v20-latte.mp4",
+            "alt": "Matcha cayendo en un vaso con leche y hielo"
+          }
+        },
+        "m3": {
+          "type": "way",
+          "settings": {
+            "name": "En la cocina",
+            "copy": "En bizcochos, cremas y masas.",
+            "photo": "shopify://shop_images/12f13b2ebbf4_gemini_generated_image_86c9b24ec331fd60.webp",
+            "alt": "Tartaleta de matcha en un plato claro"
+          }
+        },
+        "faq": {
+          "type": "faq",
+          "settings": {
+            "title": "Preguntas *frecuentes*",
+            "cta": "Escríbenos",
+            "link": "/pages/contact"
+          }
+        },
+        "q1": {
+          "type": "question",
+          "settings": {
+            "ask": "¿Cuántas tazas salen?",
+            "reply": "Con 2 g por taza, 15 del formato de 30 g y 50 del de 100 g. En la tabla de formatos tienes las de cada uno."
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "ask": "¿Qué formato me conviene?",
+            "reply": "30 g para probarlo. 100 g si tomas una taza al día: dura unas siete semanas. De 250 g en adelante, si sois varios en casa o lo usas también en la cocina."
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "ask": "¿Lleva cafeína?",
+            "reply": "Sí, el matcha contiene cafeína de forma natural. Si estás embarazada, das el pecho, tomas medicación o eres sensible a la cafeína, consulta antes con un profesional sanitario."
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "ask": "¿Cómo evito los grumos y el amargor?",
+            "reply": "Tamiza el matcha antes de batirlo y usa agua por debajo de 80 °C: hirviendo, lo amarga. Si aun así te resulta intenso, pon menos cantidad o añade leche."
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "ask": "No tengo batidor de bambú, ¿qué hago?",
+            "reply": "Usa un espumador de mano, o agita el matcha con un poco de agua templada en un bote bien cerrado."
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "ask": "¿Cómo se conserva?",
+            "reply": "Con el envase bien cerrado, en un lugar fresco y seco, lejos de la luz y del calor. Sigue siempre lo que indique su etiqueta."
+          }
+        },
+        "q7": {
+          "type": "question",
+          "settings": {
+            "ask": "¿La suscripción es obligatoria?",
+            "reply": "No. La compra puntual es una sola entrega y no se repite. La suscripción es otra opción, con un precio menor en cada entrega."
+          }
+        }
+      },
+      "block_order": [
+        "intro",
+        "arte",
+        "ritual",
+        "pasos",
+        "formatos",
+        "recetas",
+        "r1",
+        "r2",
+        "r3",
+        "manera",
+        "m1",
+        "m2",
+        "m3",
+        "faq",
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "kc_tienda",
+    "kc_ficha"
+  ]
+}

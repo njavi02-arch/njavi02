@@ -1,0 +1,140 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "kc_ritual": {
+      "type": "kohi-ritual",
+      "settings": {
+        "label": "El ritual",
+        "heading": "El sonido del batidor.",
+        "intro": "<p>El cuenco, el batidor y unos minutos para ti. En The Art of Matcha reunimos técnicas y utensilios para cuidar la textura de cada taza. Próximamente en edición digital.</p>",
+        "guide": "como-preparar-matcha",
+        "alt": "Manos batiendo matcha en un cuenco de cerámica",
+        "photo": "shopify://shop_images/19ff3261d390_gemini_generated_image_6cb68be86632a2a2.webp",
+        "editorial_video": "shopify://files/videos/gemini_generated_video_a4c7bd93.mp4",
+        "editorial_video_alt": "Polvo de matcha cayendo sobre piedra oscura"
+      },
+      "blocks": {
+        "sift": {
+          "type": "step",
+          "settings": {
+            "title": "Tamiza el matcha",
+            "measure": "2 g",
+            "copy": "<p>Pasa el polvo por un colador fino sobre un cuenco seco. Deshaz los grumos con el dorso de la cuchara.</p>"
+          }
+        },
+        "pour": {
+          "type": "step",
+          "settings": {
+            "title": "Añade el agua",
+            "measure": "60 ml",
+            "copy": "<p>Usa agua a 70–80 °C. Vierte primero un poco y remueve hasta obtener una pasta lisa. Incorpora el resto.</p>"
+          }
+        },
+        "whisk": {
+          "type": "step",
+          "settings": {
+            "title": "Bate y sirve",
+            "measure": "Al gusto",
+            "copy": "<p>Mueve el batidor en zigzag con la muñeca hasta que veas una espuma fina. Tómalo así o añade 150 ml de leche o bebida vegetal para un latte.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "sift",
+        "pour",
+        "whisk"
+      ]
+    },
+    "kc_senses": {
+      "type": "kohi-senses",
+      "blocks": {
+        "powder": {
+          "type": "gesture",
+          "settings": {
+            "name": "El polvo",
+            "copy": "Muy fino al tacto. Se mide con la cucharilla y se tamiza.",
+            "alt": "Matcha en polvo, muy de cerca",
+            "photo": "shopify://shop_images/0467ff970bbf_gemini_generated_image_7a81d4417e79dff7.webp"
+          }
+        },
+        "water": {
+          "type": "gesture",
+          "settings": {
+            "name": "El agua",
+            "copy": "Entre 70 y 80 °C, sin que llegue a hervir.",
+            "alt": "Agua caliente para preparar el matcha",
+            "photo": "shopify://shop_images/b8424616283e_kohi-v22-agua.webp"
+          }
+        },
+        "whisk": {
+          "type": "gesture",
+          "settings": {
+            "name": "El batidor",
+            "copy": "Un movimiento rápido de muñeca, en zigzag.",
+            "alt": "Manos batiendo matcha en un cuenco oscuro",
+            "film": "shopify://files/videos/kohi-v20-batido.mp4"
+          }
+        },
+        "foam": {
+          "type": "gesture",
+          "settings": {
+            "name": "La espuma",
+            "copy": "Ligera, con burbujas pequeñas. Ya se puede beber.",
+            "alt": "Espuma verde del matcha en un cuenco de cerámica",
+            "photo": "shopify://shop_images/51aa3ccd659a_gemini_generated_image_b5a10dcd7107baf0.webp"
+          }
+        },
+        "milk": {
+          "type": "gesture",
+          "settings": {
+            "name": "La leche",
+            "copy": "Con hielo, el verde se abre despacio.",
+            "alt": "Matcha cayendo en un vaso con leche y hielo",
+            "film": "shopify://files/videos/kohi-v20-latte.mp4"
+          }
+        }
+      },
+      "block_order": [
+        "powder",
+        "water",
+        "whisk",
+        "foam",
+        "milk"
+      ],
+      "settings": {
+        "title": "Descubre *la diferencia.*",
+        "copy": "El color, el aroma y la textura cuentan mucho sobre un matcha. También cada gesto al prepararlo.",
+        "cta": "Aprende a distinguir su calidad",
+        "link": "/?view=kc-origen#color",
+        "note": "Los utensilios no van incluidos."
+      }
+    },
+    "kc_cierre": {
+      "type": "kohi-band",
+      "settings": {
+        "photo": "shopify://shop_images/7217ea3cc8f4_gemini_generated_image_366792dfb3dd0e12.webp",
+        "title": "Ahora, *a tu manera*",
+        "copy": "Un cuenco, agua caliente y un rato tranquilo. Empieza con 30\u00a0g y descubre cómo te gusta.",
+        "cta": "Ver Matcha Premium",
+        "link": "/?view=kc-tienda#/p/matcha-premium",
+        "flip": true,
+        "layout": "full",
+        "alt": "Mesa de madera con un cuenco de matcha en una terraza entre olivos",
+        "credit": "Imagen de ambientación."
+      }
+    }
+  },
+  "order": [
+    "kc_ritual",
+    "kc_senses",
+    "kc_cierre"
+  ]
+}

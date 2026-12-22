@@ -1,0 +1,304 @@
+{%- comment -%}
+  Matcha Premium, chapter by chapter, under the buying area. In the private shop it stays hidden until
+  assets/kohi-prueba.js moves it into the product; in a product page it shows only for the Matcha Premium formats.
+  Blocks follow their chapter: "Receta" goes after "Recetas", "Manera" after "A tu manera", "Pregunta" after "Preguntas".
+  @example templates/index.kc-tienda.json
+{%- endcomment -%}
+{%- liquid
+  assign show = true
+  if request.page_type == 'product'
+    assign show = false
+    if product.handle contains 'kohi-cha-matcha-premium' or product.handle == 'kohi-cha-premium-tarros'
+      assign show = true
+    endif
+    if product.handle contains 'profesional' or customer.b2b?
+      assign show = false
+    endif
+  endif
+-%}
+{%- capture account -%}{% render 'kohi-route', destination: 'cuenta' %}{%- endcapture -%}
+{%- if show -%}
+<div class="kc kf" data-ficha{% if request.page_type != 'product' %} hidden{% endif %}>
+  {%- for block in section.blocks -%}
+    {%- assign b = block.settings -%}
+    {%- assign uid = 'kf-' | append: block.id -%}
+    {%- case block.type -%}
+      {%- when 'intro' -%}
+        <section class="kf-intro" aria-labelledby="{{ uid }}" {{ block.shopify_attributes }}>
+          <div>
+            <h2 id="{{ uid }}">{% render 'kohi-title', text: b.title %}</h2>
+            <p class="kf-lead">{{ b.copy | escape }}</p>
+            <ul role="list">
+              {%- for number in (1..3) -%}
+                {%- assign key = 'fact_' | append: number -%}
+                {%- if b[key] != blank -%}<li>{% case number %}{% when 1 %}{% render 'kohi-ficha-icono', name: 'hoja' %}{% when 2 %}{% render 'kohi-ficha-icono', name: 'batidor' %}{% when 3 %}{% render 'kohi-ficha-icono', name: 'cuenco' %}{% endcase %}<span>{{ b[key] | escape }}</span></li>{%- endif -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+          <figure class="kf-pic">{%- if b.photo != blank -%}{{ b.photo | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '360,540,750,1080,1600', sizes: '(min-width: 750px) 50vw, 100vw', alt: b.alt }}{%- endif -%}</figure>
+        </section>
+      {%- when 'full' -%}
+        <section class="kf-full" aria-labelledby="{{ uid }}" {{ block.shopify_attributes }}>
+          <figure class="kf-pic">{%- if b.photo != blank -%}{{ b.photo | image_url: width: 2400 | image_tag: loading: 'lazy', widths: '540,750,1080,1440,1920,2400', sizes: '(max-width: 749px) 180vw, 100vw', alt: b.alt }}{%- endif -%}</figure>
+          <div>
+            <h2 id="{{ uid }}">{% render 'kohi-title', text: b.title %}</h2>
+            <p class="kf-lead">{{ b.copy | escape }}</p>
+            {%- if b.cta != blank and b.link != blank -%}<a class="kc-btn" href="{{ b.link }}">{{ b.cta | escape }}</a>{%- endif -%}
+          </div>
+          {%- if b.credit != blank -%}<p class="kf-credit">{{ b.credit | escape }}</p>{%- endif -%}
+        </section>
+      {%- when 'split' -%}
+        <section class="kf-split" aria-labelledby="{{ uid }}" {{ block.shopify_attributes }}>
+          <figure class="kf-pic">
+            {%- if b.film != blank -%}{% render 'kohi-film', video: b.film, alt: b.alt, sizes: '(min-width: 750px) 58vw, 100vw' %}
+            {%- elsif b.photo != blank -%}{{ b.photo | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '360,540,750,1080,1600', sizes: '(min-width: 750px) 58vw, 100vw', alt: b.alt }}{%- endif -%}
+          </figure>
+          <div>
+            <h2 id="{{ uid }}">{% render 'kohi-title', text: b.title %}</h2>
+            <p class="kf-lead">{{ b.copy | escape }}</p>
+            {%- if b.cta != blank and b.link != blank -%}<a class="kc-btn" href="{{ b.link }}">{{ b.cta | escape }}</a>{%- endif -%}
+          </div>
+        </section>
+      {%- when 'steps' -%}
+        <section class="kf-steps" aria-labelledby="{{ uid }}" {{ block.shopify_attributes }}>
+          <figure class="kf-pic">
+            {%- if b.film != blank -%}{% render 'kohi-film', video: b.film, alt: b.alt, sizes: '(min-width: 990px) 42vw, 100vw' %}
+            {%- elsif b.photo != blank -%}{{ b.photo | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '360,540,750,1080,1600', sizes: '(min-width: 990px) 42vw, 100vw', alt: b.alt }}{%- endif -%}
+          </figure>
+          <div>
+            <h2 id="{{ uid }}">{% render 'kohi-title', text: b.title %}</h2>
+            <ol role="list">
+              {%- assign icons = 'cuchara,agua,batidor,taza' | split: ',' -%}
+              {%- for icon in icons -%}
+                {%- assign key = 'step_' | append: forloop.index -%}
+                {%- assign part = b[key] | split: '|' -%}
+                {%- if part[0] != blank -%}<li>{% render 'kohi-ficha-icono', name: icon %}<h3>{{ part[0] | strip | escape }}</h3><p>{{ part[1] | strip | escape }}</p></li>{%- endif -%}
+              {%- endfor -%}
+            </ol>
+            {%- if b.cta != blank and b.link != blank -%}<a class="kf-more" href="{{ b.link }}">{{ b.cta | escape }}</a>{%- endif -%}
+          </div>
+        </section>
+      {%- when 'formats' -%}
+        {%- if request.page_type != 'product' -%}<div class="kf-formats" data-ficha-formatos {{ block.shopify_attributes }}></div>{%- endif -%}
+      {%- when 'recipes', 'ways' -%}
+        {%- assign child = 'recipe' -%}{%- if block.type == 'ways' -%}{%- assign child = 'way' -%}{%- endif -%}
+        {%- assign items = section.blocks | where: 'type', child -%}
+        <section class="kf-{{ block.type }}" aria-labelledby="{{ uid }}" {{ block.shopify_attributes }}>
+          <header><h2 id="{{ uid }}">{% render 'kohi-title', text: b.title %}</h2>{%- if b.copy != blank -%}<p class="kf-lead">{{ b.copy | escape }}</p>{%- endif -%}</header>
+          <ul role="list">
+            {%- for item in items -%}
+              {%- assign i = item.settings -%}
+              <li {{ item.shopify_attributes }}>
+                {%- if child == 'recipe' -%}<a href="{{ account }}#receta/{{ i.recipe | handleize }}">{%- endif -%}
+                <span class="kf-pic">
+                  {%- if i.film != blank -%}{% render 'kohi-film', video: i.film, alt: i.alt, sizes: '(min-width: 750px) 40vw, 78vw' %}
+                  {%- elsif i.photo != blank -%}{{ i.photo | image_url: width: 1080 | image_tag: loading: 'lazy', widths: '360,540,750,1080', sizes: '(min-width: 750px) 34vw, 78vw', alt: i.alt }}{%- endif -%}
+                </span>
+                <h3>{{ i.name | escape }}</h3>
+                <p>{{ i.copy | escape }}</p>
+                {%- if child == 'recipe' -%}</a>{%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+          {%- if b.cta != blank and b.link != blank -%}<a class="kf-more" href="{{ b.link }}">{{ b.cta | escape }}</a>{%- endif -%}
+        </section>
+      {%- when 'faq' -%}
+        {%- assign items = section.blocks | where: 'type', 'question' -%}
+        <section class="kf-faq" aria-labelledby="{{ uid }}" {{ block.shopify_attributes }}>
+          <div><h2 id="{{ uid }}">{% render 'kohi-title', text: b.title %}</h2>{%- if b.cta != blank and b.link != blank -%}<a class="kf-more" href="{{ b.link }}">{{ b.cta | escape }}</a>{%- endif -%}</div>
+          <div>{%- for item in items -%}<details {{ item.shopify_attributes }}><summary>{{ item.settings.ask | escape }}</summary><p>{{ item.settings.reply | escape }}</p></details>{%- endfor -%}</div>
+        </section>
+    {%- endcase -%}
+  {%- endfor -%}
+</div>
+{%- endif -%}
+{% stylesheet %}
+  .kf { width: 100vw; margin-inline: calc(50% - 50vw); background: #faf7f0; color: var(--kc-ink); font: 400 1.0625rem/1.6 var(--font-body--family); }
+  .kf[hidden] { display: none; }
+  .kt-view .kf { margin-block-start: clamp(64px, 8vw, 128px); }
+  .kc.kf figure, .kc.kf ul, .kc.kf ol { margin: 0; padding: 0; list-style: none; }
+  .kc.kf h2 { margin: 0; font: 400 clamp(2.375rem, 1.6rem + 3vw, 4.5rem)/1.04 var(--kc-book); letter-spacing: -0.02em; text-wrap: balance; }
+  .kc.kf h3 { margin: 0; font: 400 1.625rem/1.15 var(--kc-book); letter-spacing: -0.01em; }
+  .kc.kf p { margin: 0; padding: 0; font-size: 1.0625rem; line-height: 1.6; }
+  .kc.kf .kf-lead { max-width: 42ch; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); line-height: 1.55; }
+  .kc.kf .kc-btn { justify-self: start; margin: 0; }
+  .kf-more { display: inline-flex; align-items: center; justify-self: start; min-height: 44px; color: inherit; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; }
+  .kf-more:hover { text-decoration-thickness: 2px; }
+  .kf :is(a, summary):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  .kf-pic { display: block; position: relative; overflow: hidden; background: var(--kc-linen); }
+  .kf-pic > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .kf-pic > .kohi-film { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+  .kf svg { display: block; flex: none; }
+
+  .kf-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 7vw, 128px); align-items: center; padding-inline: var(--kc-rail); }
+  .kf-intro > div { display: grid; gap: clamp(20px, 2.4vw, 36px); }
+  .kf-intro li { display: flex; align-items: center; gap: 20px; padding-block: 16px; border-block-start: 1px solid var(--kc-line); font-size: 1.125rem; }
+  .kf-intro li:last-child { border-block-end: 1px solid var(--kc-line); }
+  .kf-intro svg { width: 40px; height: 40px; color: #203d30; }
+  .kf-intro .kf-pic { aspect-ratio: 4 / 5; }
+
+  .kf-full { position: relative; display: grid; margin-block-start: clamp(64px, 8vw, 128px); background: #1c2a22; color: #faf7f0; }
+  .kf-full > * { grid-area: 1 / 1; }
+  .kf-full .kf-pic { height: clamp(34rem, 52vw, 54rem); background: #1c2a22; }
+  .kf-full .kf-pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(16 26 20 / 0.86), rgb(16 26 20 / 0.42) 46%, rgb(16 26 20 / 0) 78%); }
+  .kf-full > div { position: relative; z-index: 1; align-self: end; display: grid; gap: 18px; padding: clamp(40px, 5vw, 88px) var(--kc-rail); }
+  .kc.kf .kf-full .kc-btn { margin-block-start: 8px; background: #faf7f0; border-color: #faf7f0; color: #203d30; }
+  .kc.kf .kf-full .kc-btn:hover { background: transparent; color: #faf7f0; }
+  .kc.kf .kf-credit { position: relative; z-index: 1; place-self: start end; padding: 6px 12px; background: rgb(250 247 240 / 0.92); color: var(--kc-ink); font-size: 0.875rem; line-height: 1.4; }
+
+  .kf-split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: stretch; background: var(--kc-linen); }
+  .kf-split .kf-pic { min-height: clamp(26rem, 44vw, 44rem); }
+  .kf-split > div { align-self: center; display: grid; gap: 22px; padding: clamp(40px, 5vw, 88px) var(--kc-rail) clamp(40px, 5vw, 88px) clamp(28px, 5vw, 88px); }
+
+  .kf-steps { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); background: #203d30; color: #faf7f0; }
+  .kf-steps .kf-pic { min-height: clamp(26rem, 44vw, 46rem); background: #1c2a22; }
+  .kf-steps > div { align-self: center; display: grid; gap: clamp(28px, 3.6vw, 56px); padding: clamp(48px, 6vw, 104px) var(--kc-rail) clamp(48px, 6vw, 104px) clamp(28px, 5vw, 88px); }
+  .kf-steps ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 3.4vw, 52px) clamp(24px, 3vw, 52px); }
+  .kf-steps li { display: grid; gap: 8px; align-content: start; }
+  .kf-steps svg { margin-block-end: 4px; color: #cfdcb4; }
+  .kc.kf .kf-steps p { max-width: 32ch; }
+
+  .kf-formats { padding-inline: var(--kc-rail); }
+  .kc.kf .kf-formats .kt-part { margin-block: clamp(64px, 8vw, 128px); }
+  .kc.kf .kf-formats h2 { margin-block-end: 18px; }
+
+  :is(.kf-recipes, .kf-ways) { padding-block: clamp(56px, 7vw, 112px); }
+  .kf-recipes { background: var(--kc-linen); }
+  :is(.kf-recipes, .kf-ways) > header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 14px 48px; padding-inline: var(--kc-rail); }
+  :is(.kf-recipes, .kf-ways) > ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 28px); margin-block: clamp(28px, 3.4vw, 52px) 18px !important; padding-inline: var(--kc-rail) !important; }
+  :is(.kf-recipes, .kf-ways) > .kf-more { margin-inline-start: var(--kc-rail); }
+  .kf-recipes a:not(.kf-more) { display: block; color: inherit; text-decoration: none; }
+  .kf-recipes li a:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .kf-recipes .kf-pic { aspect-ratio: 4 / 5; }
+  .kf-ways .kf-pic { aspect-ratio: 1; }
+  @media screen and (min-width: 990px) { .kf-ways > ul { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); align-items: end; } .kf-ways .kf-pic { aspect-ratio: auto; height: clamp(20rem, 32vw, 32rem); } }
+  :is(.kf-recipes, .kf-ways) h3 { margin-block: 18px 4px !important; }
+  .kc.kf :is(.kf-recipes, .kf-ways) li p { max-width: 34ch; }
+
+  .kf-faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px clamp(32px, 7vw, 128px); padding: clamp(8px, 1vw, 16px) var(--kc-rail) 0; }
+  .kf-faq > div:first-child { display: grid; gap: 16px; align-content: start; }
+  .kf-faq details { border-block-end: 1px solid var(--kc-line); }
+  .kf-faq details:first-child { border-block-start: 1px solid var(--kc-line); }
+  .kc.kf .kf-faq summary { box-sizing: border-box; height: auto; display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 60px; padding-block: 14px !important; font-size: 1.125rem; line-height: 1.35; cursor: pointer; list-style: none; }
+  .kf-faq summary::-webkit-details-marker { display: none; }
+  .kf-faq summary::after { content: ''; flex: none; width: 13px; height: 13px; background: linear-gradient(currentColor, currentColor) center / 100% 1.4px no-repeat, linear-gradient(currentColor, currentColor) center / 1.4px 100% no-repeat; transition: rotate 0.25s ease; }
+  .kf-faq details[open] summary::after { rotate: 45deg; }
+  .kc.kf .kf-faq details p { max-width: 62ch; padding-block-end: 22px; }
+
+  @media (hover: hover) { html[data-kc-motion='play'] .kf-recipes .kf-pic img { transition: scale 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); } html[data-kc-motion='play'] .kf-recipes a:hover .kf-pic img { scale: 1.035; } }
+  /* Entrances tied to the scroll. Browsers without them, or with reduced motion, show everything in place. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      html[data-kc-motion='play'] .kf :is(h2, .kf-lead, .kf-steps li, .kf-recipes li, .kf-ways li) { animation: kf-up linear both; animation-timeline: view(); animation-range: entry 0% entry 90px; }
+      html[data-kc-motion='play'] .kf :is(.kf-full, .kf-intro) > .kf-pic > img { animation: kf-near linear both; animation-timeline: view(); }
+    }
+  }
+  @keyframes kf-up { from { opacity: 0; translate: 0 26px; } }
+  @keyframes kf-near { from { scale: 1.1; } to { scale: 1; } }
+
+  @media screen and (max-width: 749px) {
+    .kf :is(.kf-intro, .kf-split, .kf-steps, .kf-faq) { grid-template-columns: minmax(0, 1fr); }
+    .kf-intro { padding-inline: 0; }
+    .kf-intro > div { padding-inline: 20px; }
+    .kf-intro .kf-pic { order: -1; aspect-ratio: 1; }
+    .kf-full .kf-pic { height: 38rem; }
+    .kf-full > div { padding: 40px 20px 44px; }
+    .kf :is(.kf-split, .kf-steps) .kf-pic { min-height: 0; aspect-ratio: 4 / 3; }
+    .kf :is(.kf-split, .kf-steps) > div { padding: 36px 20px 52px; }
+    .kf-steps ol { gap: 30px 20px; }
+    .kc.kf .kf-steps p { font-size: 1rem; }
+    .kf-steps svg { width: 42px; height: 42px; }
+    .kf-formats { padding-inline: 20px; }
+    :is(.kf-recipes, .kf-ways) > header { padding-inline: 20px; }
+    :is(.kf-recipes, .kf-ways) > .kf-more { margin-inline-start: 20px; }
+    :is(.kf-recipes, .kf-ways) > ul { display: flex; gap: 14px; padding-inline: 20px !important; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 20px; scrollbar-width: none; }
+    :is(.kf-recipes, .kf-ways) > ul > li { flex: 0 0 76vw; scroll-snap-align: start; }
+    .kf-ways .kf-pic { aspect-ratio: 4 / 5; }
+    .kf-faq { padding-inline: 20px; }
+  }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Ficha Premium",
+  "limit": 1,
+  "blocks": [
+    { "type": "intro", "name": "Presentación", "limit": 1, "settings": [
+      { "type": "text", "id": "title", "label": "Título", "info": "Las palabras entre asteriscos salen en cursiva." },
+      { "type": "textarea", "id": "copy", "label": "Texto" },
+      { "type": "text", "id": "fact_1", "label": "Dato con la hoja" },
+      { "type": "text", "id": "fact_2", "label": "Dato con el batidor" },
+      { "type": "text", "id": "fact_3", "label": "Dato con el cuenco" },
+      { "type": "image_picker", "id": "photo", "label": "Fotografía" },
+      { "type": "text", "id": "alt", "label": "Texto alternativo" }
+    ] },
+    { "type": "full", "name": "Foto a toda la pantalla", "settings": [
+      { "type": "text", "id": "title", "label": "Título" },
+      { "type": "textarea", "id": "copy", "label": "Texto" },
+      { "type": "text", "id": "cta", "label": "Botón" },
+      { "type": "url", "id": "link", "label": "Destino" },
+      { "type": "image_picker", "id": "photo", "label": "Fotografía" },
+      { "type": "text", "id": "alt", "label": "Texto alternativo" },
+      { "type": "text", "id": "credit", "label": "Pie de foto" }
+    ] },
+    { "type": "split", "name": "Foto y texto", "settings": [
+      { "type": "text", "id": "title", "label": "Título" },
+      { "type": "textarea", "id": "copy", "label": "Texto" },
+      { "type": "text", "id": "cta", "label": "Botón" },
+      { "type": "url", "id": "link", "label": "Destino" },
+      { "type": "image_picker", "id": "photo", "label": "Fotografía" },
+      { "type": "video", "id": "film", "label": "Vídeo", "info": "Sustituye a la fotografía." },
+      { "type": "text", "id": "alt", "label": "Texto alternativo" }
+    ] },
+    { "type": "steps", "name": "Preparación", "limit": 1, "settings": [
+      { "type": "text", "id": "title", "label": "Título" },
+      { "type": "text", "id": "step_1", "label": "Paso 1", "info": "Título | texto" },
+      { "type": "text", "id": "step_2", "label": "Paso 2" },
+      { "type": "text", "id": "step_3", "label": "Paso 3" },
+      { "type": "text", "id": "step_4", "label": "Paso 4" },
+      { "type": "text", "id": "cta", "label": "Enlace" },
+      { "type": "url", "id": "link", "label": "Destino" },
+      { "type": "image_picker", "id": "photo", "label": "Fotografía" },
+      { "type": "video", "id": "film", "label": "Vídeo", "info": "Sustituye a la fotografía." },
+      { "type": "text", "id": "alt", "label": "Texto alternativo" }
+    ] },
+    { "type": "formats", "name": "Tabla de formatos", "limit": 1, "settings": [{ "type": "paragraph", "content": "Solo en la tienda de prueba. La página de producto ya tiene su propia tabla." }] },
+    { "type": "recipes", "name": "Recetas", "limit": 1, "settings": [
+      { "type": "text", "id": "title", "label": "Título" },
+      { "type": "textarea", "id": "copy", "label": "Texto" },
+      { "type": "text", "id": "cta", "label": "Enlace" },
+      { "type": "url", "id": "link", "label": "Destino" }
+    ] },
+    { "type": "recipe", "name": "Receta", "limit": 3, "settings": [
+      { "type": "text", "id": "name", "label": "Nombre" },
+      { "type": "text", "id": "copy", "label": "Texto" },
+      { "type": "text", "id": "recipe", "label": "Título de la receta en Mi cuenta", "info": "Tiene que ser idéntico para que el enlace la abra." },
+      { "type": "image_picker", "id": "photo", "label": "Fotografía" },
+      { "type": "video", "id": "film", "label": "Vídeo" },
+      { "type": "text", "id": "alt", "label": "Texto alternativo" }
+    ] },
+    { "type": "ways", "name": "A tu manera", "limit": 1, "settings": [
+      { "type": "text", "id": "title", "label": "Título" },
+      { "type": "textarea", "id": "copy", "label": "Texto" },
+      { "type": "text", "id": "cta", "label": "Enlace" },
+      { "type": "url", "id": "link", "label": "Destino" }
+    ] },
+    { "type": "way", "name": "Manera", "limit": 3, "settings": [
+      { "type": "text", "id": "name", "label": "Nombre" },
+      { "type": "text", "id": "copy", "label": "Texto" },
+      { "type": "image_picker", "id": "photo", "label": "Fotografía" },
+      { "type": "video", "id": "film", "label": "Vídeo" },
+      { "type": "text", "id": "alt", "label": "Texto alternativo" }
+    ] },
+    { "type": "faq", "name": "Preguntas", "limit": 1, "settings": [
+      { "type": "text", "id": "title", "label": "Título" },
+      { "type": "text", "id": "cta", "label": "Enlace" },
+      { "type": "url", "id": "link", "label": "Destino" }
+    ] },
+    { "type": "question", "name": "Pregunta", "settings": [
+      { "type": "text", "id": "ask", "label": "Pregunta" },
+      { "type": "textarea", "id": "reply", "label": "Respuesta" }
+    ] }
+  ],
+  "presets": [{ "name": "KOHI · Ficha Premium" }]
+}
+{% endschema %}
