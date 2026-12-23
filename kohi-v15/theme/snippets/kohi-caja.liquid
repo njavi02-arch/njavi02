@@ -81,6 +81,13 @@
       assign cups = grams | divided_by: dose
       assign each = final | times: 1.0 | divided_by: cups | round
       assign spot = uid | append: '-' | append: grams
+      if grams == picked
+        assign now_final = final
+        assign now_full = full
+        assign now_cups = cups
+        assign now_each = each
+        assign now_deal = deal
+      endif
     -%}
     <label class="kc-caja__size">
       <input type="radio" name="id" value="{{ pick.id }}" data-g="{{ grams }}" data-size="{{ size }}" data-state="{{ state }}" data-final="{{ final | money_without_currency }} €" data-full="{% if final < full %}{{ full | money_without_currency }} €{% endif %}" data-code="{{ deal | escape }}" data-most="{{ most }}" data-cups="{{ cups }} tazas · {{ each | money_without_currency }} € por taza" data-ship="{% if final >= goal %}Envío gratis a Península y Baleares{% else %}Envío {{ fee | money_without_currency }} €, gratis desde {{ settings.kc_ship_goal | default: 55 }} €{% endif %}"{% if state == 'abierto' %} data-url="{{ tea.url }}"{% endif %}{% if grams == picked %} checked{% endif %}>
@@ -88,14 +95,20 @@
     </label>
   {%- endfor -%}
 {%- endcapture -%}
+{%- liquid
+  assign jar_loading = 'lazy'
+  if heading == 'h1'
+    assign jar_loading = 'eager'
+  endif
+-%}
 <div class="kc kc-caja" data-kc-caja{% if heading == 'h1' %} data-siempre{% endif %} data-abiertos="{{ open }}">
-  {%- if jar != blank -%}<div class="kc-caja__pic">{{ jar | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360,540,720,900', sizes: '(min-width: 990px) 38vw, 92vw', alt: 'Tarros de KOHI & CHA Matcha Premium' }}</div>{%- endif -%}
+  {%- if jar != blank -%}<div class="kc-caja__pic">{{ jar | image_url: width: 900 | image_tag: loading: jar_loading, widths: '360,540,720,900', sizes: '(min-width: 990px) 38vw, 92vw', alt: 'Tarros de KOHI & CHA Matcha Premium' }}</div>{%- endif -%}
   <form class="kc-caja__buy" method="post" action="{{ routes.cart_add_url }}" data-kc-compra data-name="Matcha Premium" data-code="{{ code | escape }}" data-error="No hemos podido añadirlo. Comprueba tu conexión y vuelve a pulsar.">
     <{{ heading }}>Matcha Premium</{{ heading }}>
     <p class="kc-caja__what">Té verde matcha en polvo. Para tomarlo solo, con leche o en la cocina.</p>
-    <p class="kc-caja__price" aria-live="polite"><strong data-precio></strong> <span class="kc-caja__full" data-antes hidden></span></p>
-    <p class="kc-caja__cups"><span data-tazas></span></p>
-    <p class="kc-caja__deal" data-oferta hidden></p>
+    <p class="kc-caja__price" aria-live="polite"><strong data-precio>{{ now_final | money_without_currency }} €</strong> <span class="kc-caja__full" data-antes{% unless now_final < now_full %} hidden{% endunless %}>En tienda {{ now_full | money_without_currency }} €</span></p>
+    <p class="kc-caja__cups"><span data-tazas>{{ now_cups }} tazas · {{ now_each | money_without_currency }} € por taza</span></p>
+    <p class="kc-caja__deal" data-oferta{% if now_deal == blank %} hidden{% endif %}>Precio con el código {{ now_deal | escape }}, en tu primera compra. Se aplica solo.</p>
     <fieldset>
       <legend>Elige tu formato</legend>
       <div class="kc-caja__sizes">{{ formats }}</div>
