@@ -9,14 +9,16 @@
   assign said = item.metafields.kohi_catalogo.estado.value
   case said
     when 'Próximo lanzamiento'
-      echo 'Próximamente disponible'
+      echo 'Próximo lanzamiento'
     when 'Pendiente de reposición'
-      echo 'Pendiente de reposición'
+      if item != blank and item.available != true
+        echo 'Agotado temporalmente'
+      endif
     when 'Consulta profesional'
       echo 'Consulta profesional'
     when 'Disponible', 'Exclusivo digital'
       if item != blank and item.available != true
-        echo 'Pendiente de reposición'
+        echo 'Agotado temporalmente'
       elsif said == 'Exclusivo digital'
         echo 'Exclusivo digital'
       endif

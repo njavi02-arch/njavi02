@@ -1,31 +1,22 @@
-/*
- * KOHI & CHA. This file may be updated by the Shopify admin theme editor.
- */
 {
   "sections": {
     "lista": {
-      "type": "kohi-lanzamientos",
+      "type": "kohi-coleccion",
       "settings": {
-        "film": "shopify://files/videos/kohi-v20-polvo.mp4",
-        "photo": "shopify://shop_images/kohi-v46-textura.webp",
-        "alt": "Matcha en polvo cayendo en un cuenco",
-        "title": "Próximos *lanzamientos*",
-        "copy": "Nuevos sabores, una gama para preparar en shaker y la colección permanente. Elige lo que te interesa y te escribimos el día que se pueda comprar.",
-        "families": "Matcha Flavours | Tú pones la leche. | flavours\nMatcha Performance | Con proteína de arroz o colágeno marino. | performance\nThe Matcha Collection | La colección permanente. | coleccion\nRitual Essentials | Para acompañar la taza. | essentials"
+        "collection_name": "Matcha Performance",
+        "look": "performance",
+        "title": "Matcha Performance. *Coming Soon.*",
+        "copy": "Matcha con proteína de arroz en cinco sabores. Agua, shaker y listo. Es nuestro próximo lanzamiento y todavía no tiene fecha: elige tu sabor y te escribimos el día que se pueda comprar.",
+        "pick": "Unirme a la lista de espera",
+        "photo": "shopify://shop_images/c68ad46ac36d_gemini_generated_image_1faa8b07701f4ee2.webp",
+        "alt": "Persona con ropa cómoda y una bebida fría de matcha",
+        "badge": "Próximo lanzamiento",
+        "ask": "Avísame del lanzamiento",
+        "note": "Imágenes del envase previsto. El definitivo puede variar según el formato."
       }
-    },
-    "kc_news": {
-      "type": "kohi-news",
-      "settings": {
-        "title": "Entérate *antes de que llegue.*",
-        "copy": "Los avisos de cada producto se piden en su ficha. Aquí te apuntas a las novedades de toda la casa.",
-        "from": "lanzamientos"
-      },
-      "disabled": true
     }
   },
   "order": [
-    "lista",
-    "kc_news"
+    "lista"
   ]
 }

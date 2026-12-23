@@ -481,7 +481,7 @@
           "type": "link",
           "settings": {
             "text": "Para latte",
-            "link": "/?view=kc-catalogo#familia-lattes"
+            "link": "/?view=kc-flavours"
           }
         },
         "link_4": {
@@ -495,7 +495,7 @@
           "type": "link",
           "settings": {
             "text": "Guías digitales",
-            "link": "/?view=kc-catalogo#familia-digital"
+            "link": "/?view=kc-essentials#digital"
           }
         }
       },
@@ -543,7 +543,7 @@
           "settings": {
             "need": "Lo prefiero con leche",
             "answer": "Mezclas para latte, también con sabor.",
-            "link": "/?view=kc-catalogo#familia-lattes"
+            "link": "/?view=kc-flavours"
           }
         },
         "need_5": {
@@ -590,7 +590,7 @@
             "title": "The Ritual Collection",
             "copy": "Guías digitales para preparar matcha, cocinar con él y crear tu propio ritual.",
             "cta": "Ver las guías",
-            "link": "/?view=kc-catalogo#familia-digital"
+            "link": "/?view=kc-essentials#digital"
           }
         },
         "door_3": {
@@ -822,62 +822,65 @@
     },
     "kc_family": {
       "type": "kohi-familias",
-      "settings": {
-        "title": "¿Qué te apetece *hoy?*"
-      },
       "blocks": {
         "f1": {
           "type": "door",
           "settings": {
-            "photo": "shopify://shop_images/8ad388592266_user-a8us9nbgnaaqiazo7omk17zv52b0a96dbede4264ae5eefa3c2c503dbmntdatafilesmuestras_premium_de_matcha_en_frascos.png",
-            "title": "Matcha",
-            "copy": "Premium, ceremonial, culinario",
-            "link": "/?view=kc-catalogo#familia-matcha"
+            "photo": "shopify://shop_images/31210a887e83_gemini_generated_image_664a851ce2a07ede.webp",
+            "title": "Matcha Ceremonial",
+            "copy": "Para batir con agua y tomar solo.",
+            "family": "Matcha Ceremonial",
+            "path": "ceremonial"
           }
         },
         "f2": {
           "type": "door",
           "settings": {
-            "photo": "shopify://shop_images/kohi-v46-lattes.webp",
-            "title": "Lattes",
-            "copy": "Clásicos y de sabores",
-            "link": "/?view=kc-catalogo#familia-lattes"
+            "photo": "shopify://shop_images/kohi-v20-brote.webp",
+            "title": "Matcha Ecológico",
+            "copy": "Del cuenco al latte de cada mañana.",
+            "family": "Matcha Ecológico",
+            "path": "ecologico"
           }
         },
         "f3": {
           "type": "door",
           "settings": {
-            "photo": "shopify://shop_images/kohi-v46-portada-movil.webp",
-            "title": "Packs y ofertas",
-            "copy": "Para empezar o regalar",
-            "link": "/?view=kc-catalogo#familia-packs"
+            "photo": "shopify://shop_images/kohi-v20-cuenco-vertical.webp",
+            "title": "Matcha Japonés",
+            "copy": "Uno para el cuenco, otro para todo lo demás.",
+            "family": "Matcha Japonés",
+            "path": "japones"
           }
         },
         "f4": {
           "type": "door",
           "settings": {
-            "photo": "shopify://shop_images/kohi-v20-diario.webp",
-            "title": "Suscripciones",
-            "copy": "A mejor precio",
-            "link": "/?view=kc-suscripcion"
+            "photo": "shopify://shop_images/52235021a365_gemini_generated_image_ad30c0b1aa1457b6.webp",
+            "title": "Matcha Culinario",
+            "copy": "Intenso, para repostería y cocina.",
+            "family": "Matcha Culinario",
+            "path": "culinario"
           }
         },
         "f5": {
           "type": "door",
           "settings": {
-            "photo": "shopify://shop_images/kohi-v46-utensilios.webp",
-            "title": "Accesorios",
-            "copy": "Lo que acompaña a la taza",
-            "link": "/?view=kc-catalogo#familia-accesorios"
+            "photo": "shopify://shop_images/kohi-v46-lattes.webp",
+            "title": "Matcha Lattes & Flavours",
+            "copy": "Vainilla, fresa, mango, coco o al natural.",
+            "family": "Matcha Lattes & Flavours",
+            "path": "flavours"
           }
         },
         "f6": {
           "type": "door",
           "settings": {
-            "photo": "shopify://shop_images/064bf774f64b_kohi-v24-consult.webp",
-            "title": "Profesionales",
-            "copy": "Cafeterías y hoteles",
-            "link": "/?view=kc-profesional"
+            "photo": "shopify://shop_images/0bf97292f03c_kohi-cha-collagen-catalogo-referencia.webp",
+            "title": "Matcha Collagen",
+            "copy": "Con colágeno marino. Contiene pescado.",
+            "family": "Matcha Collagen",
+            "path": "collagen"
           }
         }
       },
@@ -889,7 +892,9 @@
         "f5",
         "f6"
       ],
-      "disabled": true
+      "settings": {
+        "title": "Elige tu *matcha*"
+      }
     },
     "kc_descubre": {
       "type": "kohi-descubre",
@@ -981,23 +986,14 @@
         "title": ""
       }
     },
-    "kc_coleccion": {
-      "type": "kohi-escaparate",
-      "settings": {
-        "mode": "coleccion",
-        "title": "The Matcha *Collection*",
-        "copy": "La colección permanente que acompañará a Matcha Premium. Un ceremonial para batir con agua y un culinario para cocinar. Elige el tuyo y te avisamos.",
-        "cta": "Ver la colección"
-      }
-    },
     "kc_proximos": {
       "type": "kohi-escaparate",
       "settings": {
-        "mode": "proximos",
-        "title": "Lo que viene *después*",
-        "copy": "Dos gamas en preparación. Sin fecha todavía: apúntate a la que te interese y te escribimos cuando se pueda comprar.",
-        "flavours": "Matcha para latte con mango, coco, fresa o vainilla.",
-        "performance": "Matcha para el shaker, con proteína de arroz o colágeno marino."
+        "over": "KOHI & CHA. MATCHA PERFORMANCE",
+        "title": "Coming Soon.",
+        "copy": "Matcha con proteína de arroz, en cinco sabores. Agua, shaker y listo. Todavía no tiene fecha: te escribimos el día que se pueda comprar.",
+        "photo": "shopify://shop_images/c68ad46ac36d_gemini_generated_image_1faa8b07701f4ee2.webp",
+        "alt": "Persona con ropa cómoda y una bebida fría de matcha"
       }
     },
     "kc_negocio": {
@@ -1019,13 +1015,12 @@
     "kc_promo",
     "hero_jVaWmY",
     "kc_formatos",
+    "kc_family",
     "kc_member",
-    "kc_coleccion",
     "kc_proximos",
     "kc_descubre",
     "kc_negocio",
     "kc_news",
-    "kc_family",
     "kc_find",
     "kc_open",
     "kc_choose",

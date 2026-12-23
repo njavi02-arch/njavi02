@@ -196,12 +196,12 @@
     $('mas').closest('label').hidden = now.target === ALL;
     label();
     steps('correo', 'cuenta', 'permiso', 'prueba');
-    open(now.target === ALL ? 'Avísame de todos los lanzamientos' : 'Avísame cuando esté disponible', now.target === ALL ? 'Te escribiremos cuando se pueda comprar algo nuevo.' : `${nameOf(now.target)}. Te escribiremos el día que se pueda comprar.`);
+    open(now.target === ALL ? 'Avísame de todos los lanzamientos' : set.names[now.target]?.r ? 'Avísame cuando vuelva a estar disponible' : 'Avísame cuando esté disponible', now.target === ALL ? 'Te escribiremos cuando se pueda comprar algo nuevo.' : `${nameOf(now.target)}. Te escribiremos el día que se pueda comprar.`);
   };
   const askConsent = (email) => {
     steps('aceptar');
     $('aceptar').textContent = now.target === ALL ? 'Acepto y quiero los avisos' : 'Acepto y quiero el aviso';
-    open(now.target === ALL ? 'Avísame de todos los lanzamientos' : `Avísame de ${nameOf(now.target)}`, `${email ? `Te escribiremos a ${email}. ` : ''}${consent}`);
+    open(now.target === ALL ? 'Avísame de todos los lanzamientos' : `Aviso de ${nameOf(now.target)}`, `${email ? `Te escribiremos a ${email}. ` : ''}${consent}`);
   };
   const done = () => {
     const sizes = now.target === ALL ? [] : set.names[now.target]?.f || [];
@@ -209,7 +209,7 @@
     const offer = store && sizes.length > 1 && !chosen.length;
     if (offer) $('formatos').innerHTML = sizes.map((size) => `<label><input type="checkbox" value="${size.replace(/"/g, '&quot;')}" data-formato-extra><span>${size.replace(/</g, '&lt;')}</span></label>`).join('');
     steps('hecho', ...(offer ? ['formatos'] : []));
-    open('Estás en la lista.', now.target === ALL ? 'Te avisaremos de cada lanzamiento, en cuanto se pueda comprar.' : 'Te avisaremos cuando tu próximo matcha favorito esté disponible.');
+    open('Estás en la lista.', now.target === ALL ? 'Te avisaremos de cada lanzamiento, en cuanto se pueda comprar.' : `Te escribiremos cuando se pueda comprar ${nameOf(now.target)}.`);
     if (!store) $('entrada').textContent += ' Si ya nos habías dado antes este correo, entra en tu cuenta para comprobar que está añadido.';
   };
   const failed = (error) => {

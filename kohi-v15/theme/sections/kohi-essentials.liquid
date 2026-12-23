@@ -18,7 +18,7 @@
       {%- for entry in entries -%}
         {%- if entry.coleccion.value == 'Ritual Essentials' -%}
           {%- capture state -%}{% render 'kohi-lanz-estado', entry: entry %}{%- endcapture -%}
-          {%- unless state == 'oculto' -%}{% render 'kohi-prox-card', entry: entry, state: state, badge: 'Próximamente disponible' %}{%- endunless -%}
+          {%- unless state == 'oculto' -%}{% render 'kohi-prox-card', entry: entry, state: state, badge: 'Pendiente de disponibilidad' %}{%- endunless -%}
         {%- endif -%}
       {%- endfor -%}
     </ul>

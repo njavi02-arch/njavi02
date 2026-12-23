@@ -1,5 +1,5 @@
 {%- doc -%}
-  Commercial state of a launch, as one word: oculto (also with documentacion = Pendiente), proximo, anticipado, abierto (early access for this customer) or disponible.
+  Commercial state of a launch, as one word: oculto (also with documentacion = Pendiente), proximo, pendiente (waits for stock, not a launch), anticipado, abierto (early access for this customer) or disponible.
   "Disponible" in the entry is not enough: the linked product must also be active and in stock in Shopify, so a
   launch marked by mistake never sends anybody to a product that can't be bought.
   @param {object} entry - Metaobject kohi_lanzamiento
@@ -42,5 +42,18 @@
   if papers == 'Pendiente'
     assign state = 'oculto'
   endif
+  comment
+    Only Matcha Protein is a launch. The other teas have their page in kohi_producto, so their old entries stay out of
+    every list; accessories and special editions are ordinary references that wait for stock.
+  endcomment
+  case entry.familia.value
+    when 'Matcha Protein'
+    when 'Accesorios', 'Ediciones especiales'
+      if state == 'proximo'
+        assign state = 'pendiente'
+      endif
+    else
+      assign state = 'oculto'
+  endcase
   echo state
 -%}

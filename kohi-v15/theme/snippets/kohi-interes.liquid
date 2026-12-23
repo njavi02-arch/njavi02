@@ -9,7 +9,7 @@
 {%- enddoc -%}
 {%- liquid
   assign entries = metaobjects.kohi_lanzamiento.values | sort: 'orden'
-  assign groups = 'Matcha Flavours,Matcha Performance,The Matcha Collection,Ritual Essentials' | split: ','
+  assign groups = 'Matcha Performance' | split: ','
 -%}
 {%- capture first -%}{%- endcapture -%}
 {%- capture rest -%}{%- endcapture -%}
@@ -19,20 +19,19 @@
       {%- if entry.coleccion.value == group -%}
         {%- capture state -%}{% render 'kohi-lanz-estado', entry: entry %}{%- endcapture -%}
         {%- unless state == 'oculto' or state == 'disponible' -%}
-          <label><input type="checkbox" value="{{ entry.system.handle | remove_first: 'kohi-cha-' }}" data-ki-uno><span>{{ entry.nombre.value | remove_first: 'Matcha Latte ' | remove_first: 'Matcha ' | escape }}</span></label>
+          <label><input type="checkbox" value="{{ entry.system.handle | remove_first: 'kohi-cha-' }}" data-ki-uno><span>{{ entry.nombre.value | remove_first: 'Matcha Protein ' | escape }}</span></label>
         {%- endunless -%}
       {%- endif -%}
     {%- endfor -%}
-    {%- if group == 'The Matcha Collection' -%}<label><input type="checkbox" value="otras-variedades" data-ki-uno><span>Otras variedades</span></label>{%- endif -%}
   {%- endcapture -%}
-  {%- capture field -%}<fieldset><legend>{{ group }}</legend><div class="ki-boxes">{{ boxes }}</div></fieldset>{%- endcapture -%}
+  {%- capture field -%}<fieldset><legend>Lista de espera de Matcha Protein</legend><div class="ki-boxes">{{ boxes }}</div></fieldset>{%- endcapture -%}
   {%- if only == blank or only == group -%}{%- assign first = first | append: field -%}{%- else -%}{%- assign rest = rest | append: field -%}{%- endif -%}
 {%- endfor -%}
 {%- assign key = 'ki-' | append: from -%}
 <section class="kc ki" id="interes" data-ki aria-labelledby="{{ key }}-title">
   <div class="ki-side">
     <h2 id="{{ key }}-title">¿Cuál quieres <em>probar primero?</em></h2>
-    <p>Marca todos los que te interesen. Te escribimos el día que se puedan comprar, y así sabemos cuáles preparar antes.</p>
+    <p>Marca todos los sabores que te interesen. Te escribimos el día que se puedan comprar.</p>
   </div>
   {%- form 'customer', id: key, class: 'ki-form', data-ki-form: '' -%}
     {%- if form.posted_successfully? -%}<p class="ki-ok" role="status" tabindex="-1" data-ki-ok>Apuntado. Te escribiremos solo cuando se pueda comprar lo que has elegido.</p>{%- endif -%}
@@ -44,7 +43,7 @@
     <div class="ki-mail"><label for="{{ key }}-mail">Tu correo</label><input id="{{ key }}-mail" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email | default: customer.email | escape }}"></div>
     <label class="ki-tick"><input type="checkbox" required data-ki-permiso><span>Quiero que KOHI &amp; CHA me escriba cuando se puedan comprar los productos que he marcado. <a href="{% render 'kohi-route', destination: 'privacidad' %}">Privacidad</a></span></label>
     <label class="ki-tick"><input type="checkbox" data-ki-news><span>También quiero recibir recetas, novedades y ofertas. Es opcional.</span></label>
-    <button type="submit" class="kc-btn">Avisadme</button>
+    <button type="submit" class="kc-btn">Unirme a la lista de espera</button>
     <p class="ki-small">Si ya nos habías dejado este correo, <a href="{% render 'kohi-route', destination: 'mis-lanzamientos' %}">añade los productos desde tu cuenta</a>.</p>
   {%- endform -%}
 </section>

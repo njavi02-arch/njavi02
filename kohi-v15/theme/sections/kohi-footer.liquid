@@ -14,17 +14,15 @@
     <nav aria-label="{{ 'kc.explore' | t | escape }}">
       <h2 class="kc-footer-heading">El universo</h2>
       <a href="{% render 'kohi-route', destination: 'formatos' %}">Matcha Premium</a>
-      <a href="{% render 'kohi-route', destination: 'coleccion' %}">The Matcha Collection</a>
-      <a href="{% render 'kohi-route', destination: 'flavours' %}">Matcha Flavours</a>
-      <a href="{% render 'kohi-route', destination: 'performance' %}">Matcha Performance</a>
-      <a href="{% render 'kohi-route', destination: 'essentials' %}">Ritual Essentials</a>
-      <a href="{% render 'kohi-route', destination: 'catalogo' %}">Catálogo completo</a>
+      <a href="{% render 'kohi-route', destination: 'catalogo' %}">Todos los matchas</a>
+      <a href="{% render 'kohi-route', destination: 'flavours' %}">Matcha Lattes &amp; Flavours</a>
+      <a href="{% render 'kohi-route', destination: 'essentials' %}">Accesorios y rituales</a>
+      <a href="{% render 'kohi-route', destination: 'performance' %}">Matcha Performance, Coming Soon</a>
       <a href="{% render 'kohi-route', destination: 'sobre-nosotros' %}">Nuestra esencia</a>
       <a href="{% render 'kohi-route', destination: 'como-preparar-matcha' %}">{{ 'kc.guide' | t }}</a>
       <a href="{% render 'kohi-route', destination: 'origen' %}">Origen y calidad</a>
       <a href="{% render 'kohi-route', destination: 'descubre-el-matcha' %}">Descubre el matcha</a>
       <a href="{% render 'kohi-route', destination: 'recetas-matcha' %}">Recetas</a>
-      <a href="{% render 'kohi-route', destination: 'lanzamientos' %}">Próximos lanzamientos</a>
     </nav>
     <nav aria-label="{{ 'kc.service' | t | escape }}">
       <h2 class="kc-footer-heading">Atención y servicios</h2>
@@ -32,7 +30,7 @@
       <a href="{% render 'kohi-route', destination: 'suscripcion' %}">Ritual Club</a>
       <a href="{% render 'kohi-route', destination: 'club' %}">KOHI &amp; CHA Club</a>
       <a href="{% render 'kohi-route', destination: 'crear' %}">Crea tu propio ritual</a>
-      <a href="{% render 'kohi-route', destination: 'mis-lanzamientos' %}">Mis próximos lanzamientos</a>
+      <a href="{% render 'kohi-route', destination: 'mis-lanzamientos' %}">Mis avisos</a>
       <a href="{% render 'kohi-route', destination: 'preguntas-frecuentes' %}">{{ 'kohi_growth.faq' | t }}</a>
       {% if section.settings.contact != blank and section.settings.contact.published_at != blank %}<a href="{{ section.settings.contact.url }}">{{ 'kc.contact' | t }}</a>{% endif %}
       {% if shop.customer_accounts_enabled %}<a href="{{ routes.account_url }}">{{ 'kc.account' | t }}</a>{% endif %}

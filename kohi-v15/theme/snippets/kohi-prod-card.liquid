@@ -1,0 +1,45 @@
+{%- doc -%}
+  Card of a tea of the catalogue: photograph, state, name, one line, price and one action.
+  @param {object} entry - Metaobject kohi_producto
+  @param {string} state - Word printed by kohi-prod-estado
+  @param {string} [sizes] - Sizes of the photograph
+  @example
+  {% render 'kohi-prod-card', entry: entry, state: 'agotado' %}
+{%- enddoc -%}
+{%- liquid
+  assign item = entry.producto.value
+  assign handle = entry.system.handle
+  assign name = entry.nombre.value
+  assign sizes = sizes | default: '(min-width: 990px) 30vw, (min-width: 600px) 46vw, 45vw'
+  assign key = entry.sabor.value | default: name | handleize
+  assign scene = entry.foto_ambiente.value
+  assign pack = entry.foto.value
+  assign link = entry.system.url
+  assign rows = entry.formatos.value
+  assign cents = rows[0][2]
+  if state == 'venta'
+    assign cents = item.price_min
+  endif
+  assign marks = ''
+  for family in entry.familias.value
+    assign mark = family | handleize
+    assign marks = marks | append: mark | append: ' '
+  endfor
+-%}
+<li class="kq-card kv-card" id="{{ handle }}" data-tono="{{ key }}" data-familias="{{ marks | strip }}" data-estado="{{ state }}">
+  <a class="kq-card__pic" href="{{ link }}" tabindex="-1" aria-hidden="true">
+    {%- if scene != blank -%}
+      {{ scene | image_url: width: 1080 | image_tag: loading: 'lazy', widths: '240,360,480,720,1080', sizes: sizes, alt: '' }}
+      {%- if pack != blank -%}<span class="kq-card__pack">{{ pack | image_url: width: 480 | image_tag: loading: 'lazy', widths: '120,240,360,480', sizes: '(min-width: 990px) 10vw, 16vw', alt: '' }}</span>{%- endif -%}
+    {%- elsif pack != blank -%}{{ pack | image_url: width: 1080 | image_tag: loading: 'lazy', widths: '240,360,480,720,1080', sizes: sizes, alt: '' }}{%- endif -%}
+  </a>
+  <div class="kq-card__text">
+    <p class="kv-state">{% if state == 'venta' %}Disponible{% else %}Agotado temporalmente{% endif %}</p>
+    <h3><a href="{{ link }}">{{ name | escape }}</a></h3>
+    <p class="kv-line">{{ entry.frase.value | escape }}</p>
+    {%- if entry.alergenos.value != blank -%}<p class="kq-card__care">{{ entry.alergenos.value | escape }}</p>{%- endif -%}
+    {%- if cents > 0 -%}<p class="kv-price">Desde {{ cents | money_without_currency }}&nbsp;€</p>{%- endif -%}
+    {%- if state == 'venta' -%}<a class="kc-btn kq-ask" href="{{ link }}">Elegir formato<span class="visually-hidden">: {{ name | escape }}</span></a>
+    {%- else -%}<button type="button" class="kc-btn kc-btn--line kq-ask" data-seguir="{{ handle }}" aria-pressed="false"><span data-texto>Avísame cuando vuelva</span><span class="visually-hidden">: {{ name | escape }}</span></button>{%- endif -%}
+  </div>
+</li>

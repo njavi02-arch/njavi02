@@ -3,16 +3,16 @@
   @param {boolean} mobile - Use drawer classes
 {% enddoc %}
 {% comment %} KC Navigation Studio: primary destinations and secondary mobile disclosure. {% endcomment %}
-{% assign paths = 'inicio,formatos,coleccion,suscripcion,lanzamientos,essentials,professional' | split: ',' %}
+{% assign paths = 'inicio,formatos,coleccion,suscripcion,essentials,professional,performance' | split: ',' %}
 {% for path in paths %}
-  {% capture label %}{% case path %}{% when 'inicio' %}Inicio{% when 'formatos' %}Comprar Matcha{% when 'coleccion' %}Colección Matcha{% when 'suscripcion' %}Ritual Club{% when 'lanzamientos' %}Próximos lanzamientos{% when 'essentials' %}Accesorios y rituales{% else %}Profesionales{% endcase %}{% endcapture %}
+  {% capture label %}{% case path %}{% when 'inicio' %}Inicio{% when 'formatos' %}Comprar Matcha{% when 'coleccion' %}Colección Matcha{% when 'suscripcion' %}Ritual Club{% when 'performance' %}Matcha Performance{% when 'essentials' %}Accesorios y rituales{% else %}Profesionales{% endcase %}{% endcapture %}
   {% capture destination_url %}{% if path == 'inicio' %}{{ routes.root_url }}{% elsif path == 'formatos' %}{% render 'kohi-route', destination: path %}#premium{% else %}{% render 'kohi-route', destination: path %}{% endif %}{% endcapture %}
   {% if mobile %}
     <li class="menu-drawer__list-item--flat">
       <a class="kc-menu-entry menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element" href="{{ destination_url | strip | escape }}">
-        <span class="menu-drawer__menu-item-text wrap-text">{{ label | escape }}</span>
+        <span class="menu-drawer__menu-item-text wrap-text">{{ label | escape }}{% if path == 'performance' %} <small class="kc-soon">Coming Soon</small>{% endif %}</span>
       </a>
-      {% if path == 'lanzamientos' %}<div class="kc-nav-sub"><a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'flavours' %}">Matcha Flavours</a><a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'performance' %}">Matcha Performance</a></div>{% endif %}
+      {% if path == 'coleccion' %}<div class="kc-nav-sub">{% assign families = 'Matcha Ceremonial|ceremonial,Matcha Ecológico|ecologico,Matcha Japonés|japones,Matcha Culinario|culinario,Matcha Lattes & Flavours|flavours,Matcha Collagen|collagen' | split: ',' %}{% for row in families %}{% assign bit = row | split: '|' %}{% capture many %}{% render 'kohi-fam-hay', family: bit[0] %}{% endcapture %}{% if many != '0' %}<a class="kc-menu-entry" href="{% render 'kohi-route', destination: bit[1] %}">{{ bit[0] | remove_first: 'Matcha ' | escape }}</a>{% endif %}{% endfor %}</div>{% endif %}
     </li>
   {% else %}
     <li class="menu-list__list-item{% if path == 'inicio' %} kc-nav-home{% endif %}" on:blur="/deactivate" on:pointerenter="/activate" on:pointerleave="/deactivate">
@@ -41,11 +41,10 @@
       <summary>Descubre KOHI &amp; CHA</summary>
       <div class="kc-mobile-chapters">
         <a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'formatos' %}#encuentra">Encuentra tu matcha ideal</a>
-        <a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'catalogo' %}">Todo el catálogo</a>
         <a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'crear' %}">Crea tu propio ritual</a>
         <a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'club' %}">KOHI &amp; CHA Club</a>
         <a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'recetas-matcha' %}">Recetas con matcha</a>
-        <a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'mis-lanzamientos' %}">Mis próximos lanzamientos</a>
+        <a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'mis-lanzamientos' %}">Mis avisos</a>
         <a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'como-preparar-matcha' %}">Cómo preparar matcha</a>
         <a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'origen' %}">Origen y calidad</a>
         <a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'sobre-nosotros' %}">Nuestra esencia</a>
@@ -55,7 +54,8 @@
   </li>
 {% endif %}
 {% stylesheet %}
-  .kc-nav-sub { display: grid; padding: 0 0 8px 16px; }
+  .kc-nav-sub { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; padding: 0 0 8px 16px; }
+  .kc-soon { margin-inline-start: 8px; font-size: 0.875rem; opacity: 0.8; }
   .kc-nav-sub a { display: flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; }
   @media screen and (min-width: 1200px) { .menu-list__list-item.menu-list__list-item.kc-nav-home { display: flex; } }
 {% endstylesheet %}

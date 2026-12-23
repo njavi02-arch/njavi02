@@ -86,8 +86,18 @@
           endif
       endcase
       case template.suffix
-        when 'kc-coleccion'
+        when 'kc-coleccion', 'kc-catalogo'
           assign kc_range = collections['the-matcha-collection']
+        when 'kc-ceremonial'
+          assign kc_range = collections['kohi-cha-matcha-ceremoniales']
+        when 'kc-ecologico'
+          assign kc_range = collections['kohi-cha-matcha-ecologicos']
+        when 'kc-japones'
+          assign kc_range = collections['matcha-japones']
+        when 'kc-culinario'
+          assign kc_range = collections['kohi-cha-matcha-culinarios']
+        when 'kc-collagen'
+          assign kc_range = collections['matcha-collagen']
         when 'kc-flavours'
           assign kc_range = collections['matcha-flavours']
         when 'kc-performance'
@@ -99,7 +109,9 @@
       endcase
       if kc_range.url != blank
         assign kc_canonical = request.origin | append: kc_range.url
-      elsif template.suffix == 'kc-protein'
+      elsif template.suffix == 'kc-coleccion'
+        assign kc_canonical = canonical_url | split: '?' | first | append: '?view=kc-catalogo'
+      elsif template.suffix == 'kc-protein' or template.suffix == 'kc-lanzamientos'
         assign kc_canonical = canonical_url | split: '?' | first | append: '?view=kc-performance'
       endif
       if kc_twin != blank and kc_twin.published_at != blank
@@ -145,29 +157,29 @@
         assign og_title = 'KOHI & CHA Club: tu espacio de matcha'
         assign kc_description = 'Entra gratis con tu cuenta: pedidos, favoritos, recetas guardadas y avisos de lanzamientos. En qué se diferencia de la suscripción.'
       when 'kc-lanzamientos'
-        assign og_title = 'Próximos lanzamientos: Flavours, Performance y más'
-        assign kc_description = 'Matcha con mango, coco, fresa o vainilla, matcha con proteína y más. Elige los que te interesan y te avisamos cuando se puedan comprar.'
+        assign og_title = 'Matcha Performance: nuestro próximo lanzamiento'
+        assign kc_description = 'Matcha con proteína de arroz en cinco sabores. Elige el tuyo y te avisamos el día que se pueda comprar.'
       when 'kc-cuenta'
         assign og_title = 'Mi cuenta'
         assign kc_description = 'Tus pedidos, favoritos, listas y recetas de KOHI & CHA.'
       when 'kc-coleccion'
-        assign og_title = 'The Matcha Collection: matcha ceremonial y culinario'
-        assign kc_description = 'La colección permanente de KOHI & CHA. Conoce cada matcha y pide que te avisemos cuando puedas comprarlo.'
+        assign og_title = 'Todos los matchas de KOHI & CHA'
+        assign kc_description = 'Matcha Premium, ceremonial, culinario, lattes y collagen. Compara formatos y precios.'
       when 'kc-flavours'
-        assign og_title = 'Matcha Flavours: mango, coco, fresa y vainilla'
-        assign kc_description = 'Los próximos matcha para latte de KOHI & CHA. Elige tu sabor y te avisamos el día que se pueda comprar.'
+        assign og_title = 'Matcha latte de vainilla, fresa, mango y coco'
+        assign kc_description = 'Preparados de matcha para latte, fríos o calientes. Elige sabor, compara formatos y precios.'
       when 'kc-performance'
-        assign og_title = 'Matcha Performance: matcha con proteína o colágeno'
-        assign kc_description = 'La próxima gama de KOHI & CHA para preparar en shaker. Cinco sabores con proteína de arroz y uno con colágeno marino.'
+        assign og_title = 'Matcha Performance: nuestro próximo lanzamiento'
+        assign kc_description = 'Matcha con proteína de arroz en cinco sabores. Elige el tuyo y te avisamos el día que se pueda comprar.'
       when 'kc-essentials'
         assign og_title = 'Ritual Essentials: accesorios y guías de matcha'
         assign kc_description = 'Vaso térmico, guías digitales, recetario y Mystery Matcha. Lo que acompaña a tu ritual en KOHI & CHA.'
       when 'kc-protein'
-        assign og_title = 'Matcha Protein, próximamente'
-        assign kc_description = 'La gama Matcha Protein de KOHI & CHA, en preparación.'
+        assign og_title = 'Matcha Performance: nuestro próximo lanzamiento'
+        assign kc_description = 'Matcha con proteína de arroz en cinco sabores, en preparación.'
       when 'kc-catalogo'
-        assign og_title = 'Catálogo de matcha, lattes y packs'
-        assign kc_description = 'Todos los matchas, lattes y ediciones digitales de KOHI & CHA.'
+        assign og_title = 'Todos los matchas de KOHI & CHA'
+        assign kc_description = 'Matcha Premium, ceremonial, culinario, lattes y collagen. Compara formatos y precios.'
       when 'kc-campana'
         assign og_title = 'Navidad en KOHI & CHA'
         assign kc_description = 'La campaña de Navidad de KOHI & CHA y sus condiciones.'
@@ -196,7 +208,22 @@
       when 'kc-desistimiento'
         assign og_title = 'Desistir del contrato'
       when 'kc-mis-lanzamientos'
-        assign og_title = 'Mis próximos lanzamientos'
+        assign og_title = 'Mis avisos'
+      when 'kc-ceremonial'
+        assign og_title = 'Matcha ceremonial para tomar solo'
+        assign kc_description = 'Matcha ceremonial de textura fina y sabor suave, para batir con agua. Formatos de 30 g a 1 kg, precios y preparación.'
+      when 'kc-ecologico'
+        assign og_title = 'Matcha ecológico: ceremonial, premium y latte'
+        assign kc_description = 'La gama ecológica de KOHI & CHA, de 30 g a 1 kg. Precios, ingredientes y preparación.'
+      when 'kc-japones'
+        assign og_title = 'Matcha japonés'
+        assign kc_description = 'Matcha japonés de KOHI & CHA para tomar solo, con leche o en la cocina. Formatos y precios.'
+      when 'kc-culinario'
+        assign og_title = 'Matcha culinario para repostería'
+        assign kc_description = 'Matcha intenso para bizcochos, galletas, cremas y helados. Formatos de 30 g a 1 kg y precios.'
+      when 'kc-collagen'
+        assign og_title = 'Matcha con colágeno marino'
+        assign kc_description = 'Matcha y colágeno marino en una mezcla para preparar en shaker con agua. Contiene pescado. Formatos y precios.'
       when 'kc-cesta'
         assign og_title = 'Tu cesta'
     endcase

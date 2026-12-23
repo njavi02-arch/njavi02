@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "lista": {
+      "type": "kohi-tienda",
+      "settings": {
+        "family": "Matcha Japonés",
+        "look": "coleccion",
+        "title": "Matcha *Japonés*",
+        "copy": "Uno para el cuenco y otro para todo lo demás.",
+        "photo": "shopify://shop_images/kohi-v20-cuenco-vertical.webp",
+        "alt": "Cuenco de matcha, batidor y cuchara de bambú sobre una mesa de madera",
+        "note": "El envase puede variar según el formato: tarro hasta 250 g y bolsa de 1 kg. Los precios incluyen IVA."
+      }
+    }
+  },
+  "order": [
+    "lista"
+  ]
+}

@@ -9,7 +9,7 @@
   assign limit = limit | default: 40
   assign words = terms | handleize | split: '-'
   assign count = 0
-  assign guides = 'Matcha Premium|premium|matcha premium comprar formatos precio 30 100 250 500 1 kg gramos kilo tarro té verde;Comparar formatos|formatos|formatos precio gramos tazas 30 100 250 500 1 kg cuanto;Cómo preparar matcha|como-preparar-matcha|preparar matcha batidor chasen cuenco agua temperatura dosis guia ritual;The Matcha Collection|coleccion|coleccion collection matcha ceremonial culinario;Matcha Flavours|flavours|flavours sabores latte lattes mango coco fresa vainilla proximamente;Matcha Performance|performance|performance protein proteina collagen colageno kiwi naranja melocoton maracuya proximamente;Ritual Essentials|essentials|essentials accesorios vaso termico thermowave regalo guias rituales;Ritual Club|suscripcion|ritual club suscripcion suscripciones suscribirse mensual cada mes entrega;Packs y ediciones|ediciones|packs regalo libro recetario curso digital ediciones;Para profesionales|professional|profesional professional vending marca blanca distribuidor herbolario cafeteria hotel restaurante gimnasio mayorista empresa barra b2b;Origen y calidad|origen|origen calidad ficha tecnica ingredientes certificado;Envíos|envios|envio envios gastos portes plazo entrega peninsula baleares;Devoluciones|devoluciones|devolucion devoluciones cambio reembolso;Contacto|contacto|contacto ayuda telefono correo email' | split: ';'
+  assign guides = 'Matcha Premium|premium|matcha premium comprar formatos precio 30 100 250 500 1 kg gramos kilo tarro té verde;Comparar formatos|formatos|formatos precio gramos tazas 30 100 250 500 1 kg cuanto;Cómo preparar matcha|como-preparar-matcha|preparar matcha batidor chasen cuenco agua temperatura dosis guia ritual;Todos los matchas|catalogo|catalogo tienda coleccion collection matcha todos;Matcha Ceremonial|ceremonial|matcha ceremonial agua cuenco;Matcha Culinario|culinario|matcha culinario cocina reposteria postres;Matcha Lattes & Flavours|flavours|flavours sabores latte lattes mango coco fresa vainilla;Matcha Collagen|collagen|matcha collagen colageno;Matcha Performance|performance|performance protein proteina kiwi naranja melocoton maracuya lanzamiento;Ritual Essentials|essentials|essentials accesorios vaso termico thermowave regalo guias rituales;Ritual Club|suscripcion|ritual club suscripcion suscripciones suscribirse mensual cada mes entrega;Packs y ediciones|ediciones|packs regalo libro recetario curso digital ediciones;Para profesionales|professional|profesional professional vending marca blanca distribuidor herbolario cafeteria hotel restaurante gimnasio mayorista empresa barra b2b;Origen y calidad|origen|origen calidad ficha tecnica ingredientes certificado;Envíos|envios|envio envios gastos portes plazo entrega peninsula baleares;Devoluciones|devoluciones|devolucion devoluciones cambio reembolso;Contacto|contacto|contacto ayuda telefono correo email' | split: ';'
 -%}
 {%- capture out -%}
   {%- if words.size > 0 -%}
@@ -32,6 +32,29 @@
       {%- capture link -%}{%- if part[1] == 'contacto' -%}{{ pages.contact.url | default: '/pages/contact' }}{%- else -%}{% render 'kohi-route', destination: part[1] %}{%- endif -%}{%- endcapture -%}
       <li><a href="{{ link }}"><span class="kc-busca__name">{{ part[0] }}</span></a></li>
     {%- endfor -%}
+    {%- assign teas = metaobjects.kohi_producto.values | sort: 'orden' -%}
+    {%- for entry in teas -%}
+      {%- liquid
+        assign kin = entry.familias.value | join: ' '
+        assign text = entry.nombre.value | append: ' ' | append: kin | append: ' ' | append: entry.sabor.value | append: ' ' | append: entry.frase.value | handleize
+        assign match = true
+        for word in words
+          unless text contains word
+            assign match = false
+            break
+          endunless
+        endfor
+        if match == false or count >= limit
+          continue
+        endif
+      -%}
+      {%- capture state -%}{% render 'kohi-prod-estado', entry: entry %}{%- endcapture -%}
+      {%- if state == 'oculto' -%}{%- continue -%}{%- endif -%}
+      {%- assign count = count | plus: 1 -%}
+      <li><a href="{{ entry.system.url }}">
+        {%- unless brief -%}<span class="kc-busca__pic">{%- if entry.foto.value != blank -%}{{ entry.foto.value | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120,240', sizes: '88px', alt: '' }}{%- endif -%}</span>{%- endunless -%}
+        <span class="kc-busca__name">{{ entry.nombre.value | escape }}</span> <span class="kc-busca__kind">{% assign rows = entry.formatos.value %}Desde {{ rows[0][2] | money_without_currency }}&nbsp;€{% if state != 'venta' %}. Agotado{% endif %}</span></a></li>
+    {%- endfor -%}
     {%- assign launches = metaobjects.kohi_lanzamiento.values | sort: 'orden' -%}
     {%- for entry in launches -%}
       {%- liquid
@@ -52,7 +75,7 @@
       {%- assign count = count | plus: 1 -%}
       <li><a href="{% render 'kohi-lanz-url', entry: entry %}">
         {%- unless brief -%}<span class="kc-busca__pic">{%- if entry.foto.value != blank -%}{{ entry.foto.value | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120,240', sizes: '88px', alt: '' }}{%- endif -%}</span>{%- endunless -%}
-        <span class="kc-busca__name">{{ entry.nombre.value | escape }}</span> <span class="kc-busca__kind">{% if state == 'disponible' or state == 'abierto' %}Disponible{% else %}Próximamente{% endif %}</span></a></li>
+        <span class="kc-busca__name">{{ entry.nombre.value | escape }}</span> <span class="kc-busca__kind">{% if state == 'disponible' or state == 'abierto' %}Disponible{% elsif state == 'pendiente' %}Pendiente de disponibilidad{% else %}Próximo lanzamiento{% endif %}</span></a></li>
     {%- endfor -%}
     {%- assign recipes = metaobjects.kohi_receta.values | sort: 'orden' -%}
     {%- for entry in recipes -%}

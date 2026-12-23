@@ -1,0 +1,33 @@
+{%- doc -%}
+  State of a tea of the catalogue, as one word: oculto, agotado or venta. It is "venta" on its own as soon as the
+  linked product is active, has stock and passes kohi-offer-state (tags, food approvals); nothing is typed by hand.
+  A name that claims something without papers (ecológico, japonés) never sells and is not shown in the published theme.
+  @param {object} entry - Metaobject kohi_producto
+  @example
+  {% capture state %}{% render 'kohi-prod-estado', entry: entry %}{% endcapture %}
+{%- enddoc -%}
+{%- liquid
+  assign item = entry.producto.value
+  assign state = 'agotado'
+  if entry.mostrar.value == false
+    assign state = 'oculto'
+  elsif entry.documentacion.value == 'Pendiente'
+    if theme.role == 'main'
+      assign state = 'oculto'
+    endif
+  elsif item != blank and item.available
+    for variant in item.variants
+      if variant.available
+        capture gate
+          render 'kohi-offer-state', item: item, choice: variant
+        endcapture
+        assign gate = gate | strip
+        if gate == 'open' or gate == 'mixed'
+          assign state = 'venta'
+          break
+        endif
+      endif
+    endfor
+  endif
+  echo state
+-%}

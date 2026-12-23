@@ -12,8 +12,12 @@
 -%}
 {%- capture state -%}{% render 'kohi-lanz-estado', entry: entry %}{%- endcapture -%}
 {%- capture list -%}{% render 'kohi-route', destination: 'lanzamientos' %}{%- endcapture -%}
-{%- if state == 'oculto' -%}
-  <div class="kc kl-none"><h1>Este lanzamiento ya no está en la lista</h1><p><a class="kc-btn" href="{{ list }}">Ver los próximos lanzamientos</a></p></div>
+{%- assign moved = metaobjects.kohi_producto[handle].system.url -%}
+{%- if moved != blank -%}
+  <div class="kc kl-none"><h1>{{ name | escape }} ya está en la tienda</h1><p><a class="kc-btn" href="{{ moved }}">Ver la ficha</a></p></div>
+  <script>location.replace({{ moved | json }});</script>
+{%- elsif state == 'oculto' -%}
+  <div class="kc kl-none"><h1>Esta ficha ya no está en la tienda</h1><p><a class="kc-btn" href="{{ list }}">Ver Matcha Performance</a></p></div>
 {%- else -%}
 <article class="kc kl-one" data-lanz="{{ handle }}" data-estado="{{ state }}">
   <div class="kl-one__pics">
@@ -23,7 +27,7 @@
     {%- if entry.video.value != blank -%}<figure class="kl-one__film">{% render 'kohi-film', video: entry.video.value, alt: '', sizes: '(min-width: 990px) 50vw, 100vw', ratio: 1.3333 %}</figure>{%- endif -%}
   </div>
   <div class="kl-one__text">
-    <p class="kl-state">{%- case state -%}{%- when 'disponible' -%}Ya disponible{%- when 'abierto' -%}Acceso anticipado para ti{%- when 'anticipado' -%}Acceso anticipado{%- else -%}Próximamente{%- endcase -%}</p>
+    <p class="kl-state">{%- case state -%}{%- when 'disponible' -%}Ya disponible{%- when 'abierto' -%}Acceso anticipado para ti{%- when 'anticipado' -%}Acceso anticipado{%- when 'pendiente' -%}Pendiente de disponibilidad{%- else -%}Próximo lanzamiento{%- endcase -%}</p>
     <h1>{{ name | escape }}</h1>
     <p class="kl-one__line">{{ entry.frase.value | escape }}</p>
     <div class="kl-one__copy">{{ entry.descripcion.value | escape | newline_to_br }}</div>
@@ -36,7 +40,7 @@
       {%- endif -%}
       <div class="kl-one__go">
         <button type="button" class="kc-btn" data-seguir="{{ handle }}" aria-pressed="false"><span data-texto data-largo>Avísame cuando esté disponible</span></button>
-        <button type="button" class="kl-link" data-seguir="*" aria-pressed="false"><span data-texto>Avísame de todos los próximos lanzamientos</span></button>
+        {%- if state != 'pendiente' -%}<button type="button" class="kl-link" data-seguir="*" aria-pressed="false"><span data-texto>Avísame de todos los sabores</span></button>{%- endif -%}
       </div>
       {%- if state == 'anticipado' -%}<p class="kl-small">Lo abrimos antes para: {{ entry.acceso.value | join: ', ' | downcase | escape }}.{% unless customer %} Si es tu caso, entra en tu cuenta para verlo.{% endunless %}</p>{%- endif -%}
     {%- endif -%}
@@ -63,13 +67,13 @@
       {%- if pass == 1 and other.familia.value != family -%}{%- continue -%}{%- endif -%}
       {%- if pass == 2 and other.familia.value == family -%}{%- continue -%}{%- endif -%}
       {%- capture other_state -%}{% render 'kohi-lanz-estado', entry: other %}{%- endcapture -%}
-      {%- if other_state == 'oculto' -%}{%- continue -%}{%- endif -%}
+      {%- if other_state == 'oculto' or other_state == 'pendiente' -%}{%- continue -%}{%- endif -%}
       {%- assign count = count | plus: 1 -%}
       {% render 'kohi-lanz-card', entry: other, state: other_state %}
     {%- endfor -%}
   {%- endfor -%}
 {%- endcapture -%}
-{%- if count > 0 -%}<div class="kc kl"><section class="kl-fam" data-cuantas="varias" aria-labelledby="kl-near"><div class="kl-fam__head"><h2 id="kl-near">También en camino</h2><p><a class="kl-link" href="{{ list }}">Ver todos</a></p></div><ul role="list">{{ near }}</ul></section></div>{%- endif -%}
+{%- if count > 0 -%}<div class="kc kl"><section class="kl-fam" data-cuantas="varias" aria-labelledby="kl-near"><div class="kl-fam__head"><h2 id="kl-near">Los otros sabores</h2><p><a class="kl-link" href="{{ list }}">Ver todos</a></p></div><ul role="list">{{ near }}</ul></section></div>{%- endif -%}
 {% render 'kohi-avisos-app' %}
 {%- endif -%}
 {% schema %}

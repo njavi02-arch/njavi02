@@ -1,0 +1,18 @@
+{%- doc -%}
+  How many teas of a family can be shown now. Menus and doors use it, so a family without papers never gets a link.
+  @param {string} family - Name of the family, as written in the field "familias"
+  @example
+  {% capture many %}{% render 'kohi-fam-hay', family: 'Matcha Japonés' %}{% endcapture %}
+{%- enddoc -%}
+{%- liquid
+  assign many = 0
+  for entry in metaobjects.kohi_producto.values
+    assign mine = entry.familias.value
+    if mine contains family and entry.mostrar.value != false
+      if entry.documentacion.value != 'Pendiente' or theme.role != 'main'
+        assign many = many | plus: 1
+      endif
+    endif
+  endfor
+  echo many
+-%}

@@ -44,10 +44,11 @@
     assign state = 'open'
   endif
   comment
-    The commercial state (metafield kohi_catalogo.estado) closes every way of buying unless it is one of the two that sell.
+    The commercial state (metafield kohi_catalogo.estado) closes every way of buying unless it is one that sells.
+    "Pendiente de reposición" is one of them: Shopify's own stock keeps it closed, and it opens when stock comes in.
   endcomment
   assign said = item.metafields.kohi_catalogo.estado.value
-  if said != blank and said != 'Disponible' and said != 'Exclusivo digital'
+  if said != blank and said != 'Disponible' and said != 'Exclusivo digital' and said != 'Pendiente de reposición'
     assign state = 'hold'
   endif
   if state == 'open'

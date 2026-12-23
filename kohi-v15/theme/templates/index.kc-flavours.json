@@ -1,21 +1,15 @@
-/*
- * KOHI & CHA. This file may be updated by the Shopify admin theme editor.
- */
 {
   "sections": {
     "lista": {
-      "type": "kohi-coleccion",
+      "type": "kohi-tienda",
       "settings": {
-        "collection_name": "Matcha Flavours",
+        "family": "Matcha Lattes & Flavours",
         "look": "flavours",
         "title": "Matcha con *mucho sabor*",
-        "copy": "Mango, coco, fresa y vainilla, para tu matcha latte. Todavía no se pueden comprar: elige el tuyo y te avisamos.",
-        "pick": "Elegir mis sabores",
+        "copy": "Vainilla, fresa, mango, coco o al natural. Tú pones la leche.",
         "photo": "shopify://shop_images/kohi-v46-lattes.webp",
-        "alt": "Matcha latte con hielo de varios sabores",
-        "badge": "Coming Soon",
-        "ask": "Avísame del lanzamiento",
-        "note": "El sabor viene de los aromas: la fruta de las fotos es una sugerencia de presentación. Imágenes del envase previsto. El definitivo puede variar según el formato."
+        "alt": "Cuatro matcha latte con hielo: fresa, mango, vainilla y coco. Sugerencia de presentación",
+        "note": "El sabor viene de los aromas: la fruta de las fotos es una sugerencia de presentación. El envase puede variar según el formato: tarro hasta 250 g y bolsa de 1 kg. Los precios incluyen IVA."
       }
     }
   },

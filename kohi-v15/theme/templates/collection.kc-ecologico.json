@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "lista": {
+      "type": "kohi-tienda",
+      "settings": {
+        "family": "Matcha Ecológico",
+        "look": "coleccion",
+        "title": "Matcha *Ecológico*",
+        "copy": "Del ceremonial más delicado al latte de cada mañana.",
+        "photo": "shopify://shop_images/kohi-v20-brote.webp",
+        "alt": "Brote de té con gotas de rocío. Imagen de ambientación",
+        "note": "El envase puede variar según el formato: tarro hasta 250 g y bolsa de 1 kg. Los precios incluyen IVA."
+      }
+    }
+  },
+  "order": [
+    "lista"
+  ]
+}

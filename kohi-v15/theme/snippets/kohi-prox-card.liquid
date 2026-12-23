@@ -3,7 +3,7 @@
   It never prints a price or a way to buy unless kohi-lanz-estado says the product is really on sale.
   @param {object} entry - Metaobject kohi_lanzamiento
   @param {string} state - Word printed by kohi-lanz-estado
-  @param {string} [badge] - Text of the badge, "Próximamente" by default
+  @param {string} [badge] - Text of the badge, "Próximo lanzamiento" by default
   @param {string} [ask] - Text of the button
   @param {string} [sizes] - Sizes of the photograph
   @example
@@ -14,7 +14,7 @@
   assign handle = entry.system.handle
   assign name = entry.nombre.value
   assign sizes = sizes | default: '(min-width: 990px) 30vw, (min-width: 600px) 46vw, 90vw'
-  assign badge = badge | default: 'Próximamente'
+  assign badge = badge | default: 'Próximo lanzamiento'
   assign ask = ask | default: 'Avísame cuando esté disponible'
   assign key = entry.sabor.value | default: name | handleize
   assign scene = entry.foto_ambiente.value
@@ -31,7 +31,7 @@
     {%- else -%}<span class="kl-nopic">?</span>{%- endif -%}
   </a>
   <div class="kq-card__text">
-    <p class="kq-badge">{%- if state == 'disponible' -%}Ya disponible{%- elsif state == 'abierto' or state == 'anticipado' -%}Acceso anticipado{%- else -%}{{ badge | escape }}{%- endif -%}</p>
+    <p class="kq-badge">{%- if state == 'disponible' -%}Ya disponible{%- elsif state == 'pendiente' -%}Pendiente de disponibilidad{%- elsif state == 'abierto' or state == 'anticipado' -%}Acceso anticipado{%- else -%}{{ badge | escape }}{%- endif -%}</p>
     <h3><a href="{{ link }}">{{ name | escape }}</a></h3>
     <p>{{ entry.frase.value | escape }}</p>
     {%- if entry.alergenos.value != blank -%}<p class="kq-card__care">{{ entry.alergenos.value | escape }}</p>{%- endif -%}

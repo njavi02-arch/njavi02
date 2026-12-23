@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "lista": {
+      "type": "kohi-tienda",
+      "settings": {
+        "family": "Matcha Ceremonial",
+        "look": "coleccion",
+        "title": "Matcha *Ceremonial*",
+        "copy": "Para batir con agua y tomar solo, en cuenco y sin prisa. Textura fina y sabor suave.",
+        "photo": "shopify://shop_images/19ff3261d390_gemini_generated_image_6cb68be86632a2a2.webp",
+        "alt": "Unas manos baten matcha en un cuenco con un batidor de bambú",
+        "note": "El envase puede variar según el formato: tarro hasta 250 g y bolsa de 1 kg. Los precios incluyen IVA."
+      }
+    }
+  },
+  "order": [
+    "lista"
+  ]
+}

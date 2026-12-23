@@ -11,7 +11,7 @@
 <div class="kc kc-mega" id="kc-mega" popover>
   <nav aria-label="Familias y accesos de la tienda">
     <ul class="kc-mega__pics" role="list">
-      {%- assign rows = 'Matcha Premium|De 30 g a 1 kg|8ad388592266_user-a8us9nbgnaaqiazo7omk17zv52b0a96dbede4264ae5eefa3c2c503dbmntdatafilesmuestras_premium_de_matcha_en_frascos.png|premium;The Matcha Collection|La colección permanente|77cf19eb6762_kohi-cha-ceremonial-catalogo-referencia.webp|coleccion;Matcha Flavours|Próximamente|kohi-v46-lattes.webp|flavours;Matcha Performance|Próximamente|7e3511b3e74e_kohi-protein-kiwi.webp|performance' | split: ';' -%}
+      {%- assign rows = 'Matcha Premium|De 30 g a 1 kg|8ad388592266_user-a8us9nbgnaaqiazo7omk17zv52b0a96dbede4264ae5eefa3c2c503dbmntdatafilesmuestras_premium_de_matcha_en_frascos.png|premium;Matcha Ceremonial|Para tomarlo solo|77cf19eb6762_kohi-cha-ceremonial-catalogo-referencia.webp|ceremonial;Lattes & Flavours|Vainilla, fresa, mango y coco|kohi-v46-lattes.webp|flavours;Matcha Performance|Coming Soon|7e3511b3e74e_kohi-protein-kiwi.webp|performance' | split: ';' -%}
       {%- for row in rows -%}
         {%- liquid
           assign part = row | split: '|'
@@ -23,11 +23,11 @@
             endcapture
           endif
         -%}
-        <li><a href="{{ link }}"><span class="kc-mega__pic">{{ images[part[2]] | image_url: width: 640 | image_tag: loading: 'lazy', widths: '240,360,480,640', sizes: '18vw', alt: '' }}</span><strong>{{ part[0] }}</strong><span>{{ part[1] }}</span></a></li>
+        <li><a href="{{ link }}"><span class="kc-mega__pic">{{ images[part[2]] | image_url: width: 640 | image_tag: loading: 'lazy', widths: '240,360,480,640', sizes: '18vw', alt: '' }}</span><strong>{{ part[0] | escape }}</strong><span>{{ part[1] }}</span></a></li>
       {%- endfor -%}
     </ul>
     <div class="kc-mega__lists">
-      <div><p>Elige tu formato</p><ul role="list">
+      <div><p>Matcha Premium</p><ul role="list">
         {%- assign sizes = settings.kc_prem_formats | newline_to_br | strip_newlines | split: '<br />' -%}
         {%- for row in sizes -%}
           {%- liquid
@@ -41,15 +41,18 @@
           -%}
           {%- if grams > 0 -%}<li><a href="{{ tea }}#premium">{{ size }}, {{ cents | money_without_currency }}&nbsp;€</a></li>{%- endif -%}
         {%- endfor -%}
-        <li><a href="{% render 'kohi-route', destination: 'catalogo' %}">Todo el catálogo</a></li>
       </ul></div>
-      <div><p>Te ayudamos a elegir</p><ul role="list">
+      <div><p>Familias</p><ul role="list">
+        {%- assign families = 'Matcha Ceremonial|ceremonial,Matcha Ecológico|ecologico,Matcha Japonés|japones,Matcha Culinario|culinario,Matcha Lattes & Flavours|flavours,Matcha Collagen|collagen' | split: ',' -%}
+        {%- for row in families -%}{%- assign bit = row | split: '|' -%}{%- capture many -%}{% render 'kohi-fam-hay', family: bit[0] %}{%- endcapture -%}{%- if many != '0' -%}<li><a href="{% render 'kohi-route', destination: bit[1] %}">{{ bit[0] | remove_first: 'Matcha ' | escape }}</a></li>{%- endif -%}{%- endfor -%}
+        <li><a href="{% render 'kohi-route', destination: 'catalogo' %}">Ver todos</a></li>
+      </ul></div>
+      <div><p>Te ayudamos</p><ul role="list">
         <li><a href="{{ tea }}#encuentra">Encuentra tu matcha ideal</a></li>
         <li><a href="{{ build }}">Crea tu ritual</a></li>
         <li><a href="{{ plans }}">Ritual Club{% unless settings.kc_club_live %}, próximamente{% endunless %}</a></li>
         <li><a href="{% render 'kohi-route', destination: 'como-preparar-matcha' %}">Cómo prepararlo</a></li>
         <li><a href="{% render 'kohi-route', destination: 'recetas-matcha' %}">Recetas</a></li>
-        <li><a href="{% render 'kohi-route', destination: 'sobre-nosotros' %}">Nuestra esencia</a></li>
       </ul></div>
     </div>
   </nav>
@@ -63,7 +66,7 @@
   #header-group .menu-list__list-item:has(> .kc-mega-open) { display: flex; flex-flow: row nowrap; align-items: center; }
   .kc.kc-mega { position: fixed; inset: var(--kc-mega-top, 120px) 0 auto; width: 100%; max-width: none; max-height: calc(100dvh - var(--kc-mega-top, 120px)); margin: 0; padding: 0; border: 0; border-block-start: 1px solid var(--kc-line); overflow-y: auto; background: #faf7f0; color: var(--kc-ink); }
   .kc.kc-mega::backdrop { background: rgb(28 24 20 / 0.28); inset: var(--kc-mega-top, 120px) 0 0; pointer-events: none; }
-  .kc-mega nav { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(28px, 4vw, 72px); padding: clamp(24px, 2.6vw, 40px) var(--kc-rail, 6vw) clamp(28px, 3vw, 48px); }
+  .kc-mega nav { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 72px); padding: clamp(24px, 2.6vw, 40px) var(--kc-rail, 6vw) clamp(28px, 3vw, 48px); }
   .kc-mega ul { margin: 0; padding: 0; list-style: none; }
   .kc-mega__pics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 22px); }
   .kc-mega a { color: inherit; text-decoration: none; }
@@ -73,7 +76,7 @@
   .kc-mega__pics a:hover img { transform: scale(1.03); }
   .kc-mega__pics strong { display: block; font: 400 1.5rem/1.15 var(--kc-book); }
   .kc-mega__pics a > span:last-child { display: block; margin-block-start: 4px; font-size: 0.9375rem; line-height: 1.4; }
-  .kc-mega__lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(20px, 2.4vw, 40px); align-content: start; }
+  .kc-mega__lists { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 2.4vw, 40px); align-content: start; }
   .kc.kc-mega .kc-mega__lists p { margin: 0 0 8px; font: 400 1.5rem/1.15 var(--kc-book); }
   .kc-mega__lists a { display: flex; align-items: center; min-height: 44px; }
   .kc-mega a:is(:hover, :focus-visible) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; }

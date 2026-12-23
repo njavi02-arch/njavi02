@@ -1,0 +1,79 @@
+{%- comment -%}
+  Families of the shop on the home page: one photograph, one name, the lowest price and one tap. A family is hidden
+  while it has no tea that can be shown, and its price is read from the catalogue (kohi_producto).
+  @example templates/index.json
+{%- endcomment -%}
+<section class="kc kc-fam" aria-labelledby="kc-fam-{{ section.id }}">
+  <header><h2 id="kc-fam-{{ section.id }}">{% render 'kohi-title', text: section.settings.title %}</h2><a href="{% render 'kohi-route', destination: 'catalogo' %}">Ver todos los matchas</a></header>
+  <ul role="list">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign b = block.settings
+        assign low = 0
+        assign many = 0
+        assign ready = false
+        for entry in metaobjects.kohi_producto.values
+          assign mine = entry.familias.value
+          if mine contains b.family
+            capture state
+              render 'kohi-prod-estado', entry: entry
+            endcapture
+            assign state = state | strip
+            if state != 'oculto'
+              assign many = many | plus: 1
+              assign rows = entry.formatos.value
+              assign cents = rows[0][2]
+              if low == 0 or cents < low
+                assign low = cents
+              endif
+              if state == 'venta'
+                assign ready = true
+              endif
+            endif
+          endif
+        endfor
+        if many == 0
+          continue
+        endif
+      -%}
+      {%- capture link -%}{% render 'kohi-route', destination: b.path %}{%- endcapture -%}
+      <li {{ block.shopify_attributes }}><a href="{{ link }}"><span class="kc-fam__pic">{% if b.photo != blank %}{{ b.photo | image_url: width: 1080 | image_tag: loading: 'lazy', widths: '240,360,480,720,1080', sizes: '(min-width: 990px) 31vw, 46vw', alt: '' }}{% endif %}</span><strong>{{ b.title | escape }}</strong><span>{{ b.copy | escape }}</span><small>Desde {{ low | money_without_currency }}&nbsp;€. {% if ready %}Disponible{% else %}Agotado temporalmente{% endif %}</small></a></li>
+    {%- endfor -%}
+  </ul>
+</section>
+{% stylesheet %}
+  .kc-fam { padding: clamp(40px, 4.6vw, 76px) var(--kc-rail) clamp(20px, 2.4vw, 40px); }
+  .kc-fam header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-block-end: clamp(18px, 2vw, 32px); }
+  .kc-fam header a { min-height: 44px; align-content: center; text-decoration: underline; text-underline-offset: 0.3em; }
+  .kc-fam h2 { margin: 0; font: 400 var(--kc-title)/1.07 var(--kc-book); letter-spacing: -0.015em; }
+  .kc-fam ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3vw, 52px) clamp(12px, 1.6vw, 28px); margin: 0; padding: 0; list-style: none; }
+  .kc-fam a { display: block; color: inherit; text-decoration: none; }
+  .kc-fam__pic { display: block; aspect-ratio: 4 / 5; margin-block-end: 12px; overflow: hidden; background: var(--kc-linen); }
+  .kc-fam__pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .kc-fam a:hover img { transform: scale(1.03); }
+  .kc-fam strong { display: block; font: 400 clamp(1.25rem, 1.1rem + 0.5vw, 1.625rem)/1.15 var(--kc-book); }
+  .kc-fam a:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .kc-fam li a > span:not(.kc-fam__pic) { display: block; max-width: 34ch; margin-block-start: 4px; line-height: 1.45; }
+  .kc-fam small { display: block; margin-block-start: 6px; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+  .kc-fam a:focus-visible { outline: 2px solid var(--kc-tea); outline-offset: 4px; }
+  @media screen and (max-width: 989px) {
+    .kc-fam ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 12px; }
+    .kc-fam__pic { aspect-ratio: 1; }
+    .kc-fam small { font-size: 0.875rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .kc-fam__pic img { transition: none; } }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Familias",
+  "settings": [{ "type": "text", "id": "title", "label": "Título" }],
+  "blocks": [{ "type": "door", "name": "Familia", "settings": [
+    { "type": "image_picker", "id": "photo", "label": "Foto" },
+    { "type": "text", "id": "title", "label": "Nombre" },
+    { "type": "text", "id": "copy", "label": "Texto" },
+    { "type": "text", "id": "family", "label": "Familia del catálogo", "info": "Igual que en el campo Familias de cada producto." },
+    { "type": "text", "id": "path", "label": "Destino", "info": "ceremonial, ecologico, japones, culinario, flavours o collagen" }
+  ] }],
+  "presets": [{ "name": "KOHI · Familias" }]
+}
+{% endschema %}

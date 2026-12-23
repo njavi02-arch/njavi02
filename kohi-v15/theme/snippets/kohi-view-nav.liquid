@@ -10,9 +10,9 @@
     {% when 'preguntas-frecuentes' %}{% assign kc_current = 'kc-formatos' %}
   {% endcase %}
 {% endif %}
-{% assign kc_views = 'kc-formatos,kc-ritual,kc-descubrir,kc-historia,kc-ediciones,kc-recetas,kc-profesional,kc-protein,kc-club,kc-premium,kc-origen,kc-suscripcion,kc-crea,kc-lanzamientos,kc-mis-lanzamientos,kc-coleccion,kc-flavours,kc-performance,kc-essentials' | split: ',' %}
+{% assign kc_views = 'kc-formatos,kc-ritual,kc-descubrir,kc-historia,kc-ediciones,kc-recetas,kc-profesional,kc-protein,kc-club,kc-premium,kc-origen,kc-suscripcion,kc-crea,kc-lanzamientos,kc-mis-lanzamientos,kc-coleccion,kc-flavours,kc-performance,kc-essentials,kc-ceremonial,kc-ecologico,kc-japones,kc-culinario,kc-collagen' | split: ',' %}
 {% if kc_views contains kc_current %}
-  {% assign kc_titles = 'Matcha Premium,Ritual,Descubrir,Nuestra esencia,Ediciones digitales,Recetas,Profesionales,Protein,KOHI & CHA Club,KOHI & CHA Premium,Origen y calidad,Ritual Club,Crea tu ritual,Próximos lanzamientos,Mis próximos lanzamientos,The Matcha Collection,Matcha Flavours,Matcha Performance,Ritual Essentials' | split: ',' %}
+  {% assign kc_titles = 'Matcha Premium,Ritual,Descubrir,Nuestra esencia,Ediciones digitales,Recetas,Profesionales,Protein,KOHI & CHA Club,KOHI & CHA Premium,Origen y calidad,Ritual Club,Crea tu ritual,Matcha Performance,Mis avisos,Todos los matchas,Matcha Lattes & Flavours,Matcha Performance,Accesorios y rituales,Matcha Ceremonial,Matcha Ecológico,Matcha Japonés,Matcha Culinario,Matcha Collagen' | split: ',' %}
   <nav class="kc-view-nav kc-view-nav--compact" aria-label="Ruta de navegación">
     <a class="kc-view-nav__home" href="{{ routes.root_url }}">Inicio</a>
     <span aria-hidden="true">/</span>
@@ -23,7 +23,7 @@
   <nav class="kc-view-nav kc-view-nav--compact" aria-label="Ruta de navegación">
     <a class="kc-view-nav__home" href="{{ routes.root_url }}">Inicio</a>
     <span aria-hidden="true">/</span>
-    <span aria-current="page">{% if kc_current == "kc-catalogo" %}Catálogo{% else %}Información legal{% endif %}</span>
+    <span aria-current="page">{% if kc_current == "kc-catalogo" %}Todos los matchas{% else %}Información legal{% endif %}</span>
   </nav>
 {% elsif request.page_type == 'metaobject' and metaobject.pasos != blank %}
   {% capture kc_list %}{% render 'kohi-route', destination: 'recetas-matcha' %}{% endcapture %}
@@ -39,7 +39,7 @@
   <nav class="kc-view-nav kc-view-nav--compact" aria-label="Ruta de navegación">
     <a class="kc-view-nav__home" href="{{ routes.root_url }}">Inicio</a>
     <span aria-hidden="true">/</span>
-    <a href="{% render 'kohi-route', destination: 'lanzamientos' %}">Próximos lanzamientos</a>
+    {% if metaobject.familias != blank %}<a href="{% render 'kohi-route', destination: 'catalogo' %}">Todos los matchas</a>{% elsif metaobject.familia.value == 'Matcha Protein' %}<a href="{% render 'kohi-route', destination: 'performance' %}">Matcha Performance</a>{% else %}<a href="{% render 'kohi-route', destination: 'essentials' %}">Accesorios y rituales</a>{% endif %}
     <span aria-hidden="true">/</span>
     <span aria-current="page">{{ metaobject.nombre.value | escape }}</span>
   </nav>

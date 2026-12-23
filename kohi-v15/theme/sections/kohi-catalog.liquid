@@ -107,7 +107,7 @@
   </header>
   {{ shelves }}
   {% if tiles != blank %}<ul class="kg-grid" role="list">{{ tiles }}</ul>{% endif %}
-  <p class="kg-note"><a href="{% render 'kohi-route', destination: 'lanzamientos' %}">Ver los próximos lanzamientos</a></p>
+  <p class="kg-note"><a href="{% render 'kohi-route', destination: 'lanzamientos' %}">Ver Matcha Performance, nuestro próximo lanzamiento</a></p>
   {% if section.settings.note != blank %}<p class="kg-note">{{ section.settings.note | escape }}</p>{% endif %}
 </div>
 {%- if families contains 'data-kc-compra' %}<script src="{{ 'kohi-compra-rapida.js' | asset_url }}" type="module"></script>{% endif -%}

@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "lista": {
+      "type": "kohi-tienda",
+      "settings": {
+        "family": "Matcha Collagen",
+        "look": "coleccion",
+        "title": "Matcha *Collagen*",
+        "copy": "Matcha y colágeno marino en la misma mezcla. Se prepara en shaker, con agua. Contiene pescado.",
+        "photo": "shopify://shop_images/cf0b747ab0d4_gemini_generated_image_aedfdbc990558a27.webp",
+        "alt": "Vaso de matcha con hielo sobre piedra clara",
+        "note": "El envase puede variar según el formato: tarro hasta 250 g y bolsa de 1 kg. Los precios incluyen IVA."
+      }
+    }
+  },
+  "order": [
+    "lista"
+  ]
+}

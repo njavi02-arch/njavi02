@@ -1,0 +1,35 @@
+{%- doc -%}
+  One launch in a list: photograph, state, name, one line and the button to follow it. When it can be bought, the button buys.
+  @param {object} entry - Metaobject kohi_lanzamiento or kohi_producto
+  @param {string} state - Word printed by kohi-lanz-estado
+  @param {string} [sizes] - Sizes of the photograph
+  @param {string} [level] - Heading level, h3 by default
+{%- enddoc -%}
+{%- liquid
+  assign item = entry.producto.value
+  assign sizes = sizes | default: '(min-width: 990px) 30vw, 70vw'
+  assign level = level | default: 'h3'
+  assign handle = entry.system.handle
+  assign name = entry.nombre.value
+  assign first = entry.foto_ambiente.value | default: entry.foto.value
+  assign second = blank
+  if entry.foto_ambiente.value != blank
+    assign second = entry.foto.value
+  endif
+-%}
+{%- capture link -%}{% render 'kohi-lanz-url', entry: entry %}{%- endcapture -%}
+<li class="kl-card" data-lanz="{{ handle }}" data-estado="{{ state }}" id="{{ handle }}">
+  <a class="kl-card__pic" href="{{ link }}" tabindex="-1" aria-hidden="true">
+    {%- if first != blank -%}
+      {{ first | image_url: width: 1080 | image_tag: loading: 'lazy', widths: '240,360,480,720,1080', sizes: sizes, alt: '' }}
+      {%- if second != blank -%}{{ second | image_url: width: 720 | image_tag: loading: 'lazy', widths: '240,360,480,720', sizes: sizes, alt: '', class: 'kl-card__other' }}{%- endif -%}
+    {%- else -%}<span class="kl-nopic">?</span>{%- endif -%}
+  </a>
+  <p class="kl-state">{%- case state -%}{%- when 'disponible' -%}Ya disponible{%- when 'abierto' -%}Acceso anticipado para ti{%- when 'anticipado' -%}Acceso anticipado{%- when 'agotado' -%}Agotado temporalmente{%- when 'pendiente' -%}Pendiente de disponibilidad{%- else -%}Próximo lanzamiento{%- endcase -%}</p>
+  <{{ level }} class="kl-card__name"><a href="{{ link }}">{{ name | escape }}</a></{{ level }}>
+  <p class="kl-card__line">{{ entry.frase.value | escape }}</p>
+  {%- if state == 'disponible' or state == 'abierto' -%}
+    <a class="kl-follow" href="{{ item.url }}">Comprar, desde {{ item.price_min | money_without_currency }} €</a>
+  {%- endif -%}
+  <button type="button" class="kl-follow" data-seguir="{{ handle }}" aria-pressed="false"{% if state == 'disponible' or state == 'abierto' %} data-solo-baja hidden{% endif %}><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="kl-bell" d="M5 14V9a5 5 0 0 1 10 0v5l1.4 1.5H3.6L5 14ZM8.4 17.6a1.8 1.8 0 0 0 3.2 0"/><path class="kl-tick" d="m4 10.6 4 4 8-9"/></svg><span data-texto>Avísame</span><span class="visually-hidden">: {{ name | escape }}</span></button>
+</li>

@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "lista": {
+      "type": "kohi-tienda",
+      "settings": {
+        "family": "Matcha Culinario",
+        "look": "coleccion",
+        "title": "Matcha *Culinario*",
+        "copy": "Intenso, para que el sabor se note en bizcochos, galletas, cremas y helados.",
+        "photo": "shopify://shop_images/be43f6b7c248_gemini_generated_image_412c8a7f56d89d62.webp",
+        "alt": "Pastelitos de matcha recién terminados en un obrador",
+        "note": "El envase puede variar según el formato: tarro hasta 250 g y bolsa de 1 kg. Los precios incluyen IVA."
+      }
+    }
+  },
+  "order": [
+    "lista"
+  ]
+}
