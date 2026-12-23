@@ -39,8 +39,9 @@
     <section class="kq-list" aria-label="{{ s.collection_name | escape }}"><ul role="list" data-cuantas="{{ shown }}">{{ cards }}</ul></section>
   {%- else -%}<p class="kl-none">Ahora mismo no hay nada en preparación en esta colección.</p>{%- endif -%}
   {%- if waiting > 0 and s.others != blank -%}
+    {%- assign others = s.others_copy | replace: '{n}', waiting -%}
     <section class="kq-more" aria-labelledby="kq-more-{{ section.id }}">
-      <div><h2 id="kq-more-{{ section.id }}">{% render 'kohi-title', text: s.others %}</h2><p>{{ s.others_copy | replace: '{n}', waiting | escape }}</p></div>
+      <div><h2 id="kq-more-{{ section.id }}">{% render 'kohi-title', text: s.others %}</h2><p>{{ others | escape }}</p></div>
       <button type="button" class="kc-btn kq-ask" data-seguir="kohi-cha-otras-variedades" aria-pressed="false"><span data-texto>Recibir aviso de disponibilidad</span></button>
     </section>
   {%- endif -%}
