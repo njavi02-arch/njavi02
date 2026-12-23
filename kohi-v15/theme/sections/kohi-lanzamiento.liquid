@@ -73,7 +73,7 @@
     {%- endfor -%}
   {%- endfor -%}
 {%- endcapture -%}
-{%- if count > 0 -%}<div class="kc kl"><section class="kl-fam" data-cuantas="varias" aria-labelledby="kl-near"><div class="kl-fam__head"><h2 id="kl-near">Los otros sabores</h2><p><a class="kl-link" href="{{ list }}">Ver todos</a></p></div><ul role="list">{{ near }}</ul></section></div>{%- endif -%}
+{%- if count > 0 -%}<div class="kc kl"><section class="kl-fam" data-cuantas="varias" aria-labelledby="kl-near"><div class="kl-fam__head"><h2 id="kl-near">{% if entry.familia.value == 'Matcha Protein' or metaobject.familia.value == 'Matcha Protein' %}Los otros sabores{% else %}Matcha Performance, próximo lanzamiento{% endif %}</h2><p><a class="kl-link" href="{{ list }}">Ver todos</a></p></div><ul role="list">{{ near }}</ul></section></div>{%- endif -%}
 {% render 'kohi-avisos-app' %}
 {%- endif -%}
 {% schema %}

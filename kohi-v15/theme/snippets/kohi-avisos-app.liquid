@@ -36,7 +36,7 @@
       <button type="button" class="kc-btn kc-btn--line" data-entrar>Entrar o crear una cuenta</button>
       <p class="kl-small">Con cuenta puedes ver tus avisos y quitarlos cuando quieras. No hace falta contraseña: te enviamos un código al correo.</p>
     </div>
-    <label class="kl-check" data-paso="permiso"><input type="checkbox" data-permiso form="kl-correo" required> <span><span data-texto-permiso>{{ settings.kc_lanz_consent | escape }}</span> <a href="{{ privacy }}" target="_blank" rel="noopener">Privacidad</a></span></label>
+    <label class="kl-check" data-paso="permiso"><input type="checkbox" data-permiso form="kl-correo" required> <span><span data-texto-permiso>{{ settings.kc_lanz_consent | replace: 'avisos de lanzamientos', 'avisos de disponibilidad y lanzamientos' | escape }}</span> <a href="{{ privacy }}" target="_blank" rel="noopener">Privacidad</a></span></label>
     <div data-paso="aceptar"><button type="button" class="kc-btn" data-aceptar>Acepto y quiero el aviso</button></div>
     <fieldset data-paso="formatos" class="kl-sizes"><legend>¿Qué formato te interesa más? (opcional)</legend><div data-formatos></div></fieldset>
     <div data-paso="hecho" class="kl-done"><a class="kl-link" href="{{ mine }}">Ver mis avisos</a> <button type="button" class="kc-btn" data-cerrar>Seguir viendo</button></div>
