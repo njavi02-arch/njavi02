@@ -102,7 +102,7 @@
 -%}
 <div class="kc kg">
   <header class="kg-head">
-    <h1>{{ section.settings.title | escape }}</h1>
+    {% if template.suffix == 'kc-formatos' %}<h2>{{ section.settings.title | escape }}</h2>{% else %}<h1>{{ section.settings.title | escape }}</h1>{% endif %}
     {% if section.settings.copy != blank %}<p>{{ section.settings.copy | escape }}</p>{% endif %}
   </header>
   {{ shelves }}

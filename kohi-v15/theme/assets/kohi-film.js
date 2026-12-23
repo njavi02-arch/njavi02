@@ -125,7 +125,7 @@
       }
     }
 
-    /* The smallest file that covers the film on this screen; the rest, and streams last, are fallbacks. */
+    /* The smallest file that covers the film on this screen. A phone tries the stream first, which adapts to its connection; the rest are fallbacks. */
     #load() {
       this.#loaded = true;
       const video = this.#video;
@@ -143,7 +143,7 @@
         .map((file) => ({ url: file.dataset.src, width: Number(file.dataset.width) || 0, stream: !file.type.startsWith('video/') }));
       const enough = files.filter((file) => file.width >= needed).sort((a, b) => a.width - b.width);
       const smaller = files.filter((file) => file.width < needed).sort((a, b) => b.width - a.width);
-      const queue = [...enough, ...smaller].sort((a, b) => a.stream - b.stream);
+      const queue = [...enough, ...smaller].sort((a, b) => (innerWidth < 750 ? b.stream - a.stream : a.stream - b.stream));
       const next = () => {
         const file = queue.shift();
         if (!file) return;
