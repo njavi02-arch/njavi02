@@ -1,0 +1,49 @@
+{%- doc -%}
+  Company fact for the legal pages. A missing fact shows a visible mark, never an invented value.
+  @param {string} key - Fact to print
+  @example
+  {% render 'kohi-fact', key: 'email' %}
+{%- enddoc -%}
+{%- liquid
+  assign value = ''
+  assign missing = ''
+  case key
+    when 'name'
+      assign value = settings.kc_l_name | default: 'Gym Verdant, S.L.'
+      assign missing = 'razón social'
+    when 'nif'
+      assign value = settings.kc_l_nif
+      assign missing = 'NIF'
+    when 'address'
+      assign value = settings.kc_l_address
+      assign missing = 'domicilio'
+    when 'registry'
+      assign value = settings.kc_l_registry
+      assign missing = 'datos del Registro Mercantil'
+    when 'phone'
+      assign value = settings.kc_l_phone
+      assign missing = 'teléfono'
+    when 'returns'
+      assign value = settings.kc_l_returns
+      assign missing = 'dirección de devoluciones'
+    when 'times'
+      assign value = settings.kc_l_times
+      assign missing = 'plazos confirmados con el transportista'
+    when 'islands'
+      assign value = settings.kc_l_islands
+      assign missing = 'quién paga los impuestos de entrada y los trámites de aduana'
+    when 'date'
+      assign value = settings.kc_l_date
+      assign missing = 'fecha de publicación'
+    when 'email'
+      assign value = settings.kc_l_email
+      assign missing = 'correo'
+  endcase
+-%}
+{%- if value == blank -%}
+  <mark>[Pendiente: {{ missing }}]</mark>
+{%- elsif key == 'email' -%}
+  <a href="mailto:{{ value | escape }}">{{ value | escape }}</a>
+{%- else -%}
+  {{- value | escape -}}
+{%- endif -%}
