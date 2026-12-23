@@ -9,7 +9,7 @@
   let choice = null;
   try { choice = localStorage.getItem(KEY); } catch (error) { choice = null; }
 
-  const moving = () => (choice ? choice === 'play' : !reduced.matches);
+  const moving = () => (choice ? choice === 'play' : !reduced.matches && !navigator.connection?.saveData);
 
   /* One switch in the footer for films and for the ticker, which reads html[data-kc-motion]. */
   const label = () => {
