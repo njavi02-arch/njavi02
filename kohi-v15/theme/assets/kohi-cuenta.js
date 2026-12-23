@@ -307,7 +307,7 @@ const kohiCuentaArea = () => {
     const now = suggest([], 4);
     if (now.length) return row('Para empezar', link('Ver el catálogo', to.catalogo), grid(now.map(({ item, reason }) => card(item, { reason }))));
     const next = goods.filter((item) => item.s === 'proximo' && item.img).slice(0, 4);
-    return next.length ? row('Lo que sigues', link('Ver mis avisos', '#lanzamientos'), grid(next.map((item) => card(item)))) : '';
+    return next.length ? row('Pide que te avisemos', link('Ver mis avisos', '#lanzamientos'), grid(next.map((item) => card(item)))) : '';
   };
 
   const parts = {
@@ -349,7 +349,7 @@ const kohiCuentaArea = () => {
         ${benefits.length || (page && promoRow(orders.length)) ? row('Tus descuentos', link('Ver todos', '#descuentos'), `<ul class="kq-lines" role="list">${promoRow(orders.length)}${benefits.slice(0, 2).map(perkRow).join('')}</ul>`) : ''}
         ${kept.length ? row('Tus favoritos', link(kept.length > 4 ? `Ver los ${kept.length}` : 'Ver favoritos', '#favoritos'), grid(kept.slice(0, 4).map((entry) => card(byHandle.get(entry.h), { chosen: entry.v, key: entry.h, name: entry.n })))) : ''}
         ${picks.length ? row(known ? 'Pensado para ti' : 'Por si te apetece', link(known ? 'Cambiar mis gustos' : 'Contar mis gustos', '#recomendaciones'), grid(picks.map(({ item, reason }) => card(item, { reason })))) : ''}
-        ${coming.length ? row('Lo que sigues', link('Ver mis avisos', '#lanzamientos'), grid(coming.map((item) => card(item)))) : ''}
+        ${coming.length ? row('Pide que te avisemos', link('Ver mis avisos', '#lanzamientos'), grid(coming.map((item) => card(item)))) : ''}
         <p class="kq-foot">¿Necesitas algo? ${link('Ayuda', '#ayuda')} ${link('Escríbenos', to.contacto)}</p>`;
     },
 
