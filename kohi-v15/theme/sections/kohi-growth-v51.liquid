@@ -58,7 +58,7 @@
     {% endunless %}
     {% if request.page_type == "index" or template.suffix == "kc-formatos" %}
       <div class="kg-format-studies" aria-label="{{ s.study_title | escape }}">
-        <div><p class="kc-kicker">{{ "kc.study" | t }}</p>{% if template.suffix == 'kc-formatos' %}<h2 class="kc-section-subtitle">{{ s.study_title | escape }}</h2>{% else %}<h3>{{ s.study_title | escape }}</h3>{% endif %}{{ s.study_copy }}</div>
+        <div><p class="kc-kicker">Formatos intermedios</p>{% if template.suffix == 'kc-formatos' %}<h2 class="kc-section-subtitle">{{ s.study_title | escape }}</h2>{% else %}<h3>{{ s.study_title | escape }}</h3>{% endif %}{{ s.study_copy }}</div>
         <div class="kg-format-studies__grid">
           <article><span class="kg-format-studies__size">100 g</span><p>{{ s.study_100 | escape }}</p><a class="kc-link" data-kg-pick="100" href="#calculadora">{{ "kohi_growth.calculate" | t }}</a></article>
           <article><span class="kg-format-studies__size">250 g</span><p>{{ s.study_250 | escape }}</p><a class="kc-link" data-kg-pick="250" href="#calculadora">{{ "kohi_growth.calculate" | t }}</a></article>
@@ -97,8 +97,8 @@
               <option value="100" data-grams="100">100 g</option>
               <option value="250" data-grams="250">250 g</option>
               {% if customer.b2b? or request.design_mode %}
-              <option value="500" data-grams="500">500 g · {{ 'kc.study' | t }}</option>
-              <option value="25000" data-grams="25000">25 kg · {{ 'kc.study' | t }}</option>
+              <option value="500" data-grams="500">500 g</option>
+              <option value="25000" data-grams="25000">25 kg, para profesionales</option>
               {% endif %}
             </select>
           </label>
@@ -154,7 +154,7 @@
   "settings": [
     {"type":"image_picker","id":"guide_photo","label":"t:settings.image"},
     {"type":"text","id":"study_title","label":"Título formatos en estudio","default":"Un ritual que crece contigo."},
-    {"type":"richtext","id":"study_copy","label":"Nota formatos en estudio","default":"<p>Dos propuestas de formato, todavía sin disponibilidad ni precio comercial confirmado. Compara su rendimiento antes de elegir.</p>"},
+    {"type":"richtext","id":"study_copy","label":"Nota formatos en estudio","default":"<p>Entre el tarro de 30 g y la bolsa de 1 kg hay sitio para quien toma matcha a menudo. Compara cuánto te dura cada uno.</p>"},
     {"type":"text","id":"study_100","label":"Texto 100 g","default":"Para quienes desean explorar el matcha con frecuencia."},
     {"type":"text","id":"study_250","label":"Texto 250 g","default":"Para un consumo más habitual o recetas compartidas."},
     {
