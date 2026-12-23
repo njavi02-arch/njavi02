@@ -88,7 +88,7 @@
     </label>
   {%- endfor -%}
 {%- endcapture -%}
-<div class="kc kc-caja" data-kc-caja data-abiertos="{{ open }}">
+<div class="kc kc-caja" data-kc-caja{% if heading == 'h1' %} data-siempre{% endif %} data-abiertos="{{ open }}">
   {%- if jar != blank -%}<div class="kc-caja__pic">{{ jar | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360,540,720,900', sizes: '(min-width: 990px) 38vw, 92vw', alt: 'Tarros de KOHI & CHA Matcha Premium' }}</div>{%- endif -%}
   <form class="kc-caja__buy" method="post" action="{{ routes.cart_add_url }}" data-kc-compra data-name="Matcha Premium" data-code="{{ code | escape }}" data-error="No hemos podido añadirlo. Comprueba tu conexión y vuelve a pulsar.">
     <{{ heading }}>Matcha Premium</{{ heading }}>
@@ -182,6 +182,7 @@
   .kc-fija span { font-variant-numeric: tabular-nums; }
   .kc.kc-caja .kc-fija .kc-btn { width: auto; min-height: 50px; padding: 10px 20px; }
   @media screen and (max-width: 989px) { .kc-fija { display: grid; } }
+  @media screen and (max-width: 749px) { .kc-caja { gap: 14px; } .kc-caja__pic img { aspect-ratio: 2 / 1; } .kc-caja__buy { gap: 12px; } }
   @media screen and (min-width: 990px) {
     .kc.kc-caja { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: clamp(32px, 5vw, 80px); align-items: start; }
     .kc-caja__pic img { aspect-ratio: 5 / 6; }
