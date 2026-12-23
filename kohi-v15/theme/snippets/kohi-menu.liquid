@@ -3,9 +3,9 @@
   @param {boolean} mobile - Use drawer classes
 {% enddoc %}
 {% comment %} KC Navigation Studio: primary destinations and secondary mobile disclosure. {% endcomment %}
-{% assign paths = 'inicio,formatos,coleccion,suscripcion,essentials,professional,performance' | split: ',' %}
+{% assign paths = 'inicio,formatos,coleccion,suscripcion,essentials,professional,private-label,performance' | split: ',' %}
 {% for path in paths %}
-  {% capture label %}{% case path %}{% when 'inicio' %}Inicio{% when 'formatos' %}Comprar Matcha{% when 'coleccion' %}Colección Matcha{% when 'suscripcion' %}Ritual Club{% when 'performance' %}Matcha Performance{% when 'essentials' %}Accesorios y rituales{% else %}Profesionales{% endcase %}{% endcapture %}
+  {% capture label %}{% case path %}{% when 'inicio' %}Inicio{% when 'formatos' %}Comprar Matcha{% when 'coleccion' %}Colección Matcha{% when 'suscripcion' %}Ritual Club{% when 'performance' %}Matcha Performance{% when 'essentials' %}Accesorios y rituales{% when 'private-label' %}Marca blanca{% else %}Profesionales{% endcase %}{% endcapture %}
   {% capture destination_url %}{% if path == 'inicio' %}{{ routes.root_url }}{% elsif path == 'formatos' %}{% render 'kohi-route', destination: path %}#premium{% else %}{% render 'kohi-route', destination: path %}{% endif %}{% endcapture %}
   {% if mobile %}
     <li class="menu-drawer__list-item--flat">
