@@ -1,0 +1,61 @@
+{% doc %}
+  Supplement the editable main menu with independent destinations.
+  @param {boolean} mobile - Use drawer classes
+{% enddoc %}
+{% comment %} KC Navigation Studio: primary destinations and secondary mobile disclosure. {% endcomment %}
+{% assign paths = 'inicio,formatos,coleccion,suscripcion,lanzamientos,essentials,professional' | split: ',' %}
+{% for path in paths %}
+  {% capture label %}{% case path %}{% when 'inicio' %}Inicio{% when 'formatos' %}Comprar Matcha{% when 'coleccion' %}Colección Matcha{% when 'suscripcion' %}Ritual Club{% when 'lanzamientos' %}Próximos lanzamientos{% when 'essentials' %}Accesorios y rituales{% else %}Profesionales{% endcase %}{% endcapture %}
+  {% capture destination_url %}{% if path == 'inicio' %}{{ routes.root_url }}{% elsif path == 'formatos' %}{% render 'kohi-route', destination: path %}#premium{% else %}{% render 'kohi-route', destination: path %}{% endif %}{% endcapture %}
+  {% if mobile %}
+    <li class="menu-drawer__list-item--flat">
+      <a class="kc-menu-entry menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element" href="{{ destination_url | strip | escape }}">
+        <span class="menu-drawer__menu-item-text wrap-text">{{ label | escape }}</span>
+      </a>
+      {% if path == 'lanzamientos' %}<div class="kc-nav-sub"><a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'flavours' %}">Matcha Flavours</a><a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'performance' %}">Matcha Performance</a></div>{% endif %}
+    </li>
+  {% else %}
+    <li class="menu-list__list-item{% if path == 'inicio' %} kc-nav-home{% endif %}" on:blur="/deactivate" on:pointerenter="/activate" on:pointerleave="/deactivate">
+      <a class="kc-menu-entry menu-list__link" ref="menuitem" href="{{ destination_url | strip | escape }}"{% if path == 'formatos' %} data-kc-mega{% endif %}><span class="menu-list__link-title">{{ label | escape }}</span></a>
+      {% if path == 'formatos' %}<button type="button" class="kc-mega-open" popovertarget="kc-mega" aria-label="Ver las familias de matcha"><svg viewBox="0 0 10 6" width="10" height="6" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>{% endif %}
+    </li>
+  {% endif %}
+{% endfor %}
+{% if mobile %}
+  {% capture account %}{% render 'kohi-route', destination: 'cuenta' %}{% endcapture %}
+  <li class="menu-drawer__list-item--flat">
+    <details class="kc-nav-more">
+      <summary>Mi cuenta</summary>
+      <div class="kc-mobile-chapters">
+        <a class="kc-menu-entry" href="{{ account }}#inicio">Inicio de mi cuenta</a>
+        <a class="kc-menu-entry" href="{{ account }}#pedidos">Mis pedidos</a>
+        <a class="kc-menu-entry" href="{{ account }}#favoritos">Mis favoritos</a>
+        <a class="kc-menu-entry" href="{{ account }}#listas">Mi lista de deseos</a>
+        <a class="kc-menu-entry" href="{{ account }}#descuentos">Mis descuentos</a>
+        <a class="kc-menu-entry" href="{{ account }}#suscripciones">Mis suscripciones</a>
+      </div>
+    </details>
+  </li>
+  <li class="menu-drawer__list-item--flat">
+    <details class="kc-nav-more">
+      <summary>Descubre KOHI &amp; CHA</summary>
+      <div class="kc-mobile-chapters">
+        <a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'formatos' %}#encuentra">Encuentra tu matcha ideal</a>
+        <a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'catalogo' %}">Todo el catálogo</a>
+        <a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'crear' %}">Crea tu propio ritual</a>
+        <a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'club' %}">KOHI &amp; CHA Club</a>
+        <a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'recetas-matcha' %}">Recetas con matcha</a>
+        <a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'mis-lanzamientos' %}">Mis próximos lanzamientos</a>
+        <a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'como-preparar-matcha' %}">Cómo preparar matcha</a>
+        <a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'origen' %}">Origen y calidad</a>
+        <a class="kc-menu-entry" href="{% render 'kohi-route', destination: 'sobre-nosotros' %}">Nuestra esencia</a>
+        <a class="kc-menu-entry" href="/pages/contact">Contacto</a>
+      </div>
+    </details>
+  </li>
+{% endif %}
+{% stylesheet %}
+  .kc-nav-sub { display: grid; padding: 0 0 8px 16px; }
+  .kc-nav-sub a { display: flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; }
+  @media screen and (min-width: 1200px) { .menu-list__list-item.menu-list__list-item.kc-nav-home { display: flex; } }
+{% endstylesheet %}

@@ -1,0 +1,85 @@
+{%- comment -%}
+  Upcoming launches by family. Everything comes from the metaobject kohi_lanzamiento (Contenido > Metaobjetos): a new
+  entry appears here with its own page, and changing its state moves it, without touching the theme.
+  @example templates/index.kc-lanzamientos.json
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign entries = metaobjects.kohi_lanzamiento.values | sort: 'orden'
+  assign rows = s.families | newline_to_br | strip_newlines | split: '<br />'
+  assign shown = ''
+-%}
+<div class="kc kl" data-kl>
+  <header class="kl-open">
+    <div class="kl-open__pic">{%- if s.film != blank -%}{% render 'kohi-film', video: s.film, alt: s.alt, sizes: '100vw', loading: 'eager', priority: 'high' %}{%- elsif s.photo != blank -%}{{ s.photo | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480,750,1080,1440,1920,2400', sizes: '100vw', alt: s.alt }}{%- endif -%}</div>
+    <div class="kl-open__text">
+      <h1>{% render 'kohi-title', text: s.title %}</h1>
+      <p>{{ s.copy | escape }}</p>
+      <button type="button" class="kc-btn" data-seguir="*" aria-pressed="false"><span data-texto>Avísame de todos los próximos lanzamientos</span></button>
+    </div>
+  </header>
+  {%- capture body -%}
+    {%- for row in rows -%}
+      {%- liquid
+        assign part = row | split: '|'
+        assign family = part[0] | strip
+        assign slug = family | handleize
+        assign total = 0
+        assign marks = '|' | append: slug | append: '|'
+      -%}
+      {%- capture cards -%}
+        {%- for entry in entries -%}
+          {%- if entry.coleccion.value == family or entry.familia.value == family -%}
+            {%- capture state -%}{% render 'kohi-lanz-estado', entry: entry %}{%- endcapture -%}
+            {%- unless state == 'oculto' or state == 'disponible' -%}
+              {%- assign total = total | plus: 1 -%}
+              {%- assign old = entry.familia.value | handleize -%}{%- assign mark = '|' | append: old | append: '|' -%}
+              {%- unless marks contains mark -%}{%- assign marks = marks | append: old | append: '|' -%}{%- endunless -%}
+              {% render 'kohi-lanz-card', entry: entry, state: state, sizes: '(min-width: 990px) 48vw, 88vw' %}
+            {%- endunless -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if total > 0 -%}
+        {%- assign shown = shown | append: family | append: '|' -%}
+        <section class="kl-fam" id="{{ slug }}" data-cuantas="{% if total > 2 %}varias{% else %}{{ total }}{% endif %}" aria-labelledby="kl-{{ slug }}">
+          <div class="kl-fam__head"><h2 id="kl-{{ slug }}">{{ family | escape }}</h2><p>{{ part[1] | strip | escape }}{%- assign way = part[2] | strip -%}{%- if way != blank %} <a class="kl-link" href="{% render 'kohi-route', destination: way %}">Ver la colección</a>{% endif -%}</p></div>
+          {%- assign olds = marks | split: '|' -%}{%- for old in olds -%}{%- if old != blank and old != slug -%}<i id="{{ old }}" class="kl-mark"></i>{%- endif -%}{%- endfor -%}
+          <ul role="list">{{ cards }}</ul>
+        </section>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- capture ready -%}
+    {%- for entry in entries -%}
+      {%- capture state -%}{% render 'kohi-lanz-estado', entry: entry %}{%- endcapture -%}
+      {%- if state == 'disponible' -%}{% render 'kohi-lanz-card', entry: entry, state: state %}{%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- assign names = shown | split: '|' -%}
+  {%- if names.size > 1 -%}
+    <nav class="kl-nav" aria-label="Familias"><ul role="list">{%- for name in names -%}<li><a href="#{{ name | handleize }}">{{ name | remove: 'Matcha ' | escape }}</a></li>{%- endfor -%}</ul></nav>
+  {%- endif -%}
+  {%- if ready != blank -%}
+    <section class="kl-fam" id="ya-disponibles" data-cuantas="varias" aria-labelledby="kl-ya"><div class="kl-fam__head"><h2 id="kl-ya">Ya disponibles</h2><p>Los has estado esperando.</p></div><ul role="list">{{ ready }}</ul></section>
+  {%- endif -%}
+  {{ body }}
+  {%- if names.size == 0 -%}<p class="kl-none">Ahora mismo no tenemos ningún lanzamiento en preparación.</p>{%- endif -%}
+</div>
+{% render 'kohi-interes', from: 'lanzamientos' %}
+{% render 'kohi-lanz-premium', id: section.id %}
+{% render 'kohi-avisos-app' %}
+{% schema %}
+{
+  "name": "KOHI · Lanzamientos",
+  "settings": [
+    { "type": "video", "id": "film", "label": "Vídeo" },
+    { "type": "image_picker", "id": "photo", "label": "Foto" },
+    { "type": "text", "id": "alt", "label": "Qué se ve" },
+    { "type": "text", "id": "title", "label": "Título" },
+    { "type": "textarea", "id": "copy", "label": "Texto" },
+    { "type": "textarea", "id": "families", "label": "Familias y su frase, una por línea", "info": "Matcha Flavours | Frase corta | flavours. Lo último es la página a la que lleva." }
+  ],
+  "presets": [{ "name": "KOHI · Lanzamientos" }]
+}
+{% endschema %}

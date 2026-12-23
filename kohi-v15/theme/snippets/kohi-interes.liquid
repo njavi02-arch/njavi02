@@ -1,0 +1,82 @@
+{%- doc -%}
+  Several launches in one go: the customer ticks what they want and leaves an email. Two separate permissions: the
+  notice (needed) and the newsletter (optional). Shopify's customer form keeps the email with one tag per product
+  (aviso-<producto>) and either "newsletter" or "solo-avisos", so a notice is never taken as permission for offers.
+  @param {string} from - Where it is, for the tag interes-<lugar>
+  @param {string} [only] - Collection that starts open; the others go behind "Ver otros"
+  @example
+  {% render 'kohi-interes', from: 'lanzamientos' %}
+{%- enddoc -%}
+{%- liquid
+  assign entries = metaobjects.kohi_lanzamiento.values | sort: 'orden'
+  assign groups = 'Matcha Flavours,Matcha Performance,The Matcha Collection,Ritual Essentials' | split: ','
+-%}
+{%- capture first -%}{%- endcapture -%}
+{%- capture rest -%}{%- endcapture -%}
+{%- for group in groups -%}
+  {%- capture boxes -%}
+    {%- for entry in entries -%}
+      {%- if entry.coleccion.value == group -%}
+        {%- capture state -%}{% render 'kohi-lanz-estado', entry: entry %}{%- endcapture -%}
+        {%- unless state == 'oculto' or state == 'disponible' -%}
+          <label><input type="checkbox" value="{{ entry.system.handle | remove_first: 'kohi-cha-' }}" data-ki-uno><span>{{ entry.nombre.value | remove_first: 'Matcha Latte ' | remove_first: 'Matcha ' | escape }}</span></label>
+        {%- endunless -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if group == 'The Matcha Collection' -%}<label><input type="checkbox" value="otras-variedades" data-ki-uno><span>Otras variedades</span></label>{%- endif -%}
+  {%- endcapture -%}
+  {%- capture field -%}<fieldset><legend>{{ group }}</legend><div class="ki-boxes">{{ boxes }}</div></fieldset>{%- endcapture -%}
+  {%- if only == blank or only == group -%}{%- assign first = first | append: field -%}{%- else -%}{%- assign rest = rest | append: field -%}{%- endif -%}
+{%- endfor -%}
+{%- assign key = 'ki-' | append: from -%}
+<section class="kc ki" id="interes" data-ki aria-labelledby="{{ key }}-title">
+  <div class="ki-side">
+    <h2 id="{{ key }}-title">¿Cuál quieres <em>probar primero?</em></h2>
+    <p>Marca todos los que te interesen. Te escribimos el día que se puedan comprar, y así sabemos cuáles preparar antes.</p>
+  </div>
+  {%- form 'customer', id: key, class: 'ki-form', data-ki-form: '' -%}
+    {%- if form.posted_successfully? -%}<p class="ki-ok" role="status" tabindex="-1" data-ki-ok>Apuntado. Te escribiremos solo cuando se pueda comprar lo que has elegido.</p>{%- endif -%}
+    {%- if form.errors -%}<p class="ki-bad" role="alert">Shopify no ha aceptado el correo. Revísalo y prueba otra vez.</p>{%- endif -%}
+    <input type="hidden" name="contact[tags]" value="aviso,solo-avisos,interes-{{ from }}" data-ki-tags data-ki-base="aviso,interes-{{ from }}">
+    {{ first }}
+    {%- if rest != blank -%}<details class="ki-rest"><summary>Ver también las otras colecciones</summary>{{ rest }}</details>{%- endif -%}
+    <p class="ki-bad" role="alert" data-ki-none hidden>Marca al menos un producto.</p>
+    <div class="ki-mail"><label for="{{ key }}-mail">Tu correo</label><input id="{{ key }}-mail" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email | default: customer.email | escape }}"></div>
+    <label class="ki-tick"><input type="checkbox" required data-ki-permiso><span>Quiero que KOHI &amp; CHA me escriba cuando se puedan comprar los productos que he marcado. <a href="{% render 'kohi-route', destination: 'privacidad' %}">Privacidad</a></span></label>
+    <label class="ki-tick"><input type="checkbox" data-ki-news><span>También quiero recibir recetas, novedades y ofertas. Es opcional.</span></label>
+    <button type="submit" class="kc-btn">Avisadme</button>
+    <p class="ki-small">Si ya nos habías dejado este correo, <a href="{% render 'kohi-route', destination: 'mis-lanzamientos' %}">añade los productos desde tu cuenta</a>.</p>
+  {%- endform -%}
+</section>
+<script src="{{ 'kohi-interes.js' | asset_url }}" defer="defer"></script>
+{% stylesheet %}
+  .kc.ki { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 28px clamp(32px, 6vw, 104px); padding: clamp(44px, 5.4vw, 88px) var(--kc-rail); background: var(--kc-paper); color: var(--kc-ink); scroll-margin-block-start: 60px; }
+  .kc.ki [hidden] { display: none !important; }
+  body #MainContent .kc.ki h2 { margin: 0; font: 400 var(--kc-title)/1.05 var(--kc-book); letter-spacing: -0.015em; text-wrap: balance; }
+  .kc.ki .ki-side p { max-width: 40ch; margin: 16px 0 0; font-size: 1.0625rem; line-height: 1.6; }
+  .ki-form { display: grid; gap: 22px; justify-items: start; }
+  .ki-form > * { width: 100%; }
+  .kc.ki fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .kc.ki legend { margin-block-end: 10px; padding: 0; font-weight: 500; font-size: 1.0625rem; }
+  .ki-boxes { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ki-boxes label { position: relative; }
+  .ki-boxes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .ki-boxes span { display: flex; align-items: center; min-height: 46px; padding: 0 17px; border: 1px solid color-mix(in srgb, var(--kc-ink) 45%, transparent); transition: background-color 0.2s ease, color 0.2s ease; }
+  .ki-boxes label:hover span { border-color: var(--kc-tea); }
+  .ki-boxes input:checked + span { border-color: var(--kc-tea); background: var(--kc-tea); color: #faf7f0; }
+  .ki-boxes input:focus-visible + span { outline: 2px solid var(--kc-tea); outline-offset: 2px; }
+  .ki-rest summary { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; cursor: pointer; }
+  .ki-rest fieldset { margin-block-start: 16px !important; }
+  .ki-mail { display: grid; gap: 7px; max-width: 460px; }
+  .ki-mail label { font-weight: 500; }
+  .kc.ki .ki-mail input { width: 100%; min-height: 52px; padding: 0 14px; border: 1px solid color-mix(in srgb, var(--kc-ink) 50%, transparent); border-radius: 0; background: #fff; color: inherit; font: 400 1rem/1.4 var(--font-body--family); }
+  .kc.ki .ki-tick { display: grid; grid-template-columns: 22px 1fr; gap: 12px; max-width: 62ch; line-height: 1.5; cursor: pointer; }
+  .kc.ki .ki-tick input { appearance: auto; width: 21px; min-width: 0; height: 21px; min-height: 0; margin: 2px 0 0; padding: 0; accent-color: var(--kc-tea); }
+  .kc.ki .kc-btn { width: auto; min-width: 200px; margin: 0; }
+  .kc.ki .ki-small { margin: 0; font-size: 0.9375rem; line-height: 1.5; }
+  .kc.ki .ki-ok { margin: 0; padding: 16px 18px; background: var(--kc-tea); color: #faf7f0; line-height: 1.5; }
+  .kc.ki .ki-bad { margin: 0; color: #8b2c1d; font-weight: 500; }
+  .kc.ki :is(a, button, summary, input[type='email'], .ki-tick input):focus-visible { outline: 2px solid var(--kc-tea); outline-offset: 3px; }
+  @media screen and (max-width: 989px) { .kc.ki { grid-template-columns: minmax(0, 1fr); } }
+  @media screen and (max-width: 599px) { .kc.ki .kc-btn { width: 100%; } }
+{% endstylesheet %}

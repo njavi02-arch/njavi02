@@ -1,0 +1,44 @@
+{%- doc -%}
+  Card of a launch on the pages of its collection: photograph, badge, name, one line and its own waiting list.
+  It never prints a price or a way to buy unless kohi-lanz-estado says the product is really on sale.
+  @param {object} entry - Metaobject kohi_lanzamiento
+  @param {string} state - Word printed by kohi-lanz-estado
+  @param {string} [badge] - Text of the badge, "Próximamente" by default
+  @param {string} [ask] - Text of the button
+  @param {string} [sizes] - Sizes of the photograph
+  @example
+  {% render 'kohi-prox-card', entry: entry, state: 'proximo', badge: 'Coming Soon' %}
+{%- enddoc -%}
+{%- liquid
+  assign item = entry.producto.value
+  assign handle = entry.system.handle
+  assign name = entry.nombre.value
+  assign sizes = sizes | default: '(min-width: 990px) 30vw, (min-width: 600px) 46vw, 90vw'
+  assign badge = badge | default: 'Próximamente'
+  assign ask = ask | default: 'Avísame cuando esté disponible'
+  assign key = entry.sabor.value | default: name | handleize
+  assign scene = entry.foto_ambiente.value
+  assign pack = entry.foto.value
+-%}
+{%- capture link -%}{% render 'kohi-lanz-url', entry: entry %}{%- endcapture -%}
+<li class="kq-card" id="{{ handle }}" data-lanz="{{ handle }}" data-estado="{{ state }}" data-tono="{{ key }}">
+  <a class="kq-card__pic" href="{{ link }}" tabindex="-1" aria-hidden="true">
+    {%- if scene != blank -%}
+      {{ scene | image_url: width: 1080 | image_tag: loading: 'lazy', widths: '240,360,480,720,1080', sizes: sizes, alt: '' }}
+      {%- if pack != blank -%}<span class="kq-card__pack">{{ pack | image_url: width: 480 | image_tag: loading: 'lazy', widths: '120,240,360,480', sizes: '(min-width: 990px) 10vw, 28vw', alt: '' }}</span>{%- endif -%}
+    {%- elsif pack != blank -%}
+      {{ pack | image_url: width: 1080 | image_tag: loading: 'lazy', widths: '240,360,480,720,1080', sizes: sizes, alt: '' }}
+    {%- else -%}<span class="kl-nopic">?</span>{%- endif -%}
+  </a>
+  <div class="kq-card__text">
+    <p class="kq-badge">{%- if state == 'disponible' -%}Ya disponible{%- elsif state == 'abierto' or state == 'anticipado' -%}Acceso anticipado{%- else -%}{{ badge | escape }}{%- endif -%}</p>
+    <h3><a href="{{ link }}">{{ name | escape }}</a></h3>
+    <p>{{ entry.frase.value | escape }}</p>
+    {%- if entry.alergenos.value != blank -%}<p class="kq-card__care">{{ entry.alergenos.value | escape }}</p>{%- endif -%}
+    {%- if state == 'disponible' or state == 'abierto' -%}
+      <a class="kc-btn kq-ask" href="{{ item.url }}">Comprar, desde {{ item.price_min | money_without_currency }} €</a>
+    {%- else -%}
+      <button type="button" class="kc-btn kq-ask" data-seguir="{{ handle }}" aria-pressed="false"><span data-texto>{{ ask | escape }}</span><span class="visually-hidden">: {{ name | escape }}</span></button>
+    {%- endif -%}
+  </div>
+</li>

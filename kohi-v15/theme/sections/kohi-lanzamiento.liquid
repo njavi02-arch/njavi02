@@ -1,0 +1,77 @@
+{%- comment -%}
+  Page of one launch. It can be read, followed and shared, but it only offers to buy when kohi-lanz-estado says so.
+  @example templates/metaobject/kohi_lanzamiento.json
+{%- endcomment -%}
+{%- liquid
+  assign entry = metaobject
+  assign handle = entry.system.handle
+  assign item = entry.producto.value
+  assign name = entry.nombre.value
+  assign sizes = entry.formatos.value
+  assign family = entry.familia.value
+-%}
+{%- capture state -%}{% render 'kohi-lanz-estado', entry: entry %}{%- endcapture -%}
+{%- capture list -%}{% render 'kohi-route', destination: 'lanzamientos' %}{%- endcapture -%}
+{%- if state == 'oculto' -%}
+  <div class="kc kl-none"><h1>Este lanzamiento ya no está en la lista</h1><p><a class="kc-btn" href="{{ list }}">Ver los próximos lanzamientos</a></p></div>
+{%- else -%}
+<article class="kc kl-one" data-lanz="{{ handle }}" data-estado="{{ state }}">
+  <div class="kl-one__pics">
+    {%- if entry.foto.value != blank -%}<figure>{{ entry.foto.value | image_url: width: 1440 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '360,540,750,1080,1440', sizes: '(min-width: 990px) 50vw, 100vw', alt: name }}{%- if sizes.size > 1 and family != 'Accesorios' -%}<figcaption>El envase final puede variar según el formato.</figcaption>{%- endif -%}</figure>
+    {%- else -%}<div class="kl-nopic kl-nopic--big" aria-hidden="true">?</div>{%- endif -%}
+    {%- if entry.foto_ambiente.value != blank -%}<figure>{{ entry.foto_ambiente.value | image_url: width: 1440 | image_tag: loading: 'lazy', widths: '360,540,750,1080,1440', sizes: '(min-width: 990px) 50vw, 100vw', alt: '' }}<figcaption>Sugerencia de presentación. El sabor viene de los aromas; la fruta no va incluida.</figcaption></figure>{%- endif -%}
+    {%- if entry.video.value != blank -%}<figure class="kl-one__film">{% render 'kohi-film', video: entry.video.value, alt: '', sizes: '(min-width: 990px) 50vw, 100vw', ratio: 1.3333 %}</figure>{%- endif -%}
+  </div>
+  <div class="kl-one__text">
+    <p class="kl-state">{%- case state -%}{%- when 'disponible' -%}Ya disponible{%- when 'abierto' -%}Acceso anticipado para ti{%- when 'anticipado' -%}Acceso anticipado{%- else -%}Próximamente{%- endcase -%}</p>
+    <h1>{{ name | escape }}</h1>
+    <p class="kl-one__line">{{ entry.frase.value | escape }}</p>
+    <div class="kl-one__copy">{{ entry.descripcion.value | escape | newline_to_br }}</div>
+    {%- if state == 'disponible' or state == 'abierto' -%}
+      <p class="kl-one__price">Desde {{ item.price_min | money_without_currency }} €</p>
+      <a class="kc-btn" href="{{ item.url }}">Comprar ahora</a>
+    {%- else -%}
+      {%- if sizes.size > 1 -%}
+        <fieldset class="kl-sizes"><legend>{% if family == 'Accesorios' %}¿Qué color prefieres?{% else %}¿Qué formato prefieres?{% endif %} <span>Opcional, nos ayuda a prepararlo.</span></legend><div>{%- for size in sizes -%}<label><input type="checkbox" value="{{ size | escape }}" data-formato><span>{{ size | escape }}</span></label>{%- endfor -%}</div></fieldset>
+      {%- endif -%}
+      <div class="kl-one__go">
+        <button type="button" class="kc-btn" data-seguir="{{ handle }}" aria-pressed="false"><span data-texto data-largo>Avísame cuando esté disponible</span></button>
+        <button type="button" class="kl-link" data-seguir="*" aria-pressed="false"><span data-texto>Avísame de todos los próximos lanzamientos</span></button>
+      </div>
+      {%- if state == 'anticipado' -%}<p class="kl-small">Lo abrimos antes para: {{ entry.acceso.value | join: ', ' | downcase | escape }}.{% unless customer %} Si es tu caso, entra en tu cuenta para verlo.{% endunless %}</p>{%- endif -%}
+    {%- endif -%}
+    {%- if entry.nota.value != blank -%}<p class="kl-one__note">{{ entry.nota.value | escape }}</p>{%- endif -%}
+    {%- if entry.alergenos.value != blank -%}<p class="kl-one__note"><strong>{{ entry.alergenos.value | escape }}.</strong></p>{%- endif -%}
+    {%- if entry.ingredientes.value != blank or entry.preparacion.value != blank -%}
+      <div class="kl-facts">
+        {%- if entry.ingredientes.value != blank -%}<details><summary>Ingredientes</summary><p>{{ entry.ingredientes.value | remove: ' ecológico' | escape }}</p><p class="kl-small">Son los datos previstos. La etiqueta del envase será siempre la referencia.</p></details>{%- endif -%}
+        {%- if entry.preparacion.value != blank -%}<details><summary>Preparación</summary><p>{{ entry.preparacion.value | escape }}</p></details>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</article>
+{%- unless state == 'disponible' -%}{% render 'kohi-lanz-premium', id: section.id %}{%- endunless -%}
+{%- liquid
+  assign entries = metaobjects.kohi_lanzamiento.values | sort: 'orden'
+  assign count = 0
+-%}
+{%- capture near -%}
+  {%- for pass in (1..2) -%}
+    {%- for other in entries -%}
+      {%- if count > 2 -%}{%- break -%}{%- endif -%}
+      {%- if other.system.handle == handle -%}{%- continue -%}{%- endif -%}
+      {%- if pass == 1 and other.familia.value != family -%}{%- continue -%}{%- endif -%}
+      {%- if pass == 2 and other.familia.value == family -%}{%- continue -%}{%- endif -%}
+      {%- capture other_state -%}{% render 'kohi-lanz-estado', entry: other %}{%- endcapture -%}
+      {%- if other_state == 'oculto' -%}{%- continue -%}{%- endif -%}
+      {%- assign count = count | plus: 1 -%}
+      {% render 'kohi-lanz-card', entry: other, state: other_state %}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if count > 0 -%}<div class="kc kl"><section class="kl-fam" data-cuantas="varias" aria-labelledby="kl-near"><div class="kl-fam__head"><h2 id="kl-near">También en camino</h2><p><a class="kl-link" href="{{ list }}">Ver todos</a></p></div><ul role="list">{{ near }}</ul></section></div>{%- endif -%}
+{% render 'kohi-avisos-app' %}
+{%- endif -%}
+{% schema %}
+{ "name": "KOHI · Ficha lanzamiento", "settings": [] }
+{% endschema %}

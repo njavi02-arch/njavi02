@@ -1,0 +1,24 @@
+{%- doc -%}
+  Commercial state of a product in words, from kohi_catalogo.estado and its real stock. Blank when it can be bought or
+  when the product must not be shown. What closes the purchase is kohi-offer-state and Shopify itself, not this text.
+  @param {product} item - Product to describe
+  @example
+  {% render 'kohi-estado', item: product %}
+{%- enddoc -%}
+{%- liquid
+  assign said = item.metafields.kohi_catalogo.estado.value
+  case said
+    when 'Próximo lanzamiento'
+      echo 'Próximamente disponible'
+    when 'Pendiente de reposición'
+      echo 'Pendiente de reposición'
+    when 'Consulta profesional'
+      echo 'Consulta profesional'
+    when 'Disponible', 'Exclusivo digital'
+      if item != blank and item.available != true
+        echo 'Pendiente de reposición'
+      elsif said == 'Exclusivo digital'
+        echo 'Exclusivo digital'
+      endif
+  endcase
+-%}

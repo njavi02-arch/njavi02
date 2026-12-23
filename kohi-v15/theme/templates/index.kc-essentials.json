@@ -1,0 +1,81 @@
+/*
+ * KOHI & CHA. This file may be updated by the Shopify admin theme editor.
+ */
+{
+  "sections": {
+    "lista": {
+      "type": "kohi-essentials",
+      "blocks": {
+        "libro": {
+          "type": "digital",
+          "settings": {
+            "product": "kohi-cha-matcha-recipe-book",
+            "key": "kohi-cha-matcha-recipe-book",
+            "name": "The Matcha Recipe Book",
+            "copy": "Recetas con matcha, con cantidades y pasos.",
+            "cover": "shopify://shop_images/kohi-v46-recetario-portada.webp"
+          }
+        },
+        "dias": {
+          "type": "digital",
+          "settings": {
+            "product": "kohi-cha-28-day-matcha-ritual",
+            "key": "kohi-cha-28-day-matcha-ritual",
+            "name": "The 28 Day Ritual",
+            "copy": "Una guía de cuatro semanas para coger el hábito.",
+            "cover": "shopify://shop_images/kohi-v46-28-dias-portada.webp"
+          }
+        },
+        "arte": {
+          "type": "digital",
+          "settings": {
+            "product": "kohi-cha-art-of-matcha",
+            "key": "kohi-cha-art-of-matcha",
+            "name": "The Art of Matcha",
+            "copy": "Preparación, utensilios y cultura del té.",
+            "cover": "shopify://shop_images/kohi-portada-art-of-matcha.jpg"
+          }
+        },
+        "curso": {
+          "type": "digital",
+          "settings": {
+            "product": "kohi-cha-matcha-masterclass",
+            "key": "kohi-cha-matcha-masterclass",
+            "name": "The Matcha Masterclass",
+            "copy": "Clase en vídeo para prepararlo en casa.",
+            "cover": "shopify://shop_images/kohi-portada-masterclass.jpg"
+          }
+        },
+        "pack": {
+          "type": "digital",
+          "settings": {
+            "product": "kohi-cha-digital-ritual-pack",
+            "key": "kohi-cha-digital-ritual-pack",
+            "name": "The Complete Ritual Collection",
+            "copy": "Las guías digitales, reunidas.",
+            "cover": "shopify://shop_images/kohi-portada-complete-collection.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "libro",
+        "dias",
+        "arte",
+        "curso",
+        "pack"
+      ],
+      "settings": {
+        "title": "Lo que acompaña *a tu taza*",
+        "copy": "Accesorios, guías digitales y alguna sorpresa. Cada cosa por separado, para que sepas qué llega a casa y qué se queda en la pantalla.",
+        "photo": "shopify://shop_images/kohi-v46-utensilios.webp",
+        "alt": "Cuenco, batidor y cuchara de bambú para preparar matcha",
+        "tools": "El batidor, el cuenco y la cuchara de las fotos no los vendemos todavía. Un espumador de mano también sirve.",
+        "gifts": "Regalos *de campaña*",
+        "gifts_copy": "Ahora mismo no hay ningún regalo activo. Cuando lo haya, lo verás en el carrito, a 0 €, antes de pagar."
+      }
+    }
+  },
+  "order": [
+    "lista"
+  ]
+}

@@ -1,0 +1,31 @@
+/*
+ * KOHI & CHA. This file may be updated by the Shopify admin theme editor.
+ */
+{
+  "sections": {
+    "lista": {
+      "type": "kohi-lanzamientos",
+      "settings": {
+        "film": "shopify://files/videos/kohi-v20-polvo.mp4",
+        "photo": "shopify://shop_images/kohi-v46-textura.webp",
+        "alt": "Matcha en polvo cayendo en un cuenco",
+        "title": "Próximos *lanzamientos*",
+        "copy": "Nuevos sabores, una gama para preparar en shaker y la colección permanente. Elige lo que te interesa y te escribimos el día que se pueda comprar.",
+        "families": "Matcha Flavours | Tú pones la leche. | flavours\nMatcha Performance | Con proteína de arroz o colágeno marino. | performance\nThe Matcha Collection | La colección permanente. | coleccion\nRitual Essentials | Para acompañar la taza. | essentials"
+      }
+    },
+    "kc_news": {
+      "type": "kohi-news",
+      "settings": {
+        "title": "Entérate *antes de que llegue.*",
+        "copy": "Los avisos de cada producto se piden en su ficha. Aquí te apuntas a las novedades de toda la casa.",
+        "from": "lanzamientos"
+      },
+      "disabled": true
+    }
+  },
+  "order": [
+    "lista",
+    "kc_news"
+  ]
+}

@@ -1,0 +1,36 @@
+{%- doc -%}
+  Way to Matcha Premium from every launch that can't be bought yet. Prices come from settings.kc_prem_formats.
+  @param {string} [id] - Suffix of the heading id
+{%- enddoc -%}
+{%- capture tea -%}{% render 'kohi-route', destination: 'formatos' %}#premium{%- endcapture -%}
+{%- assign rows = settings.kc_prem_formats | newline_to_br | strip_newlines | split: '<br />' -%}
+<section class="kc kl-prem" aria-labelledby="kl-prem-{{ id }}">
+  <div class="kl-prem__pic">{{ images['8ad388592266_user-a8us9nbgnaaqiazo7omk17zv52b0a96dbede4264ae5eefa3c2c503dbmntdatafilesmuestras_premium_de_matcha_en_frascos.png'] | image_url: width: 1440 | image_tag: loading: 'lazy', widths: '360,540,750,1080,1440', sizes: '(min-width: 750px) 46vw, 100vw', alt: 'Tarros de Matcha Premium de KOHI & CHA' }}</div>
+  <div class="kl-prem__text">
+    <h2 id="kl-prem-{{ id }}">Mientras llega tu próximo favorito, <em>descubre nuestro Matcha Premium</em></h2>
+    <p>Versátil y de sabor redondo. Para tomarlo solo, con leche o en la cocina.</p>
+    <p class="kl-prem__pick">Elegir formato</p>
+    <ul class="kl-prem__sizes" role="list">
+      {%- for row in rows -%}
+        {%- liquid
+          assign part = row | split: '|'
+          assign grams = part[0] | strip | times: 1
+          if grams < 1
+            continue
+          endif
+          assign cents = part[1] | strip | replace: ',', '.' | times: 100 | round
+          assign size = grams | append: ' g'
+          if grams >= 1000
+            assign size = grams | divided_by: 1000 | append: ' kg'
+          endif
+        -%}
+        <li><a href="{{ tea }}"><b>{{ size }}</b> {{ cents | money_without_currency }} €</a></li>
+      {%- endfor -%}
+    </ul>
+    <div class="kl-prem__go">
+      <a class="kc-btn" href="{{ tea }}">Comprar Matcha Premium</a>
+      <a class="kl-link" href="{% render 'kohi-route', destination: 'suscripcion' %}">Ritual Club</a>
+      <a class="kl-link" href="{% render 'kohi-route', destination: 'promociones' %}">Promociones vigentes</a>
+    </div>
+  </div>
+</section>

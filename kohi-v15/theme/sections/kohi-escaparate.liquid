@@ -1,0 +1,113 @@
+{%- comment -%}
+  Two moments of the home. "coleccion": the permanent teas with their waiting list. "proximos": Matcha Flavours and
+  Matcha Performance side by side, each with its colours. Both read the launches, so nothing here has to be kept by hand.
+  @example templates/index.json
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign entries = metaobjects.kohi_lanzamiento.values | sort: 'orden'
+-%}
+{%- if s.mode == 'coleccion' -%}
+  <section class="kc kz" aria-labelledby="kz-{{ section.id }}">
+    <div class="kz-text">
+      <h2 id="kz-{{ section.id }}">{% render 'kohi-title', text: s.title %}</h2>
+      <p>{{ s.copy | escape }}</p>
+      <a class="kc-btn" href="{% render 'kohi-route', destination: 'coleccion' %}">{{ s.cta | escape }}</a>
+    </div>
+    <ul role="list">
+      {%- for entry in entries -%}
+        {%- if entry.coleccion.value == 'The Matcha Collection' -%}
+          {%- capture state -%}{% render 'kohi-lanz-estado', entry: entry %}{%- endcapture -%}
+          {%- unless state == 'oculto' -%}
+            <li><a href="{% render 'kohi-lanz-url', entry: entry %}"><span class="kz-pic">{%- if entry.foto.value != blank -%}{{ entry.foto.value | image_url: width: 900 | image_tag: loading: 'lazy', widths: '240,360,540,720,900', sizes: '(min-width: 990px) 28vw, 46vw', alt: '' }}{%- endif -%}</span><strong>{{ entry.nombre.value | escape }}</strong><span>{{ entry.frase.value | escape }}</span><small>{% if state == 'disponible' %}Disponible{% else %}Próximamente disponible{% endif %}</small></a></li>
+          {%- endunless -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </section>
+{%- else -%}
+  <section class="kc ky" aria-labelledby="ky-{{ section.id }}">
+    <header><h2 id="ky-{{ section.id }}">{% render 'kohi-title', text: s.title %}</h2><p>{{ s.copy | escape }}</p></header>
+    <div class="ky-two">
+      {%- assign sides = 'Matcha Flavours|flavours,Matcha Performance|performance' | split: ',' -%}
+      {%- for side in sides -%}
+        {%- assign bit = side | split: '|' -%}
+        {%- assign line = s.flavours -%}
+        {%- if bit[1] == 'performance' -%}{%- assign line = s.performance -%}{%- endif -%}
+        <article class="ky-side ky-side--{{ bit[1] }}">
+          <p class="kq-badge">Coming Soon</p>
+          <h3><a href="{% render 'kohi-route', destination: bit[1] %}">{{ bit[0] }}</a></h3>
+          <p>{{ line | escape }}</p>
+          <ul role="list">
+            {%- for entry in entries -%}
+              {%- if entry.coleccion.value == bit[0] and entry.foto.value != blank -%}
+                {%- capture state -%}{% render 'kohi-lanz-estado', entry: entry %}{%- endcapture -%}
+                {%- unless state == 'oculto' -%}
+                  <li><a href="{% render 'kohi-lanz-url', entry: entry %}"><span>{{ entry.foto.value | image_url: width: 480 | image_tag: loading: 'lazy', widths: '160,240,360,480', sizes: '(min-width: 990px) 14vw, 38vw', alt: '' }}</span>{{ entry.sabor.value | default: 'Collagen' | escape }}</a></li>
+                {%- endunless -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+          <a class="kc-btn" href="{% render 'kohi-route', destination: bit[1] %}#interes">Avísame del lanzamiento</a>
+        </article>
+      {%- endfor -%}
+    </div>
+  </section>
+{%- endif -%}
+{% stylesheet %}
+  .kz { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(28px, 5vw, 88px); align-items: center; padding: clamp(44px, 5.6vw, 92px) var(--kc-rail); }
+  .kz h2, .ky h2 { margin: 0; font: 400 var(--kc-title)/1.05 var(--kc-book); letter-spacing: -0.015em; text-wrap: balance; }
+  .kc.kz .kz-text p, .kc.ky header p { max-width: 42ch; margin: 16px 0 0; font-size: 1.0625rem; line-height: 1.6; }
+  .kc.kz .kc-btn { margin: 26px 0 0; }
+  .kz > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 28px); margin: 0; padding: 0; list-style: none; }
+  .kz li a { display: block; color: inherit; text-decoration: none; }
+  .kz-pic { display: block; aspect-ratio: 1; margin-block-end: 14px; overflow: hidden; background: var(--kc-linen); }
+  .kz-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; transition: scale 0.8s var(--kc-ease); }
+  .kz li a:hover img { scale: 1.03; }
+  .kz strong { display: block; font: 400 clamp(1.5rem, 1.2rem + 0.9vw, 2rem)/1.12 var(--kc-book); }
+  .kz li a > span:not(.kz-pic) { display: block; margin-block-start: 5px; line-height: 1.45; }
+  .kz small { display: inline-block; margin-block-start: 10px; padding: 5px 11px; border: 1px solid currentColor; font-size: 0.875rem; }
+  .ky { padding: clamp(44px, 5.6vw, 92px) 0 0; }
+  .ky header { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 8px clamp(28px, 5vw, 88px); align-items: end; padding: 0 var(--kc-rail) clamp(24px, 2.8vw, 44px); }
+  .kc.ky header p { margin: 0; }
+  .ky-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ky-side { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: clamp(28px, 3.6vw, 60px) clamp(20px, 3.6vw, 60px); }
+  .ky-side--flavours { background: #f6dfb4; color: #352820; padding-inline-start: var(--kc-rail); }
+  .ky-side--performance { background: #16281f; color: #f4f1e8; padding-inline-end: var(--kc-rail); }
+  .kc.ky .kq-badge { margin: 0 0 14px; padding: 5px 11px; border: 1px solid currentColor; color: inherit; font-size: 0.875rem; line-height: 1.3; }
+  .kc.ky h3 { margin: 0; color: inherit; font: 400 clamp(2.25rem, 1.5rem + 2.4vw, 3.75rem)/1 var(--kc-book); letter-spacing: -0.02em; }
+  .kc.ky .ky-side--performance h3 { font: 500 clamp(1.875rem, 1.3rem + 1.9vw, 3.125rem)/1.05 var(--font-body--family); letter-spacing: -0.035em; }
+  .ky h3 a { color: inherit; text-decoration: none; }
+  .kc.ky .ky-side > p:not(.kq-badge) { max-width: 40ch; margin: 12px 0 0; color: inherit; line-height: 1.55; }
+  .ky-side ul { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 28px) / 3); gap: 14px; width: 100%; margin: 26px 0 0; padding: 0 0 8px; overflow-x: auto; list-style: none; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: currentColor transparent; }
+  .ky-side li { scroll-snap-align: start; }
+  .ky-side li a { display: block; min-height: 44px; color: inherit; text-decoration: none; }
+  .ky-side li span { display: block; aspect-ratio: 3 / 4; margin-block-end: 10px; overflow: hidden; }
+  .ky-side li img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ky-side li a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+  .kc.ky .ky-side .kc-btn { margin: 24px 0 0; }
+  .kc.ky .ky-side--performance .kc-btn { border-color: #f4f1e8; background: #f4f1e8; color: #16281f; }
+  .kc.ky .ky-side--performance .kc-btn:hover { background: transparent; color: #f4f1e8; }
+  .kc:is(.kz, .ky) a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  @media screen and (max-width: 989px) {
+    .kz, .ky header, .ky-two { grid-template-columns: minmax(0, 1fr); }
+    .ky-side.ky-side { padding-inline: var(--kc-rail); }
+    .ky-side ul { grid-auto-columns: 40%; }
+  }
+  @media screen and (max-width: 599px) { .kc:is(.kz, .ky) .kc-btn { width: 100%; } }
+  @media (prefers-reduced-motion: reduce) { .kz-pic img { transition: none; } }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Escaparate",
+  "settings": [
+    { "type": "select", "id": "mode", "label": "Qué muestra", "options": [{ "value": "coleccion", "label": "The Matcha Collection" }, { "value": "proximos", "label": "Flavours y Performance" }], "default": "coleccion" },
+    { "type": "text", "id": "title", "label": "Título" },
+    { "type": "textarea", "id": "copy", "label": "Texto" },
+    { "type": "text", "id": "cta", "label": "Botón (solo colección)" },
+    { "type": "textarea", "id": "flavours", "label": "Texto de Flavours" },
+    { "type": "textarea", "id": "performance", "label": "Texto de Performance" }
+  ],
+  "presets": [{ "name": "KOHI · Escaparate" }]
+}
+{% endschema %}

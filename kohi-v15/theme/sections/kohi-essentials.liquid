@@ -1,0 +1,84 @@
+{%- comment -%}
+  Ritual Essentials: what goes with the tea, in three groups that can't be mixed up (things that travel in a box,
+  digital editions and gifts). Physical ones come from the launches; digital ones from the blocks of this section.
+  @example templates/index.kc-essentials.json
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign entries = metaobjects.kohi_lanzamiento.values | sort: 'orden'
+-%}
+<div class="kc kl kq kh">
+  <header class="kq-open">
+    <div class="kq-open__text"><h1>{% render 'kohi-title', text: s.title %}</h1><p>{{ s.copy | escape }}</p></div>
+    <div class="kq-open__pic">{%- if s.photo != blank -%}{{ s.photo | image_url: width: 2000 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480,750,1080,1440,2000', sizes: '(min-width: 990px) 56vw, 100vw', alt: s.alt }}{%- endif -%}</div>
+  </header>
+  <section class="kq-list" id="accesorios" aria-labelledby="kh-1">
+    <h2 id="kh-1">Accesorios y sorpresas</h2><p class="kh-lead">Productos físicos: llegan a casa en una caja.</p>
+    <ul role="list" data-cuantas="2">
+      {%- for entry in entries -%}
+        {%- if entry.coleccion.value == 'Ritual Essentials' -%}
+          {%- capture state -%}{% render 'kohi-lanz-estado', entry: entry %}{%- endcapture -%}
+          {%- unless state == 'oculto' -%}{% render 'kohi-prox-card', entry: entry, state: state, badge: 'Próximamente disponible' %}{%- endunless -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+    {%- if s.tools != blank -%}<p class="kh-lead">{{ s.tools | escape }} <a href="{% render 'kohi-route', destination: 'como-preparar-matcha' %}">Ver cómo se prepara</a></p>{%- endif -%}
+  </section>
+  <section class="kq-list" id="digital" aria-labelledby="kh-2">
+    <h2 id="kh-2">Ediciones digitales</h2><p class="kh-lead">Se leen o se ven en pantalla. No se envía nada a casa.</p>
+    <ul class="kh-books" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        {%- capture gate -%}{% render 'kohi-offer-state', item: b.product %}{%- endcapture -%}
+        {%- assign gate = gate | strip -%}
+        <li {{ block.shopify_attributes }}>
+          <span class="kh-cover">{%- if b.cover != blank -%}{{ b.cover | image_url: width: 720 | image_tag: loading: 'lazy', widths: '240,360,480,720', sizes: '(min-width: 990px) 18vw, 44vw', alt: '' }}{%- endif -%}</span>
+          <h3>{{ b.name | escape }}</h3><p>{{ b.copy | escape }}</p>
+          {%- if gate == 'open' and b.product.available -%}<a class="kl-follow" href="{{ b.product.url }}">Comprar, {{ b.product.price | money_without_currency }} €</a>
+          {%- else -%}<button type="button" class="kl-follow" data-seguir="{{ b.key | escape }}" aria-pressed="false"><span data-texto>Avísame cuando esté disponible</span><span class="visually-hidden">: {{ b.name | escape }}</span></button>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+    <p class="kh-lead"><a href="{% render 'kohi-route', destination: 'ediciones' %}">Qué trae cada edición</a></p>
+  </section>
+  <section class="kq-more" id="regalos" aria-labelledby="kh-3"><div><h2 id="kh-3">{% render 'kohi-title', text: s.gifts %}</h2><p>{{ s.gifts_copy | escape }}</p></div></section>
+</div>
+{% render 'kohi-lanz-premium', id: section.id %}
+{% render 'kohi-avisos-app' %}
+{% stylesheet %}
+  .kh .kq-list + .kq-list { padding-block-start: 0; }
+  body:not(.kc-home) #MainContent .kh .kq-list > h2 { margin: 0; font: 400 var(--kc-title)/1.05 var(--kc-book); letter-spacing: -0.015em; }
+  .kc.kh .kh-lead { margin: 10px 0 24px; line-height: 1.55; }
+  .kc.kh ul + .kh-lead { margin: 24px 0 0; }
+  .kc.kh .kh-lead a { color: inherit; text-underline-offset: 0.3em; }
+  .kq-list > .kh-books { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px clamp(14px, 1.7vw, 26px); }
+  .kh-books li { display: flex; flex-direction: column; min-width: 0; }
+  .kh-cover { display: block; aspect-ratio: 4 / 5; margin-block-end: 14px; overflow: hidden; background: var(--kc-linen); }
+  .kh-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  body:not(.kc-home) #MainContent .kh-books h3 { margin: 0; font: 400 clamp(1.25rem, 1.1rem + 0.5vw, 1.625rem)/1.15 var(--kc-book); }
+  .kc.kh .kh-books p { flex: 1; margin: 6px 0 8px; font-size: 0.9375rem; line-height: 1.5; }
+  @media screen and (max-width: 989px) { .kq-list > .kh-books { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media screen and (max-width: 599px) { .kq-list > .kh-books { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Essentials",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título" },
+    { "type": "textarea", "id": "copy", "label": "Texto" },
+    { "type": "image_picker", "id": "photo", "label": "Foto" },
+    { "type": "text", "id": "alt", "label": "Qué se ve" },
+    { "type": "textarea", "id": "tools", "label": "Nota sobre los utensilios" },
+    { "type": "text", "id": "gifts", "label": "Título de los regalos" },
+    { "type": "textarea", "id": "gifts_copy", "label": "Texto de los regalos" }
+  ],
+  "blocks": [{ "type": "digital", "name": "Edición digital", "settings": [
+    { "type": "product", "id": "product", "label": "Producto" },
+    { "type": "text", "id": "key", "label": "Identificador del producto", "info": "Para los avisos. El mismo de Shopify." },
+    { "type": "text", "id": "name", "label": "Nombre" },
+    { "type": "text", "id": "copy", "label": "Una línea" },
+    { "type": "image_picker", "id": "cover", "label": "Portada" }
+  ] }],
+  "presets": [{ "name": "KOHI · Essentials" }]
+}
+{% endschema %}

@@ -1,0 +1,52 @@
+{% comment %} KC Navigation Studio: a single location breadcrumb, not a second primary menu. {% endcomment %}
+{% assign kc_current = template.suffix %}
+{% if kc_current == blank %}
+  {% case page.handle %}
+    {% when 'sobre-nosotros' %}{% assign kc_current = 'kc-historia' %}
+    {% when 'descubre-el-matcha' %}{% assign kc_current = 'kc-descubrir' %}
+    {% when 'como-preparar-matcha' %}{% assign kc_current = 'kc-ritual' %}
+    {% when 'recetas-matcha' %}{% assign kc_current = 'kc-recetas' %}
+    {% when 'professional' %}{% assign kc_current = 'kc-profesional' %}
+    {% when 'preguntas-frecuentes' %}{% assign kc_current = 'kc-formatos' %}
+  {% endcase %}
+{% endif %}
+{% assign kc_views = 'kc-formatos,kc-ritual,kc-descubrir,kc-historia,kc-ediciones,kc-recetas,kc-profesional,kc-protein,kc-club,kc-premium,kc-origen,kc-suscripcion,kc-crea,kc-lanzamientos,kc-mis-lanzamientos,kc-coleccion,kc-flavours,kc-performance,kc-essentials' | split: ',' %}
+{% if kc_views contains kc_current %}
+  {% assign kc_titles = 'Matcha Premium,Ritual,Descubrir,Nuestra esencia,Ediciones digitales,Recetas,Profesionales,Protein,KOHI & CHA Club,KOHI & CHA Premium,Origen y calidad,Ritual Club,Crea tu ritual,Próximos lanzamientos,Mis próximos lanzamientos,The Matcha Collection,Matcha Flavours,Matcha Performance,Ritual Essentials' | split: ',' %}
+  <nav class="kc-view-nav kc-view-nav--compact" aria-label="Ruta de navegación">
+    <a class="kc-view-nav__home" href="{{ routes.root_url }}">Inicio</a>
+    <span aria-hidden="true">/</span>
+    {% for item in kc_views %}{% if item == kc_current %}<span aria-current="page">{{ kc_titles[forloop.index0] | escape }}</span>{% assign kc_here = kc_titles[forloop.index0] %}{% endif %}{% endfor %}
+  </nav>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":{{ request.origin | append: routes.root_url | json }}},{"@type":"ListItem","position":2,"name":{{ kc_here | json }}}]}</script>
+{% elsif kc_current contains "kc-legal" or kc_current == "kc-desistimiento" or kc_current == "kc-catalogo" %}
+  <nav class="kc-view-nav kc-view-nav--compact" aria-label="Ruta de navegación">
+    <a class="kc-view-nav__home" href="{{ routes.root_url }}">Inicio</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{% if kc_current == "kc-catalogo" %}Catálogo{% else %}Información legal{% endif %}</span>
+  </nav>
+{% elsif request.page_type == 'metaobject' and metaobject.pasos != blank %}
+  {% capture kc_list %}{% render 'kohi-route', destination: 'recetas-matcha' %}{% endcapture %}
+  <nav class="kc-view-nav kc-view-nav--compact" aria-label="Ruta de navegación">
+    <a class="kc-view-nav__home" href="{{ routes.root_url }}">Inicio</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ kc_list }}">Recetas</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ metaobject.nombre.value | escape }}</span>
+  </nav>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":{{ request.origin | append: routes.root_url | json }}},{"@type":"ListItem","position":2,"name":"Recetas","item":{{ request.origin | append: kc_list | json }}},{"@type":"ListItem","position":3,"name":{{ metaobject.nombre.value | json }}}]}</script>
+{% elsif request.page_type == 'metaobject' and metaobject.nombre != blank %}
+  <nav class="kc-view-nav kc-view-nav--compact" aria-label="Ruta de navegación">
+    <a class="kc-view-nav__home" href="{{ routes.root_url }}">Inicio</a>
+    <span aria-hidden="true">/</span>
+    <a href="{% render 'kohi-route', destination: 'lanzamientos' %}">Próximos lanzamientos</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ metaobject.nombre.value | escape }}</span>
+  </nav>
+{% elsif request.page_type == 'product' or request.page_type == 'collection' or request.page_type == 'cart' %}
+  <nav class="kc-view-nav kc-view-nav--compact" aria-label="Ruta de navegación">
+    <a class="kc-view-nav__home" href="{{ routes.root_url }}">Inicio</a>
+    <span aria-hidden="true">/</span>
+    {% if request.page_type == 'product' %}<a href="{{ routes.all_products_collection_url }}">Catálogo</a><span aria-hidden="true">/</span><span aria-current="page">{{ product.title | escape }}</span>{% elsif request.page_type == 'collection' %}<span aria-current="page">{{ collection.title | escape }}</span>{% else %}<span aria-current="page">Carrito</span>{% endif %}
+  </nav>
+{% endif %}

@@ -1,0 +1,27 @@
+/*
+ * KOHI & CHA. This file may be updated by the Shopify admin theme editor.
+ */
+{
+  "sections": {
+    "lista": {
+      "type": "kohi-coleccion",
+      "settings": {
+        "collection_name": "The Matcha Collection",
+        "look": "coleccion",
+        "title": "The Matcha *Collection*",
+        "copy": "Nuestra colección permanente: el matcha para tomar solo, y el que aguanta la leche, el horno y la nata. Estamos preparando la primera entrega.",
+        "pick": "Elegir mis avisos",
+        "photo": "shopify://shop_images/kohi-v20-salon-te.webp",
+        "alt": "Salón de té con luz natural",
+        "badge": "Próximamente disponible",
+        "ask": "Avísame cuando esté disponible",
+        "others": "Hay más variedades *en camino*",
+        "others_copy": "Son {n}. Te contaremos cuáles son cuando tengamos su documentación completa: preferimos no adelantar nada que no podamos demostrar.",
+        "note": "Imágenes del envase previsto. El definitivo puede variar según el formato."
+      }
+    }
+  },
+  "order": [
+    "lista"
+  ]
+}

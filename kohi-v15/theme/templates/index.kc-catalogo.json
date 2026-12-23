@@ -1,0 +1,125 @@
+/*
+ * KOHI & CHA. This file may be updated by the Shopify admin theme editor.
+ */
+{
+  "sections": {
+    "catalogo": {
+      "type": "kohi-catalog",
+      "blocks": {
+        "matcha": {
+          "type": "family",
+          "settings": {
+            "name": "Matcha Premium",
+            "collection": "matcha-premium",
+            "image": "shopify://shop_images/8ad388592266_user-a8us9nbgnaaqiazo7omk17zv52b0a96dbede4264ae5eefa3c2c503dbmntdatafilesmuestras_premium_de_matcha_en_frascos.png",
+            "status": "Ver formatos y precios",
+            "copy": "De 30 g a 1 kg, y el trío de 100 g.",
+            "destination": "formatos",
+            "anchor": "premium"
+          }
+        },
+        "lattes": {
+          "type": "family",
+          "settings": {
+            "name": "Matcha Flavours",
+            "image": "shopify://shop_images/kohi-v46-lattes.webp",
+            "status": "Próximamente",
+            "copy": "Mango, coco, fresa, vainilla y latte natural.",
+            "destination": "flavours"
+          }
+        },
+        "accesorios": {
+          "type": "family",
+          "settings": {
+            "name": "Accesorios y sorpresas",
+            "image": "shopify://shop_images/kohi-v46-utensilios.webp",
+            "status": "Próximamente",
+            "copy": "Vaso térmico ThermoWave y Mystery Matcha.",
+            "destination": "essentials",
+            "anchor": "accesorios"
+          }
+        },
+        "packs": {
+          "type": "family",
+          "settings": {
+            "name": "Trío y packs",
+            "image": "shopify://shop_images/kohi-v46-portada-movil.webp",
+            "status": "Ver formatos y precios",
+            "copy": "Tres tarros de 100 g para repartir o regalar.",
+            "destination": "formatos",
+            "anchor": "premium"
+          }
+        },
+        "digital": {
+          "type": "family",
+          "settings": {
+            "name": "Ediciones digitales",
+            "image": "shopify://shop_images/kohi-v46-recetario-portada.webp",
+            "status": "Próximamente",
+            "copy": "Libros y experiencias para aprender a tu ritmo.",
+            "destination": "essentials",
+            "anchor": "digital"
+          }
+        },
+        "protein": {
+          "type": "family",
+          "settings": {
+            "name": "Matcha Performance",
+            "image": "shopify://shop_images/7e3511b3e74e_kohi-protein-kiwi.webp",
+            "status": "Próximamente",
+            "copy": "Con proteína de arroz o colágeno marino.",
+            "destination": "performance"
+          }
+        },
+        "professional": {
+          "type": "family",
+          "settings": {
+            "name": "KOHI & CHA Professional",
+            "image": "shopify://shop_images/064bf774f64b_kohi-v24-consult.webp",
+            "status": "Consulta para negocios",
+            "copy": "Hostelería, tiendas, vending y distribución.",
+            "destination": "professional"
+          }
+        },
+        "club": {
+          "type": "family",
+          "settings": {
+            "name": "Ritual Club",
+            "image": "shopify://shop_images/kohi-v20-diario.webp",
+            "status": "Próximamente",
+            "copy": "El mismo Matcha Premium, cada mes o cuando te haga falta, y a mejor precio.",
+            "destination": "suscripcion"
+          }
+        },
+        "coleccion": {
+          "type": "family",
+          "settings": {
+            "name": "The Matcha Collection",
+            "image": "shopify://shop_images/77cf19eb6762_kohi-cha-ceremonial-catalogo-referencia.webp",
+            "status": "Próximamente disponible",
+            "copy": "La colección permanente.",
+            "destination": "coleccion"
+          }
+        }
+      },
+      "block_order": [
+        "matcha",
+        "packs",
+        "club",
+        "coleccion",
+        "lattes",
+        "protein",
+        "accesorios",
+        "digital",
+        "professional"
+      ],
+      "settings": {
+        "title": "Catálogo",
+        "copy": "Lo que puedes comprar, lo que viene después y lo que preparamos para negocios."
+      }
+    }
+  },
+  "order": [
+    "catalogo"
+  ]
+}

@@ -1,0 +1,75 @@
+{%- liquid
+  assign kc_suffix = ''
+  assign kc_shelf = ''
+  case destination
+    when 'sobre-nosotros'
+      assign kc_suffix = 'kc-historia'
+    when 'descubre-el-matcha'
+      assign kc_suffix = 'kc-descubrir'
+    when 'como-preparar-matcha'
+      assign kc_suffix = 'kc-ritual'
+    when 'ediciones'
+      assign kc_suffix = 'kc-ediciones'
+    when 'recetas-matcha'
+      assign kc_suffix = 'kc-recetas'
+    when 'professional'
+      assign kc_suffix = 'kc-profesional'
+    when 'preguntas-frecuentes'
+      assign kc_suffix = 'kc-formatos'
+    when 'formatos'
+      assign kc_suffix = 'kc-formatos'
+    when 'coleccion'
+      assign kc_suffix = 'kc-coleccion'
+      assign kc_shelf = 'the-matcha-collection'
+    when 'flavours'
+      assign kc_suffix = 'kc-flavours'
+      assign kc_shelf = 'matcha-flavours'
+    when 'performance', 'protein'
+      assign kc_suffix = 'kc-performance'
+      assign kc_shelf = 'matcha-performance'
+    when 'essentials'
+      assign kc_suffix = 'kc-essentials'
+      assign kc_shelf = 'ritual-essentials'
+    when 'catalogo'
+      assign kc_suffix = 'kc-catalogo'
+    when 'desistimiento'
+      assign kc_suffix = 'kc-desistimiento'
+    when 'aviso-legal', 'privacidad', 'cookies', 'condiciones-de-compra', 'envios', 'devoluciones', 'suscripciones', 'cancelar-suscripcion', 'productos-digitales', 'promociones', 'condiciones-profesionales'
+      assign kc_suffix = destination | prepend: 'kc-legal-'
+    when 'club'
+      assign kc_suffix = 'kc-club'
+    when 'premium'
+      assign kc_suffix = 'kc-premium'
+    when 'suscripcion'
+      assign kc_suffix = 'kc-suscripcion'
+    when 'crear'
+      assign kc_suffix = 'kc-crea'
+    when 'lanzamientos'
+      assign kc_suffix = 'kc-lanzamientos'
+    when 'mis-lanzamientos'
+      assign kc_suffix = 'kc-mis-lanzamientos'
+    when 'cuenta'
+      assign kc_suffix = 'kc-cuenta'
+    when 'origen'
+      assign kc_suffix = 'kc-origen'
+  endcase
+  assign kc_page = pages[destination]
+  # A family is its Shopify collection once it is published in the shop; until then, its view
+  if kc_shelf != blank
+    assign kc_page = blank
+    assign kc_range = collections[kc_shelf]
+  endif
+  # The recipe library has its own page; the page called recetas-matcha belongs to the digital editions.
+  if destination == 'recetas-matcha'
+    assign kc_page = pages['recetas']
+  endif
+-%}
+{%- if kc_shelf != blank and kc_range.url != blank -%}
+  {{- kc_range.url -}}
+{%- elsif kc_page != blank and kc_page.published_at != blank and kc_page.url != blank -%}
+  {{- kc_page.url -}}
+{%- elsif kc_suffix != blank -%}
+  {{- routes.root_url -}}?view={{- kc_suffix -}}{%- if destination == 'preguntas-frecuentes' -%}#preguntas{%- endif -%}
+{%- else -%}
+  {{- routes.root_url -}}
+{%- endif -%}

@@ -1,0 +1,25 @@
+/*
+ * KOHI & CHA. This file may be updated by the Shopify admin theme editor.
+ */
+{
+  "sections": {
+    "lista": {
+      "type": "kohi-coleccion",
+      "settings": {
+        "collection_name": "Matcha Performance",
+        "look": "performance",
+        "title": "Agua, shaker *y listo*",
+        "copy": "Matcha con proteína de arroz en cinco sabores, y una mezcla con colágeno marino. Es otra forma de tomar matcha, y llegará más adelante.",
+        "pick": "Elegir mis avisos",
+        "photo": "shopify://shop_images/c68ad46ac36d_gemini_generated_image_1faa8b07701f4ee2.webp",
+        "alt": "Persona con ropa cómoda y una bebida fría de matcha",
+        "badge": "Coming Soon",
+        "ask": "Avísame del lanzamiento",
+        "note": "Imágenes del envase previsto. El definitivo puede variar según el formato."
+      }
+    }
+  },
+  "order": [
+    "lista"
+  ]
+}
