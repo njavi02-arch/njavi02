@@ -111,3 +111,8 @@ body:not(.kc-home) #MainContent .kv-more h2 { margin: 0 0 14px; font: 400 var(--
   .kc.kq .kv-card .kv-state { font-size: 0.875rem; }
   .kc.kl.kq .kv-card:not(.kv-card--first) .kq-ask { min-height: 48px; padding: 8px; font-size: 0.9375rem; line-height: 1.25; }
 }
+@media screen and (max-width: 599px) {
+  .kq-list > [data-cuantas='5'] > .kq-card.kq-card.kq-card { grid-column: span 3; }
+  .kq-list > [data-cuantas='5'] > .kq-card.kq-card.kq-card:last-child { grid-column: 1 / -1; }
+  .kq-list > [data-cuantas='5'] > .kq-card.kq-card .kq-card__pic.kq-card__pic { aspect-ratio: 1; }
+}

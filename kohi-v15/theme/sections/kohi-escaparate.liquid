@@ -37,12 +37,13 @@
   .kc.kpf .kpf-text > .kpf-over { margin: 0 0 14px; color: inherit; font: 500 1rem/1.4 var(--font-body--family); }
   .kc.kpf h2 { margin: 0; color: inherit; font: 500 clamp(3rem, 1.6rem + 5vw, 6.25rem)/0.95 var(--font-body--family); letter-spacing: -0.045em; }
   .kc.kpf .kpf-text > p { max-width: 40ch; margin: 18px 0 0; color: inherit; font-size: 1.0625rem; line-height: 1.6; }
-  .kc.kpf .kc-btn { margin: 26px 0 0; border-color: #f4f1e8; background: #f4f1e8; color: #101d17; }
+  .kc.kpf .kc-btn { margin: 26px 0 0 !important; border-color: #f4f1e8; background: #f4f1e8; color: #101d17; }
   .kc.kpf .kc-btn:is(:hover, [aria-pressed='true']) { background: transparent; color: #f4f1e8; }
   .kpf-text > a { display: flex; align-items: center; width: fit-content; min-height: 44px; margin-block-start: 8px; color: inherit; text-underline-offset: 0.3em; }
   .kpf-pic { position: relative; min-height: clamp(20rem, 38vw, 36rem); }
   .kpf-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
   .kpf ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 20px); margin: clamp(20px, 2.4vw, 40px) 0 0; padding: 0 var(--kc-rail); list-style: none; }
+  .kpf li { position: relative; min-width: 0; }
   .kpf li a { display: block; color: inherit; font-weight: 500; text-decoration: none; }
   .kpf li a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
   .kpf li a > span { display: block; aspect-ratio: 4 / 5; margin-block-end: 10px; overflow: hidden; background: #1c3026; }
