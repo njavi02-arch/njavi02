@@ -10,7 +10,7 @@
   {% if mobile %}
     <li class="menu-drawer__list-item--flat">
       <a class="kc-menu-entry menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element" href="{{ destination_url | strip | escape }}">
-        <span class="menu-drawer__menu-item-text wrap-text">{{ label | escape }}{% if path == 'performance' %} <small class="kc-soon">Coming Soon</small>{% endif %}</span>
+        <span class="menu-drawer__menu-item-text wrap-text">{{ label | escape }}{% if path == 'performance' %} <small class="kc-soon" style="white-space:nowrap;font-size:.8125rem;margin-inline-start:0">Coming Soon</small>{% endif %}</span>
       </a>
       {% if path == 'coleccion' %}<div class="kc-nav-sub">{% assign families = 'Matcha Ceremonial|ceremonial,Matcha Ecológico|ecologico,Matcha Japonés|japones,Matcha Culinario|culinario,Matcha Lattes & Flavours|flavours,Matcha Collagen|collagen' | split: ',' %}{% for row in families %}{% assign bit = row | split: '|' %}{% capture many %}{% render 'kohi-fam-hay', family: bit[0] %}{% endcapture %}{% if many != '0' %}<a class="kc-menu-entry" href="{% render 'kohi-route', destination: bit[1] %}">{{ bit[0] | remove_first: 'Matcha ' | escape }}</a>{% endif %}{% endfor %}</div>{% endif %}
     </li>
