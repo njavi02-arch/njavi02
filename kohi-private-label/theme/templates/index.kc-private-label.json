@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "kohi-pl-pagina",
+      "settings": {
+        "language": "es"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

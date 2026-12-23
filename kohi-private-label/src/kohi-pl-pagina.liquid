@@ -1,0 +1,294 @@
+{%- comment -%}
+  KOHI & CHA — PRIVATE LABEL. The whole page: presentation, configurator, questions and quote request.
+  The configurator inputs belong to the contact form further down through their form attribute, so the request works
+  without JavaScript; assets/kohi-pl.js adds the compatibility rules, the concept drawing and the summary.
+  No price, cost or supplier is printed here. Words between || are Spanish and English and are expanded on build.
+  @example templates/page.private-label.json
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign en = false
+  if s.language == 'en'
+    assign en = true
+  elsif s.language == 'auto' and request.locale.iso_code == 'en'
+    assign en = true
+  endif
+  assign f = 'kpl-form'
+-%}
+{{ 'kohi-pl.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'kohi-pl.js' | asset_url }}" defer="defer"></script>
+
+{%- capture services -%}
+[[Marca propia||Private label]]::[[Matcha con tu nombre, tu etiqueta y tu envase.||Matcha under your name, with your label and your pack.]]::[[Según presupuesto||Quoted per project]]~~
+[[Envasado para terceros||Contract packaging]]::[[Preparación, envasado y personalización para otras marcas.||Preparation, packing and customisation for other brands.]]::[[Solo con envasador y registro sanitario confirmados||Only once an authorised packer is confirmed]]~~
+[[Suministro mayorista||Wholesale]]::[[Matcha en formatos profesionales para negocios que ya tienen su marca.||Matcha in professional sizes for businesses that already have a brand.]]::[[Según existencias y presupuesto||Subject to stock and quote]]~~
+[[Hospitality Collection||Hospitality Collection]]::[[Colecciones para hoteles, spas, restaurantes, cafeterías y amenities.||Collections for hotels, spas, restaurants, coffee shops and amenities.]]::[[Según presupuesto||Quoted per project]]~~
+[[Empresas y comercio||Corporate & Retail]]::[[Herbolarios, tiendas gourmet, supermercados, gimnasios, centros deportivos, wellness, yoga y pilates, nutrición, alimentación, comercio electrónico y regalo de empresa.||Health food shops, delicatessens, supermarkets, gyms, sports centres, wellness, yoga and pilates, nutrition, food companies, e-commerce and corporate gifts.]]::[[Según presupuesto||Quoted per project]]
+{%- endcapture -%}
+{%- capture teas -%}
+Premium::[[Matcha Premium||Premium matcha]]::[[Versátil, para latte, batidos y uso diario.||Versatile, for lattes, smoothies and everyday use.]]::[[A estudiar||Under study]]~~
+Ceremonial::[[Matcha Ceremonial||Ceremonial matcha]]::[[Más suave, pensado para tomar con agua.||Smoother, meant to be whisked with water.]]::[[A estudiar||Under study]]~~
+Ecologico::[[Matcha Ecológico||Organic matcha]]::[[Para marcas que necesitan una línea ecológica.||For brands that need an organic line.]]::[[Pendiente de certificación||Certification pending]]~~
+Japones::[[Matcha Japonés||Japanese matcha]]::[[Origen Japón, para cartas y colecciones especiales.||Japanese origin, for menus and special collections.]]::[[Según disponibilidad||Subject to availability]]~~
+Culinario::[[Matcha Culinario||Culinary matcha]]::[[Para obrador, repostería y cocina.||For bakeries, pastry and kitchens.]]::[[A estudiar||Under study]]~~
+Collagen::[[Matcha con colágeno||Matcha with collagen]]::[[Preparado con colágeno de pescado. Contiene pescado.||Blend with fish collagen. Contains fish.]]::[[A estudiar||Under study]]~~
+Lattes::[[Preparados para latte||Latte blends]]::[[Mezclas listas para servicio rápido.||Ready blends for fast service.]]::[[A estudiar||Under study]]~~
+Protein::[[Matcha con proteína||Matcha with protein]]::[[Una línea que todavía estamos desarrollando.||A line we are still developing.]]::[[Próximo lanzamiento||Coming soon]]
+{%- endcapture -%}
+{%- capture faqs -%}
+[[¿Cuál es la cantidad mínima?||What is the minimum quantity?]]::[[Depende del envase, el formato y la etiqueta. Puedes consultar desde 25 unidades, aunque por debajo de 100 no siempre resulta viable. Te lo decimos en la propuesta.||It depends on the pack, the size and the label. You can ask from 25 units, although fewer than 100 is not always viable. We tell you in the proposal.]]~~
+[[¿Por qué no veo precios?||Why are there no prices?]]::[[Cada proyecto cambia según el matcha, el envase, la etiqueta y la cantidad. Preparamos el presupuesto por escrito, sin compromiso, cuando conocemos esos datos.||Each project changes with the matcha, the pack, the label and the quantity. We prepare a written quote, with no commitment, once we know those details.]]~~
+[[¿Puedo pedir una muestra?||Can I ask for a sample?]]::[[Sí, puedes solicitarla en el formulario. Te confirmamos si es posible para esa referencia y en qué condiciones.||Yes, you can request it in the form. We confirm whether it is possible for that reference and on what terms.]]~~
+[[¿Quién se ocupa de la etiqueta?||Who takes care of the label?]]::[[Puedes traer tu diseño o pedirnos una propuesta. Antes de imprimir, tú apruebas el diseño y se revisan los datos obligatorios del alimento. La empresa que aparece en la etiqueta responde de esa información.||You can bring your own design or ask us for one. Before printing you approve the artwork and the mandatory food information is checked. The company named on the label is responsible for that information.]]~~
+[[¿Quién envasa el producto?||Who packs the product?]]::[[Lo confirmamos en cada propuesta, con el operador autorizado que corresponda y la trazabilidad del lote. No aceptamos un pedido si esa parte no está resuelta.||We confirm it in every proposal, with the authorised operator involved and the batch traceability. We do not accept an order until that part is settled.]]~~
+[[¿Cuánto tarda un proyecto?||How long does a project take?]]::[[El plazo depende del envase, la impresión y las existencias. Lo confirmamos por escrito antes del pedido.||It depends on the pack, the printing and the stock. We confirm it in writing before the order.]]~~
+[[¿Ofrecéis exclusividad?||Do you offer exclusivity?]]::[[Tu marca y tu diseño son tuyos. La exclusividad de zona o de producto no está incluida y se estudia aparte.||Your brand and your artwork are yours. Exclusivity by area or product is not included and is studied separately.]]~~
+[[¿Podemos programar pedidos periódicos?||Can we schedule regular orders?]]::[[Sí. Un acuerdo mensual o trimestral ayuda a reservar producto y a planificar envases y etiquetas.||Yes. A monthly or quarterly agreement helps us reserve product and plan packs and labels.]]
+{%- endcapture -%}
+{%- assign services = services | split: '~~' -%}
+{%- assign teas = teas | split: '~~' -%}
+{%- assign faqs = faqs | split: '~~' -%}
+
+<div class="kc kpl" data-kpl lang="[[es||en]]">
+  <section class="kpl-hero" aria-labelledby="kpl-h1">
+    {%- assign pic = images['kohi-pl-hero.webp'] -%}
+    {%- if pic != blank -%}{{ pic | image_url: width: 2000 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '600,900,1400,2000', alt: '[[Diseño conceptual de tarro, latas y bolsa de matcha con la marca de un cliente||Concept design of a jar, tins and a pouch of matcha with a client brand]]' }}{%- endif -%}
+    <div class="kpl-hero__text">
+      <p class="kpl-name">KOHI &amp; CHA — PRIVATE LABEL</p>
+      <h1 id="kpl-h1"><span lang="en">Your Brand. <em>Our Matcha.</em></span></h1>
+      <p>[[Desarrollamos soluciones personalizadas de matcha para empresas que desean crear su propia identidad, diferenciar su oferta y construir una gama de productos exclusiva.||We develop custom matcha solutions for companies that want to create their own identity, set their offer apart and build an exclusive product range.]]</p>
+      <div class="kpl-acts"><a class="kc-btn" href="#presupuesto">[[Solicitar presupuesto||Request a quote]]</a><a class="kpl-link" href="#servicios">[[Descubrir nuestras soluciones||Discover our solutions]]</a></div>
+    </div>
+  </section>
+
+  <section class="kpl-in kpl-intro" aria-labelledby="kpl-intro">
+    <h2 id="kpl-intro">[[Tu marca. <em>Nuestro matcha.</em>||A matcha <em>with your name.</em>]]</h2>
+    <div>
+      <p>[[Eliges el matcha, el formato y el envase. Nosotros estudiamos si el proyecto es viable, preparamos la propuesta y te acompañamos desde la primera muestra hasta la reposición.||You choose the matcha, the size and the pack. We study whether the project is viable, prepare the proposal and stay with you from the first sample to every restock.]]</p>
+      <p>[[Trabajamos por encargo. Por eso cada presupuesto se confirma por escrito, con sus cantidades, su documentación y sus plazos.||We work to order. That is why every quote is confirmed in writing, with its quantities, documents and lead times.]]</p>
+    </div>
+  </section>
+
+  <section class="kpl-in" id="servicios" aria-labelledby="kpl-serv">
+    <h2 id="kpl-serv">[[Cinco maneras <em>de trabajar juntos</em>||Five ways <em>to work together</em>]]</h2>
+    <ul class="kpl-rows">
+      {%- for row in services -%}{%- assign p = row | strip | split: '::' -%}
+      <li><h3>{{ p[0] }}</h3><p>{{ p[1] }}</p><p class="kpl-state">{{ p[2] }}</p></li>
+      {%- endfor -%}
+    </ul>
+  </section>
+
+  <section class="kpl-teas" aria-labelledby="kpl-teas">
+    <div class="kpl-in">
+      <h2 id="kpl-teas">[[El matcha <em>de tu colección</em>||The matcha <em>in your collection</em>]]</h2>
+      <ul class="kpl-rows kpl-rows--two">
+        {%- for row in teas -%}{%- assign p = row | strip | split: '::' -%}
+        <li><h3>{{ p[1] }}</h3><p>{{ p[2] }}</p><p class="kpl-state">{{ p[3] }}</p></li>
+        {%- endfor -%}
+      </ul>
+      <p class="kpl-small">[[La disponibilidad, el origen y los alérgenos se confirman por escrito para cada referencia y cada lote.||Availability, origin and allergens are confirmed in writing for every reference and batch.]]</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kpl-pers">
+    <figure class="kpl-wide">
+      {%- assign pic = images['kohi-pl-etiquetas.webp'] -%}
+      {%- if pic != blank -%}{{ pic | image_url: width: 1500 | image_tag: loading: 'lazy', sizes: '100vw', widths: '500,900,1500', alt: '[[Cinco latas conceptuales con etiquetas distintas||Five concept tins with different labels]]' }}{%- endif -%}
+      <figcaption>[[Diseños conceptuales con una marca ficticia.||Concept designs with a fictional brand.]]</figcaption>
+    </figure>
+    <div class="kpl-in kpl-pers">
+      <h2 id="kpl-pers">[[Se parece <em>a tu marca</em>||It looks <em>like your brand</em>]]</h2>
+      <dl>
+        <div><dt>[[Etiqueta y logotipo||Label and logo]]</dt><dd>[[Con tu archivo o con una propuesta nuestra.||With your artwork or one we propose.]]</dd></div>
+        <div><dt>[[Colores||Colours]]</dt><dd>[[Tapa, etiqueta y tipografía en la misma línea.||Lid, label and typography in one line.]]</dd></div>
+        <div><dt>[[Envase estándar o premium||Standard or premium pack]]</dt><dd>[[Desde una bolsa sencilla hasta una caja de regalo.||From a simple pouch to a gift box.]]</dd></div>
+        <div><dt>[[Extras||Extras]]</dt><dd>[[Fichas de producto, fotografía, expositores y material promocional, con presupuesto aparte.||Product sheets, photography, displays and promotional material, quoted separately.]]</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="kpl-split" aria-labelledby="kpl-form-h">
+    <figure>
+      {%- assign pic = images['kohi-pl-formatos.webp'] -%}
+      {%- if pic != blank -%}{{ pic | image_url: width: 1500 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 58vw, 100vw', widths: '500,900,1500', alt: '[[Lata, tarro, bolsa y bolsa profesional de matcha, diseño conceptual||Tin, jar, pouch and professional bag of matcha, concept design]]' }}{%- endif -%}
+      <figcaption>[[Diseño conceptual.||Concept design.]]</figcaption>
+    </figure>
+    <div>
+      <h2 id="kpl-form-h">[[De 30 g <em>a 5 kg</em>||From 30 g <em>to 5 kg</em>]]</h2>
+      <dl class="kpl-sizes">
+        <div><dt>[[Lata||Tin]]</dt><dd>30 g</dd></div>
+        <div><dt>[[Tarro y cristal||Jar and glass]]</dt><dd>30, 50, 70, 100 [[y||and]] 150&nbsp;g</dd></div>
+        <div><dt>[[Bolsa||Pouch]]</dt><dd>50, 70, 100, 150, 250 [[y||and]] 500&nbsp;g</dd></div>
+        <div><dt>[[Bolsa profesional||Professional bag]]</dt><dd>1 kg [[y||and]] 5 kg</dd></div>
+        <div><dt>[[A medida||Custom]]</dt><dd>[[Lo estudiamos contigo||We study it with you]]</dd></div>
+      </dl>
+      <p class="kpl-small">[[Son formatos que podemos estudiar. No todos son viables con cada matcha ni con cualquier cantidad.||These are sizes we can study. Not all are viable with every matcha or quantity.]]</p>
+    </div>
+  </section>
+
+  <section class="kpl-in" aria-labelledby="kpl-sect">
+    <h2 id="kpl-sect">[[Pensado <em>para tu negocio</em>||Made <em>for your business</em>]]</h2>
+    <ul class="kpl-pics">
+      {%- capture sect -%}
+kohi-pl-herbolario.webp::[[Herbolarios y tiendas gourmet||Health food and gourmet shops]]::[[Una referencia propia en tu estantería, difícil de comparar con otra.||A reference of your own on the shelf, hard to compare with any other.]]::[[Tres tarros conceptuales de matcha sobre madera||Three concept matcha jars on wood]]~~
+kohi-pl-hotel.webp::[[Hoteles y spas||Hotels and spas]]::[[Bienvenida en la habitación, minibar o carta del spa.||A welcome in the room, the minibar or the spa menu.]]::[[Lata y cuenco de matcha en una bandeja de hotel, diseño conceptual||Tin and matcha bowl on a hotel tray, concept design]]~~
+kohi-pl-corporativo.webp::[[Empresas y regalo||Corporate gifts]]::[[Colecciones con tu identidad para clientes y equipos.||Collections with your identity for clients and teams.]]::[[Caja de regalo conceptual con dos latas||Concept gift box with two tins]]~~
+kohi-pl-bolsas.webp::[[Cafeterías, gimnasios y marcas||Coffee shops, gyms and brands]]::[[Bolsas para barra, venta en el centro o tienda en línea.||Pouches for the bar, the front desk or your online shop.]]::[[Tres bolsas conceptuales de matcha||Three concept matcha pouches]]
+      {%- endcapture -%}
+      {%- assign sect = sect | split: '~~' -%}
+      {%- for row in sect -%}{%- assign p = row | strip | split: '::' -%}{%- assign pic = images[p[0]] -%}
+      <li>{%- if pic != blank -%}{{ pic | image_url: width: 1500 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 46vw, 100vw', widths: '400,700,1100,1500', alt: p[3] }}{%- endif -%}<h3>{{ p[1] }}</h3><p>{{ p[2] }}</p></li>
+      {%- endfor -%}
+    </ul>
+    <p class="kpl-small">[[Imágenes conceptuales creadas por ordenador. No representan clientes ni pedidos reales.||Computer-generated concept images. They do not show real clients or orders.]]</p>
+  </section>
+
+  <section class="kpl-proc" aria-labelledby="kpl-proc">
+    <div class="kpl-in">
+      <h2 id="kpl-proc">[[De la idea <em>a la reposición</em>||From the idea <em>to the restock</em>]]</h2>
+      <ol>
+        <li><h3>[[Cuéntanos tu proyecto||Tell us your project]]</h3><p>[[Sector, público, producto, cantidad y fecha.||Sector, audience, product, quantity and date.]]</p></li>
+        <li><h3>[[Desarrollamos tu propuesta||We develop your proposal]]</h3><p>[[Matcha, envase, diseño y presupuesto por escrito.||Matcha, pack, design and a written quote.]]</p></li>
+        <li><h3>[[Validamos el producto||We validate the product]]</h3><p>[[Muestras, ficha técnica, alérgenos, etiqueta y condiciones.||Samples, specification, allergens, label and terms.]]</p></li>
+        <li><h3>[[Confirmamos el pedido||We confirm the order]]</h3><p>[[Condiciones aceptadas, anticipo y calendario de preparación.||Accepted terms, deposit and preparation calendar.]]</p></li>
+        <li><h3>[[Preparamos tu colección||We prepare your collection]]</h3><p>[[Envasado autorizado, control del lote y entrega.||Authorised packing, batch control and delivery.]]</p></li>
+        <li><h3>[[Crecemos contigo||We grow with you]]</h3><p>[[Reposiciones y nuevas referencias.||Restocks and new references.]]</p></li>
+      </ol>
+      <p class="kpl-small">[[Los plazos se confirman en cada propuesta.||Lead times are confirmed in each proposal.]]</p>
+    </div>
+  </section>
+
+  <section class="kpl-in" id="configurador" aria-labelledby="kpl-conf">
+    <h2 id="kpl-conf">[[Dibuja <em>tu colección</em>||Sketch <em>your collection</em>]]</h2>
+    <p class="kpl-lead">[[Seis preguntas para que podamos preparar un presupuesto a tu medida. Son opciones de consulta, no un pedido.||Six questions so that we can prepare a quote for you. These are options to ask about, not an order.]]</p>
+    <div class="kpl-conf">
+      <div class="kpl-steps">
+        <fieldset data-kpl-step="producto"><legend>[[1. ¿Qué matcha te interesa?||1. Which matcha are you interested in?]]</legend>
+          {%- for row in teas -%}{%- assign p = row | strip | split: '::' -%}
+          <label class="kpl-opt"><input type="radio" form="{{ f }}" name="contact[Producto]" value="{{ p[1] | escape }}" data-key="{{ p[0] }}"{% if forloop.first %} checked{% endif %}><span>{{ p[1] }}{% if p[0] == 'Ecologico' or p[0] == 'Protein' %}<small>{{ p[3] }}</small>{% endif %}</span></label>
+          {%- endfor -%}
+        </fieldset>
+        <fieldset data-kpl-step="envase"><legend>[[2. ¿En qué envase?||2. In which pack?]]</legend>
+          {%- capture packs -%}lata=[[Lata||Tin]],tarro=[[Tarro opaco||Opaque jar]],cristal=[[Tarro de cristal||Glass jar]],bolsa=[[Bolsa||Pouch]],otro=[[Otro envase||Another pack]]{%- endcapture -%}
+          {%- assign packs = packs | split: ',' -%}
+          {%- for row in packs -%}{%- assign p = row | split: '=' -%}
+          <label class="kpl-opt"><input type="radio" form="{{ f }}" name="contact[Envase]" value="{{ p[1] }}" data-key="{{ p[0] }}"{% if p[0] == 'bolsa' %} checked{% endif %}><span>{{ p[1] }}</span></label>
+          {%- endfor -%}
+        </fieldset>
+        <fieldset data-kpl-step="formato"><legend>[[3. ¿Cuánto matcha por envase?||3. How much matcha per pack?]]</legend>
+          {%- assign sizes = '30 g,50 g,70 g,100 g,150 g,250 g,500 g,1 kg,5 kg' | split: ',' -%}
+          {%- for z in sizes -%}
+          <label class="kpl-opt"><input type="radio" form="{{ f }}" name="contact[Formato]" value="{{ z }}" data-key="{{ z | remove: ' ' }}"{% if z == '100 g' %} checked{% endif %}><span>{{ z }}</span></label>
+          {%- endfor -%}
+          <label class="kpl-opt"><input type="radio" form="{{ f }}" name="contact[Formato]" value="[[A medida||Custom]]" data-key="medida"><span>[[A medida||Custom]]</span></label>
+          <p class="kpl-small" data-kpl-note aria-live="polite"></p>
+        </fieldset>
+        <fieldset data-kpl-step="personalizacion"><legend>[[4. ¿Cómo lo personalizamos?||4. How do we customise it?]]</legend>
+          {%- capture pers -%}Etiqueta propia=[[Etiqueta propia||Your own label]],Logotipo=[[Tu logotipo||Your logo]],Colores=[[Colores de tu marca||Your brand colours]],Diseño=[[Diseño desde cero||Design from scratch]]{%- endcapture -%}
+          {%- assign pers = pers | split: ',' -%}
+          {%- for row in pers -%}{%- assign p = row | split: '=' -%}
+          <label class="kpl-opt"><input type="checkbox" form="{{ f }}" name="contact[{{ p[0] }}]" value="[[Sí||Yes]]" data-pers="{{ p[1] | escape }}"{% if forloop.first %} checked{% endif %}><span>{{ p[1] }}</span></label>
+          {%- endfor -%}
+          <div class="kpl-sub" role="radiogroup" aria-label="[[Acabado del envase||Pack finish]]">
+            <label class="kpl-opt"><input type="radio" form="{{ f }}" name="contact[Packaging]" value="[[Estándar||Standard]]" checked><span>[[Envase estándar||Standard pack]]</span></label>
+            <label class="kpl-opt"><input type="radio" form="{{ f }}" name="contact[Packaging]" value="Premium"><span>[[Envase premium||Premium pack]]</span></label>
+          </div>
+        </fieldset>
+        <fieldset data-kpl-step="cantidad"><legend>[[5. ¿Cuántas unidades?||5. How many units?]]</legend>
+          {%- capture qs -%}25,50,100,250,500,1.000,[[Más de 1.000||More than 1,000]]{%- endcapture -%}
+          {%- assign qs = qs | split: ',' -%}
+          {%- for q in qs -%}
+          <label class="kpl-opt"><input type="radio" form="{{ f }}" name="contact[Cantidad]" value="{{ q }}"{% if q == '100' %} checked{% endif %}><span>{{ q }}</span></label>
+          {%- endfor -%}
+          <p class="kpl-small" data-kpl-qty aria-live="polite"></p>
+        </fieldset>
+        <fieldset data-kpl-step="frecuencia"><legend>[[6. ¿Con qué frecuencia?||6. How often?]]</legend>
+          {%- capture fr -%}[[Pedido puntual||One-off order]],[[Reposición mensual||Monthly restock]],[[Reposición trimestral||Quarterly restock]],[[Contrato recurrente||Recurring contract]]{%- endcapture -%}
+          {%- assign fr = fr | split: ',' -%}
+          {%- for q in fr -%}
+          <label class="kpl-opt"><input type="radio" form="{{ f }}" name="contact[Frecuencia]" value="{{ q }}"{% if forloop.first %} checked{% endif %}><span>{{ q }}</span></label>
+          {%- endfor -%}
+        </fieldset>
+      </div>
+      <div class="kpl-view" data-kpl-view hidden>
+        <div class="kpl-draw" data-kpl-draw role="img" aria-label="[[Dibujo orientativo de tu envase||Indicative drawing of your pack]]"></div>
+        <p class="kpl-small">[[Dibujo orientativo, no es el diseño final.||Indicative drawing, not the final design.]]</p>
+        <label class="kpl-field">[[Nombre de tu marca||Your brand name]]<input type="text" maxlength="24" data-kpl-brand autocomplete="off"></label>
+        <div class="kpl-colours" role="group" aria-label="[[Color de la etiqueta||Label colour]]" data-kpl-colours></div>
+        <label class="kpl-field">[[Probar tu logotipo||Try your logo]]<input type="file" accept="image/png,image/jpeg,image/webp" data-kpl-logo></label>
+        <p class="kpl-small" data-kpl-logo-note>[[La imagen se queda en tu dispositivo y no se envía. Para mandarnos el archivo, pega un enlace en el formulario.||The image stays on your device and is not sent. To share the file, paste a link in the form.]]</p>
+        <a class="kc-btn" href="#presupuesto">[[Seguir con el presupuesto||Continue to the quote]]</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="kpl-in kpl-faq" aria-labelledby="kpl-faq">
+    <h2 id="kpl-faq">[[Antes de <em>empezar</em>||Before <em>we start</em>]]</h2>
+    <div>
+      {%- for row in faqs -%}{%- assign p = row | strip | split: '::' -%}
+      <details><summary>{{ p[0] }}</summary><p>{{ p[1] }}</p></details>
+      {%- endfor -%}
+    </div>
+  </section>
+
+  <section class="kpl-ask" id="presupuesto" aria-labelledby="kpl-ask">
+    <div class="kpl-in kpl-ask__in">
+      <div>
+        <h2 id="kpl-ask">[[Solicita <em>tu presupuesto</em>||Request <em>your quote</em>]]</h2>
+        <p>[[Revisa tu selección y cuéntanos quién eres. Te contestamos por correo, sin compromiso.||Check your selection and tell us who you are. We reply by email, with no commitment.]]</p>
+        <div data-kpl-sum hidden>
+          <h3>[[Tu selección||Your selection]]</h3>
+          <dl data-kpl-list></dl>
+          <a class="kpl-link" href="#configurador">[[Cambiar mi selección||Change my selection]]</a>
+        </div>
+      </div>
+      {%- form 'contact', id: f, class: 'kpl-form', data-kpl-form: '' -%}
+        {%- if form.posted_successfully? -%}<p class="kpl-msg" role="status" tabindex="-1" data-kpl-ok>[[Hemos recibido tu solicitud. Te contestaremos al correo que nos has dejado.||We have received your request. We will reply to the email address you gave us.]]</p>{%- endif -%}
+        {%- if form.errors -%}<p class="kpl-msg" role="alert" tabindex="-1" data-kpl-ok>[[No se ha podido enviar. Revisa el correo electrónico y vuelve a intentarlo.||It could not be sent. Check the email address and try again.]]</p>{%- endif -%}
+        <input type="hidden" name="contact[Origen]" value="Private Label">
+        <input type="hidden" name="contact[Idioma]" value="[[es||en]]">
+        <input type="hidden" name="contact[Marca]" value="" data-kpl-brand-out>
+        <input type="hidden" name="contact[Color]" value="" data-kpl-colour-out>
+        <label class="kpl-field">[[Empresa||Company]]<input name="contact[Empresa]" type="text" autocomplete="organization" maxlength="120" required></label>
+        <label class="kpl-field">[[Persona de contacto||Contact person]]<input name="contact[name]" type="text" autocomplete="name" maxlength="120" required value="{{ form.name | default: customer.name | escape }}"></label>
+        <label class="kpl-field">[[Correo electrónico||Email]]<input name="contact[email]" type="email" autocomplete="email" required value="{{ form.email | default: customer.email | escape }}"></label>
+        <label class="kpl-field"><span>[[Teléfono||Phone]] <i>[[opcional||optional]]</i></span><input name="contact[phone]" type="tel" autocomplete="tel" maxlength="30"></label>
+        <label class="kpl-field">Sector<select name="contact[Sector]" required><option value="">[[Elige una opción||Choose an option]]</option>
+          {%- capture so -%}[[Herbolario||Health food shop]],[[Tienda gourmet||Gourmet shop]],[[Supermercado||Supermarket]],[[Hotel||Hotel]],[[Spa o centro wellness||Spa or wellness centre]],[[Restaurante o cafetería||Restaurant or coffee shop]],[[Gimnasio o centro deportivo||Gym or sports centre]],[[Estudio de yoga o pilates||Yoga or pilates studio]],[[Marca de nutrición||Nutrition brand]],[[Empresa alimentaria||Food company]],[[Comercio electrónico||E-commerce]],[[Regalo de empresa||Corporate gifts]],[[Distribución||Distribution]],[[Otro||Other]]{%- endcapture -%}
+          {%- assign so = so | split: ',' -%}{%- for o in so -%}<option>{{ o }}</option>{%- endfor -%}</select></label>
+        <label class="kpl-field">[[País||Country]]<input name="contact[País]" type="text" autocomplete="country-name" maxlength="60" required value="[[España||]]"></label>
+        <label class="kpl-field"><span>[[Presupuesto orientativo||Approximate budget]] <i>[[opcional||optional]]</i></span><select name="contact[Presupuesto]"><option value="">[[Prefiero no indicarlo||I would rather not say]]</option><option>[[Hasta 500 €||Up to €500]]</option><option>[[De 500 a 1.500 €||€500 to €1,500]]</option><option>[[De 1.500 a 5.000 €||€1,500 to €5,000]]</option><option>[[Más de 5.000 €||Over €5,000]]</option></select></label>
+        <label class="kpl-field"><span>[[Fecha objetivo||Target date]] <i>[[opcional||optional]]</i></span><input name="contact[Fecha objetivo]" type="date" data-kpl-date></label>
+        <label class="kpl-field kpl-full"><span>[[Enlace a tu logotipo o manual de marca||Link to your logo or brand guide]] <i>[[opcional||optional]]</i></span><input name="contact[Enlace logotipo]" type="url" placeholder="https://" maxlength="300"></label>
+        <label class="kpl-field kpl-full"><span>[[Cuéntanos algo más||Tell us more]] <i>[[opcional||optional]]</i></span><textarea name="contact[body]" rows="4" maxlength="2000">{{ form.body | escape }}</textarea></label>
+        <label class="kpl-tick kpl-full"><input type="checkbox" name="contact[Muestra]" value="[[Sí||Yes]]"><span>[[Me interesa recibir una muestra.||I would like to receive a sample.]]</span></label>
+        <label class="kpl-tick kpl-full"><input type="checkbox" name="contact[Privacidad]" value="[[Aceptada||Accepted]]" required><span>[[He leído la||I have read the]] <a href="{% render 'kohi-route', destination: 'privacidad' %}">[[política de privacidad||privacy policy]]</a> [[y acepto que uséis estos datos para responder a mi solicitud.||and agree that you use these details to answer my request.]]</span></label>
+        <div class="kpl-full"><button class="kc-btn" type="submit">[[Solicitar presupuesto||Request a quote]]</button></div>
+      {%- endform -%}
+    </div>
+  </section>
+
+  <section class="kpl-in kpl-end" aria-labelledby="kpl-end">
+    <h2 id="kpl-end">[[¿Prefieres <em>escribirnos?</em>||Would you rather <em>write to us?</em>]]</h2>
+    <p>[[Cuéntanos tu idea en||Tell us your idea at]] <a href="mailto:{{ shop.email }}?subject=Private%20Label">{{ shop.email }}</a>. [[Si buscas matcha para tu barra con nuestra marca, mira||If you need matcha for your bar under our brand, see]] <a href="{% render 'kohi-route', destination: 'professional' %}">KOHI &amp; CHA Professional</a>.</p>
+  </section>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Service","name":"KOHI & CHA — Private Label","serviceType":{{ '[[Matcha de marca blanca||Private label matcha]]' | json }},"description":{{ '[[Matcha personalizado para empresas: marca propia, suministro mayorista y colecciones para hostelería y comercio.||Custom matcha for companies: private label, wholesale supply and collections for hospitality and retail.]]' | json }},"url":{{ canonical_url | json }},"provider":{"@type":"Organization","name":{{ shop.name | json }},"url":{{ shop.url | json }}},"audience":{"@type":"BusinessAudience"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":{{ '[[Inicio||Home]]' | json }},"item":{{ shop.url | json }}},{"@type":"ListItem","position":2,"name":"Private Label","item":{{ canonical_url | json }}}]},
+{"@type":"FAQPage","mainEntity":[{%- for row in faqs -%}{%- assign p = row | strip | split: '::' -%}{"@type":"Question","name":{{ p[0] | json }},"acceptedAnswer":{"@type":"Answer","text":{{ p[1] | json }}}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}
+]}
+</script>
+{% schema %}
+{
+  "name": "KOHI · Private Label",
+  "limit": 1,
+  "settings": [
+    { "type": "select", "id": "language", "label": "Idioma", "default": "auto", "options": [
+      { "value": "auto", "label": "El de la tienda" }, { "value": "es", "label": "Español" }, { "value": "en", "label": "English" } ] }
+  ],
+  "presets": [{ "name": "KOHI · Private Label" }]
+}
+{% endschema %}

@@ -1,0 +1,300 @@
+{%- comment -%}
+  KOHI & CHA — PRIVATE LABEL. The whole page: presentation, configurator, questions and quote request.
+  The configurator inputs belong to the contact form further down through their form attribute, so the request works
+  without JavaScript; assets/kohi-pl.js adds the compatibility rules, the concept drawing and the summary.
+  No price, cost or supplier is printed here. Spanish and English live together in this file and follow the language of the shop.
+  @example templates/page.private-label.json
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign en = false
+  if s.language == 'en'
+    assign en = true
+  elsif s.language == 'auto' and request.locale.iso_code == 'en'
+    assign en = true
+  endif
+  assign f = 'kpl-form'
+-%}
+{%- capture kt1 -%}{%- if en -%}Concept design of a jar, tins and a pouch of matcha with a client brand{%- else -%}Diseño conceptual de tarro, latas y bolsa de matcha con la marca de un cliente{%- endif -%}{%- endcapture -%}
+{%- capture kt2 -%}{%- if en -%}Five concept tins with different labels{%- else -%}Cinco latas conceptuales con etiquetas distintas{%- endif -%}{%- endcapture -%}
+{%- capture kt3 -%}{%- if en -%}Tin, jar, pouch and professional bag of matcha, concept design{%- else -%}Lata, tarro, bolsa y bolsa profesional de matcha, diseño conceptual{%- endif -%}{%- endcapture -%}
+{%- capture kt4 -%}{%- if en -%}Private label matcha{%- else -%}Matcha de marca blanca{%- endif -%}{%- endcapture -%}
+{%- capture kt5 -%}{%- if en -%}Custom matcha for companies: private label, wholesale supply and collections for hospitality and retail.{%- else -%}Matcha personalizado para empresas: marca propia, suministro mayorista y colecciones para hostelería y comercio.{%- endif -%}{%- endcapture -%}
+{%- capture kt6 -%}{%- if en -%}Home{%- else -%}Inicio{%- endif -%}{%- endcapture -%}
+{{ 'kohi-pl.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'kohi-pl.js' | asset_url }}" defer="defer"></script>
+
+{%- capture services -%}
+{% if en %}Private label{% else %}Marca propia{% endif %}::{% if en %}Matcha under your name, with your label and your pack.{% else %}Matcha con tu nombre, tu etiqueta y tu envase.{% endif %}::{% if en %}Quoted per project{% else %}Según presupuesto{% endif %}~~
+{% if en %}Contract packaging{% else %}Envasado para terceros{% endif %}::{% if en %}Preparation, packing and customisation for other brands.{% else %}Preparación, envasado y personalización para otras marcas.{% endif %}::{% if en %}Only once an authorised packer is confirmed{% else %}Solo con envasador y registro sanitario confirmados{% endif %}~~
+{% if en %}Wholesale{% else %}Suministro mayorista{% endif %}::{% if en %}Matcha in professional sizes for businesses that already have a brand.{% else %}Matcha en formatos profesionales para negocios que ya tienen su marca.{% endif %}::{% if en %}Subject to stock and quote{% else %}Según existencias y presupuesto{% endif %}~~
+{% if en %}Hospitality Collection{% else %}Hospitality Collection{% endif %}::{% if en %}Collections for hotels, spas, restaurants, coffee shops and amenities.{% else %}Colecciones para hoteles, spas, restaurantes, cafeterías y amenities.{% endif %}::{% if en %}Quoted per project{% else %}Según presupuesto{% endif %}~~
+{% if en %}Corporate & Retail{% else %}Empresas y comercio{% endif %}::{% if en %}Health food shops, delicatessens, supermarkets, gyms, sports centres, wellness, yoga and pilates, nutrition, food companies, e-commerce and corporate gifts.{% else %}Herbolarios, tiendas gourmet, supermercados, gimnasios, centros deportivos, wellness, yoga y pilates, nutrición, alimentación, comercio electrónico y regalo de empresa.{% endif %}::{% if en %}Quoted per project{% else %}Según presupuesto{% endif %}
+{%- endcapture -%}
+{%- capture teas -%}
+Premium::{% if en %}Premium matcha{% else %}Matcha Premium{% endif %}::{% if en %}Versatile, for lattes, smoothies and everyday use.{% else %}Versátil, para latte, batidos y uso diario.{% endif %}::{% if en %}Under study{% else %}A estudiar{% endif %}~~
+Ceremonial::{% if en %}Ceremonial matcha{% else %}Matcha Ceremonial{% endif %}::{% if en %}Smoother, meant to be whisked with water.{% else %}Más suave, pensado para tomar con agua.{% endif %}::{% if en %}Under study{% else %}A estudiar{% endif %}~~
+Ecologico::{% if en %}Organic matcha{% else %}Matcha Ecológico{% endif %}::{% if en %}For brands that need an organic line.{% else %}Para marcas que necesitan una línea ecológica.{% endif %}::{% if en %}Certification pending{% else %}Pendiente de certificación{% endif %}~~
+Japones::{% if en %}Japanese matcha{% else %}Matcha Japonés{% endif %}::{% if en %}Japanese origin, for menus and special collections.{% else %}Origen Japón, para cartas y colecciones especiales.{% endif %}::{% if en %}Subject to availability{% else %}Según disponibilidad{% endif %}~~
+Culinario::{% if en %}Culinary matcha{% else %}Matcha Culinario{% endif %}::{% if en %}For bakeries, pastry and kitchens.{% else %}Para obrador, repostería y cocina.{% endif %}::{% if en %}Under study{% else %}A estudiar{% endif %}~~
+Collagen::{% if en %}Matcha with collagen{% else %}Matcha con colágeno{% endif %}::{% if en %}Blend with fish collagen. Contains fish.{% else %}Preparado con colágeno de pescado. Contiene pescado.{% endif %}::{% if en %}Under study{% else %}A estudiar{% endif %}~~
+Lattes::{% if en %}Latte blends{% else %}Preparados para latte{% endif %}::{% if en %}Ready blends for fast service.{% else %}Mezclas listas para servicio rápido.{% endif %}::{% if en %}Under study{% else %}A estudiar{% endif %}~~
+Protein::{% if en %}Matcha with protein{% else %}Matcha con proteína{% endif %}::{% if en %}A line we are still developing.{% else %}Una línea que todavía estamos desarrollando.{% endif %}::{% if en %}Coming soon{% else %}Próximo lanzamiento{% endif %}
+{%- endcapture -%}
+{%- capture faqs -%}
+{% if en %}What is the minimum quantity?{% else %}¿Cuál es la cantidad mínima?{% endif %}::{% if en %}It depends on the pack, the size and the label. You can ask from 25 units, although fewer than 100 is not always viable. We tell you in the proposal.{% else %}Depende del envase, el formato y la etiqueta. Puedes consultar desde 25 unidades, aunque por debajo de 100 no siempre resulta viable. Te lo decimos en la propuesta.{% endif %}~~
+{% if en %}Why are there no prices?{% else %}¿Por qué no veo precios?{% endif %}::{% if en %}Each project changes with the matcha, the pack, the label and the quantity. We prepare a written quote, with no commitment, once we know those details.{% else %}Cada proyecto cambia según el matcha, el envase, la etiqueta y la cantidad. Preparamos el presupuesto por escrito, sin compromiso, cuando conocemos esos datos.{% endif %}~~
+{% if en %}Can I ask for a sample?{% else %}¿Puedo pedir una muestra?{% endif %}::{% if en %}Yes, you can request it in the form. We confirm whether it is possible for that reference and on what terms.{% else %}Sí, puedes solicitarla en el formulario. Te confirmamos si es posible para esa referencia y en qué condiciones.{% endif %}~~
+{% if en %}Who takes care of the label?{% else %}¿Quién se ocupa de la etiqueta?{% endif %}::{% if en %}You can bring your own design or ask us for one. Before printing you approve the artwork and the mandatory food information is checked. The company named on the label is responsible for that information.{% else %}Puedes traer tu diseño o pedirnos una propuesta. Antes de imprimir, tú apruebas el diseño y se revisan los datos obligatorios del alimento. La empresa que aparece en la etiqueta responde de esa información.{% endif %}~~
+{% if en %}Who packs the product?{% else %}¿Quién envasa el producto?{% endif %}::{% if en %}We confirm it in every proposal, with the authorised operator involved and the batch traceability. We do not accept an order until that part is settled.{% else %}Lo confirmamos en cada propuesta, con el operador autorizado que corresponda y la trazabilidad del lote. No aceptamos un pedido si esa parte no está resuelta.{% endif %}~~
+{% if en %}How long does a project take?{% else %}¿Cuánto tarda un proyecto?{% endif %}::{% if en %}It depends on the pack, the printing and the stock. We confirm it in writing before the order.{% else %}El plazo depende del envase, la impresión y las existencias. Lo confirmamos por escrito antes del pedido.{% endif %}~~
+{% if en %}Do you offer exclusivity?{% else %}¿Ofrecéis exclusividad?{% endif %}::{% if en %}Your brand and your artwork are yours. Exclusivity by area or product is not included and is studied separately.{% else %}Tu marca y tu diseño son tuyos. La exclusividad de zona o de producto no está incluida y se estudia aparte.{% endif %}~~
+{% if en %}Can we schedule regular orders?{% else %}¿Podemos programar pedidos periódicos?{% endif %}::{% if en %}Yes. A monthly or quarterly agreement helps us reserve product and plan packs and labels.{% else %}Sí. Un acuerdo mensual o trimestral ayuda a reservar producto y a planificar envases y etiquetas.{% endif %}
+{%- endcapture -%}
+{%- assign services = services | split: '~~' -%}
+{%- assign teas = teas | split: '~~' -%}
+{%- assign faqs = faqs | split: '~~' -%}
+
+<div class="kc kpl" data-kpl lang="{% if en %}en{% else %}es{% endif %}">
+  <section class="kpl-hero" aria-labelledby="kpl-h1">
+    {%- assign pic = images['kohi-pl-hero.webp'] -%}
+    {%- if pic != blank -%}{{ pic | image_url: width: 2000 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '600,900,1400,2000', alt: kt1 }}{%- endif -%}
+    <div class="kpl-hero__text">
+      <p class="kpl-name">KOHI &amp; CHA — PRIVATE LABEL</p>
+      <h1 id="kpl-h1"><span lang="en">Your Brand. <em>Our Matcha.</em></span></h1>
+      <p>{% if en %}We develop custom matcha solutions for companies that want to create their own identity, set their offer apart and build an exclusive product range.{% else %}Desarrollamos soluciones personalizadas de matcha para empresas que desean crear su propia identidad, diferenciar su oferta y construir una gama de productos exclusiva.{% endif %}</p>
+      <div class="kpl-acts"><a class="kc-btn" href="#presupuesto">{% if en %}Request a quote{% else %}Solicitar presupuesto{% endif %}</a><a class="kpl-link" href="#servicios">{% if en %}Discover our solutions{% else %}Descubrir nuestras soluciones{% endif %}</a></div>
+    </div>
+  </section>
+
+  <section class="kpl-in kpl-intro" aria-labelledby="kpl-intro">
+    <h2 id="kpl-intro">{% if en %}A matcha <em>with your name.</em>{% else %}Tu marca. <em>Nuestro matcha.</em>{% endif %}</h2>
+    <div>
+      <p>{% if en %}You choose the matcha, the size and the pack. We study whether the project is viable, prepare the proposal and stay with you from the first sample to every restock.{% else %}Eliges el matcha, el formato y el envase. Nosotros estudiamos si el proyecto es viable, preparamos la propuesta y te acompañamos desde la primera muestra hasta la reposición.{% endif %}</p>
+      <p>{% if en %}We work to order. That is why every quote is confirmed in writing, with its quantities, documents and lead times.{% else %}Trabajamos por encargo. Por eso cada presupuesto se confirma por escrito, con sus cantidades, su documentación y sus plazos.{% endif %}</p>
+    </div>
+  </section>
+
+  <section class="kpl-in" id="servicios" aria-labelledby="kpl-serv">
+    <h2 id="kpl-serv">{% if en %}Five ways <em>to work together</em>{% else %}Cinco maneras <em>de trabajar juntos</em>{% endif %}</h2>
+    <ul class="kpl-rows">
+      {%- for row in services -%}{%- assign p = row | strip | split: '::' -%}
+      <li><h3>{{ p[0] }}</h3><p>{{ p[1] }}</p><p class="kpl-state">{{ p[2] }}</p></li>
+      {%- endfor -%}
+    </ul>
+  </section>
+
+  <section class="kpl-teas" aria-labelledby="kpl-teas">
+    <div class="kpl-in">
+      <h2 id="kpl-teas">{% if en %}The matcha <em>in your collection</em>{% else %}El matcha <em>de tu colección</em>{% endif %}</h2>
+      <ul class="kpl-rows kpl-rows--two">
+        {%- for row in teas -%}{%- assign p = row | strip | split: '::' -%}
+        <li><h3>{{ p[1] }}</h3><p>{{ p[2] }}</p><p class="kpl-state">{{ p[3] }}</p></li>
+        {%- endfor -%}
+      </ul>
+      <p class="kpl-small">{% if en %}Availability, origin and allergens are confirmed in writing for every reference and batch.{% else %}La disponibilidad, el origen y los alérgenos se confirman por escrito para cada referencia y cada lote.{% endif %}</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="kpl-pers">
+    <figure class="kpl-wide">
+      {%- assign pic = images['kohi-pl-etiquetas.webp'] -%}
+      {%- if pic != blank -%}{{ pic | image_url: width: 1500 | image_tag: loading: 'lazy', sizes: '100vw', widths: '500,900,1500', alt: kt2 }}{%- endif -%}
+      <figcaption>{% if en %}Concept designs with a fictional brand.{% else %}Diseños conceptuales con una marca ficticia.{% endif %}</figcaption>
+    </figure>
+    <div class="kpl-in kpl-pers">
+      <h2 id="kpl-pers">{% if en %}It looks <em>like your brand</em>{% else %}Se parece <em>a tu marca</em>{% endif %}</h2>
+      <dl>
+        <div><dt>{% if en %}Label and logo{% else %}Etiqueta y logotipo{% endif %}</dt><dd>{% if en %}With your artwork or one we propose.{% else %}Con tu archivo o con una propuesta nuestra.{% endif %}</dd></div>
+        <div><dt>{% if en %}Colours{% else %}Colores{% endif %}</dt><dd>{% if en %}Lid, label and typography in one line.{% else %}Tapa, etiqueta y tipografía en la misma línea.{% endif %}</dd></div>
+        <div><dt>{% if en %}Standard or premium pack{% else %}Envase estándar o premium{% endif %}</dt><dd>{% if en %}From a simple pouch to a gift box.{% else %}Desde una bolsa sencilla hasta una caja de regalo.{% endif %}</dd></div>
+        <div><dt>{% if en %}Extras{% else %}Extras{% endif %}</dt><dd>{% if en %}Product sheets, photography, displays and promotional material, quoted separately.{% else %}Fichas de producto, fotografía, expositores y material promocional, con presupuesto aparte.{% endif %}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="kpl-split" aria-labelledby="kpl-form-h">
+    <figure>
+      {%- assign pic = images['kohi-pl-formatos.webp'] -%}
+      {%- if pic != blank -%}{{ pic | image_url: width: 1500 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 58vw, 100vw', widths: '500,900,1500', alt: kt3 }}{%- endif -%}
+      <figcaption>{% if en %}Concept design.{% else %}Diseño conceptual.{% endif %}</figcaption>
+    </figure>
+    <div>
+      <h2 id="kpl-form-h">{% if en %}From 30 g <em>to 5 kg</em>{% else %}De 30 g <em>a 5 kg</em>{% endif %}</h2>
+      <dl class="kpl-sizes">
+        <div><dt>{% if en %}Tin{% else %}Lata{% endif %}</dt><dd>30 g</dd></div>
+        <div><dt>{% if en %}Jar and glass{% else %}Tarro y cristal{% endif %}</dt><dd>30, 50, 70, 100 {% if en %}and{% else %}y{% endif %} 150&nbsp;g</dd></div>
+        <div><dt>{% if en %}Pouch{% else %}Bolsa{% endif %}</dt><dd>50, 70, 100, 150, 250 {% if en %}and{% else %}y{% endif %} 500&nbsp;g</dd></div>
+        <div><dt>{% if en %}Professional bag{% else %}Bolsa profesional{% endif %}</dt><dd>1 kg {% if en %}and{% else %}y{% endif %} 5 kg</dd></div>
+        <div><dt>{% if en %}Custom{% else %}A medida{% endif %}</dt><dd>{% if en %}We study it with you{% else %}Lo estudiamos contigo{% endif %}</dd></div>
+      </dl>
+      <p class="kpl-small">{% if en %}These are sizes we can study. Not all are viable with every matcha or quantity.{% else %}Son formatos que podemos estudiar. No todos son viables con cada matcha ni con cualquier cantidad.{% endif %}</p>
+    </div>
+  </section>
+
+  <section class="kpl-in" aria-labelledby="kpl-sect">
+    <h2 id="kpl-sect">{% if en %}Made <em>for your business</em>{% else %}Pensado <em>para tu negocio</em>{% endif %}</h2>
+    <ul class="kpl-pics">
+      {%- capture sect -%}
+kohi-pl-herbolario.webp::{% if en %}Health food and gourmet shops{% else %}Herbolarios y tiendas gourmet{% endif %}::{% if en %}A reference of your own on the shelf, hard to compare with any other.{% else %}Una referencia propia en tu estantería, difícil de comparar con otra.{% endif %}::{% if en %}Three concept matcha jars on wood{% else %}Tres tarros conceptuales de matcha sobre madera{% endif %}~~
+kohi-pl-hotel.webp::{% if en %}Hotels and spas{% else %}Hoteles y spas{% endif %}::{% if en %}A welcome in the room, the minibar or the spa menu.{% else %}Bienvenida en la habitación, minibar o carta del spa.{% endif %}::{% if en %}Tin and matcha bowl on a hotel tray, concept design{% else %}Lata y cuenco de matcha en una bandeja de hotel, diseño conceptual{% endif %}~~
+kohi-pl-corporativo.webp::{% if en %}Corporate gifts{% else %}Empresas y regalo{% endif %}::{% if en %}Collections with your identity for clients and teams.{% else %}Colecciones con tu identidad para clientes y equipos.{% endif %}::{% if en %}Concept gift box with two tins{% else %}Caja de regalo conceptual con dos latas{% endif %}~~
+kohi-pl-bolsas.webp::{% if en %}Coffee shops, gyms and brands{% else %}Cafeterías, gimnasios y marcas{% endif %}::{% if en %}Pouches for the bar, the front desk or your online shop.{% else %}Bolsas para barra, venta en el centro o tienda en línea.{% endif %}::{% if en %}Three concept matcha pouches{% else %}Tres bolsas conceptuales de matcha{% endif %}
+      {%- endcapture -%}
+      {%- assign sect = sect | split: '~~' -%}
+      {%- for row in sect -%}{%- assign p = row | strip | split: '::' -%}{%- assign pic = images[p[0]] -%}
+      <li>{%- if pic != blank -%}{{ pic | image_url: width: 1500 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 46vw, 100vw', widths: '400,700,1100,1500', alt: p[3] }}{%- endif -%}<h3>{{ p[1] }}</h3><p>{{ p[2] }}</p></li>
+      {%- endfor -%}
+    </ul>
+    <p class="kpl-small">{% if en %}Computer-generated concept images. They do not show real clients or orders.{% else %}Imágenes conceptuales creadas por ordenador. No representan clientes ni pedidos reales.{% endif %}</p>
+  </section>
+
+  <section class="kpl-proc" aria-labelledby="kpl-proc">
+    <div class="kpl-in">
+      <h2 id="kpl-proc">{% if en %}From the idea <em>to the restock</em>{% else %}De la idea <em>a la reposición</em>{% endif %}</h2>
+      <ol>
+        <li><h3>{% if en %}Tell us your project{% else %}Cuéntanos tu proyecto{% endif %}</h3><p>{% if en %}Sector, audience, product, quantity and date.{% else %}Sector, público, producto, cantidad y fecha.{% endif %}</p></li>
+        <li><h3>{% if en %}We develop your proposal{% else %}Desarrollamos tu propuesta{% endif %}</h3><p>{% if en %}Matcha, pack, design and a written quote.{% else %}Matcha, envase, diseño y presupuesto por escrito.{% endif %}</p></li>
+        <li><h3>{% if en %}We validate the product{% else %}Validamos el producto{% endif %}</h3><p>{% if en %}Samples, specification, allergens, label and terms.{% else %}Muestras, ficha técnica, alérgenos, etiqueta y condiciones.{% endif %}</p></li>
+        <li><h3>{% if en %}We confirm the order{% else %}Confirmamos el pedido{% endif %}</h3><p>{% if en %}Accepted terms, deposit and preparation calendar.{% else %}Condiciones aceptadas, anticipo y calendario de preparación.{% endif %}</p></li>
+        <li><h3>{% if en %}We prepare your collection{% else %}Preparamos tu colección{% endif %}</h3><p>{% if en %}Authorised packing, batch control and delivery.{% else %}Envasado autorizado, control del lote y entrega.{% endif %}</p></li>
+        <li><h3>{% if en %}We grow with you{% else %}Crecemos contigo{% endif %}</h3><p>{% if en %}Restocks and new references.{% else %}Reposiciones y nuevas referencias.{% endif %}</p></li>
+      </ol>
+      <p class="kpl-small">{% if en %}Lead times are confirmed in each proposal.{% else %}Los plazos se confirman en cada propuesta.{% endif %}</p>
+    </div>
+  </section>
+
+  <section class="kpl-in" id="configurador" aria-labelledby="kpl-conf">
+    <h2 id="kpl-conf">{% if en %}Sketch <em>your collection</em>{% else %}Dibuja <em>tu colección</em>{% endif %}</h2>
+    <p class="kpl-lead">{% if en %}Six questions so that we can prepare a quote for you. These are options to ask about, not an order.{% else %}Seis preguntas para que podamos preparar un presupuesto a tu medida. Son opciones de consulta, no un pedido.{% endif %}</p>
+    <div class="kpl-conf">
+      <div class="kpl-steps">
+        <fieldset data-kpl-step="producto"><legend>{% if en %}1. Which matcha are you interested in?{% else %}1. ¿Qué matcha te interesa?{% endif %}</legend>
+          {%- for row in teas -%}{%- assign p = row | strip | split: '::' -%}
+          <label class="kpl-opt"><input type="radio" form="{{ f }}" name="contact[Producto]" value="{{ p[1] | escape }}" data-key="{{ p[0] }}"{% if forloop.first %} checked{% endif %}><span>{{ p[1] }}{% if p[0] == 'Ecologico' or p[0] == 'Protein' %}<small>{{ p[3] }}</small>{% endif %}</span></label>
+          {%- endfor -%}
+        </fieldset>
+        <fieldset data-kpl-step="envase"><legend>{% if en %}2. In which pack?{% else %}2. ¿En qué envase?{% endif %}</legend>
+          {%- capture packs -%}lata={% if en %}Tin{% else %}Lata{% endif %},tarro={% if en %}Opaque jar{% else %}Tarro opaco{% endif %},cristal={% if en %}Glass jar{% else %}Tarro de cristal{% endif %},bolsa={% if en %}Pouch{% else %}Bolsa{% endif %},otro={% if en %}Another pack{% else %}Otro envase{% endif %}{%- endcapture -%}
+          {%- assign packs = packs | split: ',' -%}
+          {%- for row in packs -%}{%- assign p = row | split: '=' -%}
+          <label class="kpl-opt"><input type="radio" form="{{ f }}" name="contact[Envase]" value="{{ p[1] }}" data-key="{{ p[0] }}"{% if p[0] == 'bolsa' %} checked{% endif %}><span>{{ p[1] }}</span></label>
+          {%- endfor -%}
+        </fieldset>
+        <fieldset data-kpl-step="formato"><legend>{% if en %}3. How much matcha per pack?{% else %}3. ¿Cuánto matcha por envase?{% endif %}</legend>
+          {%- assign sizes = '30 g,50 g,70 g,100 g,150 g,250 g,500 g,1 kg,5 kg' | split: ',' -%}
+          {%- for z in sizes -%}
+          <label class="kpl-opt"><input type="radio" form="{{ f }}" name="contact[Formato]" value="{{ z }}" data-key="{{ z | remove: ' ' }}"{% if z == '100 g' %} checked{% endif %}><span>{{ z }}</span></label>
+          {%- endfor -%}
+          <label class="kpl-opt"><input type="radio" form="{{ f }}" name="contact[Formato]" value="{% if en %}Custom{% else %}A medida{% endif %}" data-key="medida"><span>{% if en %}Custom{% else %}A medida{% endif %}</span></label>
+          <p class="kpl-small" data-kpl-note aria-live="polite"></p>
+        </fieldset>
+        <fieldset data-kpl-step="personalizacion"><legend>{% if en %}4. How do we customise it?{% else %}4. ¿Cómo lo personalizamos?{% endif %}</legend>
+          {%- capture pers -%}Etiqueta propia={% if en %}Your own label{% else %}Etiqueta propia{% endif %},Logotipo={% if en %}Your logo{% else %}Tu logotipo{% endif %},Colores={% if en %}Your brand colours{% else %}Colores de tu marca{% endif %},Diseño={% if en %}Design from scratch{% else %}Diseño desde cero{% endif %}{%- endcapture -%}
+          {%- assign pers = pers | split: ',' -%}
+          {%- for row in pers -%}{%- assign p = row | split: '=' -%}
+          <label class="kpl-opt"><input type="checkbox" form="{{ f }}" name="contact[{{ p[0] }}]" value="{% if en %}Yes{% else %}Sí{% endif %}" data-pers="{{ p[1] | escape }}"{% if forloop.first %} checked{% endif %}><span>{{ p[1] }}</span></label>
+          {%- endfor -%}
+          <div class="kpl-sub" role="radiogroup" aria-label="{% if en %}Pack finish{% else %}Acabado del envase{% endif %}">
+            <label class="kpl-opt"><input type="radio" form="{{ f }}" name="contact[Packaging]" value="{% if en %}Standard{% else %}Estándar{% endif %}" checked><span>{% if en %}Standard pack{% else %}Envase estándar{% endif %}</span></label>
+            <label class="kpl-opt"><input type="radio" form="{{ f }}" name="contact[Packaging]" value="Premium"><span>{% if en %}Premium pack{% else %}Envase premium{% endif %}</span></label>
+          </div>
+        </fieldset>
+        <fieldset data-kpl-step="cantidad"><legend>{% if en %}5. How many units?{% else %}5. ¿Cuántas unidades?{% endif %}</legend>
+          {%- capture qs -%}25,50,100,250,500,1.000,{% if en %}More than 1,000{% else %}Más de 1.000{% endif %}{%- endcapture -%}
+          {%- assign qs = qs | split: ',' -%}
+          {%- for q in qs -%}
+          <label class="kpl-opt"><input type="radio" form="{{ f }}" name="contact[Cantidad]" value="{{ q }}"{% if q == '100' %} checked{% endif %}><span>{{ q }}</span></label>
+          {%- endfor -%}
+          <p class="kpl-small" data-kpl-qty aria-live="polite"></p>
+        </fieldset>
+        <fieldset data-kpl-step="frecuencia"><legend>{% if en %}6. How often?{% else %}6. ¿Con qué frecuencia?{% endif %}</legend>
+          {%- capture fr -%}{% if en %}One-off order{% else %}Pedido puntual{% endif %},{% if en %}Monthly restock{% else %}Reposición mensual{% endif %},{% if en %}Quarterly restock{% else %}Reposición trimestral{% endif %},{% if en %}Recurring contract{% else %}Contrato recurrente{% endif %}{%- endcapture -%}
+          {%- assign fr = fr | split: ',' -%}
+          {%- for q in fr -%}
+          <label class="kpl-opt"><input type="radio" form="{{ f }}" name="contact[Frecuencia]" value="{{ q }}"{% if forloop.first %} checked{% endif %}><span>{{ q }}</span></label>
+          {%- endfor -%}
+        </fieldset>
+      </div>
+      <div class="kpl-view" data-kpl-view hidden>
+        <div class="kpl-draw" data-kpl-draw role="img" aria-label="{% if en %}Indicative drawing of your pack{% else %}Dibujo orientativo de tu envase{% endif %}"></div>
+        <p class="kpl-small">{% if en %}Indicative drawing, not the final design.{% else %}Dibujo orientativo, no es el diseño final.{% endif %}</p>
+        <label class="kpl-field">{% if en %}Your brand name{% else %}Nombre de tu marca{% endif %}<input type="text" maxlength="24" data-kpl-brand autocomplete="off"></label>
+        <div class="kpl-colours" role="group" aria-label="{% if en %}Label colour{% else %}Color de la etiqueta{% endif %}" data-kpl-colours></div>
+        <label class="kpl-field">{% if en %}Try your logo{% else %}Probar tu logotipo{% endif %}<input type="file" accept="image/png,image/jpeg,image/webp" data-kpl-logo></label>
+        <p class="kpl-small" data-kpl-logo-note>{% if en %}The image stays on your device and is not sent. To share the file, paste a link in the form.{% else %}La imagen se queda en tu dispositivo y no se envía. Para mandarnos el archivo, pega un enlace en el formulario.{% endif %}</p>
+        <a class="kc-btn" href="#presupuesto">{% if en %}Continue to the quote{% else %}Seguir con el presupuesto{% endif %}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="kpl-in kpl-faq" aria-labelledby="kpl-faq">
+    <h2 id="kpl-faq">{% if en %}Before <em>we start</em>{% else %}Antes de <em>empezar</em>{% endif %}</h2>
+    <div>
+      {%- for row in faqs -%}{%- assign p = row | strip | split: '::' -%}
+      <details><summary>{{ p[0] }}</summary><p>{{ p[1] }}</p></details>
+      {%- endfor -%}
+    </div>
+  </section>
+
+  <section class="kpl-ask" id="presupuesto" aria-labelledby="kpl-ask">
+    <div class="kpl-in kpl-ask__in">
+      <div>
+        <h2 id="kpl-ask">{% if en %}Request <em>your quote</em>{% else %}Solicita <em>tu presupuesto</em>{% endif %}</h2>
+        <p>{% if en %}Check your selection and tell us who you are. We reply by email, with no commitment.{% else %}Revisa tu selección y cuéntanos quién eres. Te contestamos por correo, sin compromiso.{% endif %}</p>
+        <div data-kpl-sum hidden>
+          <h3>{% if en %}Your selection{% else %}Tu selección{% endif %}</h3>
+          <dl data-kpl-list></dl>
+          <a class="kpl-link" href="#configurador">{% if en %}Change my selection{% else %}Cambiar mi selección{% endif %}</a>
+        </div>
+      </div>
+      {%- form 'contact', id: f, class: 'kpl-form', data-kpl-form: '' -%}
+        {%- if form.posted_successfully? -%}<p class="kpl-msg" role="status" tabindex="-1" data-kpl-ok>{% if en %}We have received your request. We will reply to the email address you gave us.{% else %}Hemos recibido tu solicitud. Te contestaremos al correo que nos has dejado.{% endif %}</p>{%- endif -%}
+        {%- if form.errors -%}<p class="kpl-msg" role="alert" tabindex="-1" data-kpl-ok>{% if en %}It could not be sent. Check the email address and try again.{% else %}No se ha podido enviar. Revisa el correo electrónico y vuelve a intentarlo.{% endif %}</p>{%- endif -%}
+        <input type="hidden" name="contact[Origen]" value="Private Label">
+        <input type="hidden" name="contact[Idioma]" value="{% if en %}en{% else %}es{% endif %}">
+        <input type="hidden" name="contact[Marca]" value="" data-kpl-brand-out>
+        <input type="hidden" name="contact[Color]" value="" data-kpl-colour-out>
+        <label class="kpl-field">{% if en %}Company{% else %}Empresa{% endif %}<input name="contact[Empresa]" type="text" autocomplete="organization" maxlength="120" required></label>
+        <label class="kpl-field">{% if en %}Contact person{% else %}Persona de contacto{% endif %}<input name="contact[name]" type="text" autocomplete="name" maxlength="120" required value="{{ form.name | default: customer.name | escape }}"></label>
+        <label class="kpl-field">{% if en %}Email{% else %}Correo electrónico{% endif %}<input name="contact[email]" type="email" autocomplete="email" required value="{{ form.email | default: customer.email | escape }}"></label>
+        <label class="kpl-field"><span>{% if en %}Phone{% else %}Teléfono{% endif %} <i>{% if en %}optional{% else %}opcional{% endif %}</i></span><input name="contact[phone]" type="tel" autocomplete="tel" maxlength="30"></label>
+        <label class="kpl-field">Sector<select name="contact[Sector]" required><option value="">{% if en %}Choose an option{% else %}Elige una opción{% endif %}</option>
+          {%- capture so -%}{% if en %}Health food shop{% else %}Herbolario{% endif %},{% if en %}Gourmet shop{% else %}Tienda gourmet{% endif %},{% if en %}Supermarket{% else %}Supermercado{% endif %},{% if en %}Hotel{% else %}Hotel{% endif %},{% if en %}Spa or wellness centre{% else %}Spa o centro wellness{% endif %},{% if en %}Restaurant or coffee shop{% else %}Restaurante o cafetería{% endif %},{% if en %}Gym or sports centre{% else %}Gimnasio o centro deportivo{% endif %},{% if en %}Yoga or pilates studio{% else %}Estudio de yoga o pilates{% endif %},{% if en %}Nutrition brand{% else %}Marca de nutrición{% endif %},{% if en %}Food company{% else %}Empresa alimentaria{% endif %},{% if en %}E-commerce{% else %}Comercio electrónico{% endif %},{% if en %}Corporate gifts{% else %}Regalo de empresa{% endif %},{% if en %}Distribution{% else %}Distribución{% endif %},{% if en %}Other{% else %}Otro{% endif %}{%- endcapture -%}
+          {%- assign so = so | split: ',' -%}{%- for o in so -%}<option>{{ o }}</option>{%- endfor -%}</select></label>
+        <label class="kpl-field">{% if en %}Country{% else %}País{% endif %}<input name="contact[País]" type="text" autocomplete="country-name" maxlength="60" required value="{% if en %}{% else %}España{% endif %}"></label>
+        <label class="kpl-field"><span>{% if en %}Approximate budget{% else %}Presupuesto orientativo{% endif %} <i>{% if en %}optional{% else %}opcional{% endif %}</i></span><select name="contact[Presupuesto]"><option value="">{% if en %}I would rather not say{% else %}Prefiero no indicarlo{% endif %}</option><option>{% if en %}Up to €500{% else %}Hasta 500 €{% endif %}</option><option>{% if en %}€500 to €1,500{% else %}De 500 a 1.500 €{% endif %}</option><option>{% if en %}€1,500 to €5,000{% else %}De 1.500 a 5.000 €{% endif %}</option><option>{% if en %}Over €5,000{% else %}Más de 5.000 €{% endif %}</option></select></label>
+        <label class="kpl-field"><span>{% if en %}Target date{% else %}Fecha objetivo{% endif %} <i>{% if en %}optional{% else %}opcional{% endif %}</i></span><input name="contact[Fecha objetivo]" type="date" data-kpl-date></label>
+        <label class="kpl-field kpl-full"><span>{% if en %}Link to your logo or brand guide{% else %}Enlace a tu logotipo o manual de marca{% endif %} <i>{% if en %}optional{% else %}opcional{% endif %}</i></span><input name="contact[Enlace logotipo]" type="url" placeholder="https://" maxlength="300"></label>
+        <label class="kpl-field kpl-full"><span>{% if en %}Tell us more{% else %}Cuéntanos algo más{% endif %} <i>{% if en %}optional{% else %}opcional{% endif %}</i></span><textarea name="contact[body]" rows="4" maxlength="2000">{{ form.body | escape }}</textarea></label>
+        <label class="kpl-tick kpl-full"><input type="checkbox" name="contact[Muestra]" value="{% if en %}Yes{% else %}Sí{% endif %}"><span>{% if en %}I would like to receive a sample.{% else %}Me interesa recibir una muestra.{% endif %}</span></label>
+        <label class="kpl-tick kpl-full"><input type="checkbox" name="contact[Privacidad]" value="{% if en %}Accepted{% else %}Aceptada{% endif %}" required><span>{% if en %}I have read the{% else %}He leído la{% endif %} <a href="{% render 'kohi-route', destination: 'privacidad' %}">{% if en %}privacy policy{% else %}política de privacidad{% endif %}</a> {% if en %}and agree that you use these details to answer my request.{% else %}y acepto que uséis estos datos para responder a mi solicitud.{% endif %}</span></label>
+        <div class="kpl-full"><button class="kc-btn" type="submit">{% if en %}Request a quote{% else %}Solicitar presupuesto{% endif %}</button></div>
+      {%- endform -%}
+    </div>
+  </section>
+
+  <section class="kpl-in kpl-end" aria-labelledby="kpl-end">
+    <h2 id="kpl-end">{% if en %}Would you rather <em>write to us?</em>{% else %}¿Prefieres <em>escribirnos?</em>{% endif %}</h2>
+    <p>{% if en %}Tell us your idea at{% else %}Cuéntanos tu idea en{% endif %} <a href="mailto:{{ shop.email }}?subject=Private%20Label">{{ shop.email }}</a>. {% if en %}If you need matcha for your bar under our brand, see{% else %}Si buscas matcha para tu barra con nuestra marca, mira{% endif %} <a href="{% render 'kohi-route', destination: 'professional' %}">KOHI &amp; CHA Professional</a>.</p>
+  </section>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Service","name":"KOHI & CHA — Private Label","serviceType":{{ kt4 | json }},"description":{{ kt5 | json }},"url":{{ canonical_url | json }},"provider":{"@type":"Organization","name":{{ shop.name | json }},"url":{{ shop.url | json }}},"audience":{"@type":"BusinessAudience"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":{{ kt6 | json }},"item":{{ shop.url | json }}},{"@type":"ListItem","position":2,"name":"Private Label","item":{{ canonical_url | json }}}]},
+{"@type":"FAQPage","mainEntity":[{%- for row in faqs -%}{%- assign p = row | strip | split: '::' -%}{"@type":"Question","name":{{ p[0] | json }},"acceptedAnswer":{"@type":"Answer","text":{{ p[1] | json }}}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}
+]}
+</script>
+{% schema %}
+{
+  "name": "KOHI · Private Label",
+  "limit": 1,
+  "settings": [
+    { "type": "select", "id": "language", "label": "Idioma", "default": "auto", "options": [
+      { "value": "auto", "label": "El de la tienda" }, { "value": "es", "label": "Español" }, { "value": "en", "label": "English" } ] }
+  ],
+  "presets": [{ "name": "KOHI · Private Label" }]
+}
+{% endschema %}
