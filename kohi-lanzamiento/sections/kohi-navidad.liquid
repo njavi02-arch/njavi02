@@ -21,31 +21,31 @@
   assign cover = s.photo | default: s.video.preview_image
 -%}
 {%- if state[0] == 'a' and settings.kc_pa_hero -%}
-  <section class="kc kx" aria-labelledby="kx-{{ section.id }}" style="--kx-wine:{{ settings.kc_pa_wine }};--kx-ivory:{{ settings.kc_pa_bg }};--kx-deep:{{ settings.kc_pa_fg }};--kx-gold:{{ settings.kc_pa_gold }};--kx-tea:{{ settings.kc_pa_matcha }};--kx-focus:{{ s.focus }}%">
-    <div class="kx__top">
-      <div class="kx__film">
+  <section class="kc kxm" aria-labelledby="kx-{{ section.id }}" style="--kxm-wine:{{ settings.kc_pa_wine }};--kxm-ivory:{{ settings.kc_pa_bg }};--kxm-deep:{{ settings.kc_pa_fg }};--kxm-gold:{{ settings.kc_pa_gold }};--kxm-tea:{{ settings.kc_pa_matcha }};--kxm-focus:{{ s.focus }}%">
+    <div class="kxm__top">
+      <div class="kxm__film">
         {%- if s.video != blank -%}
           {% render 'kohi-film', video: s.video, cover: cover, loading: 'eager', priority: 'high', sizes: '(min-width: 990px) 100vw, 170vw' %}
         {%- elsif cover != blank -%}
           {{ cover | image_url: width: 1920 | image_tag: widths: '480,750,1080,1280,1920', sizes: '(min-width: 990px) 100vw, 170vw', loading: 'eager', fetchpriority: 'high', alt: cover.alt }}
         {%- endif -%}
       </div>
-      <div class="kx__in">
-        {%- if s.eyebrow != blank -%}<p class="kx__eye">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <div class="kxm__in">
+        {%- if s.eyebrow != blank -%}<p class="kxm__eye">{{ s.eyebrow | escape }}</p>{%- endif -%}
         <h1 id="kx-{{ section.id }}">{% render 'kohi-title', text: s.title %}</h1>
-        {%- if s.copy != blank -%}<p class="kx__copy">{{ s.copy | escape }}</p>{%- endif -%}
+        {%- if s.copy != blank -%}<p class="kxm__copy">{{ s.copy | escape }}</p>{%- endif -%}
         <div data-kp-only>
-          {%- if offer != blank -%}<p class="kx__offer">{{ offer | escape | replace: ' %', '&nbsp;%' }}</p>{%- endif -%}
-          {%- if s.small != blank -%}<p class="kx__small">{{ small | escape }}</p>{%- endif -%}
+          {%- if offer != blank -%}<p class="kxm__offer">{{ offer | escape | replace: ' %', '&nbsp;%' }}</p>{%- endif -%}
+          {%- if s.small != blank -%}<p class="kxm__small">{{ small | escape }}</p>{%- endif -%}
         </div>
-        <div class="kx__go">
+        <div class="kxm__go">
           {%- if s.cta != blank -%}<a class="kc-btn" href="{{ s.cta_url | default: premium }}" data-kp-claim="{{ settings.kc_pa_code | escape }}">{{ s.cta | escape }}</a>{%- endif -%}
-          {%- if s.more != blank and s.more_url != blank -%}<a class="kx__more" href="{{ s.more_url }}">{{ s.more | escape }}</a>{%- endif -%}
+          {%- if s.more != blank and s.more_url != blank -%}<a class="kxm__more" href="{{ s.more_url }}">{{ s.more | escape }}</a>{%- endif -%}
         </div>
       </div>
     </div>
     {%- if s.formats and rows.size > 0 -%}
-      <div class="kx__shelf" data-kp-only aria-labelledby="kx-shelf-{{ section.id }}" role="group">
+      <div class="kxm__shelf" data-kp-only aria-labelledby="kx-shelf-{{ section.id }}" role="group">
         <h2 id="kx-shelf-{{ section.id }}">{% render 'kohi-title', text: s.formats_title %}</h2>
         <ul role="list">
           {%- for row in rows -%}
@@ -73,77 +73,77 @@
             {%- if cents > 0 -%}
               <li>
                 <h3>{{ size }}</h3>
-                <p class="kx__cups">{{ cups }} tazas · {{ each | money_without_currency }}&nbsp;€/taza</p>
-                {%- if hint != blank %}<p class="kx__hint">{{ hint | escape }}</p>{% endif -%}
-                <p class="kx__price"><s><span class="visually-hidden">Antes </span>{{ cents | money_without_currency }}&nbsp;€</s> <strong><span class="visually-hidden">Ahora </span>{{ final | money_without_currency }}&nbsp;€</strong></p>
-                <a class="kx__add" href="{{ premium }}#premium" data-kp-claim="{{ settings.kc_pa_code | escape }}" data-kv-format="{{ grams }}" data-kv-size="{{ size }}">Elegir<span class="visually-hidden"> {{ size }}</span></a>
+                <p class="kxm__cups">{{ cups }} tazas · {{ each | money_without_currency }}&nbsp;€/taza</p>
+                {%- if hint != blank %}<p class="kxm__hint">{{ hint | escape }}</p>{% endif -%}
+                <p class="kxm__price"><s><span class="visually-hidden">Antes </span>{{ cents | money_without_currency }}&nbsp;€</s> <strong><span class="visually-hidden">Ahora </span>{{ final | money_without_currency }}&nbsp;€</strong></p>
+                <a class="kxm__add" href="{{ premium }}#premium" data-kp-claim="{{ settings.kc_pa_code | escape }}" data-kv-format="{{ grams }}" data-kv-size="{{ size }}">Elegir<span class="visually-hidden"> {{ size }}</span></a>
               </li>
             {%- endif -%}
           {%- endfor -%}
         </ul>
-        <p class="kx__note">{{ note | escape }}</p>
+        <p class="kxm__note">{{ note | escape }}</p>
       </div>
     {%- endif -%}
   </section>
 {%- endif -%}
 {% stylesheet %}
-  .kc.kx { background: var(--kx-ivory); color: var(--kx-deep); }
-  .kc.kx :is(p, h1, h2, h3) { margin: 0; padding: 0; max-width: none; color: inherit; }
-  .kx__top { position: relative; display: grid; align-items: center; min-height: clamp(35rem, calc(100svh - 150px), 56.25vw); }
-  .kx__film { position: absolute; inset: 0; overflow: hidden; background: #d9c8b1; }
-  .kx__film > :is(.kohi-film, img) { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: var(--kx-focus) 60%; }
-  .kx .kx__film .kohi-film > :is(.kohi-film__still, .kohi-film__motion) { object-position: var(--kx-focus) 60%; }
-  .kx__film::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--kx-ivory) 62%, transparent), transparent 50%); pointer-events: none; }
-  .kx__in { position: relative; z-index: 1; width: min(44%, 40rem); margin-inline-start: max(var(--kc-rail, 5vw), calc(50vw - 660px)); padding-block: 40px; }
-  .kc.kx .kx__eye { color: var(--kx-wine); font: 500 0.875rem/1.3 var(--font-body--family); letter-spacing: 0.2em; text-transform: uppercase; }
-  .kc.kx h1 { margin-block: 18px 20px; font: 400 clamp(3.5rem, 1.2rem + 5.4vw, 7rem)/0.94 var(--kc-book); letter-spacing: -0.025em; text-wrap: balance; }
-  .kc.kx .kx__copy { max-width: 30ch; font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem); line-height: 1.45; }
-  .kc.kx .kx__offer { width: fit-content; margin-block-start: 26px; padding-block-start: 18px; border-block-start: 1px solid var(--kx-gold); color: var(--kx-wine); font: 500 clamp(1.5rem, 1.2rem + 0.8vw, 2.125rem)/1.15 var(--kc-book); }
-  .kc.kx .kx__small { margin-block-start: 6px; font-size: 0.9375rem; line-height: 1.45; }
-  .kx__go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-block-start: 28px; }
-  .kc.kx .kc-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; margin: 0; padding: 14px 32px; border: 1px solid var(--kx-wine); border-radius: 0; background: var(--kx-wine); color: var(--kx-ivory); font: 500 1.0625rem/1.2 var(--font-body--family); text-decoration: none; }
-  .kc.kx .kc-btn:hover { border-color: var(--kx-deep); background: var(--kx-deep); color: var(--kx-ivory); }
-  .kc.kx .kx__more { display: inline-flex; align-items: center; min-height: 48px; color: inherit; font-weight: 500; text-decoration: underline; text-decoration-color: var(--kx-wine); text-decoration-thickness: 1px; text-underline-offset: 0.4em; transition: text-underline-offset 0.28s; }
-  .kc.kx .kx__more:hover { text-underline-offset: 0.6em; }
-  .kc.kx :is(a, button):focus-visible { outline: 2px solid var(--kx-deep); outline-offset: 3px; }
-  .kx__shelf { padding: clamp(36px, 4.4vw, 68px) max(var(--kc-rail, 5vw), calc(50vw - 660px)) clamp(32px, 4vw, 60px); }
-  .kc.kx .kx__shelf h2 { font: 400 clamp(2rem, 1.5rem + 1.8vw, 3.25rem)/1.08 var(--kc-book); letter-spacing: -0.015em; }
-  .kx__shelf ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 28px 0 0; padding: 0; border-block: 1px solid var(--kx-gold); list-style: none; }
-  .kx__shelf li { display: grid; gap: 4px; justify-items: start; margin: 0; padding: 24px 12px 24px 24px; border-inline-start: 1px solid color-mix(in srgb, var(--kx-gold) 55%, transparent); transition: background-color 0.35s; }
-  .kx__shelf li:first-child { padding-inline-start: 0; border: 0; }
-  .kc.kx .kx__shelf h3 { font: 400 clamp(2.25rem, 1.6rem + 1.6vw, 3.25rem)/1 var(--kc-book); font-variant-numeric: lining-nums; }
-  .kc.kx .kx__cups { color: color-mix(in srgb, var(--kx-tea) 45%, var(--kx-deep)); font-size: 0.9375rem; line-height: 1.4; }
-  .kc.kx .kx__hint { min-height: 2.8em; font-size: 0.9375rem; line-height: 1.4; }
-  .kx__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; font-variant-numeric: tabular-nums; }
-  .kc.kx .kx__price s { font-size: 1rem; text-decoration-color: var(--kx-wine); }
-  .kc.kx .kx__price strong { color: var(--kx-wine); font-weight: 500; font-size: 1.375rem; }
-  .kc.kx .kx__add { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; margin-block-start: 10px; padding: 10px 20px; border: 1px solid var(--kx-deep); background: none; color: var(--kx-deep); font: 500 1rem/1.2 var(--font-body--family); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 0.28s, color 0.28s; }
-  .kc.kx .kx__add:hover { background: var(--kx-deep); color: var(--kx-ivory); }
-  .kc.kx .kx__note { max-width: 80ch; margin-block-start: 18px; font-size: 0.9375rem; line-height: 1.5; }
-  html[data-kc-motion='play'] .kx__in > * { animation: kc-arrive 0.9s cubic-bezier(0.22, 0.8, 0.2, 1) both; }
-  html[data-kc-motion='play'] .kx__in > :nth-child(2) { animation-delay: 0.1s; }
-  html[data-kc-motion='play'] .kx__in > :nth-child(3) { animation-delay: 0.22s; }
-  html[data-kc-motion='play'] .kx__in > :nth-child(4) { animation-delay: 0.32s; }
-  html[data-kc-motion='play'] .kx__in > :nth-child(5) { animation-delay: 0.42s; }
+  .kc.kxm { background: var(--kxm-ivory); color: var(--kxm-deep); }
+  .kc.kxm :is(p, h1, h2, h3) { margin: 0; padding: 0; max-width: none; color: inherit; }
+  .kxm__top { position: relative; display: grid; align-items: center; min-height: clamp(35rem, calc(100svh - 150px), 56.25vw); }
+  .kxm__film { position: absolute; inset: 0; overflow: hidden; background: #d9c8b1; }
+  .kxm__film > :is(.kohi-film, img) { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: var(--kxm-focus) 60%; }
+  .kxm .kxm__film .kohi-film > :is(.kohi-film__still, .kohi-film__motion) { object-position: var(--kxm-focus) 60%; }
+  .kxm__film::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--kxm-ivory) 62%, transparent), transparent 50%); pointer-events: none; }
+  .kxm__in { position: relative; z-index: 1; width: min(44%, 40rem); margin-inline-start: max(var(--kc-rail, 5vw), calc(50vw - 660px)); padding-block: 40px; }
+  .kc.kxm .kxm__eye { color: var(--kxm-wine); font: 500 0.875rem/1.3 var(--font-body--family); letter-spacing: 0.2em; text-transform: uppercase; }
+  .kc.kxm h1 { margin-block: 18px 20px; font: 400 clamp(3.5rem, 1.2rem + 5.4vw, 7rem)/0.94 var(--kc-book); letter-spacing: -0.025em; text-wrap: balance; }
+  .kc.kxm .kxm__copy { max-width: 30ch; font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem); line-height: 1.45; }
+  .kc.kxm .kxm__offer { width: fit-content; margin-block-start: 26px; padding-block-start: 18px; border-block-start: 1px solid var(--kxm-gold); color: var(--kxm-wine); font: 500 clamp(1.5rem, 1.2rem + 0.8vw, 2.125rem)/1.15 var(--kc-book); }
+  .kc.kxm .kxm__small { margin-block-start: 6px; font-size: 0.9375rem; line-height: 1.45; }
+  .kxm__go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-block-start: 28px; }
+  .kc.kxm .kc-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; margin: 0; padding: 14px 32px; border: 1px solid var(--kxm-wine); border-radius: 0; background: var(--kxm-wine); color: var(--kxm-ivory); font: 500 1.0625rem/1.2 var(--font-body--family); text-decoration: none; }
+  .kc.kxm .kc-btn:hover { border-color: var(--kxm-deep); background: var(--kxm-deep); color: var(--kxm-ivory); }
+  .kc.kxm .kxm__more { display: inline-flex; align-items: center; min-height: 48px; color: inherit; font-weight: 500; text-decoration: underline; text-decoration-color: var(--kxm-wine); text-decoration-thickness: 1px; text-underline-offset: 0.4em; transition: text-underline-offset 0.28s; }
+  .kc.kxm .kxm__more:hover { text-underline-offset: 0.6em; }
+  .kc.kxm :is(a, button):focus-visible { outline: 2px solid var(--kxm-deep); outline-offset: 3px; }
+  .kxm__shelf { padding: clamp(36px, 4.4vw, 68px) max(var(--kc-rail, 5vw), calc(50vw - 660px)) clamp(32px, 4vw, 60px); }
+  .kc.kxm .kxm__shelf h2 { font: 400 clamp(2rem, 1.5rem + 1.8vw, 3.25rem)/1.08 var(--kc-book); letter-spacing: -0.015em; }
+  .kxm__shelf ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 28px 0 0; padding: 0; border-block: 1px solid var(--kxm-gold); list-style: none; }
+  .kxm__shelf li { display: grid; gap: 4px; justify-items: start; margin: 0; padding: 24px 12px 24px 24px; border-inline-start: 1px solid color-mix(in srgb, var(--kxm-gold) 55%, transparent); transition: background-color 0.35s; }
+  .kxm__shelf li:first-child { padding-inline-start: 0; border: 0; }
+  .kc.kxm .kxm__shelf h3 { font: 400 clamp(2.25rem, 1.6rem + 1.6vw, 3.25rem)/1 var(--kc-book); font-variant-numeric: lining-nums; }
+  .kc.kxm .kxm__cups { color: color-mix(in srgb, var(--kxm-tea) 45%, var(--kxm-deep)); font-size: 0.9375rem; line-height: 1.4; }
+  .kc.kxm .kxm__hint { min-height: 2.8em; font-size: 0.9375rem; line-height: 1.4; }
+  .kxm__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; font-variant-numeric: tabular-nums; }
+  .kc.kxm .kxm__price s { font-size: 1rem; text-decoration-color: var(--kxm-wine); }
+  .kc.kxm .kxm__price strong { color: var(--kxm-wine); font-weight: 500; font-size: 1.375rem; }
+  .kc.kxm .kxm__add { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; margin-block-start: 10px; padding: 10px 20px; border: 1px solid var(--kxm-deep); background: none; color: var(--kxm-deep); font: 500 1rem/1.2 var(--font-body--family); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 0.28s, color 0.28s; }
+  .kc.kxm .kxm__add:hover { background: var(--kxm-deep); color: var(--kxm-ivory); }
+  .kc.kxm .kxm__note { max-width: 80ch; margin-block-start: 18px; font-size: 0.9375rem; line-height: 1.5; }
+  html[data-kc-motion='play'] .kxm__in > * { animation: kc-arrive 0.9s cubic-bezier(0.22, 0.8, 0.2, 1) both; }
+  html[data-kc-motion='play'] .kxm__in > :nth-child(2) { animation-delay: 0.1s; }
+  html[data-kc-motion='play'] .kxm__in > :nth-child(3) { animation-delay: 0.22s; }
+  html[data-kc-motion='play'] .kxm__in > :nth-child(4) { animation-delay: 0.32s; }
+  html[data-kc-motion='play'] .kxm__in > :nth-child(5) { animation-delay: 0.42s; }
   @media screen and (max-width: 989px) {
-    .kx__top { display: block; min-height: 0; }
-    .kx__film { position: relative; height: clamp(15.5rem, 34svh, 34rem); }
-    .kx__film::after { display: none; }
-    .kx__in { width: auto; margin: 0; padding: 20px var(--kc-rail, 20px) 8px; }
-    .kc.kx h1 { margin-block: 6px 8px; font-size: clamp(3.125rem, 14.5vw, 5.5rem); }
-    .kc.kx .kx__copy { max-width: 36ch; }
-    .kc.kx .kx__offer { width: auto; margin-block-start: 14px; padding-block-start: 12px; font-size: clamp(1.3125rem, 6vw, 1.875rem); }
-    .kx__go { margin-block-start: 18px; }
-    .kx__shelf ul { grid-template-columns: 1fr; margin-block-start: 18px; }
-    .kx__shelf li, .kx__shelf li:first-child { grid-template-columns: 5.2rem minmax(0, 1fr) auto; gap: 0 12px; align-items: center; padding: 14px 0; border: 0; }
-    .kx__shelf li + li { border-block-start: 1px solid color-mix(in srgb, var(--kx-gold) 55%, transparent) !important; }
-    .kc.kx .kx__shelf h3 { grid-row: 1 / span 3; font-size: 2.125rem; }
-    .kx__cups { grid-column: 2; grid-row: 2; }
-    .kx__price { grid-column: 2; grid-row: 1; }
-    .kc.kx .kx__hint { grid-column: 2; grid-row: 3; min-height: 0; }
-    .kc.kx .kx__add { grid-column: 3; grid-row: 1 / span 3; margin: 0; padding-inline: 16px; }
+    .kxm__top { display: block; min-height: 0; }
+    .kxm__film { position: relative; height: clamp(15.5rem, 34svh, 34rem); }
+    .kxm__film::after { display: none; }
+    .kxm__in { width: auto; margin: 0; padding: 20px var(--kc-rail, 20px) 8px; }
+    .kc.kxm h1 { margin-block: 6px 8px; font-size: clamp(3.125rem, 14.5vw, 5.5rem); }
+    .kc.kxm .kxm__copy { max-width: 36ch; }
+    .kc.kxm .kxm__offer { width: auto; margin-block-start: 14px; padding-block-start: 12px; font-size: clamp(1.3125rem, 6vw, 1.875rem); }
+    .kxm__go { margin-block-start: 18px; }
+    .kxm__shelf ul { grid-template-columns: 1fr; margin-block-start: 18px; }
+    .kxm__shelf li, .kxm__shelf li:first-child { grid-template-columns: 5.2rem minmax(0, 1fr) auto; gap: 0 12px; align-items: center; padding: 14px 0; border: 0; }
+    .kxm__shelf li + li { border-block-start: 1px solid color-mix(in srgb, var(--kxm-gold) 55%, transparent) !important; }
+    .kc.kxm .kxm__shelf h3 { grid-row: 1 / span 3; font-size: 2.125rem; }
+    .kxm__cups { grid-column: 2; grid-row: 2; }
+    .kxm__price { grid-column: 2; grid-row: 1; }
+    .kc.kxm .kxm__hint { grid-column: 2; grid-row: 3; min-height: 0; }
+    .kc.kxm .kxm__add { grid-column: 3; grid-row: 1 / span 3; margin: 0; padding-inline: 16px; }
   }
-  @media screen and (max-width: 749px) { .kc.kx .kx__go .kc-btn { width: 100%; } }
+  @media screen and (max-width: 749px) { .kc.kxm .kxm__go .kc-btn { width: 100%; } }
 {% endstylesheet %}
 {% schema %}
 {

@@ -34,7 +34,7 @@
         <div><dt>Cantidad</dt><dd>{{ made }} {% if made == 1 %}ración{% else %}raciones{% endif %}</dd></div>
       </dl>
       <div class="kx-do">
-        <a class="kc-btn" href="#comprar">Conseguir el matcha</a>
+        <a class="kc-btn" href="#comprar">Ver el matcha</a>
         <button type="button" class="kx-line" data-kx-guardar aria-pressed="false" hidden>Guardar la receta</button>
       </div>
     </div>
@@ -95,6 +95,9 @@
                 endfor
               endif
             endfor
+            if pic == blank
+              assign pic = images['8ad388592266_user-a8us9nbgnaaqiazo7omk17zv52b0a96dbede4264ae5eefa3c2c503dbmntdatafilesmuestras_premium_de_matcha_en_frascos.png']
+            endif
             if link == blank
               capture link
                 render 'kohi-route', destination: 'formatos'

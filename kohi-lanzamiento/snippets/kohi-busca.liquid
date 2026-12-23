@@ -1,0 +1,84 @@
+{%- doc -%}
+  What Shopify's search can't see: launches, recipes and guides that match the words. Accents and capitals don't matter
+  and every word has to appear. Prints nothing when there is no match.
+  @param {string} terms - What the customer typed
+  @param {number} [limit] - Most results to show, 40 by default
+  @param {boolean} [brief] - One line per result, for the drop-down
+{%- enddoc -%}
+{%- liquid
+  assign limit = limit | default: 40
+  assign words = terms | handleize | split: '-'
+  assign count = 0
+  assign guides = 'Matcha Premium|premium|matcha premium comprar formatos precio 30 100 250 500 1 kg gramos kilo tarro té verde;Comparar formatos|formatos|formatos precio gramos tazas 30 100 250 500 1 kg cuanto;Cómo preparar matcha|como-preparar-matcha|preparar matcha batidor chasen cuenco agua temperatura dosis guia ritual;Suscripciones|suscripcion|suscripcion suscribirse mensual cada mes entrega;Packs y ediciones|ediciones|packs regalo libro recetario curso digital ediciones;Para profesionales|professional|profesional cafeteria hotel restaurante gimnasio mayorista empresa barra b2b;Origen y calidad|origen|origen calidad ficha tecnica ingredientes certificado ecologico;Envíos|envios|envio envios gastos portes plazo entrega canarias baleares;Devoluciones|devoluciones|devolucion devoluciones cambio reembolso;Contacto|contacto|contacto ayuda telefono correo email' | split: ';'
+-%}
+{%- capture out -%}
+  {%- if words.size > 0 -%}
+    {%- for row in guides -%}
+      {%- liquid
+        assign part = row | split: '|'
+        assign text = part[0] | append: ' ' | append: part[2] | handleize
+        assign match = true
+        for word in words
+          unless text contains word
+            assign match = false
+            break
+          endunless
+        endfor
+        if match == false or count >= limit
+          continue
+        endif
+        assign count = count | plus: 1
+      -%}
+      {%- capture link -%}{%- if part[1] == 'contacto' -%}{{ pages.contact.url | default: '/pages/contact' }}{%- else -%}{% render 'kohi-route', destination: part[1] %}{%- endif -%}{%- endcapture -%}
+      <li><a href="{{ link }}"><span class="kc-busca__name">{{ part[0] }}</span></a></li>
+    {%- endfor -%}
+    {%- assign launches = metaobjects.kohi_lanzamiento.values | sort: 'orden' -%}
+    {%- for entry in launches -%}
+      {%- liquid
+        assign text = entry.nombre.value | append: ' ' | append: entry.familia.value | append: ' ' | append: entry.sabor.value | append: ' ' | append: entry.frase.value | handleize
+        assign match = true
+        for word in words
+          unless text contains word
+            assign match = false
+            break
+          endunless
+        endfor
+        if match == false or count >= limit
+          continue
+        endif
+      -%}
+      {%- capture state -%}{% render 'kohi-lanz-estado', entry: entry %}{%- endcapture -%}
+      {%- if state == 'oculto' -%}{%- continue -%}{%- endif -%}
+      {%- assign count = count | plus: 1 -%}
+      <li><a href="{% render 'kohi-lanz-url', entry: entry %}">
+        {%- unless brief -%}<span class="kc-busca__pic">{%- if entry.foto.value != blank -%}{{ entry.foto.value | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120,240', sizes: '88px', alt: '' }}{%- endif -%}</span>{%- endunless -%}
+        <span class="kc-busca__name">{{ entry.nombre.value | escape }}</span> <span class="kc-busca__kind">{% if state == 'disponible' or state == 'abierto' %}Disponible{% else %}Próximamente{% endif %}</span></a></li>
+    {%- endfor -%}
+    {%- assign recipes = metaobjects.kohi_receta.values | sort: 'orden' -%}
+    {%- for entry in recipes -%}
+      {%- liquid
+        assign text = 'receta recetas ' | append: entry.nombre.value | append: ' ' | append: entry.familia.value | append: ' ' | append: entry.frase.value | append: ' ' | append: entry.ingredientes.value | handleize
+        assign match = true
+        for word in words
+          unless text contains word
+            assign match = false
+            break
+          endunless
+        endfor
+        if match == false or count >= limit or entry.system.url == blank
+          continue
+        endif
+        assign count = count | plus: 1
+      -%}
+      <li><a href="{{ entry.system.url }}">
+        {%- unless brief -%}<span class="kc-busca__pic">{%- if entry.foto.value != blank -%}{{ entry.foto.value | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120,240', sizes: '88px', alt: '' }}{%- endif -%}</span>{%- endunless -%}
+        <span class="kc-busca__name">{{ entry.nombre.value | escape }}</span> <span class="kc-busca__kind">Receta, {{ entry.minutos.value }} min</span></a></li>
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- if count > 0 -%}
+  <div class="kc kc-busca{% if brief %} kc-busca--brief{% endif %}">
+    {%- unless brief -%}<h2>{% if count == 1 %}Hemos encontrado esto{% else %}Hemos encontrado {{ count }} páginas{% endif %}</h2>{%- endunless -%}
+    <ul role="list">{{ out }}</ul>
+  </div>
+{%- endif -%}
