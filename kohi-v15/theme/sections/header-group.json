@@ -142,7 +142,7 @@
           "settings": {
             "text": "Envío gratis a Península y Baleares desde {importe}.",
             "when": "shipping",
-            "link": "/?view=kc-legal-envios"
+            "link": "/policies/shipping-policy"
           }
         }
       },

@@ -70,12 +70,38 @@
     assign kc_page = blank
     assign kc_range = collections[kc_shelf]
   endif
+  # The policies written in the Shopify admin are the ones the checkout shows, so they win over the theme drafts
+  assign kc_policy = ''
+  case destination
+    when 'aviso-legal'
+      assign kc_policy = 'legal-notice'
+    when 'privacidad'
+      assign kc_policy = 'privacy-policy'
+    when 'condiciones-de-compra'
+      assign kc_policy = 'terms-of-service'
+    when 'envios'
+      assign kc_policy = 'shipping-policy'
+    when 'devoluciones'
+      assign kc_policy = 'refund-policy'
+    when 'suscripciones'
+      assign kc_policy = 'subscription-policy'
+  endcase
+  assign kc_policy_url = ''
+  if kc_policy != blank and settings.kc_legal_ready != true
+    for policy in shop.policies
+      if policy.url contains kc_policy and policy.body != blank
+        assign kc_policy_url = policy.url
+      endif
+    endfor
+  endif
   # The recipe library has its own page; the page called recetas-matcha belongs to the digital editions.
   if destination == 'recetas-matcha'
     assign kc_page = pages['recetas']
   endif
 -%}
-{%- if kc_shelf != blank and kc_range.url != blank -%}
+{%- if kc_policy_url != blank -%}
+  {{- kc_policy_url -}}
+{%- elsif kc_shelf != blank and kc_range.url != blank -%}
   {{- kc_range.url -}}
 {%- elsif kc_page != blank and kc_page.published_at != blank and kc_page.url != blank -%}
   {{- kc_page.url -}}

@@ -25,6 +25,7 @@
     <span aria-hidden="true">/</span>
     <span aria-current="page">{% if kc_current == "kc-catalogo" %}Todos los matchas{% else %}Información legal{% endif %}</span>
   </nav>
+  {% if kc_current == "kc-catalogo" %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":{{ request.origin | append: routes.root_url | json }}},{"@type":"ListItem","position":2,"name":"Todos los matchas"}]}</script>{% endif %}
 {% elsif request.page_type == 'metaobject' and metaobject.pasos != blank %}
   {% capture kc_list %}{% render 'kohi-route', destination: 'recetas-matcha' %}{% endcapture %}
   <nav class="kc-view-nav kc-view-nav--compact" aria-label="Ruta de navegación">
@@ -36,13 +37,27 @@
   </nav>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":{{ request.origin | append: routes.root_url | json }}},{"@type":"ListItem","position":2,"name":"Recetas","item":{{ request.origin | append: kc_list | json }}},{"@type":"ListItem","position":3,"name":{{ metaobject.nombre.value | json }}}]}</script>
 {% elsif request.page_type == 'metaobject' and metaobject.nombre != blank %}
+  {% liquid
+    if metaobject.familias != blank
+      assign kc_up = 'catalogo'
+      assign kc_up_name = 'Todos los matchas'
+    elsif metaobject.familia.value == 'Matcha Protein'
+      assign kc_up = 'performance'
+      assign kc_up_name = 'Matcha Performance'
+    else
+      assign kc_up = 'essentials'
+      assign kc_up_name = 'Accesorios y rituales'
+    endif
+  %}
+  {% capture kc_list %}{% render 'kohi-route', destination: kc_up %}{% endcapture %}
   <nav class="kc-view-nav kc-view-nav--compact" aria-label="Ruta de navegación">
     <a class="kc-view-nav__home" href="{{ routes.root_url }}">Inicio</a>
     <span aria-hidden="true">/</span>
-    {% if metaobject.familias != blank %}<a href="{% render 'kohi-route', destination: 'catalogo' %}">Todos los matchas</a>{% elsif metaobject.familia.value == 'Matcha Protein' %}<a href="{% render 'kohi-route', destination: 'performance' %}">Matcha Performance</a>{% else %}<a href="{% render 'kohi-route', destination: 'essentials' %}">Accesorios y rituales</a>{% endif %}
+    <a href="{{ kc_list }}">{{ kc_up_name }}</a>
     <span aria-hidden="true">/</span>
     <span aria-current="page">{{ metaobject.nombre.value | escape }}</span>
   </nav>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":{{ request.origin | append: routes.root_url | json }}},{"@type":"ListItem","position":2,"name":{{ kc_up_name | json }},"item":{{ request.origin | append: kc_list | json }}},{"@type":"ListItem","position":3,"name":{{ metaobject.nombre.value | json }}}]}</script>
 {% elsif request.page_type == 'product' or request.page_type == 'collection' or request.page_type == 'cart' %}
   <nav class="kc-view-nav kc-view-nav--compact" aria-label="Ruta de navegación">
     <a class="kc-view-nav__home" href="{{ routes.root_url }}">Inicio</a>

@@ -28,7 +28,7 @@
 <section class="kc kfr kfr--{{ s.layout }}" aria-labelledby="kfr-{{ section.id }}"{% if full %} data-kfr{% endif %}{% if s.layout == 'strip' %} data-kt-native{% endif %}>
   <div class="kfr-wrap">
     <header class="kfr-head">
-      {% if full %}<h1 id="kfr-{{ section.id }}">{% render 'kohi-title', text: s.heading %}</h1>{% else %}<h2 id="kfr-{{ section.id }}">{% render 'kohi-title', text: s.heading %}</h2>{% endif %}
+      {% if full and template.suffix != 'kc-formatos' and template.suffix != 'kc-tienda' %}<h1 id="kfr-{{ section.id }}">{% render 'kohi-title', text: s.heading %}</h1>{% else %}<h2 id="kfr-{{ section.id }}">{% render 'kohi-title', text: s.heading %}</h2>{% endif %}
       {{ s.intro }}
       {% if full %}<a class="kc-btn" href="#encuentra">{{ s.cta | escape }}</a>{% else %}<a class="kfr-link" href="{% if s.cta_url != blank %}{{ s.cta_url }}{% else %}{{ guide_url }}#encuentra{% endif %}">{{ s.cta | escape }}</a>{% endif %}
     </header>
