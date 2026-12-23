@@ -65,6 +65,9 @@ body:not(.kc-home) #MainContent .kq-more h2 { margin: 0; color: inherit; font: 4
 @media (prefers-reduced-motion: reduce) { .kq-card__pic > img { transition: none; } }
 
 /* Shop and families */
+.kc .kv-state { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; color: inherit; font-size: 0.9375rem; line-height: 1.4; }
+.kv-state::before { content: ''; width: 8px; height: 8px; border: 1.5px solid currentColor; border-radius: 50%; }
+[data-estado='venta'] .kv-state::before { background: currentColor; }
 .kv-open.kq-open { min-height: clamp(20rem, 46svh, 30rem); }
 .kv-card[hidden] { display: none; }
 .kc.kq .kq-card__text > .kv-state { margin: 0 0 8px; }

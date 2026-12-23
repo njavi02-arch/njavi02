@@ -13,7 +13,7 @@
       page.querySelector('[data-precio]').textContent = euros(Number(cents));
       page.querySelector('[data-detalle]').textContent = `${envase[0].toUpperCase()}${envase.slice(1)}, ${kilo}\u00a0€/kg. IVA incluido.`;
       const cups = Number(tazas) * many;
-      page.querySelector('[data-total]').textContent = [many > 1 ? `Total: ${euros(Number(cents) * many)}` : '', cups ? `unas ${cups.toLocaleString('es-ES')} ${page.dataset.vasos}` : ''].filter(Boolean).join(', ').replace(/^u/, 'U');
+      page.querySelector('[data-total]').textContent = [many > 1 ? `Total: ${euros(Number(cents) * many)}` : '', cups ? `${page.dataset.vasos === 'vasos' ? 'unos' : 'unas'} ${cups.toLocaleString('es-ES')} ${page.dataset.vasos}` : ''].filter(Boolean).join(', ').replace(/^u/, 'U');
     };
     page.addEventListener('click', (event) => {
       const step = event.target.closest('[data-step]');
