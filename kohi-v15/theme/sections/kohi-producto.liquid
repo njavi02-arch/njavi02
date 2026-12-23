@@ -3,6 +3,7 @@
   button asks for a notice of that format; when kohi-prod-estado says "venta" the same page sells it with the real cart.
   @example templates/metaobject/kohi_producto.json
 {%- endcomment -%}
+{{ 'kohi-tarjetas.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign entry = metaobject
   assign handle = entry.system.handle

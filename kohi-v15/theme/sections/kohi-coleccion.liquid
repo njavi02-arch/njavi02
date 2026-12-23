@@ -4,6 +4,7 @@
   Entries whose name claims something without papers stay out and are counted in one closing line with a shared list.
   @example templates/index.kc-flavours.json and templates/collection.kc-flavours.json
 {%- endcomment -%}
+{{ 'kohi-tarjetas.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign s = section.settings
   assign entries = metaobjects.kohi_lanzamiento.values | sort: 'orden'
@@ -50,72 +51,6 @@
 {% render 'kohi-interes', from: s.look, only: s.collection_name %}
 {% render 'kohi-lanz-premium', id: section.id %}
 {% render 'kohi-avisos-app' %}
-{% stylesheet %}
-  .kq { --kq-bg: var(--kc-paper); --kq-ink: var(--kc-ink); --kq-panel: var(--kc-linen); --kq-act: var(--kc-tea); --kq-on: #faf7f0; background: var(--kq-bg); }
-  .kc.kl.kq { color: var(--kq-ink); }
-  .kq--flavours { --kq-bg: #fbf4e6; --kq-panel: #f3e3c4; }
-  .kq--performance { --kq-bg: #16281f; --kq-ink: #f4f1e8; --kq-panel: #20382c; --kq-act: #f4f1e8; --kq-on: #16281f; }
-  .kq-open { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: stretch; min-height: clamp(26rem, 64svh, 42rem); background: var(--kq-panel); }
-  .kq-open__text { align-self: center; padding: clamp(32px, 5vw, 80px) clamp(24px, 4vw, 64px) clamp(32px, 5vw, 80px) var(--kc-rail); }
-  .kq-open__pic { position: relative; overflow: hidden; }
-  .kq-open__pic :is(img, .kohi-film) { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
-  body:not(.kc-home) #MainContent .kq-open h1 { margin: 0; color: inherit; font: 400 clamp(2.75rem, 1.6rem + 4.2vw, 5.75rem)/0.98 var(--kc-book); letter-spacing: -0.022em; text-wrap: balance; }
-  .kc.kq .kq-open p { max-width: 40ch; margin: 20px 0 28px; color: inherit; font-size: 1.125rem; line-height: 1.55; }
-  .kc.kl.kq .kc-btn { border-color: var(--kq-act); background: var(--kq-act); color: var(--kq-on); }
-  .kc.kl.kq .kc-btn:hover, .kc.kl.kq .kc-btn[aria-pressed='true'] { background: transparent; color: var(--kq-act); }
-  .kq-list { padding: clamp(36px, 4.6vw, 76px) var(--kc-rail); }
-  .kq-list > ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(14px, 1.7vw, 26px); }
-  .kq-card { grid-column: span 2; display: flex; flex-direction: column; min-width: 0; background: var(--kq-tint, var(--kq-panel)); scroll-margin-block-start: 120px; }
-  .kq-list > [data-cuantas='2'] > .kq-card, .kq-list > [data-cuantas='4'] > .kq-card, .kq-list > [data-cuantas='5'] > .kq-card:nth-child(-n + 2) { grid-column: span 3; }
-  .kq-card__pic { position: relative; display: block; aspect-ratio: 5 / 5.6; overflow: hidden; }
-  .kq-list > [data-cuantas='5'] > .kq-card:nth-child(-n + 2) .kq-card__pic, .kq-list > [data-cuantas='2'] .kq-card__pic { aspect-ratio: 5 / 4.4; }
-  .kq-card__pic > img { width: 100%; height: 100%; object-fit: cover; transition: scale 0.9s var(--kc-ease); }
-  .kq-card__pack { position: absolute; inset: auto auto 0 0; width: 34%; max-width: 170px; aspect-ratio: 3 / 4; overflow: hidden; border: 6px solid var(--kq-tint, var(--kq-panel)); border-width: 6px 6px 0 0; }
-  .kq-card__pack img { width: 100%; height: 100%; object-fit: cover; }
-  .kq-card__text { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: clamp(18px, 1.8vw, 28px); }
-  .kc.kq .kq-badge { margin: 0 0 10px; padding: 5px 11px; border: 1px solid currentColor; color: inherit; font-size: 0.875rem; line-height: 1.3; }
-  body:not(.kc-home) #MainContent .kq-card h3 { margin: 0; color: inherit; font: 400 clamp(1.625rem, 1.3rem + 1vw, 2.25rem)/1.08 var(--kc-book); letter-spacing: -0.01em; }
-  .kq-card h3 a { color: inherit; text-decoration: none; }
-  .kq-card h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
-  .kc.kq .kq-card__text > p:not(.kq-badge) { margin: 8px 0 0; color: inherit; line-height: 1.5; }
-  .kc.kq .kq-card__text > .kq-card__care { font-weight: 500; }
-  .kq-card .kq-ask { margin-block-start: auto !important; }
-  .kq-card__text > p:last-of-type { padding-block-end: 20px; }
-  .kc.kl.kq .kq-ask { min-height: 48px; padding: 12px 20px; }
-  .kq--flavours [data-tono='mango'] { --kq-tint: #f6dca9; }
-  .kq--flavours [data-tono='coco'] { --kq-tint: #f2dcd2; }
-  .kq--flavours [data-tono='fresa'] { --kq-tint: #f4cfd0; }
-  .kq--flavours [data-tono='vainilla'] { --kq-tint: #f4e8bd; }
-  .kq--flavours [data-tono='natural'] { --kq-tint: #dfe6c8; }
-  .kq--performance .kq-card { background: transparent; border-block-start: 2px solid var(--kq-tint, #f4f1e8); }
-  .kq--performance [data-tono='kiwi'] { --kq-tint: #b9da8c; }
-  .kq--performance [data-tono='naranja'] { --kq-tint: #f0a873; }
-  .kq--performance [data-tono='melocoton'] { --kq-tint: #f3bd9b; }
-  .kq--performance [data-tono='maracuya'] { --kq-tint: #ecc75c; }
-  .kq--performance [data-tono='vainilla-y-fresa'] { --kq-tint: #eeb3b4; }
-  .kq--performance .kq-card__text { padding-inline: 0; }
-  body:not(.kc-home) #MainContent .kq--performance .kq-card h3 { font: 500 clamp(1.375rem, 1.15rem + 0.7vw, 1.875rem)/1.15 var(--font-body--family); letter-spacing: -0.02em; }
-  .kq--performance .kq-badge { border-color: var(--kq-tint, currentColor); }
-  .kc.kl.kq--performance :focus-visible { outline-color: #f4f1e8; }
-  .kq-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 48px; margin: 0 var(--kc-rail) clamp(40px, 5vw, 80px); padding-block: clamp(26px, 3vw, 44px); border-block: 1px solid color-mix(in srgb, var(--kq-ink) 30%, transparent); }
-  body:not(.kc-home) #MainContent .kq-more h2 { margin: 0; color: inherit; font: 400 var(--kc-subtitle)/1.1 var(--kc-book); }
-  .kc.kq .kq-more p { max-width: 58ch; margin: 10px 0 0; color: inherit; line-height: 1.55; }
-  .kc.kq .kq-note { max-width: 74ch; margin: 0; padding: 0 var(--kc-rail) clamp(36px, 4vw, 64px); color: inherit; font-size: 0.9375rem; line-height: 1.55; }
-  @media (hover: hover) { .kq-card:hover .kq-card__pic > img { scale: 1.03; } }
-  @media screen and (max-width: 989px) {
-    .kq-open { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-    .kq-open__text { order: 2; padding: 28px var(--kc-rail) 32px; }
-    .kq-open__pic { aspect-ratio: 5 / 4; }
-    .kq-list > ul > .kq-card.kq-card { grid-column: span 3; }
-  }
-  @media screen and (max-width: 599px) {
-    .kq-list > ul > .kq-card.kq-card { grid-column: 1 / -1; }
-    .kq-list > ul { gap: 18px; }
-    .kc.kl.kq :is(.kq-ask, .kq-open .kc-btn) { width: 100%; }
-    .kq-list > [data-cuantas] .kq-card__pic.kq-card__pic { aspect-ratio: 5 / 4.6; }
-  }
-  @media (prefers-reduced-motion: reduce) { .kq-card__pic > img { transition: none; } }
-{% endstylesheet %}
 {% schema %}
 {
   "name": "KOHI · Colección",

@@ -3,6 +3,7 @@
   digital editions and gifts). Physical ones come from the launches; digital ones from the blocks of this section.
   @example templates/index.kc-essentials.json
 {%- endcomment -%}
+{{ 'kohi-tarjetas.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign s = section.settings
   assign entries = metaobjects.kohi_lanzamiento.values | sort: 'orden'
