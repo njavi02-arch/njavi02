@@ -149,7 +149,7 @@
   .kc-caja__size { position: relative; display: block; cursor: pointer; }
   .kc-caja__size input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
   .kc-caja__size span { display: grid; place-content: center; min-height: 64px; padding: 8px 4px; border: 1px solid #8c8073; background: #fff; text-align: center; }
-  .kc-caja__size b { font: 500 1.125rem/1.2 var(--font-body--family); }
+  .kc-caja__size b { white-space: nowrap; font: 500 clamp(1rem, 4.6vw, 1.125rem)/1.2 var(--font-body--family); }
   .kc-caja__size small { font-size: 0.9375rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
   .kc-caja__size :checked + span { border-color: #203d30; background: #203d30; color: #faf7f0; }
   .kc-caja__size :focus-visible + span { outline: 3px solid #203d30; outline-offset: 2px; }
@@ -161,7 +161,8 @@
   .kc-caja .kc-add__qty button { width: 48px; min-height: 48px; }
   .kc-caja .kc-add__qty input { min-height: 48px; }
   .kc.kc-caja .kc-btn { justify-content: center; width: 100%; min-height: 56px; margin: 0; font-size: 1.0625rem; }
-  .kc.kc-caja .kc-caja__now { min-height: 52px; }
+  .kc.kc-caja .kc-caja__now { min-height: 52px; border-color: #352820; background: none; color: #352820; }
+  .kc.kc-caja .kc-caja__now:hover { background: #352820; color: #faf7f0; }
   .kc.kc-caja .kc-add__say { width: auto; min-width: 0; padding: 12px 14px; border-inline-start: 3px solid #203d30; background: var(--kc-linen); }
   .kc.kc-caja .kc-caja__ship { font-size: 1rem; }
   .kc-caja details { border-block-start: 1px solid #d5cabb; }

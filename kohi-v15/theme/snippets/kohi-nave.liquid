@@ -43,6 +43,11 @@
     const icon = door() || header;
     if (icon) new MutationObserver(copy).observe(icon, { childList: true, subtree: true, characterData: true });
     copy();
+    /* In a private preview Shopify lays its own bar at the foot: the bars of the shop stay above it. */
+    if (window.Shopify?.previewMode) {
+      const lift = () => document.documentElement.style.setProperty('--kt-lift', `${document.getElementById('PBarNextFrameWrapper')?.offsetHeight || 0}px`);
+      setInterval(lift, 1500);
+    }
   })();
 </script>
 {% stylesheet %}

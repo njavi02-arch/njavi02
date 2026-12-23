@@ -61,8 +61,8 @@
     /* The bar comes when the main button has gone up out of sight, and leaves before the foot of the page. */
     const foot = document.querySelector('footer');
     let low = false;
-    new IntersectionObserver(([entry]) => { past = !entry.isIntersecting && entry.boundingClientRect.top < 0 && !low; draw(); }, { threshold: 0 }).observe(add.parentElement);
-    if (foot) new IntersectionObserver(([entry]) => { low = entry.isIntersecting; if (low) past = false; else past = add.parentElement.getBoundingClientRect().bottom < 0; draw(); }).observe(foot);
+    new IntersectionObserver(([entry]) => { past = !entry.isIntersecting && entry.boundingClientRect.top < 0 && !low; draw(); }, { threshold: 0 }).observe(add);
+    if (foot) new IntersectionObserver(([entry]) => { low = entry.isIntersecting; if (low) past = false; else past = add.getBoundingClientRect().bottom < 0; draw(); }).observe(foot);
     draw();
   }
 })();

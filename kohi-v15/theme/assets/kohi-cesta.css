@@ -109,7 +109,9 @@
 .cart-page__summary{display:flex;flex-direction:column}
 .cart-page__items .kc-v3-cart-next{margin-block-start:20px}
 .cart-page .cart__ctas{position:sticky;z-index:3;bottom:0;margin-inline:calc(-1*var(--kc-rail,20px));width:auto;align-self:stretch;padding:12px var(--kc-rail,20px) calc(12px + env(safe-area-inset-bottom));background:var(--color-background,#faf7f0);border-block-start:1px solid var(--kc-line)}
-.cart-drawer__summary.cart-drawer__summary{--cart-drawer-summary-padding:14px;gap:10px;mask-image:none;border-block-start:1px solid var(--kc-line);padding-block-end:calc(12px + env(safe-area-inset-bottom))}
+.cart-drawer__content .cart-drawer__summary.cart-drawer__summary{position:sticky;z-index:3;inset-block-end:0;margin-block-start:auto;--cart-drawer-summary-padding:14px;gap:10px;mask-image:none;border-block-start:1px solid var(--kc-line);padding-block-end:calc(12px + env(safe-area-inset-bottom))}
 .cart-drawer__summary .cart-totals__tax-note{font-size:.875rem}
-.cart-drawer__summary .kc-cart-continue{min-height:40px}
+.cart-drawer__summary .kc-cart-continue{display:none}
+/* Shop Pay, Google Pay and the rest are the first thing on Shopify's own payment page. Here there is one button. */
+.cart-drawer__summary .additional-checkout-buttons{display:none}
 }
