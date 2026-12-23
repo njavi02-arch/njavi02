@@ -198,6 +198,12 @@
     .kxm__go { gap: 0 24px; margin-block-start: 14px; }
     .kxm__shelf { padding-block: 24px 32px; }
     .kxm__caja { display: block; }
+    /* The jars are already on the cover, right above. */
+    .kxm__top + .kxm__shelf .kc-caja__pic { display: none; }
+    /* The club cannot be joined yet: on a phone it waits after what can be chosen today. */
+    .kc-home #MainContent { display: flex; flex-direction: column; }
+    .kc-home #MainContent > .shopify-section { flex: none; width: 100%; }
+    .kc-home #MainContent > .shopify-section:has(.kc-member) { order: 1; }
     .kxm__shelf > :is(h2, ul) { display: none; }
     .kc.kxm .kxm__shelf { scroll-margin-block-start: 60px; }
   }
