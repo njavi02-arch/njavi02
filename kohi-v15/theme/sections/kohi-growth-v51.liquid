@@ -51,7 +51,7 @@
           {% if pro_allowed and pro.featured_image %}{{ pro.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '320,480,720,900', sizes: '(min-width: 750px) 40vw, 90vw' }}{% endif %}
           {% if template.suffix == 'kc-formatos' %}<h2 class="kc-section-subtitle">{{ s.pro_heading | escape }}</h2>{% else %}<h3>{{ s.pro_heading | escape }}</h3>{% endif %}
           {{ s.pro_copy }}
-          {% if pro_allowed %}<a class="kc-btn" href="{{ pro.url }}">{{ 'kohi_growth.view_product' | t }}</a>{% else %}<p class="kc-fine">{{ 'kc.review' | t }}</p>{% endif %}
+          {% if pro_allowed %}<a class="kc-btn" href="{{ pro.url }}">{{ 'kohi_growth.view_product' | t }}</a>{% else %}<p class="kc-fine">Pídenos precio y disponibilidad para tu negocio.</p>{% endif %}
           <a class="kc-link" data-kg-pick="professional" href="#calculadora">{{ 'kc.calcpro' | t }}</a>
         </article>
       </div>
