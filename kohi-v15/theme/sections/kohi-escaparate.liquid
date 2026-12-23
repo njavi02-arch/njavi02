@@ -43,7 +43,7 @@
               {%- if entry.coleccion.value == bit[0] and entry.foto.value != blank -%}
                 {%- capture state -%}{% render 'kohi-lanz-estado', entry: entry %}{%- endcapture -%}
                 {%- unless state == 'oculto' -%}
-                  <li><a href="{% render 'kohi-lanz-url', entry: entry %}"><span>{{ entry.foto.value | image_url: width: 480 | image_tag: loading: 'lazy', widths: '160,240,360,480', sizes: '(min-width: 990px) 14vw, 38vw', alt: '' }}</span>{{ entry.sabor.value | default: 'Collagen' | escape }}</a></li>
+                  <li><a href="{% render 'kohi-lanz-url', entry: entry %}"><span>{{ entry.foto.value | image_url: width: 480 | image_tag: loading: 'lazy', widths: '160,240,360,480', sizes: '(min-width: 990px) 14vw, 38vw', alt: '' }}</span>{{ entry.sabor.value | default: 'Collagen' | replace: 'Natural', 'Mix' | escape }}</a></li>
                 {%- endunless -%}
               {%- endif -%}
             {%- endfor -%}

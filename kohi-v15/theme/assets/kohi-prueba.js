@@ -329,7 +329,7 @@
       ${recsHtml(now)}
       ${now.club.length ? '' : `<div class="kc-cart-club"><p><strong>Suscripción, próximamente</strong><span>El mismo Matcha Premium, hasta un ${bestSaving()} % menos en cada entrega.</span></p><a href="${config.root}?view=kc-suscripcion">Ver los planes</a></div>`}
       <button type="button" class="kt-link" data-vaciar>Vaciar el carrito</button>`);
-    fill(drawerPay, `${codeHtml(now)}${rowsHtml(now)}<a class="kc-btn kt-pay" href="#/resumen">Finalizar compra · ${euro(now.total - now.off + (now.ship || 0))}</a><p class="kt-small">Prueba sin pago. No se crea ningún pedido.</p>`);
+    fill(drawerPay, `${codeHtml(now)}${rowsHtml(now)}<a class="kc-btn kt-pay" href="#/resumen">Terminar el ensayo · ${euro(now.total - now.off + (now.ship || 0))}</a><p class="kt-small">Esto es un ensayo privado y termina en un resumen, sin pago. El botón que lleva al pago de Shopify aparece aquí cuando los productos se pueden vender.</p>`);
     celebrate(now);
   };
 

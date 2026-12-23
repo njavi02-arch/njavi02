@@ -27,13 +27,7 @@
   assign goal = settings.kc_ship_goal | default: 55 | times: 100 | round
   assign cta = s.cta_url | default: premium
   if s.formats
-    assign first = rows[0] | split: '|' | last | strip
-    capture ready
-      render 'kohi-comprar', handle: first, size: ''
-    endcapture
-    if ready contains '<form'
-      assign cta = section.id | prepend: '#kx-shelf-'
-    endif
+    assign cta = '#comprar'
   endif
 -%}
 {%- capture ship -%}Envío a Península y Baleares {{ settings.kc_club_ship | default: 6.99 | times: 100 | round | money_without_currency }}&nbsp;€, gratis desde {{ settings.kc_ship_goal | default: 55 }}&nbsp;€. Verás la fecha estimada de entrega antes de pagar.{%- endcapture -%}
@@ -80,7 +74,8 @@
     </div>
     {%- endunless -%}
     {%- if s.formats and rows.size > 0 -%}
-      <div class="kxm__shelf"{% unless s.rest %} data-kp-only{% endunless %} aria-labelledby="kx-shelf-{{ section.id }}" role="group">
+      <div class="kxm__shelf" id="comprar"{% unless s.rest %} data-kp-only{% endunless %} aria-labelledby="kx-shelf-{{ section.id }}" role="group">
+        <div class="kxm__caja">{% render 'kohi-caja', uid: section.id %}</div>
         <h2 id="kx-shelf-{{ section.id }}">{% render 'kohi-title', text: s.formats_title %}</h2>
         <ul role="list">
           {%- for row in rows -%}
@@ -163,7 +158,8 @@
   .kc.kxm .kxm__price .kc-shop { flex-basis: 100%; font-size: .875rem; }
   .kc.kxm .kxm__price strong { color: var(--kxm-wine); font-weight: 500; font-size: 1.375rem; }
   .kc.kxm .kxm__add { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; margin-block-start: 10px; padding: 10px 20px; border: 1px solid var(--kxm-deep); background: none; color: var(--kxm-deep); font: 500 1rem/1.2 var(--font-body--family); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 0.28s, color 0.28s; }
-  .kxm__shelf h2 { scroll-margin-block-start: 150px; }
+  .kxm__shelf { scroll-margin-block-start: 120px; }
+  .kxm__caja { display: none; }
   .kc.kxm .kxm__add:hover { background: var(--kxm-deep); color: var(--kxm-ivory); }
   .kc.kxm .kxm__note { max-width: 80ch; margin-block-start: 18px; font-size: 0.9375rem; line-height: 1.5; }
   html[data-kc-motion='play'] .kxm__in > * { animation: kc-arrive 0.9s cubic-bezier(0.22, 0.8, 0.2, 1) both; }
@@ -192,7 +188,19 @@
     .kxm__shelf .kc-add { display: contents; }
     .kc.kxm .kxm__shelf .kc-add__say { grid-column: 1 / -1; padding-block-start: 10px; }
   }
-  @media screen and (max-width: 749px) { .kc.kxm .kxm__go .kc-btn { width: 100%; } }
+  @media screen and (max-width: 749px) {
+    .kc.kxm .kxm__go .kc-btn { width: 100%; }
+    .kxm__film { height: clamp(11rem, 27svh, 18rem); }
+    .kxm__in { padding-block: 14px 4px; }
+    .kc.kxm h1 { margin-block: 4px 6px; font-size: clamp(2.5rem, 11.5vw, 3.5rem); }
+    .kc.kxm :is(.kxm__copy, .kxm__small) { font-size: 1rem; }
+    .kc.kxm .kxm__offer { margin-block-start: 10px; padding-block-start: 10px; font-size: 1.375rem; }
+    .kxm__go { gap: 0 24px; margin-block-start: 14px; }
+    .kxm__shelf { padding-block: 24px 32px; }
+    .kxm__caja { display: block; }
+    .kxm__shelf > :is(h2, ul) { display: none; }
+    .kc.kxm .kxm__shelf { scroll-margin-block-start: 60px; }
+  }
   @media screen and (min-width: 990px) {
     .kxm__shelf ul { grid-template-rows: repeat(6, auto); }
     .kxm__shelf li { grid-row: span 6; grid-template-rows: subgrid; align-items: start; }

@@ -1,0 +1,56 @@
+{%- comment -%}
+  Matcha Premium by format, with its own photograph. The figures live in the theme settings.
+  @example templates/index.json and templates/index.kc-formatos.json
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="kc kc-premium" id="premium" aria-labelledby="kc-premium-{{ section.id }}">
+  <div class="kc-premium__pic">
+    {% if s.photo != blank %}{{ s.photo | image_url: width: 1440 | image_tag: loading: 'lazy', widths: '360,540,720,1080,1440', sizes: '(min-width: 990px) 40vw, 100vw', alt: s.photo.alt }}{% endif %}
+  </div>
+  <div class="kc-premium__text" id="calculadora">
+    <h2 id="kc-premium-{{ section.id }}">{{ s.title | escape }}</h2>
+    {% if s.copy != blank %}<p>{{ s.copy | escape }}</p>{% endif %}
+    {% render 'kohi-premium', uid: section.id %}
+  </div>
+</section>
+{% stylesheet %}
+  .kc-premium { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 6vw, 96px); align-items: start; padding: var(--kc-rhythm) var(--kc-rail); scroll-margin-block-start: 90px; }
+  .kc-premium__pic { aspect-ratio: 4 / 5; background: var(--kc-linen); }
+  .kc-premium__pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .kc-premium h2 { margin: 0; font: 400 var(--kc-title)/1.07 var(--kc-book); letter-spacing:-.015em; text-wrap: balance; }
+  .kc .kc-premium__text > p { max-width: 46ch; margin: 14px 0 0; }
+  .kc-prem { margin-block-start: 26px; container-type: inline-size; }
+  .kc-prem__ask { display: grid; grid-template-columns: repeat(2, minmax(0, 220px)); gap: 20px; margin-block-end: 22px; }
+  .kc-prem .kc-prem__ask label { display: grid; gap: 8px; justify-content: stretch; width: 100%; margin: 0; font-weight: 500; text-align: start; }
+  .kc-prem__ask select { width: 100%; min-height: 48px; padding: 0 12px; border: 1px solid var(--kc-line); border-radius: 0; background: transparent; color: inherit; font: 400 1rem/1.2 var(--font-body--family); }
+  .kc-prem__list { margin: 0; padding: 0; list-style: none; border-block-start: 1px solid var(--kc-line); }
+  .kc-prem__list li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) minmax(0, 1.5fr) auto; gap: 4px 24px; align-items: center; padding-block: 16px; border-block-end: 1px solid var(--kc-line); font-variant-numeric: tabular-nums; }
+  .kc-prem__list li:not(:has(form)) { grid-template-columns: 5.5rem minmax(0, 1fr) minmax(0, 1.5fr); }
+  .kc-prem h3 { margin: 0; font: 400 1.75rem/1.1 var(--kc-book); letter-spacing: -0.015em; }
+  .kc .kc-prem__list p { margin: 0; }
+  .kc-prem__list p > * { display: block; }
+  .kc-prem__list p > strong { font-weight: 500; }
+  .kc-prem__price { text-align: end; }
+  .kc-prem__list p.kc-prem__price > s { font-size: 0.9375rem; }
+  .kc-prem__price > span { font-size: 0.9375rem; }
+  .kc-prem .kc-btn { min-height: 48px; margin: 0; padding-inline: 20px; }
+  .kc-prem__list .kc-add { flex-wrap: wrap; }
+  .kc .kc-prem__note { margin: 16px 0 0; font-size: 0.9375rem; }
+  .kc-prem :focus-visible { outline: 2px solid var(--kc-tea); outline-offset: 3px; }
+  .kc-prem-pdp { max-width: 860px; padding-block: clamp(36px, 5vw, 64px); }
+  @container (max-width: 560px) { .kc-prem__list li, .kc-prem__list li:not(:has(form)) { grid-template-columns: 4.5rem minmax(0, 1fr) minmax(0, 1.25fr); gap: 10px 14px; } .kc-prem__list form { grid-column: 1 / -1; } .kc-prem__list .kc-btn { flex: 1; justify-content: center; } }
+  @media screen and (max-width: 989px) { .kc-premium { grid-template-columns: minmax(0, 1fr); } .kc-premium__pic { aspect-ratio: 3 / 2; } }
+  @media screen and (max-width: 549px) { .kc-prem__list li, .kc-prem__list li:not(:has(form)) { grid-template-columns: 4.5rem minmax(0, 1fr) minmax(0, 1.25fr); gap: 10px 14px; } .kc-prem h3 { font-size: 1.5rem; } .kc-prem__list form { grid-column: 1 / -1; } .kc-prem .kc-btn { flex: 1; justify-content: center; } .kc-prem__ask { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Premium",
+  "settings": [
+    { "type": "image_picker", "id": "photo", "label": "Fotografía real del producto" },
+    { "type": "text", "id": "title", "label": "Título", "default": "Matcha Premium, a tu medida" },
+    { "type": "textarea", "id": "copy", "label": "Texto" },
+    { "type": "paragraph", "content": "Los formatos y los precios previstos se cambian en Ajustes del tema, KOHI · Matcha Premium." }
+  ],
+  "presets": [{ "name": "KOHI · Premium" }]
+}
+{% endschema %}

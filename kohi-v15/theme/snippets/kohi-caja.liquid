@@ -1,0 +1,189 @@
+{%- doc -%}
+  Buying box of Matcha Premium: photo, price, one row of big formats, quantity, "Añadir al carrito" and "Comprar ahora".
+  Each format is its own product in Shopify, all of them on the shared reserve, so choosing one changes the variant that
+  is sent. Formats and planned prices come from settings.kc_prem_formats. A format that Shopify cannot sell keeps its
+  price in sight and says so in words; when none can be sold the button asks for a notice instead of doing nothing.
+  @param {string} uid - Unique identifier
+  @param {string} [heading] - Heading level: h1, h2 (default)
+  @example
+  {% render 'kohi-caja', uid: section.id %}
+{%- enddoc -%}
+{%- liquid
+  assign heading = heading | default: 'h2'
+  assign trio = '300 | 59,70 | matcha-premium-trio-3-x-100-g' | split: '§'
+  assign rows = settings.kc_prem_formats | newline_to_br | strip_newlines | split: '<br />' | concat: trio
+  assign dose = settings.kc_prem_dose | default: 2 | times: 1
+  assign fee = settings.kc_club_ship | default: 6.99 | times: 100 | round
+  assign goal = settings.kc_ship_goal | default: 55 | times: 100 | round
+  capture promo
+    render 'kohi-promo-state'
+  endcapture
+  assign promo = promo | strip | split: '|'
+  assign code = ''
+  if promo[0] == 'a' and promo[1] == '1'
+    assign code = settings.kc_pa_code | strip | upcase
+  endif
+  assign open = 0
+  assign picked = 100
+  assign jar = images['8ad388592266_user-a8us9nbgnaaqiazo7omk17zv52b0a96dbede4264ae5eefa3c2c503dbmntdatafilesmuestras_premium_de_matcha_en_frascos.png']
+-%}
+{%- capture formats -%}
+  {%- for row in rows -%}
+    {%- liquid
+      assign part = row | split: '|'
+      assign grams = part[0] | strip | plus: 0
+      assign handle = part[2] | strip
+      if grams <= 0
+        continue
+      endif
+      assign size = grams | append: ' g'
+      if grams >= 1000
+        assign size = grams | divided_by: 1000 | append: ' kg'
+      endif
+      if handle contains '-trio-'
+        assign size = '3 × 100 g'
+      endif
+      assign tea = blank
+      if handle != blank and customer.b2b? != true
+        assign tea = all_products[handle]
+      endif
+      assign pick = tea.selected_or_first_available_variant
+      assign full = part[1] | strip | replace: ',', '.' | times: 100 | round
+      assign state = 'cerrado'
+      assign most = 50
+      if pick != blank and pick.price > 0
+        assign full = pick.price
+        capture gate
+          render 'kohi-offer-state', item: tea, choice: pick
+        endcapture
+        assign gate = gate | strip
+        if gate == 'open' or gate == 'mixed'
+          if pick.available
+            assign state = 'abierto'
+            assign open = open | plus: 1
+          else
+            assign state = 'agotado'
+          endif
+        endif
+        if pick.inventory_policy == 'deny' and pick.inventory_management != blank and pick.inventory_quantity < most
+          assign most = pick.inventory_quantity | at_least: 1
+        endif
+      endif
+      assign deal = ''
+      assign final = full
+      if code != '' and grams <= settings.kc_pa_max
+        unless handle contains '-trio-'
+          assign deal = code
+          assign off = full | times: settings.kc_pa_pct | divided_by: 100.0 | round
+          assign final = full | minus: off
+        endunless
+      endif
+      assign cups = grams | divided_by: dose
+      assign each = final | times: 1.0 | divided_by: cups | round
+      assign spot = uid | append: '-' | append: grams
+    -%}
+    <label class="kc-caja__size">
+      <input type="radio" name="id" value="{{ pick.id }}" data-g="{{ grams }}" data-size="{{ size }}" data-state="{{ state }}" data-final="{{ final | money_without_currency }} €" data-full="{% if final < full %}{{ full | money_without_currency }} €{% endif %}" data-code="{{ deal | escape }}" data-most="{{ most }}" data-cups="{{ cups }} tazas · {{ each | money_without_currency }} € por taza" data-ship="{% if final >= goal %}Envío gratis a Península y Baleares{% else %}Envío {{ fee | money_without_currency }} €, gratis desde {{ settings.kc_ship_goal | default: 55 }} €{% endif %}"{% if state == 'abierto' %} data-url="{{ tea.url }}"{% endif %}{% if grams == picked %} checked{% endif %}>
+      <span><b>{{ size | replace: ' ', '&nbsp;' }}</b><small>{{ final | money_without_currency }}&nbsp;€</small></span>
+    </label>
+  {%- endfor -%}
+{%- endcapture -%}
+<div class="kc kc-caja" data-kc-caja data-abiertos="{{ open }}">
+  {%- if jar != blank -%}<div class="kc-caja__pic">{{ jar | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360,540,720,900', sizes: '(min-width: 990px) 38vw, 92vw', alt: 'Tarros de KOHI & CHA Matcha Premium' }}</div>{%- endif -%}
+  <form class="kc-caja__buy" method="post" action="{{ routes.cart_add_url }}" data-kc-compra data-name="Matcha Premium" data-code="{{ code | escape }}" data-error="No hemos podido añadirlo. Comprueba tu conexión y vuelve a pulsar.">
+    <{{ heading }}>Matcha Premium</{{ heading }}>
+    <p class="kc-caja__what">Té verde matcha en polvo. Para tomarlo solo, con leche o en la cocina.</p>
+    <p class="kc-caja__price" aria-live="polite"><strong data-precio></strong> <span class="kc-caja__full" data-antes hidden></span></p>
+    <p class="kc-caja__cups"><span data-tazas></span></p>
+    <p class="kc-caja__deal" data-oferta hidden></p>
+    <fieldset>
+      <legend>Elige tu formato</legend>
+      <div class="kc-caja__sizes">{{ formats }}</div>
+    </fieldset>
+    <p class="kc-caja__state" data-estado></p>
+    <div class="kc-caja__row" data-solo-abierto>
+      <span class="kc-caja__label" id="kc-caja-q-{{ uid }}">Cantidad</span>
+      <span class="kc-add__qty">
+        <button type="button" data-step="-1" aria-label="Quitar una unidad">−</button>
+        <input type="number" name="quantity" value="1" min="1" max="50" inputmode="numeric" aria-labelledby="kc-caja-q-{{ uid }}">
+        <button type="button" data-step="1" aria-label="Añadir una unidad">+</button>
+      </span>
+    </div>
+    <button type="submit" class="kc-btn kc-caja__add" data-solo-abierto data-principal>Añadir al carrito</button>
+    <button type="submit" class="kc-btn kc-btn--line kc-caja__now" data-solo-abierto data-pagar>Comprar ahora</button>
+    <button type="button" class="kc-btn kc-caja__add" data-solo-cerrado data-seguir="matcha-premium" aria-pressed="false" hidden><span data-texto>Avísame cuando se abra la venta</span></button>
+    <p class="kc-add__say" role="status" data-say></p>
+    <p class="kc-caja__ship" data-envio></p>
+    <details>
+      <summary>Información alimentaria</summary>
+      <p>Té verde (matcha) en polvo. Contiene cafeína de forma natural. Conservar en un lugar fresco y seco, protegido de la luz. ¿Tienes alguna alergia o intolerancia? <a href="/pages/contact">Escríbenos</a> antes de comprar.</p>
+    </details>
+    <details>
+      <summary>Cómo es y cómo se prepara</summary>
+      <p>Versátil y de sabor redondo. Pon 2 g de matcha, unos 60 ml de agua a 70-80 °C y bate con suavidad. <a href="{% render 'kohi-route', destination: 'como-preparar-matcha' %}">Ver los pasos</a></p>
+    </details>
+    <a class="kc-caja__more" data-ficha-url hidden>Ver la ficha completa</a>
+  </form>
+  <div class="kc-fija" data-kc-fija inert>
+    <p><b data-fija-formato></b><span data-fija-precio></span></p>
+    <button type="button" class="kc-btn" data-fija-anadir>Añadir al carrito</button>
+  </div>
+</div>
+{%- if open == 0 -%}{% render 'kohi-avisos-app' %}{%- endif -%}
+<script src="{{ 'kohi-compra-rapida.js' | asset_url }}" type="module"></script>
+<script src="{{ 'kohi-caja.js' | asset_url }}" defer></script>
+{% stylesheet %}
+  .kc.kc-caja { display: grid; gap: 20px; color: #352820; }
+  .kc-caja__pic { overflow: hidden; background: var(--kc-linen); }
+  .kc-caja__pic img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 62%; }
+  .kc-caja__buy { display: grid; gap: 14px; margin: 0; }
+  .kc.kc-caja :is(h1, h2) { margin: 0; font: 400 clamp(2.25rem, 1.7rem + 2vw, 3.5rem)/1.02 var(--kc-book); letter-spacing: -0.015em; }
+  .kc.kc-caja p { max-width: 46ch; margin: 0; color: inherit; font-size: 1.0625rem; line-height: 1.5; }
+  .kc-caja__price { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: baseline; font-variant-numeric: tabular-nums; }
+  .kc.kc-caja .kc-caja__price strong { font-weight: 500; font-size: 2rem; line-height: 1.1; }
+  .kc.kc-caja .kc-caja__cups { margin-block-start: -10px; font-size: 1rem; }
+  .kc.kc-caja .kc-caja__deal { color: #781f2d; font-size: 1rem; }
+  .kc-caja fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .kc-caja :is(legend, .kc-caja__label) { padding: 0; font: 500 1rem/1.3 var(--font-body--family); }
+  .kc-caja__sizes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-block-start: 10px; }
+  .kc-caja__size { position: relative; display: block; cursor: pointer; }
+  .kc-caja__size input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .kc-caja__size span { display: grid; place-content: center; min-height: 64px; padding: 8px 4px; border: 1px solid #8c8073; background: #fff; text-align: center; }
+  .kc-caja__size b { font: 500 1.125rem/1.2 var(--font-body--family); }
+  .kc-caja__size small { font-size: 0.9375rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+  .kc-caja__size :checked + span { border-color: #203d30; background: #203d30; color: #faf7f0; }
+  .kc-caja__size :focus-visible + span { outline: 3px solid #203d30; outline-offset: 2px; }
+  .kc-caja__size [data-state='agotado'] + span { border-style: dashed; }
+  .kc.kc-caja .kc-caja__state { display: flex; gap: 10px; align-items: baseline; font-weight: 500; }
+  .kc-caja__state::before { content: ''; flex: none; width: 9px; height: 9px; border-radius: 50%; background: #8c5a1e; }
+  .kc-caja__state[data-ok]::before { background: #2f7a4d; }
+  .kc-caja__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .kc-caja .kc-add__qty button { width: 48px; min-height: 48px; }
+  .kc-caja .kc-add__qty input { min-height: 48px; }
+  .kc.kc-caja .kc-btn { justify-content: center; width: 100%; min-height: 56px; margin: 0; font-size: 1.0625rem; }
+  .kc.kc-caja .kc-caja__now { min-height: 52px; }
+  .kc.kc-caja .kc-add__say { width: auto; min-width: 0; padding: 12px 14px; border-inline-start: 3px solid #203d30; background: var(--kc-linen); }
+  .kc.kc-caja .kc-caja__ship { font-size: 1rem; }
+  .kc-caja details { border-block-start: 1px solid #d5cabb; }
+  .kc-caja details + details { margin-block-start: -14px; }
+  .kc-caja summary { display: flex; align-items: center; justify-content: space-between; min-height: 50px; font-weight: 500; cursor: pointer; list-style: none; }
+  .kc-caja summary::-webkit-details-marker { display: none; }
+  .kc-caja summary::after { content: '+'; font-size: 1.375rem; font-weight: 400; }
+  .kc-caja [open] summary::after { content: '−'; }
+  .kc-caja details p { padding-block-end: 16px; }
+  .kc-caja__more { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
+  .kc-caja [hidden] { display: none !important; }
+  .kc-caja :is(button, a, summary):focus-visible { outline: 3px solid #203d30; outline-offset: 2px; }
+  .kc-fija { position: fixed; z-index: calc(var(--layer-sticky, 8) - 1); inset: auto 0 var(--kt-lift, 0px); display: none; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px var(--kc-rail, 20px) calc(10px + env(safe-area-inset-bottom)); border-block-start: 1px solid #d5cabb; background: #faf7f0; transition: translate 0.25s, visibility 0.25s; }
+  .kc-fija[inert] { visibility: hidden; translate: 0 110%; }
+  .kc.kc-caja .kc-fija p { display: grid; line-height: 1.25; }
+  .kc-fija b { font-weight: 500; }
+  .kc-fija span { font-variant-numeric: tabular-nums; }
+  .kc.kc-caja .kc-fija .kc-btn { width: auto; min-height: 50px; padding: 10px 20px; }
+  @media screen and (max-width: 989px) { .kc-fija { display: grid; } }
+  @media screen and (min-width: 990px) {
+    .kc.kc-caja { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: clamp(32px, 5vw, 80px); align-items: start; }
+    .kc-caja__pic img { aspect-ratio: 5 / 6; }
+  }
+  @media (prefers-reduced-motion: reduce) { .kc-fija { transition: none; } }
+{% endstylesheet %}
