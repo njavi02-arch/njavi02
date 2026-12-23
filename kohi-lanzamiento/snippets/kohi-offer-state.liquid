@@ -13,6 +13,12 @@
   assign catalog = item.metafields.kohi_packaging.catalog_v2.value
   assign selected = choice | default: item.selected_or_first_available_variant
   assign managed = false
+  assign shared = false
+  assign family = item.handle | slice: 0, 15
+  if family == 'matcha-premium-'
+    assign shared = true
+    assign managed = true
+  endif
   if catalog != blank or profile != blank or nutrition != blank or item.handle contains 'kohi-cha-'
     assign managed = true
   endif
@@ -28,6 +34,15 @@
       assign state = 'hold'
     endif
   endif
+  comment
+    Rehearsal of the sale: outside the published theme, a Matcha Premium format that Shopify can already sell counts as
+    approved, so the whole purchase can be tried first. In the published theme its tags and approvals always count.
+  endcomment
+  assign rehearsal = false
+  if shared and theme.role != 'main' and item.available
+    assign rehearsal = true
+    assign state = 'open'
+  endif
   if state == 'open'
     assign matched = false
     for candidate in item.variants
@@ -39,8 +54,8 @@
           when 'kohi-cha-matcha-premium-1kg-profesional'
             assign weight = '1 kg'
         endcase
-        if item.handle contains '-reserva-compartida'
-          assign weight = item.handle | remove: 'kohi-cha-matcha-premium-' | remove: '-reserva-compartida' | remove: 'trio-' | replace: '-', ' '
+        if shared
+          assign weight = item.handle | remove_first: 'matcha-premium-' | remove: 'trio-' | replace: '-', ' '
         endif
       endif
       assign pending_tag = 'Formato pendiente: ' | append: weight
@@ -48,7 +63,7 @@
       assign blocked = false
       if item.tags contains pending_tag or title_key contains 'consultar precio'
         assign blocked = true
-      elsif managed
+      elsif managed and rehearsal == false
         unless profile.formats contains weight and candidate.price > 0
           assign blocked = true
         endunless

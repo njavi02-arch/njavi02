@@ -1,0 +1,29 @@
+{%- doc -%}
+  Christmas price of a Matcha Premium format, on its own page. While the campaign runs, assets/kohi-promo.js puts the
+  code in the cart as soon as this is on the page; Shopify decides at checkout whether it is the first purchase.
+  @param {product} item - Product
+  @example
+  {% render 'kohi-precio-navidad', item: product %}
+{%- enddoc -%}
+{%- liquid
+  assign family = item.handle | slice: 0, 15
+  capture promo
+    render 'kohi-promo-state'
+  endcapture
+  assign promo = promo | strip | split: '|'
+  if item.handle contains '-trio-'
+    assign family = ''
+  endif
+-%}
+{%- if family == 'matcha-premium-' and promo[0] == 'a' and promo[1] == '1' -%}
+  {%- liquid
+    assign code = settings.kc_pa_code | strip | upcase
+    assign off = item.price | times: settings.kc_pa_pct | divided_by: 100.0 | round
+    assign price = item.price | minus: off
+  -%}
+  <p class="kc-navidad" data-kp-auto="{{ code | escape }}" data-kp-only><strong>{{ price | money_without_currency }}&nbsp;€</strong> <span>con {{ code | escape }}, −{{ settings.kc_pa_pct }}&nbsp;% en tu primera compra. Se aplica solo al añadirlo.</span></p>
+{%- endif -%}
+{% stylesheet %}
+  .kc-navidad { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: baseline; margin: 0 0 18px; color: #781f2d; font: 400 1rem/1.45 var(--font-body--family); }
+  .kc-navidad strong { font-weight: 500; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+{% endstylesheet %}

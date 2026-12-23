@@ -8,7 +8,8 @@
   assign show = true
   if request.page_type == 'product'
     assign show = false
-    if product.handle contains 'kohi-cha-matcha-premium' or product.handle == 'kohi-cha-premium-tarros'
+    assign head = product.handle | slice: 0, 15
+    if head == 'matcha-premium-' or product.handle contains 'kohi-cha-matcha-premium' or product.handle == 'kohi-cha-premium-tarros'
       assign show = true
     endif
     if product.handle contains 'profesional' or customer.b2b?

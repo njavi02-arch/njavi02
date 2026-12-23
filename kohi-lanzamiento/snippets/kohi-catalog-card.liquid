@@ -76,17 +76,30 @@
   assign options = options | strip
   assign total = options | split: '</option>' | size
   assign title = name | default: item.title
+  assign copy = item.description | strip_html | truncatewords: 22
+  assign code = ''
+  if shared
+    assign copy = item.description | split: '</p>' | first | strip_html
+    capture promo
+      render 'kohi-promo-state'
+    endcapture
+    assign promo = promo | strip | split: '|'
+    if promo[0] == 'a' and promo[1] == '1'
+      assign code = settings.kc_pa_code | strip | upcase
+    endif
+  endif
 -%}
 {%- if options != blank -%}
 <li class="kg-card">
   <a class="kg-card__pic" href="{{ item.url }}" tabindex="-1" aria-hidden="true">{% if item.featured_media %}{{ item.featured_media | image_url: width: 1080 | image_tag: widths: '240, 480, 720, 1080', sizes: '(min-width: 990px) 24vw, 46vw', loading: 'lazy', alt: '' }}{% elsif extra.featured_media %}{{ extra.featured_media | image_url: width: 1080 | image_tag: widths: '240, 480, 720, 1080', sizes: '(min-width: 990px) 24vw, 46vw', loading: 'lazy', alt: '' }}{% endif %}</a>
   <a class="kg-card__name" href="{{ item.url }}">{{ title | escape }}</a>
   <p class="kg-card__kind">{{ item.type | escape }}</p>
-  <p class="kg-card__copy">{{ item.description | strip_html | truncatewords: 22 }}</p>
-  <form class="kg-card__buy" method="post" action="{{ routes.cart_add_url }}" data-kc-compra data-name="{{ title | escape }}" data-error="{{ 'kc.rec_error' | t | escape }}">
+  <p class="kg-card__copy">{{ copy }}</p>
+  <form class="kg-card__buy" method="post" action="{{ routes.cart_add_url }}" data-kc-compra data-code="{{ code | escape }}" data-name="{{ title | escape }}" data-error="{{ 'kc.rec_error' | t | escape }}">
     <label{% if total < 2 %} class="visually-hidden"{% endif %}><span class="visually-hidden">Formato de {{ title | escape }}</span><select name="id">{{ options }}</select></label>
     {%- if total < 2 -%}<p class="kg-card__one">{{ options | strip_html }}</p>{%- endif -%}
     <label class="kg-card__qty">Cantidad <input type="number" name="quantity" value="1" min="1" max="50" inputmode="numeric"></label>
+    {%- if code != '' -%}<p data-kp-only>−{{ settings.kc_pa_pct }}&nbsp;% con {{ code | escape }} en tu primera compra. Se aplica al añadirlo.</p>{%- endif -%}
     <button type="submit" class="kc-btn" aria-label="Añadir al carrito {{ title | escape }}">Añadir al carrito</button>
     <p class="kg-card__say" role="status" data-say></p>
   </form>

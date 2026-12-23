@@ -114,7 +114,7 @@
   const query = new URLSearchParams(location.search);
 
   /* A link with ?codigo=CODE puts that Shopify discount in the cart. Shopify decides whether it applies. */
-  const gift = (query.get('codigo') || '').toUpperCase();
+  const gift = (query.get('codigo') || document.querySelector('[data-kp-auto]')?.dataset.kpAuto || '').toUpperCase();
   if (gift) {
     query.delete('codigo');
     history.replaceState(history.state, '', `${location.pathname}${query.size ? `?${query}` : ''}${location.hash}`);
@@ -163,12 +163,14 @@
   if (past.joined && !answered) done();
 
   const rests = () => past.joined || past.claimed || facts.known || (past.closed && Date.now() - past.closed < facts.days * DAY);
-  const busy = () => document.querySelector('dialog[open], .shopify-policy__container') || location.hash.startsWith('#/resumen') || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
+  /* Shopify's cookie question goes first: two windows at once would cover the buying buttons of a phone. */
+  const asked = () => { const banner = document.querySelector('#shopify-pc__banner'); return Boolean(banner && banner.getClientRects().length); };
+  const busy = () => asked() || document.querySelector('dialog[open], .shopify-policy__container') || location.hash.startsWith('#/resumen') || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
   if (!facts.quiet && !answered && !rests()) {
     let tries = 0;
     const greet = () => {
       if (rests() || (facts.ends && Date.now() / 1000 > facts.ends)) return;
-      if (busy() || document.hidden) { tries += 1; if (tries < 20) setTimeout(greet, 3000); return; }
+      if (busy() || document.hidden) { tries += 1; if (tries < 40) setTimeout(greet, facts.delay); return; }
       open('sola');
     };
     setTimeout(greet, facts.delay);

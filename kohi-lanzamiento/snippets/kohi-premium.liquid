@@ -12,6 +12,14 @@
   assign dose = settings.kc_prem_dose | default: 2 | times: 1.0
   assign week = settings.kc_prem_week | default: 7 | times: 1
   assign planned = false
+  assign code = ''
+  capture promo
+    render 'kohi-promo-state'
+  endcapture
+  assign promo = promo | strip | split: '|'
+  if promo[0] == 'a' and promo[1] == '1'
+    assign code = settings.kc_pa_code | strip | upcase
+  endif
 -%}
 {% render 'kohi-campaign-note' %}
 <div class="kc-prem" data-kc-premium data-locale="{{ request.locale.iso_code }}" data-currency="{{ cart.currency.iso_code | default: shop.currency }}">
@@ -74,6 +82,11 @@
             assign planned = true
           endif
         endif
+        assign full = price
+        if code != ''
+          assign off = price | times: settings.kc_pa_pct | divided_by: 100.0 | round
+          assign price = price | minus: off
+        endif
         assign cups = grams | divided_by: dose | floor
         assign days = cups | times: 7.0 | divided_by: week | round
       -%}
@@ -81,14 +94,17 @@
         <h3>{{ label }}</h3>
         <p><strong data-cups>{{ cups }} tazas</strong> <span data-lasts>{% if days < 21 %}{{ days }} días{% elsif days < 70 %}{{ days | divided_by: 7.0 | round }} semanas{% else %}{{ days | divided_by: 30.4 | round }} meses{% endif %}</span></p>
         {%- if price > 0 -%}
-          <p class="kc-prem__price"><strong>{{ price | money_without_currency | append: ' €' }}</strong> <span><span data-cup>{{ price | times: 1.0 | divided_by: grams | times: dose | round | money_without_currency | append: ' €' }}</span> la taza</span> <span>{{ price | times: 1.0 | divided_by: grams | round | money_without_currency | append: ' €' }} el gramo</span></p>
+          <p class="kc-prem__price">{% if full > price %}<s><span class="visually-hidden">Antes </span>{{ full | money_without_currency | append: ' €' }}</s> {% endif %}<strong>{% if full > price %}<span class="visually-hidden">Ahora </span>{% endif %}{{ price | money_without_currency | append: ' €' }}</strong> <span><span data-cup>{{ price | times: 1.0 | divided_by: grams | times: dose | round | money_without_currency | append: ' €' }}</span> la taza</span> <span>{{ price | times: 1.0 | divided_by: grams | round | money_without_currency | append: ' €' }} el gramo</span></p>
         {%- endif -%}
         {%- if open -%}
-          <form method="post" action="{{ routes.cart_add_url }}"><input type="hidden" name="id" value="{{ pick.id }}"><button type="submit" class="kc-btn" aria-label="Añadir Matcha Premium de {{ label }}">Añadir</button></form>
+          {%- assign row_uid = uid | append: '-' | append: grams -%}
+          {%- render 'kohi-comprar', handle: handle, size: label, code: code, class: 'kc-btn', quantity: true, uid: row_uid -%}
         {%- endif -%}
       </li>
     {%- endfor -%}
   </ul>
-  <p class="kc-prem__note">{% if planned %}Precios previstos. Todavía no están a la venta. {% endif %}Tazas y duración orientativas, según los gramos que elijas.</p>
+  {%- capture ship -%}Envío a España {{ settings.kc_club_ship | default: 6.99 | times: 100 | round | money_without_currency }}&nbsp;€, gratis desde {{ settings.kc_ship_goal | default: 55 }}&nbsp;€. Verás la fecha estimada de entrega antes de pagar.{%- endcapture -%}
+  <p class="kc-prem__note">{{ ship }} {% if code != '' %}Precios con el código {{ code | escape }}, válido en tu primera compra. {% endif %}{% if planned %}Precios previstos. Todavía no están a la venta. {% endif %}Tazas y duración orientativas, según los gramos que elijas.</p>
 </div>
 <script src="{{ 'kohi-premium.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'kohi-compra-rapida.js' | asset_url }}" type="module"></script>

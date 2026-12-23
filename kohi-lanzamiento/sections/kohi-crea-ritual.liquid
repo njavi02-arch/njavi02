@@ -18,7 +18,8 @@
         assign part = row | split: '|'
         assign grams = part[0] | strip | times: 1
         assign key = part[2] | strip
-        unless key contains '-reserva-compartida' and customer.b2b? != true
+        assign head = key | slice: 0, 15
+        unless head == 'matcha-premium-' and customer.b2b? != true
           continue
         endunless
         assign tea = all_products[key]

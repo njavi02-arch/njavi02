@@ -28,10 +28,11 @@
     endif
   endfor
 -%}
-{%- if state[1] == '1' and premium -%}
+{%- if state[1] == '1' and premium and applied -%}
+  <p class="kc-camp-cart__done">Código {{ code | escape }} aplicado: −{{ pct }}&nbsp;% en Matcha Premium. Solo en tu primera compra.</p>
+{%- elsif state[1] == '1' and premium -%}
   <div class="kc-camp-cart" data-kp-only>
     <p><strong>−{{ pct }}&nbsp;% en Matcha Premium</strong><span>En tu primera compra. No se acumula con regalos ni otras promociones.</span></p>
-    {%- if applied -%}<p class="kc-camp-cart__on">Código {{ code | escape }} aplicado</p>
-    {%- else -%}<div class="kc-camp-cart__do"><button type="button" data-kp-open="carrito">Conseguir mi código</button><button type="button" data-kc-apply="{{ code | escape }}">Ya lo tengo, aplicar</button></div>{%- endif -%}
+    <div class="kc-camp-cart__do">{%- if state[0] == 'a' and settings.kc_pa_form != true -%}<button type="button" data-kc-apply="{{ code | escape }}">Aplicar {{ code | escape }}</button>{%- else -%}<button type="button" data-kp-open="carrito">Conseguir mi código</button><button type="button" data-kc-apply="{{ code | escape }}">Ya lo tengo, aplicar</button>{%- endif -%}</div>
   </div>
 {%- endif -%}

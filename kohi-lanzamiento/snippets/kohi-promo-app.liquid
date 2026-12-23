@@ -11,6 +11,12 @@
   assign slot = state[0]
   assign suffix = template.suffix | default: ''
   assign quiet = false
+  comment
+    Where the shopper is already choosing or paying, nothing opens by itself.
+  endcomment
+  if request.page_type == 'product' or suffix == 'kc-formatos' or suffix == 'kc-tienda' or suffix == 'kc-suscripcion' or suffix == 'kc-crea'
+    assign quiet = true
+  endif
   if template.name == 'cart' or request.page_type contains 'customers' or suffix contains 'kc-legal' or suffix contains 'cuenta' or suffix contains 'profesional' or suffix contains 'desistimiento' or suffix contains 'kc-mis' or suffix == 'kc-campana'
     assign quiet = true
   endif

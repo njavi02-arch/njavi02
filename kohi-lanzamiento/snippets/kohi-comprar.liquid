@@ -1,0 +1,57 @@
+{%- doc -%}
+  Adds one Matcha Premium format to Shopify's cart (assets/kohi-compra-rapida.js), or prints nothing while that exact
+  format cannot be sold, so the caller shows its own way out. Without JavaScript the form still posts to the cart.
+  @param {string} handle - Product handle, from settings.kc_prem_formats
+  @param {string} size - Format as the shopper reads it: "30 g"
+  @param {string} [code] - Discount the shown price already includes; it goes into the cart with the product
+  @param {string} [class] - Class of the button
+  @param {boolean} [quantity] - Show the quantity
+  @param {string} [uid] - Unique identifier, needed with quantity
+  @example
+  {% render 'kohi-comprar', handle: 'matcha-premium-30-g', size: '30 g', class: 'kc-btn' %}
+{%- enddoc -%}
+{%- liquid
+  assign tea = blank
+  assign handle = handle | strip
+  if handle != blank and customer.b2b? != true
+    assign tea = all_products[handle]
+  endif
+  assign pick = tea.selected_or_first_available_variant
+  assign gate = 'hold'
+  if pick != blank and pick.available and pick.price > 0
+    capture gate
+      render 'kohi-offer-state', item: tea, choice: pick
+    endcapture
+    assign gate = gate | strip
+  endif
+  assign most = 50
+  if pick.inventory_policy == 'deny' and pick.inventory_quantity < most
+    assign most = pick.inventory_quantity
+  endif
+-%}
+{%- if gate == 'open' or gate == 'mixed' -%}
+  <form class="kc-add" method="post" action="{{ routes.cart_add_url }}" data-kc-compra data-name="Matcha Premium de {{ size }}" data-code="{{ code | escape }}" data-error="{{ 'kc.rec_error' | t | escape }}">
+    <input type="hidden" name="id" value="{{ pick.id }}">
+    {%- if quantity -%}
+      <span class="kc-add__qty">
+        <button type="button" data-step="-1" aria-label="Quitar uno de {{ size }}">−</button>
+        <label class="visually-hidden" for="kc-qty-{{ uid }}">Cantidad de {{ size }}</label>
+        <input id="kc-qty-{{ uid }}" type="number" name="quantity" value="1" min="1" max="{{ most }}" inputmode="numeric">
+        <button type="button" data-step="1" aria-label="Añadir uno de {{ size }}">+</button>
+      </span>
+    {%- endif -%}
+    <button type="submit" class="{{ class }}">Añadir<span class="visually-hidden"> {{ size }} al carrito</span></button>
+    <p class="kc-add__say" role="status" data-say></p>
+  </form>
+{%- endif -%}
+{% stylesheet %}
+  .kc-add { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0; }
+  .kc-add__qty { display: inline-flex; border: 1px solid var(--kc-line); }
+  .kc-add__qty button { width: 44px; min-height: 46px; padding: 0; border: 0; background: none; color: inherit; font: 400 1.25rem/1 var(--font-body--family); cursor: pointer; }
+  .kc-add__qty input { width: 2.5rem; min-height: 46px; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: 400 1rem/1 var(--font-body--family); text-align: center; appearance: textfield; }
+  .kc-add__qty input::-webkit-inner-spin-button { display: none; }
+  .kc-add :is(button, input):focus-visible { outline: 2px solid var(--kc-tea); outline-offset: 2px; }
+  .kc-add [aria-disabled='true'] { opacity: 0.6; cursor: progress; }
+  .kc .kc-add__say { flex: 1 0 100%; width: 0; min-width: 100%; margin: 0; font-size: 0.9375rem; line-height: 1.4; }
+  .kc-add__say:empty { display: none; }
+{% endstylesheet %}

@@ -51,6 +51,18 @@
           assign kc_trial = true
         endif
       endif
+      comment
+        Once the first Matcha Premium format can be bought, the preview uses Shopify's own cart and the trial one goes away.
+      endcomment
+      if kc_trial
+        assign kc_first = settings.kc_prem_formats | newline_to_br | strip_newlines | split: '<br />' | first | split: '|' | last | strip
+        capture kc_ready
+          render 'kohi-comprar', handle: kc_first, size: ''
+        endcapture
+        if kc_ready contains '<form'
+          assign kc_trial = false
+        endif
+      endif
     -%}
     {%- if kc_trial -%}<script>document.documentElement.classList.add('kt-on');</script>{%- endif -%}
   </head>

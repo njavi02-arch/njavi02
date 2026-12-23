@@ -11,6 +11,20 @@
   assign goal = settings.kc_ship_goal | default: 55 | times: 100 | round
   assign zone = settings.kc_ship_country | default: 'ES' | upcase
   assign one = item.selected_or_first_available_variant
+  assign price = one.price
+  assign code = ''
+  assign family = item.handle | slice: 0, 15
+  if family == 'matcha-premium-' and item.handle != 'matcha-premium-trio-3-x-100-g'
+    capture promo
+      render 'kohi-promo-state'
+    endcapture
+    assign promo = promo | strip | split: '|'
+    if promo[0] == 'a' and promo[1] == '1'
+      assign code = settings.kc_pa_code | strip | upcase
+      assign off = price | times: settings.kc_pa_pct | divided_by: 100.0 | round
+      assign price = price | minus: off
+    endif
+  endif
 -%}
 {%- if one.requires_shipping and customer.b2b? != true and cart.currency.iso_code == 'EUR' and localization.country.iso_code == zone -%}
   <dl class="kc kc-envio">
@@ -18,10 +32,10 @@
       <dt>En tu casa</dt>
       <dd>
         {%- if item.variants.size == 1 -%}
-          {%- if one.price >= goal -%}
-            {{ one.price | money }}, con el envío a España gratis.
+          {%- if price >= goal -%}
+            {{ price | money }}, con el envío a España gratis.
           {%- else -%}
-            {{ one.price | plus: ship | money }} con el envío a España ({{ ship | money }}). Gratis desde {{ goal | money }}.
+            {{ price | plus: ship | money }} con el envío a España ({{ ship | money }}). Gratis desde {{ goal | money }}.
           {%- endif -%}
         {%- else -%}
           Envío a España: {{ ship | money }}. Gratis desde {{ goal | money }}.

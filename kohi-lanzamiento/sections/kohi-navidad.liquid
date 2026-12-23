@@ -19,7 +19,23 @@
   assign hints = s.formats_hints | newline_to_br | strip_newlines | split: '<br />'
   assign note = s.formats_note | replace: '{code}', settings.kc_pa_code | replace: '{pct}', pct
   assign cover = s.photo | default: s.video.preview_image
+  assign code = ''
+  if state[1] == '1'
+    assign code = settings.kc_pa_code | strip | upcase
+  endif
+  assign cta = s.cta_url | default: premium
+  if s.formats
+    assign first = rows[0] | split: '|' | last | strip
+    capture ready
+      render 'kohi-comprar', handle: first, size: ''
+    endcapture
+    if ready contains '<form'
+      assign cta = section.id | prepend: '#kx-shelf-'
+    endif
+  endif
 -%}
+{%- capture ship -%}Envío a España {{ settings.kc_club_ship | default: 6.99 | times: 100 | round | money_without_currency }}&nbsp;€, gratis desde {{ settings.kc_ship_goal | default: 55 }}&nbsp;€. Verás la fecha estimada de entrega antes de pagar.{%- endcapture -%}
+{%- assign note = note | escape | replace: '{envio}', ship -%}
 {%- if state[0] == 'a' and settings.kc_pa_hero -%}
   <section class="kc kxm" aria-labelledby="kx-{{ section.id }}" style="--kxm-wine:{{ settings.kc_pa_wine }};--kxm-ivory:{{ settings.kc_pa_bg }};--kxm-deep:{{ settings.kc_pa_fg }};--kxm-gold:{{ settings.kc_pa_gold }};--kxm-tea:{{ settings.kc_pa_matcha }};--kxm-focus:{{ s.focus }}%">
     <div class="kxm__top">
@@ -39,7 +55,7 @@
           {%- if s.small != blank -%}<p class="kxm__small">{{ small | escape }}</p>{%- endif -%}
         </div>
         <div class="kxm__go">
-          {%- if s.cta != blank -%}<a class="kc-btn" href="{{ s.cta_url | default: premium }}" data-kp-claim="{{ settings.kc_pa_code | escape }}">{{ s.cta | escape }}</a>{%- endif -%}
+          {%- if s.cta != blank -%}<a class="kc-btn" href="{{ cta }}" data-kp-claim="{{ settings.kc_pa_code | escape }}">{{ s.cta | escape }}</a>{%- endif -%}
           {%- if s.more != blank and s.more_url != blank -%}<a class="kxm__more" href="{{ s.more_url }}">{{ s.more | escape }}</a>{%- endif -%}
         </div>
       </div>
@@ -70,18 +86,20 @@
                 assign size = grams | divided_by: 1000 | append: '&nbsp;kg'
               endif
             -%}
+            {%- capture buy -%}{%- render 'kohi-comprar', handle: part[2], size: size, code: code, class: 'kxm__add' -%}{%- endcapture -%}
             {%- if cents > 0 -%}
               <li>
                 <h3>{{ size }}</h3>
                 <p class="kxm__cups">{{ cups }} tazas · {{ each | money_without_currency }}&nbsp;€/taza</p>
                 {%- if hint != blank %}<p class="kxm__hint">{{ hint | escape }}</p>{% endif -%}
                 <p class="kxm__price"><s><span class="visually-hidden">Antes </span>{{ cents | money_without_currency }}&nbsp;€</s> <strong><span class="visually-hidden">Ahora </span>{{ final | money_without_currency }}&nbsp;€</strong></p>
-                <a class="kxm__add" href="{{ premium }}#premium" data-kp-claim="{{ settings.kc_pa_code | escape }}" data-kv-format="{{ grams }}" data-kv-size="{{ size }}">Elegir<span class="visually-hidden"> {{ size }}</span></a>
+                {%- if buy contains '<form' -%}{{ buy }}{%- else -%}<a class="kxm__add" href="{{ premium }}#premium" data-kp-claim="{{ settings.kc_pa_code | escape }}" data-kv-format="{{ grams }}" data-kv-size="{{ size }}">Elegir<span class="visually-hidden"> {{ size }}</span></a>{%- endif -%}
               </li>
             {%- endif -%}
           {%- endfor -%}
         </ul>
-        <p class="kxm__note">{{ note | escape }}</p>
+        <p class="kxm__note">{{ note }}</p>
+        <script src="{{ 'kohi-compra-rapida.js' | asset_url }}" type="module"></script>
       </div>
     {%- endif -%}
   </section>
@@ -118,6 +136,7 @@
   .kc.kxm .kxm__price s { font-size: 1rem; text-decoration-color: var(--kxm-wine); }
   .kc.kxm .kxm__price strong { color: var(--kxm-wine); font-weight: 500; font-size: 1.375rem; }
   .kc.kxm .kxm__add { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; margin-block-start: 10px; padding: 10px 20px; border: 1px solid var(--kxm-deep); background: none; color: var(--kxm-deep); font: 500 1rem/1.2 var(--font-body--family); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 0.28s, color 0.28s; }
+  .kxm__shelf h2 { scroll-margin-block-start: 150px; }
   .kc.kxm .kxm__add:hover { background: var(--kxm-deep); color: var(--kxm-ivory); }
   .kc.kxm .kxm__note { max-width: 80ch; margin-block-start: 18px; font-size: 0.9375rem; line-height: 1.5; }
   html[data-kc-motion='play'] .kxm__in > * { animation: kc-arrive 0.9s cubic-bezier(0.22, 0.8, 0.2, 1) both; }
@@ -142,8 +161,16 @@
     .kxm__price { grid-column: 2; grid-row: 1; }
     .kc.kxm .kxm__hint { grid-column: 2; grid-row: 3; min-height: 0; }
     .kc.kxm .kxm__add { grid-column: 3; grid-row: 1 / span 3; margin: 0; padding-inline: 16px; }
+    .kxm__shelf .kc-add { display: contents; }
+    .kc.kxm .kxm__shelf .kc-add__say { grid-column: 1 / -1; padding-block-start: 10px; }
   }
   @media screen and (max-width: 749px) { .kc.kxm .kxm__go .kc-btn { width: 100%; } }
+  @media screen and (min-width: 990px) {
+    .kxm__shelf ul { grid-template-rows: repeat(5, auto); }
+    .kxm__shelf li { grid-row: span 5; grid-template-rows: subgrid; align-items: start; }
+    .kxm__price { grid-row: 4; }
+    .kxm__shelf :is(.kc-add, li > .kxm__add) { grid-row: 5; }
+  }
 {% endstylesheet %}
 {% schema %}
 {
@@ -170,7 +197,7 @@
     { "type": "checkbox", "id": "formats", "label": "Mostrar los formatos", "default": true },
     { "type": "text", "id": "formats_title", "label": "Título", "default": "Elige tu *formato*" },
     { "type": "textarea", "id": "formats_hints", "label": "Para quién es cada formato", "default": "30 | Para probarlo\n100 | Para empezar\n250 | Para cada día\n500 | Para compartir\n1000 | El precio más bajo por taza", "info": "Uno por línea: gramos | texto." },
-    { "type": "textarea", "id": "formats_note", "label": "Nota", "default": "Precios con IVA y el código {code} aplicado. Solo en tu primera compra: no vale para suscripciones ni se suma a otras promociones. El envío va aparte." }
+    { "type": "textarea", "id": "formats_note", "label": "Nota", "info": "{code} escribe el código y {envio}, la tarifa de envío.", "default": "Precios con IVA y el código {code} aplicado. Solo en tu primera compra: no vale para suscripciones ni se suma a otras promociones. {envio}" }
   ],
   "presets": [{ "name": "KOHI · Portada de campaña" }]
 }
