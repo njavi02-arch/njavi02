@@ -63,8 +63,13 @@
     /* On the page made for buying, the bar is there from the start: price and button without scrolling. */
     const always = box.hasAttribute('data-siempre');
     let low = false;
-    new IntersectionObserver(([entry]) => { past = !entry.isIntersecting && (always || entry.boundingClientRect.top < 0) && !low; draw(); }, { threshold: 0 }).observe(add);
-    if (foot) new IntersectionObserver(([entry]) => { low = entry.isIntersecting; if (low) past = false; else past = always || add.getBoundingClientRect().bottom < 0; draw(); }).observe(foot);
+    const look = () => {
+      const { top, bottom } = add.getBoundingClientRect();
+      past = !low && (bottom < 0 || (always && top > innerHeight));
+      draw();
+    };
+    new IntersectionObserver(look).observe(add);
+    if (foot) new IntersectionObserver(([entry]) => { low = entry.isIntersecting; look(); }).observe(foot);
     draw();
   }
 })();
