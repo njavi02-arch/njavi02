@@ -1,0 +1,155 @@
+{%- doc -%}
+  The sign-up window of the running promotion and its data for the scripts. All its words, colours, photograph and
+  timing come from the theme settings. The form is Shopify's own: it creates the customer with their consent.
+  @param {boolean} [trial] - The private trial shop is on
+  @example
+  {% render 'kohi-promo-app', trial: kc_trial %}
+{%- enddoc -%}
+{%- capture state -%}{%- render 'kohi-promo-state' -%}{%- endcapture -%}
+{%- liquid
+  assign state = state | strip | split: '|'
+  assign slot = state[0]
+  assign suffix = template.suffix | default: ''
+  assign quiet = false
+  comment
+    Where the shopper is already choosing or paying, nothing opens by itself.
+  endcomment
+  if request.page_type == 'product' or suffix == 'kc-formatos' or suffix == 'kc-tienda' or suffix == 'kc-suscripcion' or suffix == 'kc-crea'
+    assign quiet = true
+  endif
+  if template.name == 'cart' or request.page_type contains 'customers' or suffix contains 'kc-legal' or suffix contains 'cuenta' or suffix contains 'profesional' or suffix contains 'desistimiento' or suffix contains 'kc-mis' or suffix == 'kc-campana' or suffix contains 'private-label'
+    assign quiet = true
+  endif
+-%}
+{%- if slot == 'a' or slot == 'b' -%}
+  {%- liquid
+    if slot == 'a'
+      assign photo = settings.kc_pa_photo
+      assign small = settings.kc_pa_photo_mobile | default: photo
+      assign eye = settings.kc_pa_eyebrow
+      assign title = settings.kc_pa_title
+      assign pct = settings.kc_pa_pct
+      assign offer = settings.kc_pa_offer
+      assign copy = settings.kc_pa_copy
+      assign button = settings.kc_pa_button
+      assign dismiss = settings.kc_pa_dismiss
+      assign terms = settings.kc_pa_terms
+      assign consent = settings.kc_pa_consent
+      assign code = settings.kc_pa_code
+      assign tag = settings.kc_pa_tag
+      assign bg = settings.kc_pa_bg
+      assign fg = settings.kc_pa_fg
+      assign gold = settings.kc_pa_gold
+      assign wine = settings.kc_pa_wine
+      assign delay = settings.kc_pa_delay
+      assign days = settings.kc_pa_days
+    else
+      assign photo = settings.kc_pb_photo
+      assign small = settings.kc_pb_photo_mobile | default: photo
+      assign eye = settings.kc_pb_eyebrow
+      assign title = settings.kc_pb_title
+      assign pct = settings.kc_pb_pct
+      assign offer = settings.kc_pb_offer
+      assign copy = settings.kc_pb_copy
+      assign button = settings.kc_pb_button
+      assign dismiss = settings.kc_pb_dismiss
+      assign terms = settings.kc_pb_terms
+      assign consent = settings.kc_pb_consent
+      assign code = settings.kc_pb_code
+      assign tag = settings.kc_pb_tag
+      assign bg = settings.kc_pb_bg
+      assign fg = settings.kc_pb_fg
+      assign gold = settings.kc_pb_gold
+      assign wine = settings.kc_pb_wine
+      assign delay = settings.kc_pb_delay
+      assign days = settings.kc_pb_days
+    endif
+    assign copy = copy | replace: '{pct}', pct
+    assign button = button | replace: '{pct}', pct
+    assign ask = true
+    if slot == 'a' and settings.kc_pa_form != true
+      assign ask = false
+    endif
+    assign live = false
+    if state[1] == '1'
+      assign live = true
+    endif
+    assign known = false
+    if customer.accepts_marketing
+      assign known = true
+    endif
+    assign code = code | strip | upcase
+    assign shelf = routes.root_url | append: '?view=kc-formatos'
+    if trial
+      assign shelf = routes.root_url | append: '?view=kc-tienda#/p/matcha-premium'
+    endif
+    assign go = shelf
+    if live
+      comment
+        Shopify's own /discount/CODE?redirect= loses the view of the page, so assets/kohi-promo.js applies the code on arrival.
+      endcomment
+      assign codigo = code | url_encode | prepend: '&codigo='
+      if shelf contains '#'
+        assign codigo = codigo | append: '#'
+        assign go = shelf | replace: '#', codigo
+      else
+        assign go = shelf | append: codigo
+      endif
+    endif
+    assign until = ''
+    if slot == 'a'
+      assign until = settings.kc_camp_end | date: '%-d/%-m/%Y'
+    endif
+  -%}
+  <script type="application/json" data-kp-datos>{"slot":{{ slot | json }},"id":{{ code | append: '-' | append: state[2] | json }},"pct":{{ pct | json }},"max":{% if slot == 'a' %}{{ settings.kc_pa_max | json }}{% else %}null{% endif %},"code":{{ code | json }},"live":{{ live | json }},"name":{{ eye | json }},"until":{{ until | json }},"ends":{{ state[2] | plus: 0 | json }},"delay":{{ delay | times: 1000 | json }},"days":{{ days | json }},"quiet":{{ quiet | json }},"known":{{ known | json }}}</script>
+  <div class="kc kpop" data-kp hidden style="--kp-bg:{{ bg }};--kp-fg:{{ fg }};--kp-gold:{{ gold }};--kp-wine:{{ wine }}">
+    <div class="kpop__veil" data-kp-close></div>
+    <div class="kpop__box" role="dialog" aria-modal="true" aria-labelledby="kp-title" tabindex="-1">
+      <button type="button" class="kpop__x" data-kp-close aria-label="Cerrar"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg></button>
+      {%- if photo != blank -%}
+        <picture class="kpop__pic">
+          <source media="(max-width: 749px)" srcset="{{ small | image_url: width: 900 }}">
+          <img src="{{ photo | image_url: width: 1100 }}" srcset="{{ photo | image_url: width: 600 }} 600w, {{ photo | image_url: width: 1100 }} 1100w" sizes="460px" width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.alt | escape }}" loading="lazy" style="object-position: {{ photo.presentation.focal_point | default: '50% 40%' }}">
+        </picture>
+      {%- endif -%}
+      <div class="kpop__in">
+        {%- if eye != blank -%}<p class="kpop__eye">{{ eye | escape }}</p>{%- endif -%}
+        <h2 id="kp-title" class="kpop__title">{% render 'kohi-title', text: title %}</h2>
+        <p class="kpop__offer"><strong>−{{ pct }}&nbsp;%</strong> <span>{{ offer | escape }}</span></p>
+        {%- unless ask -%}
+          {%- if copy != blank -%}<p class="kpop__copy">{{ copy | escape | replace: ' %', '&nbsp;%' }}</p>{%- endif -%}
+          <a class="kc-btn kpop__take" href="{{ go }}" data-kp-go data-kp-claim="{{ code | escape }}">{{ button | escape | replace: ' %', '&nbsp;%' }}</a>
+          <button type="button" class="kpop__no" data-kp-close>{{ dismiss | escape }}</button>
+        {%- else -%}
+        <div data-kp-ask{% if known %} hidden{% endif %}>
+          {%- if copy != blank -%}<p class="kpop__copy">{{ copy | escape }}</p>{%- endif -%}
+          {%- form 'customer', id: 'kp-form', data-kp-form: 'kp-form' -%}
+            <input type="hidden" name="contact[tags]" value="{{ tag | append: ',alta-ventana' | escape }}">
+            {%- if form.posted_successfully? -%}<i data-kp-ok hidden></i>{%- endif -%}
+            <label class="visually-hidden" for="kp-mail">Tu correo electrónico</label>
+            <input id="kp-mail" type="email" name="contact[email]" autocomplete="email" inputmode="email" placeholder="Tu correo electrónico" required aria-describedby="kp-error" value="{{ customer.email | escape }}">
+            <label class="kpop__check"><input type="checkbox" required data-kp-consent> <span>{{ consent | escape }} <a href="{% render 'kohi-route', destination: 'privacidad' %}">Privacidad</a></span></label>
+            <p class="kpop__error" id="kp-error" role="alert" data-kp-error>{% if form.errors %}Shopify no ha podido guardar el correo. Revísalo y prueba otra vez.{% endif %}</p>
+            <button type="submit" class="kc-btn">{{ button | escape }}</button>
+          {%- endform -%}
+          <button type="button" class="kpop__no" data-kp-close>{{ dismiss | escape }}</button>
+        </div>
+        <div data-kp-done tabindex="-1"{% unless known %} hidden{% endunless %}>
+          <p class="kpop__copy">{% if known %}Ya recibes nuestras novedades.{% else %}Gracias. Ya formas parte de KOHI &amp; CHA.{% endif %}</p>
+          {%- if live -%}
+            <p class="kpop__code"><strong>{{ code | escape }}</strong><button type="button" data-kc-copy="{{ code | escape }}">Copiar</button><span role="status" data-kc-copied></span></p>
+            <a class="kc-btn" href="{{ go }}" data-kp-go>Ver Matcha Premium con mi {{ pct }}&nbsp;%</a>
+            <p class="kpop__small">Al entrar por aquí el código se aplica solo. Compra con el mismo correo.</p>
+          {%- else -%}
+            <a class="kc-btn" href="{{ go }}" data-kp-go>Ver Matcha Premium</a>
+          {%- endif -%}
+        </div>
+        {%- endunless -%}
+        {%- unless live -%}<p class="kpop__draft">Vista previa: el código {{ code | escape }} está creado en Shopify y sin activar.</p>{%- endunless -%}
+        <details class="kpop__terms"><summary>Condiciones</summary><p>{{ terms | escape | newline_to_br }}{% if until != '' %} Hasta el {{ until }}, incluido.{% endif %}</p></details>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+{{ 'kohi-promo.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'kohi-promo.js' | asset_url }}" defer="defer"></script>

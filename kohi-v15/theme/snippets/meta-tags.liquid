@@ -357,7 +357,7 @@
 </title>
 
 {% if request.page_type == "search" %}<meta name="robots" content="noindex,follow">{% endif %}
-{% if template.suffix == "kc-campana" or template.suffix == "kc-cesta" or template.suffix == "kc-tienda" or template.suffix == "kc-cuenta" or template.suffix == "kc-mis-lanzamientos" %}<meta name="robots" content="noindex,follow">{% elsif request.page_type == 'metaobject' and metaobject.documentacion.value == 'Pendiente' %}<meta name="robots" content="noindex,follow">{% elsif request.page_type == 'product' and product.metafields.kohi_catalogo.estado.value == 'No mostrar' %}<meta name="robots" content="noindex,follow">{% elsif settings.kc_legal_ready != true %}{% if template.suffix contains "kc-legal" or template.suffix == "kc-desistimiento" %}<meta name="robots" content="noindex,follow">{% endif %}{% endif %}
+{% if template.suffix == "kc-campana" or template.suffix contains "kc-private-label" or template.suffix == "kc-cesta" or template.suffix == "kc-tienda" or template.suffix == "kc-cuenta" or template.suffix == "kc-mis-lanzamientos" %}<meta name="robots" content="noindex,follow">{% elsif request.page_type == 'metaobject' and metaobject.documentacion.value == 'Pendiente' %}<meta name="robots" content="noindex,follow">{% elsif request.page_type == 'product' and product.metafields.kohi_catalogo.estado.value == 'No mostrar' %}<meta name="robots" content="noindex,follow">{% elsif settings.kc_legal_ready != true %}{% if template.suffix contains "kc-legal" or template.suffix == "kc-desistimiento" %}<meta name="robots" content="noindex,follow">{% endif %}{% endif %}
 <link
   rel="canonical"
   href="{{ kc_canonical }}"
