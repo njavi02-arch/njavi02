@@ -10,7 +10,7 @@ SA="Jost,'Century Gothic','Helvetica Neue',Helvetica,Arial,sans-serif"
 CODE='NAVIDAD20'
 DESC=20
 # formato, clave, precio en Shopify, tazas de 2 g, para quien es. Cambiar un precio aqui cambia todos los correos.
-BASE=[('30 g','30',14.90,15,'Para descubrirlo'),('100 g','100',19.90,50,'Para tu taza diaria'),('250 g','250',32.90,125,'Para compartir en casa'),('500 g','500',64.90,250,'Para tazas, lattes y recetas'),('1 kg','1-kg',119.90,500,'Para quien lo toma a todas horas')]
+BASE=[('30 g','30',14.90,15,'Para descubrirlo'),('100 g','100',19.90,50,'Para tu taza diaria'),('250 g','250',32.90,125,'Para compartir en casa'),('500 g','500',49.90,250,'Para tazas, lattes y recetas'),('1 kg','1-kg',79.90,500,'Para quien lo toma a todas horas')]
 eur=lambda v:f'{v+1e-9:.2f}'.replace('.',',')
 cut=lambda v:round(v*(100-DESC)/100+1e-9,2)
 FMT=[(n,k,eur(v),eur(cut(v)),str(t),eur(cut(v)/t),eur(v/t),use) for n,k,v,t,use in BASE]
