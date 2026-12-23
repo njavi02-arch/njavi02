@@ -5,22 +5,31 @@
     <div class="kc-protein-preview__listing">
       <header class="kc-protein-preview__header">
         <div><p class="kc-protein-preview__status">{{ section.settings.status | escape }}</p>{% if template.suffix == 'kc-protein' %}<h1 tabindex="-1" data-kc-protein-list-title>{{ section.settings.title | escape }}</h1>{% else %}<h2 tabindex="-1" data-kc-protein-list-title>{{ section.settings.title | escape }}</h2>{% endif %}</div>
-        <div>{{ section.settings.intro }}<a href="#protein-flavours-{{ section.id }}">{{ section.settings.explore | escape }}</a></div>
+        <div>{{ section.settings.intro }}{% unless template.suffix == 'kc-protein' %}<a href="#protein-flavours-{{ section.id }}">{{ section.settings.explore | escape }}</a>{% endunless %}</div>
       </header>
+      {% unless template.suffix == 'kc-protein' %}
       <nav id="protein-flavours-{{ section.id }}" class="kc-protein-preview__nav" aria-label="Sabores de proteína">
         {% for block in section.blocks %}<a href="{% unless template.suffix == 'kc-protein' %}{% render 'kohi-route', destination: 'protein' %}{% endunless %}#protein-detail-{{ block.id }}">{{ block.settings.flavour | escape }}</a>{% endfor %}
       </nav>
+      {% endunless %}
       {% assign kc_listing_sizes = '(min-width: 1480px) 248px, (min-width: 1101px) 18vw, (min-width: 750px) 30vw, 45vw' %}
       {% if template.suffix == 'kc-protein' %}{% assign kc_listing_sizes = '(min-width: 1480px) 420px, (min-width: 750px) 30vw, 45vw' %}{% endif %}
       <div class="kc-protein-preview__grid">
         {% for block in section.blocks %}
+          {%- liquid
+            comment
+              Each flavour has its own launch page, with ingredients and the notice. The panel below is only the fallback.
+            endcomment
+            assign kc_launch_handle = block.settings.flavour | handleize | replace: '-y-', '-' | prepend: 'kohi-cha-protein-'
+            assign kc_launch = metaobjects.kohi_lanzamiento[kc_launch_handle]
+          -%}
           <article class="kc-protein-preview__card" {{ block.shopify_attributes }}>
-            <a class="kc-protein-preview__card-link" href="{% unless template.suffix == 'kc-protein' %}{% render 'kohi-route', destination: 'protein' %}{% endunless %}#protein-detail-{{ block.id }}">
+            <a class="kc-protein-preview__card-link" href="{% if kc_launch.system.url != blank %}{{ kc_launch.system.url }}{% else %}{% unless template.suffix == 'kc-protein' %}{% render 'kohi-route', destination: 'protein' %}{% endunless %}#protein-detail-{{ block.id }}{% endif %}">
               <div class="kc-protein-preview__media" style="--kc-flavour:{{ block.settings.tint }}">
                 {% if block.settings.photo != blank %}{% assign kc_loading = 'lazy' %}{% if template.suffix == 'kc-protein' and forloop.index <= 2 %}{% assign kc_loading = 'eager' %}{% endif %}{% assign kc_photo_width = block.settings.photo.width | at_most: 900 %}{% assign kc_photo_alt = block.settings.photo.alt | default: block.settings.flavour %}{{ block.settings.photo | image_url: width: kc_photo_width | image_tag: loading: kc_loading, widths: '320,480,720,900', sizes: kc_listing_sizes, alt: kc_photo_alt }}{% endif %}
                 <span class="visually-hidden">{{ section.settings.status | escape }}</span>
               </div>
-              <div class="kc-protein-preview__body">{% if template.suffix == 'kc-protein' %}<h2 class="kc-section-subtitle"><span class="kc-protein-preview__range">{{ section.settings.product_prefix | escape }}</span> {{ block.settings.flavour | escape }}</h2>{% else %}<h3><span class="kc-protein-preview__range">{{ section.settings.product_prefix | escape }}</span> {{ block.settings.flavour | escape }}</h3>{% endif %}<p>{{ block.settings.profile | escape }}</p><span class="kc-protein-preview__more">{{ section.settings.details_label | escape }}</span></div>
+              <div class="kc-protein-preview__body">{% if template.suffix == 'kc-protein' %}<h2 class="kc-section-subtitle"><span class="visually-hidden">{{ section.settings.product_prefix | escape }}</span> {{ block.settings.flavour | escape }}</h2>{% else %}<h3><span class="kc-protein-preview__range">{{ section.settings.product_prefix | escape }}</span> {{ block.settings.flavour | escape }}</h3>{% endif %}<p>{{ block.settings.profile | escape }}</p><span class="kc-protein-preview__more">{{ section.settings.details_label | escape }}</span></div>
             </a>
           </article>
         {% endfor %}
@@ -156,7 +165,7 @@
       "type": "text",
       "id": "details_label",
       "label": "Detalles",
-      "default": "Ver sabor"
+      "default": "Ver y pedir aviso"
     },
     {
       "type": "text",
@@ -180,13 +189,13 @@
       "type": "richtext",
       "id": "intro",
       "label": "Introducción",
-      "default": "<p>Una nueva forma de disfrutar del matcha. Descubre cinco sabores de proteína vegetal de arroz con matcha.</p>"
+      "default": "<p>Cinco sabores de proteína vegetal de arroz con matcha. Entra en el tuyo y te avisaremos cuando salga.</p>"
     },
     {
       "type": "text",
       "id": "note",
       "label": "Disponibilidad",
-      "default": "Próximamente. Disponible para explorar, todavía no a la venta. Información de referencia del catálogo, pendiente de etiquetado final."
+      "default": "Todavía no están a la venta. El envase y la etiqueta pueden cambiar."
     },
     {
       "type": "text",
@@ -222,7 +231,7 @@
       "type": "text",
       "id": "status",
       "label": "Estado",
-      "default": "Coming soon"
+      "default": "Próximamente"
     },
     {
       "type": "text",
