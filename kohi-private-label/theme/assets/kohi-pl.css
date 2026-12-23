@@ -120,7 +120,7 @@
 .kpl .kpl-ask option{background:var(--kpl-green);color:var(--kpl-cream)}
 .kpl .kpl-ask :user-invalid{border-color:#ffc9b0;border-width:2px}
 .kpl .kpl-ask .kc-btn{background:var(--kpl-cream);color:var(--kpl-green)}
-.kpl .kpl-form .kpl-tick{display:flex;flex-flow:row nowrap;gap:12px;align-items:flex-start;min-height:44px;padding-block:8px;line-height:1.45}
+.kpl .kpl-form .kpl-tick{display:flex;flex-flow:row nowrap;justify-content:flex-start;gap:12px;align-items:flex-start;min-height:44px;padding-block:8px;line-height:1.45}
 .kpl .kpl-tick input{appearance:auto;flex:none;width:22px;height:22px;min-height:0;margin:1px 0 0;accent-color:var(--kpl-cream)}
 .kpl .kpl-msg{max-width:none;margin:0;padding:18px 20px;border:1px solid currentColor;font-weight:500}
 .kpl .kpl-end h2{margin-block-end:.3em}
