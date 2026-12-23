@@ -15,7 +15,7 @@
   if entry.documentacion.value == 'Pendiente'
     assign pending = true
   endif
-  assign nutrition = item.metafields.kohi_packaging.nutrition_review_v1.value
+  assign v = entry.nutricion.value
 -%}
 {%- capture state -%}{% render 'kohi-prod-estado', entry: entry %}{%- endcapture -%}
 {%- capture shop_url -%}{% render 'kohi-route', destination: 'catalogo' %}{%- endcapture -%}
@@ -86,15 +86,15 @@
     <div class="kv-copy">{{ entry.descripcion.value | escape | newline_to_br }}</div>
     {%- if entry.caracteristicas.value.size > 0 -%}<dl class="kv-facts">{%- for fact in entry.caracteristicas.value -%}{%- assign bit = fact | split: '|' -%}<div><dt>{{ bit[0] | escape }}</dt><dd>{{ bit[1] | escape }}</dd></div>{%- endfor -%}</dl>{%- endif -%}
     <div class="kl-facts">
-      <details open><summary>Ingredientes y alérgenos</summary><p>{{ entry.ingredientes.value | escape }} Contiene cafeína de forma natural.</p>{%- if entry.alergenos.value != blank -%}<p><strong>{{ entry.alergenos.value | escape }}.</strong></p>{%- endif -%}<p class="kl-small">Posibles trazas: pendientes de confirmar con el fabricante. Si tienes una alergia, espera a la etiqueta definitiva o escríbenos antes de comprar.</p></details>
+      <details open><summary>Ingredientes y alérgenos</summary><p>{{ entry.ingredientes.value | escape }} Contiene cafeína de forma natural.</p>{%- if entry.alergenos.value != blank -%}<p><strong>{{ entry.alergenos.value | escape }}.</strong></p>{%- endif -%}{%- if entry.trazas.value != blank -%}<p>{{ entry.trazas.value | escape }}</p>{%- endif -%}<p class="kl-small">Si tienes una alergia, escríbenos antes de comprar. La etiqueta del envase es siempre la referencia.</p></details>
       <details><summary>Información nutricional</summary>
-        {%- if nutrition.approved_for_publication == true -%}
-          {%- assign v = nutrition.values -%}
+        {%- if v != blank -%}
           <table><caption>Valores medios por 100 g</caption><tbody><tr><th scope="row">Valor energético</th><td>{{ v.energy_kj }} kJ / {{ v.energy_kcal }} kcal</td></tr><tr><th scope="row">Grasas</th><td>{{ v.fat_g }} g</td></tr><tr><th scope="row">de las cuales saturadas</th><td>{{ v.saturates_g }} g</td></tr><tr><th scope="row">Hidratos de carbono</th><td>{{ v.carbohydrate_g }} g</td></tr><tr><th scope="row">de los cuales azúcares</th><td>{{ v.sugars_g }} g</td></tr><tr><th scope="row">Proteínas</th><td>{{ v.protein_g }} g</td></tr><tr><th scope="row">Sal</th><td>{{ v.salt_g }} g</td></tr></tbody></table>
         {%- else -%}<p>Pendiente de confirmar con el fabricante. La publicaremos aquí antes de ponerlo a la venta.</p>{%- endif -%}
       </details>
       <details><summary>Cómo prepararlo</summary><p>{{ entry.preparacion.value | escape }}</p><p><a href="{% render 'kohi-route', destination: 'como-preparar-matcha' %}">Ver la guía paso a paso</a></p></details>
-      <details><summary>Conservación</summary><p>{{ entry.conservacion.value | escape }}</p></details>
+      {%- if entry.procedencia.value != blank -%}<details><summary>Procedencia</summary><p>{{ entry.procedencia.value | escape }}</p></details>{%- endif -%}
+      <details><summary>Conservación</summary><p>{{ entry.conservacion.value | escape }}</p>{%- if entry.vida_util.value != blank -%}<p>{{ entry.vida_util.value | escape }}</p>{%- endif -%}</details>
       <details><summary>Envíos</summary><p>A Península y Baleares: 6,99&nbsp;€, y gratis desde {{ settings.kc_ship_goal }}&nbsp;€. Verás el coste antes de pagar. <a href="{% render 'kohi-route', destination: 'envios' %}">Condiciones de envío</a></p></details>
       {%- if entry.faq.value.size > 0 -%}<details><summary>Preguntas frecuentes</summary>{%- for ask in entry.faq.value -%}<h2 class="kv-ask">{{ ask[0] | escape }}</h2><p>{{ ask[1] | escape }}</p>{%- endfor -%}</details>{%- endif -%}
     </div>
@@ -119,6 +119,11 @@
   {%- endfor -%}
 {%- endcapture -%}
 {%- if count > 0 -%}<div class="kc kl kq kv-near"><section class="kq-list" aria-labelledby="kv-near"><h2 id="kv-near">También te puede gustar</h2><ul role="list" data-cuantas="{{ count }}">{{ near }}</ul></section></div>{%- endif -%}
+{%- unless pending -%}
+  {%- assign low = rows[0][2] -%}{%- assign high = low -%}
+  {%- for row in rows -%}{%- if row[2] < low -%}{%- assign low = row[2] -%}{%- endif -%}{%- if row[2] > high -%}{%- assign high = row[2] -%}{%- endif -%}{%- endfor -%}
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":{{ name | prepend: 'KOHI & CHA ' | json }},"description":{{ entry.descripcion.value | newline_to_br | strip_html | strip_newlines | json }},"image":{{ entry.foto.value | image_url: width: 1440 | prepend: 'https:' | json }},"url":{{ request.origin | append: entry.system.url | json }},"category":{{ first_family | json }},"brand":{"@type":"Brand","name":"KOHI & CHA"},"offers":{"@type":"AggregateOffer","priceCurrency":{{ cart.currency.iso_code | json }},"lowPrice":"{{ low | divided_by: 100.0 | round: 2 }}","highPrice":"{{ high | divided_by: 100.0 | round: 2 }}","offerCount":{{ rows.size }},"availability":"https://schema.org/{% if state == 'venta' %}InStock{% else %}OutOfStock{% endif %}"}}</script>
+{%- endunless -%}
 {% render 'kohi-avisos-app' %}
 <script src="{{ 'kohi-tienda.js' | asset_url }}" defer="defer"></script>
 {%- if state == 'venta' %}<script src="{{ 'kohi-compra-rapida.js' | asset_url }}" type="module"></script>{% endif -%}
