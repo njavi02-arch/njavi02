@@ -85,7 +85,7 @@
         <h2 id="kv-how">Cómo funciona</h2>
         <ol role="list">
           {% if slot == 'a' and settings.kc_pa_form != true %}<li><h3>Coge tu código</h3><p>Pulsa el botón y {{ settings.kc_pa_code | escape }} se aplica solo al carrito.</p></li>{% else %}<li><h3>Déjanos tu correo</h3><p>Con él comprobamos que es tu primera compra. También recibirás nuestras novedades, hasta que tú quieras.</p></li>{% endif %}
-          <li><h3>Elige tu Matcha Premium</h3><p>El código sirve para todos los formatos, uno o varios en el mismo pedido.</p></li>
+          <li><h3>Elige tu Matcha Premium</h3><p>El código sirve para los formatos de 30 a {{ settings.kc_pa_max }}&nbsp;g, uno o varios en el mismo pedido.</p></li>
           <li><h3>{% if slot == 'a' and settings.kc_pa_form != true %}Paga con tu correo{% else %}Paga con el mismo correo{% endif %}</h3><p>{% if slot == 'a' %}Shopify comprueba que es tu primera compra. {% endif %}El descuento se aplica solo a Matcha Premium, aunque lleves otros productos.</p></li>
         </ol>
       </section>

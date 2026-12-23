@@ -14,7 +14,11 @@
   assign price = one.price
   assign code = ''
   assign family = item.handle | slice: 0, 15
-  if family == 'matcha-premium-' and item.handle != 'matcha-premium-trio-3-x-100-g'
+  assign bulk = false
+  if item.handle contains '-kg' and settings.kc_pa_max < 1000
+    assign bulk = true
+  endif
+  if family == 'matcha-premium-' and bulk == false and item.handle != 'matcha-premium-trio-3-x-100-g'
     capture promo
       render 'kohi-promo-state'
     endcapture
@@ -28,6 +32,13 @@
 -%}
 {%- if one.requires_shipping and customer.b2b? != true and cart.currency.iso_code == 'EUR' and localization.country.iso_code == zone -%}
   <dl class="kc kc-envio">
+    {%- if family == 'matcha-premium-' and one.unit_price_measurement -%}
+      {%- assign net = one.unit_price_measurement.quantity_value | round -%}
+      <div>
+        <dt>Producto</dt>
+        <dd>Té verde en polvo (matcha). Cantidad neta: {% if net >= 1000 %}{{ net | divided_by: 1000 }}&nbsp;kg{% else %}{{ net }}&nbsp;g{% endif %}. {{ one.unit_price | money_without_currency }}&nbsp;€ por 100&nbsp;g.</dd>
+      </div>
+    {%- endif -%}
     <div>
       <dt>En tu casa</dt>
       <dd>

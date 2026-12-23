@@ -11,6 +11,9 @@
     render 'kohi-promo-state'
   endcapture
   assign promo = promo | strip | split: '|'
+  if item.handle contains '-kg' and settings.kc_pa_max < 1000
+    assign family = ''
+  endif
   if item.handle contains '-trio-'
     assign family = ''
   endif

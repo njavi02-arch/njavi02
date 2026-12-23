@@ -10,7 +10,7 @@
   const config = read('config');
   /* The running sign-up promotion. The trial cart applies its rules: only Matcha Premium bought once, never with gifts. */
   const promo = JSON.parse(document.querySelector('[data-kp-datos]')?.textContent || 'null');
-  const saves = (cents) => Math.round((cents * (promo?.pct || 0)) / 100);
+  const saves = (cents, grams) => (promo?.max && grams > promo.max ? 0 : Math.round((cents * (promo?.pct || 0)) / 100));
   const items = read('catalogo');
   const galleries = read('galerias');
   /* Chapters of the Matcha Premium page (sections/kohi-ficha.liquid). They move into the product each time it opens. */
@@ -145,7 +145,7 @@
     const club = lines.filter((line) => line.kind === 'club');
     const sum = (list) => list.reduce((total, line) => total + line.cents * line.q, 0);
     const base = sum(once.filter((line) => line.physical));
-    const off = promo && source.code === promo.code ? once.filter((line) => line.premium).reduce((total, line) => total + saves(line.cents) * line.q, 0) : 0;
+    const off = promo && source.code === promo.code ? once.filter((line) => line.premium).reduce((total, line) => total + saves(line.cents, line.grams) * line.q, 0) : 0;
     const shippable = sum(lines.filter((line) => line.physical)) - off;
     const member = new Set(club.flatMap((line) => line.plan.gifts));
     const premium = once.some((line) => line.premium);
@@ -281,7 +281,7 @@
     else if (typed !== promo.code) codeNote = `El código ${typed} no existe o ya no está en marcha.`;
     else {
       const next = work({ ...order, code: typed });
-      if (next.off) { order.code = typed; save(); document.dispatchEvent(new CustomEvent('kohi:medida', { detail: { name: 'promo_codigo', data: { campana: promo.id } } })); } else codeNote = 'Este código solo vale para Matcha Premium en compra única. Añade un formato y vuelve a probar.';
+      if (next.off) { order.code = typed; save(); document.dispatchEvent(new CustomEvent('kohi:medida', { detail: { name: 'promo_codigo', data: { campana: promo.id } } })); } else codeNote = `Este código solo vale para Matcha Premium${promo.max ? ` de hasta ${promo.max} g` : ''} en compra única. Añade un formato y vuelve a probar.`;
     }
     refresh();
     drawerPay.querySelector('.kt-code :is(input, button)')?.focus({ preventScroll: true });
@@ -660,8 +660,8 @@
     put(box.querySelector('[data-precio]'), euro(cents));
     const saving = box.querySelector('[data-ahorro]');
     if (saving) {
-      saving.hidden = !promo || Boolean(plan);
-      if (promo) saving.innerHTML = `<b>${safe(promo.name)}</b><span>Con tu primera compra: <strong>${euro(cents - saves(cents))}</strong>. Ahorras ${euro(saves(cents))}.</span> ${order.code === promo.code ? `<span>El código ${safe(promo.code)} ya está en tu carrito.</span>` : `<button type="button" data-kp-open="ficha">Conseguir mi ${promo.pct} %</button>`}`;
+      saving.hidden = !promo || Boolean(plan) || !saves(cents, grams);
+      if (promo) saving.innerHTML = `<b>${safe(promo.name)}</b><span>Con tu primera compra: <strong>${euro(cents - saves(cents, grams))}</strong>. Ahorras ${euro(saves(cents, grams))}.</span> ${order.code === promo.code ? `<span>El código ${safe(promo.code)} ya está en tu carrito.</span>` : `<button type="button" data-kp-open="ficha">Conseguir mi ${promo.pct} %</button>`}`;
     }
     box.querySelector('[data-cuantas]').textContent = chosen;
     const each = item.o ? `${euro((cents / grams) * item.o)} por taza de ${item.o} g` : '';
@@ -673,7 +673,7 @@
     /* What it costs delivered, before going to the cart: this line alone, with the code if the cart has it. */
     const home = box.querySelector('[data-casa]');
     if (home) {
-      const goods = (cents - (promo && !plan && item.h === 'matcha-premium' && order.code === promo.code ? saves(cents) : 0)) * chosen;
+      const goods = (cents - (promo && !plan && item.h === 'matcha-premium' && order.code === promo.code ? saves(cents, grams) : 0)) * chosen;
       const rest = config.shipGoal - goods;
       home.textContent = rest > 0
         ? `${euro(goods + config.shipPrice)} con el envío a España (${euro(config.shipPrice)}). Te faltan ${euro(rest)} para que sea gratis.`
@@ -761,7 +761,7 @@
   document.addEventListener('submit', (event) => { if (event.target.matches('[data-buscador]')) { event.preventDefault(); event.target.querySelector('input').blur(); } });
   document.addEventListener('click', (event) => {
     if (event.target === drawer) return drawer.close();
-    const button = event.target.closest?.('.kt button, .kx button');
+    const button = event.target.closest?.('.kt button, .kx button, .kxm button');
     if (!button) return;
     const data = button.dataset;
     let message = '';
@@ -885,7 +885,7 @@
     button.type = 'button';
     button.className = link.className;
     button.innerHTML = `Añadir<span class="visually-hidden"> ${link.dataset.kvSize} al carrito</span>`;
-    Object.assign(button.dataset, { anadir: `item|matcha-premium|${variant.id}`, abre: '', kpClaim: promo?.code || '' });
+    Object.assign(button.dataset, { anadir: `item|matcha-premium|${variant.id}`, abre: '', kpClaim: link.dataset.kpClaim || '' });
     link.replaceWith(button);
   }
   const takeCode = (code) => {

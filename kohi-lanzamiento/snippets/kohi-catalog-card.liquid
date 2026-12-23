@@ -99,7 +99,7 @@
     <label{% if total < 2 %} class="visually-hidden"{% endif %}><span class="visually-hidden">Formato de {{ title | escape }}</span><select name="id">{{ options }}</select></label>
     {%- if total < 2 -%}<p class="kg-card__one">{{ options | strip_html }}</p>{%- endif -%}
     <label class="kg-card__qty">Cantidad <input type="number" name="quantity" value="1" min="1" max="50" inputmode="numeric"></label>
-    {%- if code != '' -%}<p data-kp-only>−{{ settings.kc_pa_pct }}&nbsp;% con {{ code | escape }} en tu primera compra. Se aplica al añadirlo.</p>{%- endif -%}
+    {%- if code != '' -%}<p data-kp-only>−{{ settings.kc_pa_pct }}&nbsp;% con {{ code | escape }} en los formatos de 30 a {{ settings.kc_pa_max }}&nbsp;g, en tu primera compra. Se aplica al añadirlo.</p>{%- endif -%}
     <button type="submit" class="kc-btn" aria-label="Añadir al carrito {{ title | escape }}">Añadir al carrito</button>
     <p class="kg-card__say" role="status" data-say></p>
   </form>

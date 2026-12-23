@@ -16,6 +16,9 @@
   assign code = code | strip | upcase
   assign premium = false
   for item in cart.items
+    if item.product.handle contains '-kg' and settings.kc_pa_max < 1000 and state[0] == 'a'
+      continue
+    endif
     if item.product.handle contains 'matcha-premium' and item.selling_plan_allocation == null
       assign premium = true
     endif
@@ -32,7 +35,7 @@
   <p class="kc-camp-cart__done">Código {{ code | escape }} aplicado: −{{ pct }}&nbsp;% en Matcha Premium. Solo en tu primera compra.</p>
 {%- elsif state[1] == '1' and premium -%}
   <div class="kc-camp-cart" data-kp-only>
-    <p><strong>−{{ pct }}&nbsp;% en Matcha Premium</strong><span>En tu primera compra. No se acumula con regalos ni otras promociones.</span></p>
+    <p><strong>−{{ pct }}&nbsp;% en Matcha Premium</strong><span>{% if state[0] == 'a' %}De 30 a {{ settings.kc_pa_max }}&nbsp;g, en{% else %}En{% endif %} tu primera compra. No se acumula con regalos ni otras promociones.</span></p>
     <div class="kc-camp-cart__do">{%- if state[0] == 'a' and settings.kc_pa_form != true -%}<button type="button" data-kc-apply="{{ code | escape }}">Aplicar {{ code | escape }}</button>{%- else -%}<button type="button" data-kp-open="carrito">Conseguir mi código</button><button type="button" data-kc-apply="{{ code | escape }}">Ya lo tengo, aplicar</button>{%- endif -%}</div>
   </div>
 {%- endif -%}

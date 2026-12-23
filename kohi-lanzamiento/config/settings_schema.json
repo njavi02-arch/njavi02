@@ -2528,6 +2528,13 @@
         "info": "Debe coincidir con el código creado en Descuentos."
       },
       {
+        "type": "number",
+        "id": "kc_pa_max",
+        "label": "Formato más grande con descuento, en gramos",
+        "info": "Tiene que coincidir con los productos del código en Shopify.",
+        "default": 500
+      },
+      {
         "type": "range",
         "id": "kc_pa_pct",
         "label": "Porcentaje",

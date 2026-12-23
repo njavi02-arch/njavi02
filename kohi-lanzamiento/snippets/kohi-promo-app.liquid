@@ -101,7 +101,7 @@
       assign until = settings.kc_camp_end | date: '%-d/%-m/%Y'
     endif
   -%}
-  <script type="application/json" data-kp-datos>{"slot":{{ slot | json }},"id":{{ code | append: '-' | append: state[2] | json }},"pct":{{ pct | json }},"code":{{ code | json }},"live":{{ live | json }},"name":{{ eye | json }},"until":{{ until | json }},"ends":{{ state[2] | plus: 0 | json }},"delay":{{ delay | times: 1000 | json }},"days":{{ days | json }},"quiet":{{ quiet | json }},"known":{{ known | json }}}</script>
+  <script type="application/json" data-kp-datos>{"slot":{{ slot | json }},"id":{{ code | append: '-' | append: state[2] | json }},"pct":{{ pct | json }},"max":{% if slot == 'a' %}{{ settings.kc_pa_max | json }}{% else %}null{% endif %},"code":{{ code | json }},"live":{{ live | json }},"name":{{ eye | json }},"until":{{ until | json }},"ends":{{ state[2] | plus: 0 | json }},"delay":{{ delay | times: 1000 | json }},"days":{{ days | json }},"quiet":{{ quiet | json }},"known":{{ known | json }}}</script>
   <div class="kc kpop" data-kp hidden style="--kp-bg:{{ bg }};--kp-fg:{{ fg }};--kp-gold:{{ gold }};--kp-wine:{{ wine }}">
     <div class="kpop__veil" data-kp-close></div>
     <div class="kpop__box" role="dialog" aria-modal="true" aria-labelledby="kp-title" tabindex="-1">

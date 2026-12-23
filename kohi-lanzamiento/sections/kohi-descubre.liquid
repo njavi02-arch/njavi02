@@ -42,6 +42,10 @@
   .kd__wide > img { display: block; width: 100%; height: clamp(24rem, 38vw, 40rem); object-fit: cover; object-position: 100% 60%; }
   .kd__wide::after { content: ''; grid-area: 1 / 1; background: linear-gradient(90deg, rgb(238 229 214 / 0.72), rgb(238 229 214 / 0) 56%); }
   .kd__wide > div { z-index: 1; position: relative; align-self: center; display: grid; justify-items: start; gap: 14px; width: min(46%, 34rem); margin-inline-start: max(clamp(1.25rem, 5vw, 5rem), calc(50cqw - 660px)); }
+  @media screen and (min-width: 750px) {
+    .kd li:only-child { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+    .kd li:only-child .kd__pic { aspect-ratio: 5 / 4; }
+  }
   @media screen and (max-width: 749px) {
     .kc.kd ul { grid-template-columns: minmax(0, 1fr); }
     .kd__wide > * { grid-area: auto; }

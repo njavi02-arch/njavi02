@@ -52,6 +52,7 @@
   {% endif %}
 {% endfor %}
 {% unless kc_v9_retail_source %}{% assign retail_context = false %}{% endunless %}
+{% render 'kohi-cart-formato' %}
 {% if retail_context %}
   {% if request.design_mode and settings.kc_rewards_preview and cart.currency.iso_code == 'EUR' %}
     {% render 'kohi-cart-gifts' %}
