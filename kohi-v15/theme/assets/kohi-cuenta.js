@@ -255,7 +255,7 @@ const kohiCuentaArea = () => {
         if (contract.status === 'ACTIVE' && left > 0 && left < 8 * DAY) say(`cobro-${contract.nextBillingDate.slice(0, 10)}`, Date.now(), `Tu próxima entrega se cobra el ${date(contract.nextBillingDate, false)}`, 'Puedes saltarla o pausar la suscripción antes de ese día.', '#suscripciones');
         if (contract.lastPaymentStatus === 'FAILED') say(`pago-${contract.id}`, Date.now(), 'No se ha podido cobrar tu suscripción', 'Revisa el método de pago para no perder la próxima entrega.', '#suscripciones');
       }
-      for (const handle of followed(me)) { const item = byHandle.get(handle); if (item && open(item).length) say(`llega-${handle}`, Date.now(), `${item.n} ya se puede comprar`, 'Lo tenías entre tus próximos lanzamientos.', item.url); }
+      for (const handle of followed(me)) { const item = byHandle.get(handle); if (item && open(item).length) say(`llega-${handle}`, Date.now(), `${item.n} ya se puede comprar`, 'Lo tenías entre tus avisos.', item.url); }
       for (const perk of benefits) if (perk.caduca && new Date(perk.caduca) - Date.now() < 7 * DAY) say(`caduca-${perk.codigo || perk.titulo}`, Date.now(), `${perk.titulo}: termina el ${date(`${perk.caduca}T12:00`, false)}`, perk.condiciones || '', '#descuentos');
     }
     for (const kept of K.favourites()) {
@@ -307,7 +307,7 @@ const kohiCuentaArea = () => {
     const now = suggest([], 4);
     if (now.length) return row('Para empezar', link('Ver el catálogo', to.catalogo), grid(now.map(({ item, reason }) => card(item, { reason }))));
     const next = goods.filter((item) => item.s === 'proximo' && item.img).slice(0, 4);
-    return next.length ? row('Lo que viene', link('Ver los lanzamientos', '#lanzamientos'), grid(next.map((item) => card(item)))) : '';
+    return next.length ? row('Lo que sigues', link('Ver mis avisos', '#lanzamientos'), grid(next.map((item) => card(item)))) : '';
   };
 
   const parts = {
@@ -349,7 +349,7 @@ const kohiCuentaArea = () => {
         ${benefits.length || (page && promoRow(orders.length)) ? row('Tus descuentos', link('Ver todos', '#descuentos'), `<ul class="kq-lines" role="list">${promoRow(orders.length)}${benefits.slice(0, 2).map(perkRow).join('')}</ul>`) : ''}
         ${kept.length ? row('Tus favoritos', link(kept.length > 4 ? `Ver los ${kept.length}` : 'Ver favoritos', '#favoritos'), grid(kept.slice(0, 4).map((entry) => card(byHandle.get(entry.h), { chosen: entry.v, key: entry.h, name: entry.n })))) : ''}
         ${picks.length ? row(known ? 'Pensado para ti' : 'Por si te apetece', link(known ? 'Cambiar mis gustos' : 'Contar mis gustos', '#recomendaciones'), grid(picks.map(({ item, reason }) => card(item, { reason })))) : ''}
-        ${coming.length ? row('Lo que viene', link('Ver los lanzamientos', '#lanzamientos'), grid(coming.map((item) => card(item)))) : ''}
+        ${coming.length ? row('Lo que sigues', link('Ver mis avisos', '#lanzamientos'), grid(coming.map((item) => card(item)))) : ''}
         <p class="kq-foot">¿Necesitas algo? ${link('Ayuda', '#ayuda')} ${link('Escríbenos', to.contacto)}</p>`;
     },
 
@@ -391,7 +391,7 @@ const kohiCuentaArea = () => {
     async favoritos() {
       const all = K.favourites();
       const lead = K.inside() ? 'Se guardan en tu cuenta: los verás igual en el móvil y en el ordenador.' : 'Se guardan en este dispositivo. <button type="button" class="kq-link" data-hacer="entrar">Entra</button> para tenerlos en todos.';
-      if (!all.length) return `${top('Mis favoritos')}${empty('Aún no has guardado nada', 'Toca el corazón de un producto y aparecerá aquí, con su precio y su formato.', link('Ver el catálogo', to.catalogo, 'full'), link('Ver los lanzamientos', '#lanzamientos'))}`;
+      if (!all.length) return `${top('Mis favoritos')}${empty('Aún no has guardado nada', 'Toca el corazón de un producto y aparecerá aquí, con su precio y su formato.', link('Ver el catálogo', to.catalogo, 'full'), link('Ver mis avisos', '#lanzamientos'))}`;
       const items = all.map((entry) => ({ entry, item: byHandle.get(entry.h) }));
       const present = [...new Set(items.map(({ item }) => item?.f).filter(Boolean))];
       if (!present.includes(find.f)) find.f = '';
@@ -504,7 +504,7 @@ const kohiCuentaArea = () => {
       const all = launches(me);
       const present = [...new Set(all.map((item) => item.f))];
       if (!present.includes(find.l)) find.l = '';
-      return `${top('Próximos lanzamientos', 'Toca «Avísame» y te escribiremos el día que se pueda comprar. No damos fechas hasta estar seguros.')}
+      return `${top('Avisos de productos', 'Toca «Avísame» y te escribiremos el día que se pueda comprar. No damos fechas hasta estar seguros.')}
         <div class="kq-tools"><label>Familia<select data-filtrar="l"><option value="">Todas</option>${present.map((family) => `<option value="${family}"${find.l === family ? ' selected' : ''}>${families[family]}</option>`).join('')}</select></label>${link('Ver y cambiar mis avisos', to.avisos)}</div>
         ${grid(all.filter((item) => !find.l || item.f === find.l).map((item) => card(item)))}`;
     },
@@ -533,7 +533,7 @@ const kohiCuentaArea = () => {
     async notificaciones() {
       const all = await notices();
       return `${top('Mis notificaciones', 'Pedidos, suscripción y novedades de lo que has guardado.')}
-        ${all.length ? `${all.some((entry) => !entry.read) ? `<div class="kq-do">${button('Marcar todo como leído', 'leer-todo', {}, 'link')}</div>` : ''}<ul class="kq-lines" role="list">${all.map((entry) => `<li class="kq-notice"${entry.read ? '' : ' data-nuevo'}><div><h2><a href="${safe(entry.href)}" data-leer="${safe(entry.id)}">${safe(entry.title)}</a></h2><p>${safe(entry.text)}</p></div>${entry.read ? '' : button('Marcar como leída', 'leer', { aviso: entry.id }, 'link')}</li>`).join('')}</ul>` : empty('No tienes notificaciones', 'Aquí verás cuándo sale un pedido, cuándo vuelve un favorito y cuándo llega un lanzamiento que sigues.', link('Ver los lanzamientos', '#lanzamientos', 'line'))}
+        ${all.length ? `${all.some((entry) => !entry.read) ? `<div class="kq-do">${button('Marcar todo como leído', 'leer-todo', {}, 'link')}</div>` : ''}<ul class="kq-lines" role="list">${all.map((entry) => `<li class="kq-notice"${entry.read ? '' : ' data-nuevo'}><div><h2><a href="${safe(entry.href)}" data-leer="${safe(entry.id)}">${safe(entry.title)}</a></h2><p>${safe(entry.text)}</p></div>${entry.read ? '' : button('Marcar como leída', 'leer', { aviso: entry.id }, 'link')}</li>`).join('')}</ul>` : empty('No tienes notificaciones', 'Aquí verás cuándo sale un pedido, cuándo vuelve un favorito y cuándo llega un lanzamiento que sigues.', link('Ver mis avisos', '#lanzamientos', 'line'))}
         <p class="kq-foot">${link('Elegir qué correos recibo', '#privacidad')} ${link('Avisos de lanzamientos', to.avisos)}</p>`;
     },
 

@@ -77,7 +77,7 @@
   const flavours = { coco: 'Coco', fresa: 'Fresa', kiwi: 'Kiwi', mango: 'Mango', maracuya: 'Maracuyá', melocoton: 'Melocotón', naranja: 'Naranja', vainilla: 'Vainilla' };
   const aliases = { 'productos-digitales': 'digital', guias: 'digital', 'professional-vending': 'professional', proximo: 'protein', profesionales: 'professional', ofertas: 'packs', regalos: 'packs' };
   const states = {
-    prueba: '', proximo: 'Próximamente', profesional: 'Precio para negocios, a consultar', falta: 'En preparación', origen: 'Próximamente', precio: 'Muy pronto',
+    prueba: '', proximo: 'Próximo lanzamiento', agotado: 'Agotado temporalmente', profesional: 'Precio para negocios, a consultar', falta: 'En preparación', origen: 'Próximamente', precio: 'Muy pronto',
   };
   const uses = { te: 'Té con agua', latte: 'Latte', cocina: 'Cocina', shaker: 'Shaker', maquina: 'Máquina de vending' };
   const budgets = { 10: [0, 1000], 25: [1000, 2500], 50: [2500, 5000], mas: [5000, Infinity] };
