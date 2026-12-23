@@ -6,8 +6,7 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */
-{
+ */{
   "sections": {
     "catalogo": {
       "type": "kohi-catalog",
@@ -40,7 +39,9 @@
             "parts": [
               "kohi-cha-lattes-clasicos",
               "kohi-cha-lattes-sabores"
-            ]
+            ],
+            "destination": "lanzamientos",
+            "anchor": "matcha-lattes"
           }
         },
         "accesorios": {
@@ -50,7 +51,9 @@
             "collection": "kohi-cha-accesorios",
             "image": "shopify://shop_images/kohi-v46-utensilios.webp",
             "status": "En preparación",
-            "copy": "Las piezas que acompañan a la taza."
+            "copy": "Las piezas que acompañan a la taza.",
+            "destination": "lanzamientos",
+            "anchor": "accesorios"
           }
         },
         "packs": {
@@ -60,7 +63,9 @@
             "collection": "kohi-cha-packs",
             "image": "shopify://shop_images/kohi-v46-portada-movil.webp",
             "status": "En preparación",
-            "copy": "Para empezar, descubrir o regalar."
+            "copy": "Para empezar, descubrir o regalar.",
+            "destination": "lanzamientos",
+            "anchor": "ediciones-especiales"
           }
         },
         "digital": {

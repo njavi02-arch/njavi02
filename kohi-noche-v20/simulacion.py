@@ -42,7 +42,8 @@ B=[
 ("B5","No ve el envase real del formato que compra",lambda p:p["formato"]!=30,2,"Pendiente","Solo hay foto del tarro de 30 g"),
 ("B6","Tiene que pedir la tarifa profesional",pro,2,"Pendiente","Tarifa sin aprobar"),
 ("B7","Busca un certificado ecológico y no está",lambda p:p["lee_eco"],2,"Pendiente","Faltan certificados"),
-("B8","No sabe si le envían a Canarias, Ceuta o Melilla",lambda p:p["canarias_ceuta_melilla"],3,"Pendiente","Zona de envío sin definir"),
+("B8","Vive en Canarias, Ceuta o Melilla y puede tener impuestos al recibir",lambda p:p["canarias_ceuta_melilla"],2,"Atenuada","Explicado en Envíos; enlace nuevo en la ficha. Falta comprobar si 6,99 € cubre el transporte"),
+("B9","No encuentra ayuda para empezar cuando su carrito está vacío",lambda p:p["segmento"]=="Consumidor nuevo",1,"Resuelta","Carrito vacío con guía de preparación"),
 ]
 W={"antes":{"Resuelta":1,"Atenuada":1,"Pendiente":1},"despues":{"Resuelta":0,"Atenuada":.5,"Pendiente":1}}
 def state(p,w):

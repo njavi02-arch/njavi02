@@ -7,10 +7,52 @@
 {%- assign s = section.settings -%}
 {%- capture goods -%}
   {%- assign first = true -%}
+  {%- comment -%} Matcha Premium: one tea with the formats of settings.kc_prem_formats, which draw from one stock. {%- endcomment -%}
+  {%- liquid
+    assign shared = blank
+    assign rows = settings.kc_prem_formats | newline_to_br | strip_newlines | split: '<br />'
+  -%}
+  {%- capture variants -%}
+    {%- for row in rows -%}
+      {%- liquid
+        assign part = row | split: '|'
+        assign grams = part[0] | strip | times: 1
+        assign key = part[2] | strip
+        unless key contains '-reserva-compartida' and customer.b2b? != true
+          continue
+        endunless
+        assign tea = all_products[key]
+        assign variant = tea.selected_or_first_available_variant
+        if variant == blank or variant.available != true or variant.price <= 0
+          continue
+        endif
+        capture gate
+          render 'kohi-offer-state', item: tea, choice: variant
+        endcapture
+        assign gate = gate | strip
+        if gate != 'open' and gate != 'mixed'
+          continue
+        endif
+        assign label = grams | append: ' g'
+        if grams >= 1000
+          assign label = grams | divided_by: 1000 | append: ' kg'
+        endif
+      -%}
+      {%- if shared != blank -%},{%- endif -%}{"id":{{ variant.id }},"t":{{ label | json }},"c":{{ variant.price }}}
+      {%- if shared == blank -%}{%- assign shared = tea -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if shared != blank -%}
+    {"slot":"tea","tool":null,"n":"KOHI & CHA Matcha Premium","img":{{ shared.featured_image | image_url: width: 480 | json }},"url":{{ shared.url | json }},"v":[{{ variants }}]}
+    {%- assign first = false -%}
+  {%- endif -%}
   {%- for block in section.blocks -%}
     {%- liquid
       assign item = block.settings.product
       if item == blank or customer.b2b?
+        continue
+      endif
+      if shared != blank and item.handle == 'kohi-cha-premium-tarros'
         continue
       endif
       capture variants

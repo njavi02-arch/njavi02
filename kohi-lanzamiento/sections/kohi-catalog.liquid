@@ -76,7 +76,7 @@
       </section>
     {%- else -%}
       <li class="kg-tile" id="familia-{{ block.id }}" {{ block.shopify_attributes }}>
-        {%- if block.settings.destination != blank %}<a href="{% render 'kohi-route', destination: block.settings.destination %}">{% else %}<div>{% endif -%}
+        {%- if block.settings.destination != blank %}<a href="{% render 'kohi-route', destination: block.settings.destination %}{% if block.settings.anchor != blank %}#{{ block.settings.anchor }}{% endif %}">{% else %}<div>{% endif -%}
           <span class="kg-card__pic">{% if block.settings.image %}{{ block.settings.image | image_url: width: 1080 | image_tag: widths: '240, 480, 720, 1080', sizes: '(min-width: 990px) 24vw, 46vw', loading: 'lazy', alt: '' }}{% endif %}</span>
           <strong>{{ block.settings.name | escape }}</strong>
           {% if block.settings.copy != blank %}<span>{{ block.settings.copy | escape }}</span>{% endif %}
@@ -158,7 +158,8 @@
         { "type": "image_picker", "id": "image", "label": "Foto mientras la familia está cerrada" },
         { "type": "text", "id": "status", "label": "Estado mientras está cerrada" },
         { "type": "textarea", "id": "copy", "label": "Descripción" },
-        { "type": "text", "id": "destination", "label": "Página de destino" }
+        { "type": "text", "id": "destination", "label": "Página de destino" },
+        { "type": "text", "id": "anchor", "label": "Apartado de esa página" }
       ]
     }
   ]
