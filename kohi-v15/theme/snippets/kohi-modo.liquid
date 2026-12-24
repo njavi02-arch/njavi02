@@ -1,0 +1,29 @@
+{%- doc -%}
+  How one format can be supplied right now, as one word: stock (we have it), pedido (we order it from the supplier) or no.
+  On demand needs all of it: Shopify sells it without stock, the supply is marked "Acreditado" with a delivery time in
+  words, and that check has not expired (metafields kohi_suministro.situacion, plazo and vigente_hasta). When the date
+  passes, the format closes by itself. It does not check tags or food approvals: that is kohi-offer-state.
+  @param {product} item - Product of the format
+  @param {variant} [choice] - Format, the first available one by default
+  @param {number} [quantity] - Units wanted, 1 by default
+  @example
+  {% capture mode %}{% render 'kohi-modo', item: product, choice: variant %}{% endcapture %}
+{%- enddoc -%}
+{%- liquid
+  assign pick = choice | default: item.selected_or_first_available_variant
+  assign wanted = quantity | default: 1
+  assign mode = 'no'
+  if pick != blank and pick.available
+    if pick.inventory_management == blank or pick.inventory_policy != 'continue' or pick.inventory_quantity >= wanted
+      assign mode = 'stock'
+    else
+      assign supply = item.metafields.kohi_suministro
+      assign until = supply.vigente_hasta.value | date: '%s' | plus: 86399
+      assign today = 'now' | date: '%s' | plus: 0
+      if supply.situacion.value == 'Acreditado' and supply.plazo.value != blank and supply.vigente_hasta.value != blank and until >= today
+        assign mode = 'pedido'
+      endif
+    endif
+  endif
+  echo mode
+-%}

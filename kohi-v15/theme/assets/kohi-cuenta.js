@@ -65,7 +65,7 @@ const kohiCuentaArea = () => {
   const byVariant = new Map(goods.flatMap((item) => item.v.map((variant) => [variant.id, { item, variant }])));
   const open = (item) => (item?.v || []).filter((variant) => variant.a);
   const pick = (item, id) => open(item).find((variant) => variant.id === id) || open(item)[0];
-  const stateOf = (item) => (!item || item.s === 'no' ? 'No disponible ahora' : item.s === 'proximo' ? 'Próximo lanzamiento' : open(item).length ? '' : 'Agotado temporalmente');
+  const stateOf = (item) => (!item || item.s === 'no' ? 'No disponible ahora' : item.s === 'proximo' ? 'Próximo lanzamiento' : open(item).length ? '' : 'Temporalmente no disponible');
   const chooser = (item, chosen, name = 'formato') => {
     const list = open(item);
     if (list.length < 2) return `<p class="kq-one">${safe(list[0]?.t || '')}</p>`;
@@ -82,7 +82,7 @@ const kohiCuentaArea = () => {
       ${heart ? `<button type="button" class="kq-fav" data-kq-fav="${safe(item?.h || key)}" aria-label="Favorito: ${safe(title)}">${K.heart}</button>` : ''}
       <h3>${url ? `<a href="${safe(url)}">${safe(title)}</a>` : safe(title)}</h3>
       ${reason ? `<p class="kq-why">${reason}</p>` : ''}
-      ${variant ? `${chooser(item, variant.id)}<p class="kq-price" data-precio-de>${euro(variant.c)}</p>` : `<p class="kq-state">${state}</p>`}
+      ${variant ? `${chooser(item, variant.id)}<p class="kq-price" data-precio-de>${euro(variant.c)}</p>${variant.p ? `<p class="kq-meta">Bajo pedido. Plazo de entrega: ${safe(variant.p)}</p>` : ''}` : `<p class="kq-state">${state}</p>`}
       ${note ? `<p class="kq-note">${note}</p>` : ''}
       <div class="kq-card__do">${variant ? button('Añadir al carrito', 'anadir', {}, 'full') : item?.s === 'proximo' || (item?.s === 'agotado' && !item.v?.length) ? bell(item) : ''}${tools}</div>
     </li>`;
@@ -95,7 +95,7 @@ const kohiCuentaArea = () => {
     if (set.trial) { document.dispatchEvent(new CustomEvent('kohi:probar', { detail: lines.map(({ item, variant, q }) => ({ h: item.h, id: variant.id, q })) })); return []; }
     const failed = [];
     for (const { item, variant, q } of lines) {
-      const reply = await fetch(`${K.set.root}cart/add.js`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: [{ id: variant.id, quantity: q }] }) }).catch(() => null);
+      const reply = await fetch(`${K.set.root}cart/add.js`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: [{ id: variant.id, quantity: q, ...(variant.p ? { properties: { Disponibilidad: `Bajo pedido. Plazo de entrega: ${variant.p}` } } : {}) }] }) }).catch(() => null);
       if (!reply?.ok) failed.push(item.n);
     }
     if (failed.length < lines.length) { if (failed.length) K.tab.put('kohi-cuenta-falta', failed); location.assign(to.carrito); }
@@ -108,7 +108,7 @@ const kohiCuentaArea = () => {
     totalPrice { amount currencyCode } subtotal { amount currencyCode } totalShipping { amount currencyCode } totalRefunded { amount currencyCode } totalTax { amount currencyCode }
     shippingAddress { formatted } taxInvoices { invoiceNumber url }
     returnInformation { returnableLineItems(first: 1) { nodes { quantity } } } returns(first: 5) { nodes { id name status } }
-    lineItems(first: 50) { nodes { id title variantTitle quantity variantId requiresShipping image { url altText } price { amount currencyCode } totalPrice { amount currencyCode } } }
+    lineItems(first: 50) { nodes { id title variantTitle quantity variantId requiresShipping customAttributes { key value } image { url altText } price { amount currencyCode } totalPrice { amount currencyCode } } }
     fulfillments(first: 10) { nodes { id createdAt estimatedDeliveryAt latestShipmentStatus trackingInformation { company number url } } }`;
   const queries = {
     inicio: [`query Inicio($ids: [HasMetafieldsIdentifier!]!) { customer { id firstName lastName creationDate tags emailAddress { emailAddress marketingState } phoneNumber { phoneNumber } defaultAddress { id } addresses(first: 50) { nodes { ${ADDRESS} } } metafields(identifiers: $ids) { key value } } }`, () => ({ ids: [{ namespace: 'kohi_avisos', key: 'productos' }] }), (data) => data.customer],
@@ -157,11 +157,12 @@ const kohiCuentaArea = () => {
   /* A parcel whose carrier never says "delivered" stops being an open order after three weeks. */
   const moving = (order) => !['Cancelado', 'Reembolsado', 'Completado', 'Entregado'].includes(statusOf(order)) && Date.now() - new Date(order.processedAt) < (shipments(order).length ? 21 : 60) * DAY;
   const payment = { AUTHORIZED: 'Autorizado', EXPIRED: 'Caducado', PAID: 'Pagado', PARTIALLY_PAID: 'Pagado en parte', PARTIALLY_REFUNDED: 'Reembolsado en parte', PENDING: 'Pendiente', REFUNDED: 'Reembolsado', VOIDED: 'Anulado' };
+  const asked = (line) => line.customAttributes?.find((note) => note.key === 'Disponibilidad')?.value;
   const steps = (order) => {
     if (order.cancelledAt || !order.requiresShipping) return '';
     const parcel = shipments(order)[0];
     const now = arrived(order) ? 4 : parcel ? 3 : 2;
-    const names = ['Pedido', 'Preparación', 'Envío', 'Entrega'];
+    const names = ['Pedido', order.lineItems.nodes.some(asked) ? 'Lo pedimos para ti' : 'Preparación', 'Envío', 'Entrega'];
     return `<ol class="kq-steps" aria-label="Estado del pedido: ${statusOf(order)}">${names.map((name, index) => `<li data-paso="${index + 1 < now || now === 4 ? 'hecho' : index + 1 === now ? 'ahora' : 'falta'}">${name}</li>`).join('')}</ol>`;
   };
   const thumbs = (order, most = 4) => {
@@ -374,7 +375,7 @@ const kohiCuentaArea = () => {
       return `${top(`Pedido ${safe(order.name)}`, `${statusOf(order)}. Hecho el ${date(order.processedAt)}.`, back('Mis pedidos', '#pedidos'))}
         ${steps(order)}
         <div class="kq-do">${follow(order)}${button('Volver a comprar', 'repetir', { pedido: order.number }, tracking(order).length ? 'line' : 'full')}</div>
-        <section class="kq-part"><h2>Productos</h2><ul class="kq-lines" role="list">${order.lineItems.nodes.map((line) => `<li class="kq-line"><span class="kq-line__pic">${line.image ? photo(line.image.url, '', 200) : ''}</span><div><h3>${safe(line.title)}</h3><p class="kq-meta">${safe([line.variantTitle, many(line.quantity, 'unidad', 'unidades')].filter(Boolean).join(' · '))}</p></div><p class="kq-price">${money(line.totalPrice)}</p></li>`).join('')}</ul></section>
+        <section class="kq-part"><h2>Productos</h2><ul class="kq-lines" role="list">${order.lineItems.nodes.map((line) => `<li class="kq-line"><span class="kq-line__pic">${line.image ? photo(line.image.url, '', 200) : ''}</span><div><h3>${safe(line.title)}</h3><p class="kq-meta">${safe([line.variantTitle, many(line.quantity, 'unidad', 'unidades')].filter(Boolean).join(' · '))}</p>${asked(line) ? `<p class="kq-meta">${safe(asked(line))}</p>` : ''}</div><p class="kq-price">${money(line.totalPrice)}</p></li>`).join('')}</ul></section>
         <div class="kq-two">
           <section class="kq-part"><h2>Importe</h2><dl class="kq-sums">${sum('Productos', money(order.subtotal))}${order.requiresShipping ? sum('Envío', cents(order.totalShipping) ? money(order.totalShipping) : 'Gratis') : ''}${cents(order.totalRefunded) ? sum('Reembolsado', `−${money(order.totalRefunded)}`) : ''}${sum('Total', money(order.totalPrice))}${cents(order.totalTax) ? sum('Impuestos incluidos', money(order.totalTax)) : ''}${sum('Pago', payment[order.financialStatus])}</dl></section>
           <section class="kq-part"><h2>${order.requiresShipping ? 'Entrega' : 'Entrega digital'}</h2>${order.requiresShipping ? `<p>${(order.shippingAddress?.formatted || []).map(safe).join('<br>')}</p>${shipments(order).map((parcel) => `<p class="kq-meta">Enviado el ${date(parcel.createdAt, false)}${parcel.estimatedDeliveryAt ? `. Entrega prevista: ${date(parcel.estimatedDeliveryAt, false)}` : ''}</p>`).join('')}` : '<p>La descarga está en el correo de confirmación.</p>'}</section>

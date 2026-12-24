@@ -1,0 +1,66 @@
+{%- doc -%}
+  Delivery terms of a cart with products on demand. With both kinds it names what is ready and what is ordered from the
+  supplier, and says that all of it travels together. Prints nothing when everything is in stock.
+  @param {boolean} [sample] - Private sample with example names, never used by the real cart
+  @example
+  {% render 'kohi-cart-plazos' %}
+{%- enddoc -%}
+{%- liquid
+  assign ready = ''
+  assign asked = ''
+  assign terms = ''
+  if sample
+    assign ready = 'Matcha Premium 100 g|'
+    assign asked = 'Matcha Ceremonial 100 g|'
+    assign terms = 'el plazo que confirme el proveedor|'
+  else
+    for line in cart.items
+      if line.requires_shipping != true or line.properties._kc_gift != blank
+        continue
+      endif
+      capture mode
+        render 'kohi-modo', item: line.product, choice: line.variant, quantity: line.quantity
+      endcapture
+      assign mode = mode | strip
+      assign name = line.product.title | remove: '|'
+      unless line.product.has_only_default_variant
+        assign name = name | append: ' ' | append: line.variant.title
+      endunless
+      if mode == 'pedido'
+        assign asked = asked | append: name | append: '|'
+        assign term = line.product.metafields.kohi_suministro.plazo.value | append: '|'
+        unless terms contains term
+          assign terms = terms | append: term
+        endunless
+      elsif mode == 'stock'
+        assign ready = ready | append: name | append: '|'
+      endif
+    endfor
+  endif
+  assign readies = ready | split: '|'
+  assign askeds = asked | split: '|'
+  assign waits = terms | split: '|'
+-%}
+{%- if askeds.size > 0 -%}
+  <section class="kc-plazos" aria-label="Plazos de tu pedido">
+    <h3 class="kc-cart-title">{% if readies.size > 0 %}Este pedido tiene dos plazos{% else %}Tu pedido es bajo pedido{% endif %}</h3>
+    <dl>
+      {%- if readies.size > 0 -%}<div data-dispo="venta"><dt>Disponible para envío</dt><dd>{{ readies | join: ', ' | escape }}</dd></div>{%- endif -%}
+      <div data-dispo="pedido"><dt>Disponible bajo pedido</dt><dd>{{ askeds | join: ', ' | escape }}. Plazo de entrega: {{ waits | join: '; ' | escape }}.</dd></div>
+    </dl>
+    {%- if readies.size > 0 -%}<p>Lo enviamos todo junto cuando llegue lo que pedimos para ti. Si quieres antes lo que ya está disponible, haz dos pedidos: cada uno lleva su envío.</p>{%- else -%}<p>Solicitamos {% if askeds.size == 1 %}este producto{% else %}estos productos{% endif %} a nuestro proveedor especialmente para ti.</p>{%- endif -%}
+    <p>Puedes cancelar sin coste mientras no lo hayamos enviado. <a href="{% render 'kohi-route', destination: 'devoluciones' %}">Cancelaciones y devoluciones</a></p>
+  </section>
+{%- endif -%}
+{% stylesheet %}
+  .kc-plazos { margin: 0 0 20px; padding: 16px 0; border-block: 1px solid color-mix(in srgb, currentColor 22%, transparent); font-size: 0.9375rem; line-height: 1.5; }
+  .kc-plazos dl { display: grid; gap: 10px; margin: 10px 0 12px; }
+  .kc-plazos dt { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+  .kc-plazos dd { margin: 0; padding-inline-start: 16px; }
+  .kc-plazos p { margin: 0; }
+  .kc-plazos p + p { margin-block-start: 6px; }
+  .kc-plazos a { color: inherit; text-underline-offset: 0.3em; }
+  .kc-plazos dt::before, .kc-linea-dispo::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #3f7a4f; }
+  .kc-plazos [data-dispo='pedido'] dt::before, .kc-linea-dispo[data-dispo='pedido']::before { background: #b9791c; }
+  .kc-linea-dispo { display: flex; align-items: baseline; gap: 8px; margin-block-start: 4px; font-size: 0.875rem; line-height: 1.45; }
+{% endstylesheet %}

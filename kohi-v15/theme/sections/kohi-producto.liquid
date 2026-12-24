@@ -1,6 +1,8 @@
 {%- comment -%}
   Page of a tea of the catalogue (metaobject kohi_producto). Every format shows its price. While the tea is sold out the
-  button asks for a notice of that format; when kohi-prod-estado says "venta" the same page sells it with the real cart.
+  button asks for a notice of that format; when kohi-prod-estado says "venta" the same page sells it with the real cart. When it says "pedido", or a format
+  has no stock but an accredited supplier, the button orders it and the line carries its delivery time to the checkout.
+  The setting "muestra" shows that state in an unpublished theme only, without anything that can be bought.
   @example templates/metaobject/kohi_producto.json
 {%- endcomment -%}
 {{ 'kohi-tarjetas.css' | asset_url | stylesheet_tag }}
@@ -18,6 +20,20 @@
   assign v = entry.nutricion.value
 -%}
 {%- capture state -%}{% render 'kohi-prod-estado', entry: entry %}{%- endcapture -%}
+{%- liquid
+  assign term = item.metafields.kohi_suministro.plazo.value
+  assign sample = false
+  if section.settings.muestra and theme.role != 'main'
+    assign sample = true
+    assign state = 'pedido'
+    assign term = 'aquí irá el que confirme el proveedor por escrito'
+  endif
+  assign sells = false
+  if state == 'venta' or state == 'pedido'
+    assign sells = true
+  endif
+  assign first_mode = ''
+-%}
 {%- capture shop_url -%}{% render 'kohi-route', destination: 'catalogo' %}{%- endcapture -%}
 {%- if state == 'oculto' -%}
   <div class="kc kv-none"><h1>Este matcha no está en la tienda</h1><p><a class="kc-btn" href="{{ shop_url }}">Ver todos los matchas</a></p></div>
@@ -29,7 +45,10 @@
       assign cents = row[2]
       assign id = ''
       assign can = true
-      if state == 'venta'
+      assign mode = ''
+      if sample
+        assign mode = 'pedido'
+      elsif sells
         assign can = false
         for variant in item.variants
           if variant.sku == row[3]
@@ -41,6 +60,10 @@
             if variant.available and gate == 'open' or variant.available and gate == 'mixed'
               assign can = true
               assign id = variant.id
+              capture mode
+                render 'kohi-modo', item: item, choice: variant
+              endcapture
+              assign mode = mode | strip
             endif
           endif
         endfor
@@ -54,9 +77,10 @@
       if can and picked == false
         assign on = true
         assign picked = true
+        assign first_mode = mode
       endif
     -%}
-    <label><input type="radio" name="id" value="{% if state == 'venta' %}{{ id }}{% else %}{{ row[0] | escape }}{% endif %}" data-formato data-cents="{{ cents }}" data-kilo="{{ kilo | money_without_currency }}" data-tazas="{{ row[4] }}" data-envase="{{ row[1] | downcase | escape }}" data-sku="{{ row[3] | escape }}"{% if on %} checked{% endif %}{% unless can %} disabled{% endunless %}><span><b>{{ row[0] | escape }}</b><small>{{ cents | money_without_currency }}&nbsp;€</small>{% unless can %}<em>Agotado</em>{% endunless %}</span></label>
+    <label><input type="radio" name="id" value="{% if sells %}{{ id }}{% else %}{{ row[0] | escape }}{% endif %}" data-formato data-cents="{{ cents }}" data-kilo="{{ kilo | money_without_currency }}" data-tazas="{{ row[4] }}" data-envase="{{ row[1] | downcase | escape }}" data-sku="{{ row[3] | escape }}"{% if mode != blank %} data-modo="{{ mode }}"{% endif %}{% if on %} checked{% endif %}{% unless can %} disabled{% endunless %}><span><b>{{ row[0] | escape }}</b><small>{{ cents | money_without_currency }}&nbsp;€</small>{% unless can %}<em>No disponible</em>{% endunless %}</span></label>
   {%- endfor -%}
 {%- endcapture -%}
 <article class="kc kl-one kv" data-kv data-estado="{{ state }}" data-vasos="{% if first_family contains 'Latte' or first_family contains 'Collagen' %}vasos{% else %}tazas{% endif %}">
@@ -66,22 +90,31 @@
     {%- if entry.video.value != blank -%}<figure>{% render 'kohi-film', video: entry.video.value, alt: '', sizes: '(min-width: 990px) 48vw, 88vw', ratio: 1.3333 %}</figure>{%- endif -%}
   </div>
   <div class="kv-text">
-    <p class="kv-state">{% if state == 'venta' %}Disponible{% else %}Agotado temporalmente{% endif %}</p>
+    {%- if sells -%}
+      <div data-solo="stock"{% if first_mode != 'stock' %} hidden{% endif %}>{% render 'kohi-dispo', state: 'venta' %}</div><div data-solo="pedido"{% if first_mode != 'pedido' %} hidden{% endif %}>{% render 'kohi-dispo', state: 'pedido' %}</div>
+    {%- else -%}{% render 'kohi-dispo', state: 'agotado' %}{%- endif -%}
     <h1>{{ name | escape }}</h1>
     <p class="kl-one__line">{{ entry.frase.value | escape }}</p>
-    {%- if state == 'venta' -%}<form class="kv-buy" method="post" action="{{ routes.cart_add_url }}" data-kc-compra data-name="{{ name | escape }}" data-error="{{ 'kc.rec_error' | t | escape }}">{%- else -%}<div class="kv-buy">{%- endif -%}
+    {%- if sells -%}<form class="kv-buy" method="post" action="{{ routes.cart_add_url }}" data-kc-compra data-name="{{ name | escape }}" data-error="{{ 'kc.rec_error' | t | escape }}">{%- else -%}<div class="kv-buy">{%- endif -%}
       <p class="kv-now"><strong data-precio>{{ rows[0][2] | money_without_currency }}&nbsp;€</strong> <span data-detalle></span></p>
       <fieldset class="kv-sizes"><legend>Formato</legend><div>{{ formats }}</div></fieldset>
       <div class="kv-qty"><label for="kv-qty">Cantidad</label><div><button type="button" data-step="-1" aria-label="Quitar uno">−</button><input id="kv-qty" type="number" name="quantity" value="1" min="1" max="20" inputmode="numeric"><button type="button" data-step="1" aria-label="Añadir uno">+</button></div><p data-total aria-live="polite"></p></div>
-      {%- if state == 'venta' -%}
-        <button type="submit" class="kc-btn">Añadir al carrito</button>
-        <button type="submit" class="kc-btn kc-btn--line" data-pagar>Comprar ahora</button>
+      {%- if sells -%}
+        <div class="kv-do" data-solo="stock"{% if first_mode != 'stock' %} hidden{% endif %}><button type="submit" class="kc-btn">Añadir al carrito</button><button type="submit" class="kc-btn kc-btn--line" data-pagar>Comprar ahora</button></div>
+        <div class="kv-do" data-solo="pedido"{% if first_mode != 'pedido' %} hidden{% endif %}>
+          <input type="hidden" name="properties[Disponibilidad]" value="Bajo pedido. Plazo de entrega: {{ term | escape }}" data-nota{% if first_mode != 'pedido' %} disabled{% endif %}>
+          <p>Solicitamos este producto a nuestro proveedor especialmente para ti.</p>
+          <p><strong>Plazo de entrega:</strong> {{ term | escape }}.</p>
+          <button type="submit" class="kc-btn">Realizar pedido</button>
+          <p class="kv-small">Se añade a tu carrito y lo confirmas al pagar. Puedes cancelarlo sin coste mientras no lo hayamos enviado. <a href="{% render 'kohi-route', destination: 'devoluciones' %}">Cancelaciones y devoluciones</a></p>
+        </div>
         <p class="kv-say" role="status" data-say></p>
       {%- else -%}
-        <button type="button" class="kc-btn" data-seguir="{{ handle }}" aria-pressed="false"><span data-texto data-largo>Avísame cuando vuelva a estar disponible</span></button>
-        <p class="kv-say">Ahora no se puede comprar. Te escribimos cuando vuelva. <a href="{% render 'kohi-route', destination: 'formatos' %}#premium">Ver Matcha Premium</a></p>
+        <button type="button" class="kc-btn" data-seguir="{{ handle }}" aria-pressed="false"><span data-texto data-largo>Avísame cuando esté disponible</span></button>
+        <p class="kv-say">Ahora no se puede comprar. Te escribimos el día que se pueda. <a href="{% render 'kohi-route', destination: 'formatos' %}#premium">Ver Matcha Premium</a></p>
       {%- endif -%}
-    {%- if state == 'venta' -%}</form>{%- else -%}</div>{%- endif -%}
+    {%- if sells -%}</form>{%- else -%}</div>{%- endif -%}
+    {%- if sample -%}<p class="kv-care"><strong>Muestra privada.</strong> Así se verá un producto bajo pedido. Todavía no hay ninguno con suministro acreditado y desde aquí no se puede comprar.</p>{%- endif -%}
     {%- if pending -%}<p class="kv-care"><strong>Vista privada.</strong> Falta el documento que acredita {% if handle contains 'japones' %}el origen japonés y {% endif %}la certificación ecológica. Hasta tenerlo, esta ficha no se ve en la tienda publicada ni se puede vender.</p>{%- endif -%}
     <div class="kv-copy">{{ entry.descripcion.value | escape | newline_to_br }}</div>
     {%- if entry.caracteristicas.value.size > 0 -%}<dl class="kv-facts">{%- for fact in entry.caracteristicas.value -%}{%- assign bit = fact | split: '|' -%}<div><dt>{{ bit[0] | escape }}</dt><dd>{{ bit[1] | escape }}</dd></div>{%- endfor -%}</dl>{%- endif -%}
@@ -122,11 +155,11 @@
 {%- unless pending -%}
   {%- assign low = rows[0][2] -%}{%- assign high = low -%}
   {%- for row in rows -%}{%- if row[2] < low -%}{%- assign low = row[2] -%}{%- endif -%}{%- if row[2] > high -%}{%- assign high = row[2] -%}{%- endif -%}{%- endfor -%}
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":{{ name | prepend: 'KOHI & CHA ' | json }},"description":{{ entry.descripcion.value | newline_to_br | strip_html | strip_newlines | json }},"image":{{ entry.foto.value | image_url: width: 1440 | prepend: 'https:' | json }},"url":{{ request.origin | append: entry.system.url | json }},"category":{{ first_family | json }},"brand":{"@type":"Brand","name":"KOHI & CHA"},"offers":{"@type":"AggregateOffer","priceCurrency":{{ cart.currency.iso_code | json }},"lowPrice":"{{ low | divided_by: 100.0 | round: 2 }}","highPrice":"{{ high | divided_by: 100.0 | round: 2 }}","offerCount":{{ rows.size }},"availability":"https://schema.org/{% if state == 'venta' %}InStock{% else %}OutOfStock{% endif %}"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":{{ name | prepend: 'KOHI & CHA ' | json }},"description":{{ entry.descripcion.value | newline_to_br | strip_html | strip_newlines | json }},"image":{{ entry.foto.value | image_url: width: 1440 | prepend: 'https:' | json }},"url":{{ request.origin | append: entry.system.url | json }},"category":{{ first_family | json }},"brand":{"@type":"Brand","name":"KOHI & CHA"},"offers":{"@type":"AggregateOffer","priceCurrency":{{ cart.currency.iso_code | json }},"lowPrice":"{{ low | divided_by: 100.0 | round: 2 }}","highPrice":"{{ high | divided_by: 100.0 | round: 2 }}","offerCount":{{ rows.size }},"availability":"https://schema.org/{% if state == 'venta' %}InStock{% elsif state == 'pedido' and sample == false %}BackOrder{% else %}OutOfStock{% endif %}"}}</script>
 {%- endunless -%}
 {% render 'kohi-avisos-app' %}
 <script src="{{ 'kohi-tienda.js' | asset_url }}" defer="defer"></script>
-{%- if state == 'venta' %}<script src="{{ 'kohi-compra-rapida.js' | asset_url }}" type="module"></script>{% endif -%}
+{%- if sells %}<script src="{{ 'kohi-compra-rapida.js' | asset_url }}" type="module"></script>{% endif -%}
 {%- endif -%}
 {% stylesheet %}
   .kc.kv { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(24px, 4.6vw, 76px); padding: clamp(12px, 1.6vw, 28px) var(--kc-rail) clamp(40px, 5vw, 80px); color: var(--kc-ink); }
@@ -161,6 +194,11 @@
   .kc.kv .kv-buy .kc-btn { width: 100%; min-height: 52px; margin: 0; }
   .kc.kv .kv-buy .kc-btn--line { border-color: var(--kc-tea); background: transparent; color: var(--kc-tea); }
   .kc.kv .kv-buy [aria-pressed='true'].kc-btn { background: transparent; border-color: var(--kc-tea); color: var(--kc-tea); }
+  .kv-do { display: grid; gap: 14px; }
+  .kv-do[hidden], .kv-text > [hidden] { display: none; }
+  .kc.kv .kv-do p { margin: 0; line-height: 1.5; }
+  .kc.kv .kv-do .kv-small { font-size: 0.9375rem; }
+  .kv-do a { color: inherit; text-underline-offset: 0.3em; }
   .kc.kv .kv-say { margin: 0; font-size: 0.9375rem; line-height: 1.5; }
   .kv-say:empty { display: none; }
   .kc.kv .kv-care { margin: 0 0 20px; padding: 12px 14px; background: var(--kc-linen); font-size: 0.9375rem; line-height: 1.5; }
@@ -190,5 +228,5 @@
   }
 {% endstylesheet %}
 {% schema %}
-{ "name": "KOHI · Ficha de matcha", "settings": [] }
+{ "name": "KOHI · Ficha de matcha", "settings": [{ "type": "checkbox", "id": "muestra", "label": "Muestra de bajo pedido", "info": "Solo se ve en temas sin publicar." }] }
 {% endschema %}

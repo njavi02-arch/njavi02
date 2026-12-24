@@ -140,7 +140,7 @@
             <div><dt>Formatos</dt><dd>{% for size in sizes %}{% assign grams = size | strip | plus: 0 %}{% if grams >= 1000 %}{{ grams | divided_by: 1000 }}&nbsp;kg{% else %}{{ grams }}&nbsp;g{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</dd></div>
             {% if lowest > 0 %}<div><dt>Precio</dt><dd>Desde {{ lowest | money_without_currency | append: ' €' }}</dd></div>{% endif %}
           </dl>
-          {% if way != blank %}<p class="kfr-way" aria-hidden="true">{% if soon %}Agotado temporalmente. Ver ficha{% elsif way contains '#premium' %}Ver formatos y precios{% else %}Comprar{% endif %}</p>{% endif %}
+          {% if way != blank %}<p class="kfr-way" aria-hidden="true">{% if soon %}Temporalmente no disponible. Ver ficha{% elsif way contains '#premium' %}Ver formatos y precios{% else %}Comprar{% endif %}</p>{% endif %}
         </li>
       {% endfor %}
     </ul>

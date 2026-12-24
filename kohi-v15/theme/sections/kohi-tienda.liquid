@@ -10,6 +10,7 @@
   assign families = 'Matcha Ceremonial|ceremonial,Matcha Ecológico|ecologico,Matcha Japonés|japones,Matcha Culinario|culinario,Matcha Lattes & Flavours|flavours,Matcha Collagen|collagen' | split: ','
   assign shown = 0
   assign waiting = false
+  assign asked = 0
 -%}
 {%- capture tea -%}{% render 'kohi-route', destination: 'formatos' %}#premium{%- endcapture -%}
 {%- capture cards -%}
@@ -38,7 +39,7 @@
     <li class="kq-card kv-card kv-card--first" data-familias="matcha-premium" data-estado="{% if ready %}venta{% else %}agotado{% endif %}">
       <a class="kq-card__pic" href="{{ tea }}" tabindex="-1" aria-hidden="true">{{ images['8ad388592266_user-a8us9nbgnaaqiazo7omk17zv52b0a96dbede4264ae5eefa3c2c503dbmntdatafilesmuestras_premium_de_matcha_en_frascos.png'] | image_url: width: 1440 | image_tag: loading: 'eager', widths: '360,540,750,1080,1440', sizes: '(min-width: 990px) 60vw, 92vw', alt: '' }}</a>
       <div class="kq-card__text">
-        <p class="kv-state">{% if ready %}Disponible{% else %}Agotado temporalmente{% endif %}</p>
+        {% if ready %}{% render 'kohi-dispo', state: 'venta' %}{% else %}{% render 'kohi-dispo', state: 'agotado' %}{% endif %}
         <h3><a href="{{ tea }}">Matcha Premium</a></h3>
         <p class="kv-line">Versátil y de sabor redondo. Para tomarlo solo, con leche o en la cocina.</p>
         <p class="kv-price">Desde {{ cents | money_without_currency }}&nbsp;€</p>
@@ -53,6 +54,7 @@
       {%- if state == 'oculto' -%}{%- continue -%}{%- endif -%}
       {%- assign shown = shown | plus: 1 -%}
       {%- if entry.documentacion.value == 'Pendiente' -%}{%- assign waiting = true -%}{%- endif -%}
+      {%- if state == 'pedido' -%}{%- assign asked = asked | plus: 1 -%}{%- endif -%}
       {% render 'kohi-prod-card', entry: entry, state: state %}
     {%- endif -%}
   {%- endfor -%}
@@ -65,11 +67,12 @@
   {%- if s.family == blank -%}
     <div class="kv-chips"><div role="group" aria-label="Filtrar por familia">
       <button type="button" data-filtro="" aria-pressed="true">Todos</button>
-      <button type="button" data-filtro="disponible" aria-pressed="false">Disponible ahora</button>
+      <button type="button" data-filtro="disponible" aria-pressed="false">En stock</button>
+      {%- if asked > 0 -%}<button type="button" data-filtro="bajo-pedido" aria-pressed="false">Bajo pedido</button>{%- endif -%}
       {%- for row in families -%}{%- assign bit = row | split: '|' -%}{%- capture many -%}{% render 'kohi-fam-hay', family: bit[0] %}{%- endcapture -%}{%- if many != '0' -%}<button type="button" data-filtro="{{ bit[0] | handleize }}" aria-pressed="false">{{ bit[0] | remove_first: 'Matcha ' | escape }}</button>{%- endif -%}{%- endfor -%}
     </div><p data-cuantos role="status">{{ shown }} productos</p></div>
   {%- endif -%}
-  {%- if shown > 0 -%}<section class="kq-list" aria-label="Productos"><ul role="list" data-cuantas="{{ shown }}">{{ cards }}</ul></section>
+  {%- if shown > 0 -%}<section class="kq-list" aria-label="Productos"><ul role="list" data-cuantas="{{ shown }}">{{ cards }}</ul><p class="kl-none" data-vacio hidden>Ahora mismo no hay nada en este filtro. Puedes pedir que te avisemos desde cada producto.</p></section>
   {%- else -%}<p class="kl-none">Ahora mismo no hay ningún producto de esta familia. <a href="{% render 'kohi-route', destination: 'catalogo' %}">Ver todos los matchas</a></p>{%- endif -%}
   {%- if waiting -%}<p class="kq-note"><strong>Vista privada.</strong> Los productos ecológicos y japoneses se ven aquí, pero no aparecerán en la tienda publicada hasta tener su certificado.</p>{%- endif -%}
   {%- if s.note != blank -%}<p class="kq-note">{{ s.note | escape }}</p>{%- endif -%}

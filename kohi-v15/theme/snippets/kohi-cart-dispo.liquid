@@ -1,0 +1,11 @@
+{%- doc -%}
+  Availability of a line of the cart, read from Shopify and not from what the form sent.
+  @param {line_item} line - Line of the cart
+  @example
+  {% render 'kohi-cart-dispo', line: item %}
+{%- enddoc -%}
+{%- if line.requires_shipping -%}
+  {%- capture mode -%}{% render 'kohi-modo', item: line.product, choice: line.variant, quantity: line.quantity %}{%- endcapture -%}
+  {%- if mode == 'stock' -%}<small class="kc-linea-dispo" data-dispo="venta">Disponible para envío</small>
+  {%- elsif mode == 'pedido' -%}<small class="kc-linea-dispo" data-dispo="pedido">Bajo pedido. Plazo de entrega: {{ line.product.metafields.kohi_suministro.plazo.value | escape }}</small>{%- endif -%}
+{%- endif -%}

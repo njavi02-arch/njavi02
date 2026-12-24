@@ -1,0 +1,185 @@
+{%- comment -%}
+  Labelled demo of the cart. It uses the real snippets and the theme settings with an example order.
+  Nothing here reaches the cart, a discount or the checkout. Template: index.kc-cesta.json, never indexed.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign unit = s.price | times: 100 | round
+  assign rate = 100 | minus: s.off
+-%}
+<div class="kc kc-demo" data-kc-demo data-q="{{ s.start }}" data-c="0">
+  <p class="kc-demo__flag"><strong>Demostración.</strong> Los regalos, el código y los importes son propuestas sin activar. Nada de esta página se puede comprar.</p>
+  <div class="kc-demo__cart">
+    <h1>Tu ritual</h1>
+    {%- if theme.role != 'main' -%}{% render 'kohi-cart-plazos', sample: true %}{%- endif -%}
+    {% for c in (0..1) %}<div data-c="{{ c }}" hidden>{% if c == 1 %}{% render 'kohi-cart-campaign', demo: true, demo_applied: true %}{% else %}{% render 'kohi-cart-campaign', demo: true %}{% endif %}</div>{% endfor %}
+    {% for q in (1..5) %}{% for c in (0..1) %}
+      {% assign total = unit | times: q %}
+      {% if c == 1 %}{% assign total = total | times: rate | divided_by: 100.0 | round %}{% endif %}
+      <div data-q="{{ q }}" data-c="{{ c }}" hidden>{% if c == 1 %}{% render 'kohi-cart-goals', demo: total, coded: true %}{% else %}{% render 'kohi-cart-goals', demo: total %}{% endif %}</div>
+    {% endfor %}{% endfor %}
+
+    <div class="kc-line">
+      <div class="kc-line__pic">{% if s.photo != blank %}{{ s.photo | image_url: width: 360 | image_tag: sizes: '92px', widths: '92,184,276,360', alt: s.photo.alt }}{% endif %}</div>
+      <div class="kc-line__copy">
+        <p class="kc-line__name">{{ s.name | escape }}</p>
+        <p>{{ s.format | escape }}</p>
+        <div class="kc-line__qty" role="group" aria-label="Cantidad"><button type="button" data-kc-demo-less aria-label="Quitar una unidad">−</button><output aria-live="polite">{{ s.start }}</output><button type="button" data-kc-demo-more aria-label="Añadir una unidad">+</button></div>
+      </div>
+      <div class="kc-line__price">
+        {% for q in (1..5) %}{% assign full = unit | times: q %}
+          <span data-q="{{ q }}" data-c="0" hidden>{{ full | money }}</span>
+          <span data-q="{{ q }}" data-c="1" hidden><s>{{ full | money }}</s> {{ full | times: rate | divided_by: 100.0 | round | money }}</span>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% for q in (1..5) %}{% for c in (0..1) %}
+      {% assign total = unit | times: q %}
+      {% if c == 1 %}{% assign total = total | times: rate | divided_by: 100.0 | round %}{% endif %}
+      {%- capture records -%}{%- if c == 1 -%}{%- render 'kohi-goals', demo: total, coded: true -%}{%- else -%}{%- render 'kohi-goals', demo: total -%}{%- endif -%}{%- endcapture -%}
+      {% assign rows = records | strip | split: '~' %}
+      {% if records contains '|won' %}
+      <div data-q="{{ q }}" data-c="{{ c }}" hidden>
+        {% assign gifts = 0 %}
+        {% for row in rows %}
+          {% assign part = row | split: '|' %}
+          {% if part[1] == 'ship' or part[2] != 'won' %}{% continue %}{% endif %}
+          {% assign key = 'kc_g' | append: part[1] %}
+          {% assign k_name = key | append: '_name' %}{% assign k_kind = key | append: '_kind' %}{% assign k_ref = key | append: '_ref' %}{% assign k_image = key | append: '_image' %}
+          {% if gifts == 0 %}<h2 class="kc-cart-title">Regalos de nuestra parte</h2>{% endif %}
+          {% assign gifts = gifts | plus: 1 %}
+          <div class="kc-line kc-line--gift">
+            <div class="kc-line__pic">{% if settings[k_image] != blank %}{{ settings[k_image] | image_url: width: 360 | image_tag: loading: 'lazy', sizes: '92px', widths: '92,184,276,360', alt: '' }}{% endif %}</div>
+            <div class="kc-line__copy">
+              <p class="kc-line__name">{{ settings[k_name] | escape }}</p>
+              <p>{{ settings[k_kind] | escape }}</p>
+              <p class="kc-gift-tag">Regalo exclusivo</p>
+              <p>1 ud.</p>
+            </div>
+            <div class="kc-line__price"><s>{{ settings[k_ref] | times: 100 | round | money }}</s> <strong>{{ 0 | money }}</strong></div>
+          </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    {% endfor %}{% endfor %}
+
+    {% if section.blocks.size > 0 %}
+      <div class="kc-v3-cart-next">
+        <h2 class="kc-cart-title">Completa tu ritual</h2>
+        {% for block in section.blocks %}
+          <div class="kc-rec" {{ block.shopify_attributes }}>
+            <span class="kc-rec__pic">{% if block.settings.photo != blank %}{{ block.settings.photo | image_url: width: 192 | image_tag: loading: 'lazy', sizes: '72px', widths: '96,144,192', alt: '' }}{% endif %}</span>
+            <div class="kc-rec__copy"><strong>{{ block.settings.name | escape }}</strong><span>{{ block.settings.format | escape }} · {{ block.settings.price | times: 100 | round | money }}</span></div>
+            <button type="button" data-kc-demo-add>Añadir</button>
+            <p class="kc-rec__msg" role="status"></p>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% if settings.kc_cart_club %}{% render 'kohi-cart-club' %}{% endif %}
+
+    <h2 class="kc-cart-title kc-demo__sum">Resumen</h2>
+    {% for q in (1..5) %}{% for c in (0..1) %}
+      {% assign full = unit | times: q %}{% assign total = full %}
+      {% if c == 1 %}{% assign total = full | times: rate | divided_by: 100.0 | round %}{% endif %}
+      {%- capture records -%}{%- if c == 1 -%}{%- render 'kohi-goals', demo: total, coded: true -%}{%- else -%}{%- render 'kohi-goals', demo: total -%}{%- endif -%}{%- endcapture -%}
+      {%- liquid
+        assign rows = records | strip | split: '~'
+        assign gifts = 0
+        assign value = 0
+        for row in rows
+          assign part = row | split: '|'
+          if part[1] != 'ship' and part[2] == 'won'
+            assign k_ref = 'kc_g' | append: part[1] | append: '_ref'
+            assign gifts = gifts | plus: 1
+            assign ref = settings[k_ref] | times: 100 | round
+            assign value = value | plus: ref
+          endif
+        endfor
+      -%}
+      <div data-q="{{ q }}" data-c="{{ c }}" hidden>
+        <dl class="kc-rows">
+          <div><dt>Productos</dt><dd>{{ full | money }}</dd></div>
+          {% if c == 1 %}<div><dt>Código {{ settings.kc_camp_code | escape }}</dt><dd>−{{ full | minus: total | money }}</dd></div>{% endif %}
+          {% if gifts > 0 %}<div><dt>{% if gifts == 1 %}1 regalo{% else %}{{ gifts }} regalos{% endif %} <small>valor propuesto {{ value | money }}</small></dt><dd>{{ 0 | money }}</dd></div>{% endif %}
+          <div><dt>Envío</dt><dd>{% if records contains '|ship|won' %}Gratuito{% else %}Se calcula al pagar{% endif %}</dd></div>
+        </dl>
+        <div class="kc-demo__pay">
+          <p><span>Total</span><strong>{{ total | money }}</strong></p>
+          <button type="button" aria-disabled="true">Finalizar compra · {{ total | money }}</button>
+        </div>
+      </div>
+    {% endfor %}{% endfor %}
+  </div>
+</div>
+<script>
+  (() => {
+    const demo = document.querySelector('[data-kc-demo]');
+    const show = () => {
+      for (const part of demo.querySelectorAll('[data-q],[data-c]'))
+        part.hidden = (part.dataset.q && part.dataset.q !== demo.dataset.q) || (part.dataset.c && part.dataset.c !== demo.dataset.c);
+      demo.querySelector('output').textContent = demo.dataset.q;
+      demo.querySelector('[data-kc-demo-less]').disabled = demo.dataset.q === '1';
+      demo.querySelector('[data-kc-demo-more]').disabled = demo.dataset.q === '5';
+    };
+    demo.addEventListener('click', (event) => {
+      const has = (name) => event.target.closest(`[data-kc-demo-${name}]`);
+      if (has('less')) demo.dataset.q = Math.max(1, demo.dataset.q - 1);
+      if (has('more')) demo.dataset.q = Math.min(5, Number(demo.dataset.q) + 1);
+      if (has('code')) demo.dataset.c = '1';
+      if (has('add')) has('add').parentElement.querySelector('.kc-rec__msg').textContent = 'En la demostración no se añaden productos.';
+      show();
+    });
+    show();
+  })();
+</script>
+{% stylesheet %}
+  .kc-demo { padding: clamp(20px, 3vw, 48px) var(--kc-rail) clamp(48px, 7vw, 96px); background: var(--kc-linen); }
+  .kc-demo [hidden] { display: none; }
+  .kc-demo__flag, .kc-demo__cart { max-width: 560px; margin-inline: auto; }
+  .kc .kc-demo__flag { margin-block: 0 20px; font-size: 0.9375rem; }
+  .kc-demo__cart { padding: clamp(20px, 3vw, 36px); background: var(--kc-cart-bg, #faf7f0); }
+  .kc-demo .kc-demo__cart h1 { margin: 0 0 18px; font: 400 2.5rem/1.05 var(--kc-book); letter-spacing:-.015em; }
+  .kc-demo .kc-cart-club, .kc-demo .kc-v3-cart-next .kc-rec__pic { background: var(--kc-linen); }
+  .kc-line { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 0 16px; padding-block: 16px; border-block-start: 1px solid var(--kc-line); font: 400 0.9375rem/1.45 var(--font-body--family); }
+  .kc-line__pic { aspect-ratio: 4 / 5; background: var(--kc-linen); }
+  .kc-line__pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .kc .kc-line p { margin: 0; }
+  .kc .kc-line__name { font-size: 1rem; font-weight: 500; }
+  .kc-line__price { text-align: end; font-variant-numeric: tabular-nums; }
+  .kc-line__price s { display: block; }
+  .kc-line__price strong { font-weight: 500; }
+  .kc-line__qty { display: inline-flex; align-items: center; margin-block-start: 10px; border: 1px solid var(--kc-line); }
+  .kc-line__qty button { width: 44px; height: 44px; border: 0; background: none; color: inherit; font: 400 1.25rem/1 var(--font-body--family); cursor: pointer; }
+  .kc-line__qty button:disabled { opacity: 0.35; cursor: default; }
+  .kc-line__qty output { min-width: 28px; text-align: center; font-variant-numeric: tabular-nums; }
+  .kc-line + [data-q] .kc-cart-title, .kc-demo [data-q] > .kc-cart-title { padding-block: 10px 14px; }
+  .kc-demo .kc-v3-cart-next { margin-block-start: 8px; }
+  .kc-demo .kc-rec__copy strong { display: block; font-weight: 500; }
+  .kc-demo__sum { padding-block: 16px 8px; }
+  .kc-demo__pay { margin-block-start: 12px; padding-block: 14px; border-block-start: 1px solid var(--kc-line); background: var(--kc-cart-bg, #faf7f0); }
+  .kc .kc-demo__pay p { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 10px; }
+  .kc-demo__pay p strong { font-size: 1.375rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .kc-demo__pay button { width: 100%; min-height: 56px; border: 0; border-radius: 0; background: var(--kc-win); color: #faf7f0; font: 500 1rem/1.3 var(--font-body--family); letter-spacing: 0.02em; cursor: default; }
+  .kc-demo :focus-visible { outline: 2px solid var(--kc-win); outline-offset: 3px; }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Demo de la cesta",
+  "settings": [
+    { "type": "image_picker", "id": "photo", "label": "Fotografía" },
+    { "type": "text", "id": "name", "label": "Producto" },
+    { "type": "text", "id": "format", "label": "Formato" },
+    { "type": "number", "id": "price", "label": "Precio (€)" },
+    { "type": "number", "id": "off", "label": "Descuento de la campaña (%)", "default": 20 },
+    { "type": "range", "id": "start", "label": "Unidades al abrir", "min": 1, "max": 5, "step": 1, "default": 3 }
+  ],
+  "blocks": [{ "type": "item", "name": "Recomendación", "settings": [
+    { "type": "image_picker", "id": "photo", "label": "Fotografía" },
+    { "type": "text", "id": "name", "label": "Producto" },
+    { "type": "text", "id": "format", "label": "Formato" },
+    { "type": "number", "id": "price", "label": "Precio (€)" }
+  ] }]
+}
+{% endschema %}

@@ -53,7 +53,7 @@
       {%- assign count = count | plus: 1 -%}
       <li><a href="{{ entry.system.url }}">
         {%- unless brief -%}<span class="kc-busca__pic">{%- if entry.foto.value != blank -%}{{ entry.foto.value | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120,240', sizes: '88px', alt: '' }}{%- endif -%}</span>{%- endunless -%}
-        <span class="kc-busca__name">{{ entry.nombre.value | escape }}</span> <span class="kc-busca__kind">{% assign rows = entry.formatos.value %}Desde {{ rows[0][2] | money_without_currency }}&nbsp;€{% if state != 'venta' %}. Agotado{% endif %}</span></a></li>
+        <span class="kc-busca__name">{{ entry.nombre.value | escape }}</span> <span class="kc-busca__kind">{% assign rows = entry.formatos.value %}Desde {{ rows[0][2] | money_without_currency }}&nbsp;€{% if state == 'venta' %}. Disponible para envío{% elsif state == 'pedido' %}. Bajo pedido{% else %}. No disponible ahora{% endif %}</span></a></li>
     {%- endfor -%}
     {%- assign launches = metaobjects.kohi_lanzamiento.values | sort: 'orden' -%}
     {%- for entry in launches -%}

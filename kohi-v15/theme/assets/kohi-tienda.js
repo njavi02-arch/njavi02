@@ -9,7 +9,13 @@
       const size = page.querySelector('[data-formato]:checked');
       if (!size) return;
       const many = Math.max(1, Math.min(Number(amount.max), Number.parseInt(amount.value, 10) || 1));
-      const { cents, kilo, tazas, envase } = size.dataset;
+      const { cents, kilo, tazas, envase, modo } = size.dataset;
+      /* A format we have and one we order can share the page: the state, the terms, the button and the note of the line follow the choice. */
+      if (modo) {
+        for (const part of page.querySelectorAll('[data-solo]')) part.hidden = part.dataset.solo !== modo;
+        const note = page.querySelector('[data-nota]');
+        if (note) note.disabled = modo !== 'pedido';
+      }
       page.querySelector('[data-precio]').textContent = euros(Number(cents));
       page.querySelector('[data-detalle]').textContent = `${envase[0].toUpperCase()}${envase.slice(1)}, ${kilo}\u00a0€/kg. IVA incluido.`;
       const cups = Number(tazas) * many;
@@ -35,11 +41,12 @@
   const show = (name, keep) => {
     let total = 0;
     for (const card of cards) {
-      const on = !name || (name === 'disponible' ? card.dataset.estado === 'venta' : card.dataset.familias.split(' ').includes(name));
+      const on = !name || (name === 'disponible' ? card.dataset.estado === 'venta' : name === 'bajo-pedido' ? card.dataset.estado === 'pedido' : card.dataset.familias.split(' ').includes(name));
       card.hidden = !on;
       if (on) total += 1;
     }
     list.dataset.cuantas = total;
+    shop.querySelector('[data-vacio]').hidden = total > 0;
     for (const chip of chips) chip.setAttribute('aria-pressed', String(chip.dataset.filtro === name));
     say.textContent = `${total} ${total === 1 ? 'producto' : 'productos'}`;
     if (keep) history.replaceState(null, '', name ? `#familia-${name}` : location.pathname + location.search);

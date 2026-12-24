@@ -12,6 +12,7 @@
         assign low = 0
         assign many = 0
         assign ready = false
+        assign asked = false
         for entry in metaobjects.kohi_producto.values
           assign mine = entry.familias.value
           if mine contains b.family
@@ -28,6 +29,8 @@
               endif
               if state == 'venta'
                 assign ready = true
+              elsif state == 'pedido'
+                assign asked = true
               endif
             endif
           endif
@@ -37,7 +40,7 @@
         endif
       -%}
       {%- capture link -%}{% render 'kohi-route', destination: b.path %}{%- endcapture -%}
-      <li {{ block.shopify_attributes }}><a href="{{ link }}"><span class="kc-fam__pic">{% if b.photo != blank %}{{ b.photo | image_url: width: 1080 | image_tag: loading: 'lazy', widths: '240,360,480,720,1080', sizes: '(min-width: 990px) 31vw, 46vw', alt: '' }}{% endif %}</span><strong>{{ b.title | escape }}</strong><span>{{ b.copy | escape }}</span><small>Desde {{ low | money_without_currency }}&nbsp;€. {% if ready %}Disponible{% else %}Agotado temporalmente{% endif %}</small></a></li>
+      <li {{ block.shopify_attributes }}><a href="{{ link }}"><span class="kc-fam__pic">{% if b.photo != blank %}{{ b.photo | image_url: width: 1080 | image_tag: loading: 'lazy', widths: '240,360,480,720,1080', sizes: '(min-width: 990px) 31vw, 46vw', alt: '' }}{% endif %}</span><strong>{{ b.title | escape }}</strong><span>{{ b.copy | escape }}</span><small>Desde {{ low | money_without_currency }}&nbsp;€. {% if ready %}Disponible para envío{% elsif asked %}Disponible bajo pedido{% else %}Temporalmente no disponible{% endif %}</small></a></li>
     {%- endfor -%}
   </ul>
 </section>

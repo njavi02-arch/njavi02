@@ -52,6 +52,8 @@ document.addEventListener('submit', async (event) => {
   const id = form.elements.id.value;
   const most = Number(amount?.max) || 50;
   const quantity = Math.max(1, Math.min(most, Number.parseInt(amount?.value, 10) || 1));
+  const notes = Object.fromEntries([...new FormData(form)].filter(([key]) => key.startsWith('properties[')).map(([key, value]) => [key.slice(11, -1), value]));
+  const extra = Object.keys(notes).length ? { properties: notes } : {};
   if (!id) { say.textContent = 'Este formato no está a la venta ahora mismo.'; return; }
   if (!navigator.onLine) { say.textContent = OFFLINE; return; }
   const sections = [...document.querySelectorAll('cart-items-component')].map((el) => el.dataset.sectionId).filter(Boolean).join(',');
@@ -73,7 +75,7 @@ document.addEventListener('submit', async (event) => {
 
   if (now) {
     try {
-      await ask(Theme.routes.cart_add_url, { items: [{ id: Number(id), quantity }] });
+      await ask(Theme.routes.cart_add_url, { items: [{ id: Number(id), quantity, ...extra }] });
       await withCode(form.dataset.code);
       toCheckout();
       setTimeout(() => { free(); say.innerHTML = `El pago no se ha abierto. <a href="${window.Shopify?.routes?.root || '/'}checkout">Abrir el pago</a>`; }, 12000);
@@ -86,7 +88,7 @@ document.addEventListener('submit', async (event) => {
 
   form.dispatchEvent(new CartLinesUpdateEvent({ action: 'add', context: 'product', lines: [{ merchandiseId: id, quantity }], promise: pending.promise }));
   try {
-    const added = await ask(Theme.routes.cart_add_url, { items: [{ id: Number(id), quantity }], ...redraw });
+    const added = await ask(Theme.routes.cart_add_url, { items: [{ id: Number(id), quantity, ...extra }], ...redraw });
     const cart = await withCode(form.dataset.code, redraw);
     pending.resolve({
       cart: CartLinesUpdateEvent.createCartFromAjaxResponse(cart),

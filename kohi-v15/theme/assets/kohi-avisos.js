@@ -196,7 +196,7 @@
     $('mas').closest('label').hidden = now.target === ALL;
     label();
     steps('correo', 'cuenta', 'permiso', 'prueba');
-    open(now.target === ALL ? 'Avísame de todos los lanzamientos' : set.names[now.target]?.r ? 'Avísame cuando vuelva a estar disponible' : 'Avísame cuando esté disponible', now.target === ALL ? 'Te escribiremos cuando se pueda comprar algo nuevo.' : `${nameOf(now.target)}. Te escribiremos el día que se pueda comprar.`);
+    open(now.target === ALL ? 'Avísame de todos los lanzamientos' : 'Avísame cuando esté disponible', now.target === ALL ? 'Te escribiremos cuando se pueda comprar algo nuevo.' : `${nameOf(now.target)}. Te escribiremos el día que se pueda comprar.`);
   };
   const askConsent = (email) => {
     steps('aceptar');

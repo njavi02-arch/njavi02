@@ -1,0 +1,8 @@
+{%- doc -%}
+  Availability of a product in words, with its mark: full green when we have it, amber when it is ordered for the customer
+  and an empty ring when it can't be bought.
+  @param {string} state - venta, pedido or agotado
+  @example
+  {% render 'kohi-dispo', state: 'pedido' %}
+{%- enddoc -%}
+<p class="kv-state" data-dispo="{{ state }}">{% case state %}{% when 'venta' %}Disponible para envío{% when 'pedido' %}Disponible bajo pedido{% else %}Temporalmente no disponible{% endcase %}</p>

@@ -51,6 +51,19 @@
   if said != blank and said != 'Disponible' and said != 'Exclusivo digital' and said != 'Pendiente de reposición'
     assign state = 'hold'
   endif
+  comment
+    Shopify can sell without stock only what an accredited supplier brings. Without that, or once its date has passed,
+    the format is held here too, so the cart never lets it reach the checkout.
+  endcomment
+  if state == 'open' and selected.available
+    capture mode
+      render 'kohi-modo', item: item, choice: selected
+    endcapture
+    assign mode = mode | strip
+    if mode == 'no'
+      assign state = 'hold'
+    endif
+  endif
   if state == 'open'
     assign matched = false
     for candidate in item.variants

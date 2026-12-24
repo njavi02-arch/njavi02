@@ -12,13 +12,13 @@
       echo 'Próximo lanzamiento'
     when 'Pendiente de reposición'
       if item != blank and item.available != true
-        echo 'Agotado temporalmente'
+        echo 'Temporalmente no disponible'
       endif
     when 'Consulta profesional'
       echo 'Consulta profesional'
     when 'Disponible', 'Exclusivo digital'
       if item != blank and item.available != true
-        echo 'Agotado temporalmente'
+        echo 'Temporalmente no disponible'
       elsif said == 'Exclusivo digital'
         echo 'Exclusivo digital'
       endif
