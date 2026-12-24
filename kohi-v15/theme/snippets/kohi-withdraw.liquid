@@ -1,0 +1,70 @@
+{%- doc -%}
+  Online withdrawal function: details, express confirmation and receipt.
+  Uses the native contact form, so the request reaches the store mailbox. Works without JavaScript in one step.
+  @example
+  {% render 'kohi-withdraw' %}
+{%- enddoc -%}
+<div class="kw" data-kc-withdraw>
+  {%- form 'contact', id: 'kc-withdraw' -%}
+    {%- if form.posted_successfully? -%}
+      <div class="kw-receipt" data-receipt tabindex="-1" role="status">
+        <h2>Hemos recibido tu desistimiento</h2>
+        <p>Guarda este justificante. También te enviaremos el acuse de recibo al correo que nos has indicado.</p>
+        <dl>
+          <div data-line><dt>Recibido</dt><dd>{{ 'now' | date: '%d/%m/%Y, %H:%M:%S (UTC%z)' }}</dd></div>
+          <div data-line><dt>Declaración</dt><dd>Comunico que desisto del contrato correspondiente al pedido indicado.</dd></div>
+          <div data-line hidden><dt>Nombre</dt><dd data-show="name"></dd></div>
+          <div data-line hidden><dt>Número de pedido</dt><dd data-show="order"></dd></div>
+          <div data-line hidden><dt>Correo para el acuse</dt><dd data-show="email"></dd></div>
+          <div data-line hidden><dt>Productos</dt><dd data-show="items"></dd></div>
+          <div data-line><dt>Destinatario</dt><dd>KOHI &amp; CHA · {% render 'kohi-fact', key: 'email' %}</dd></div>
+        </dl>
+        <p class="kw-actions"><button type="button" class="kc-btn" data-download hidden>Descargar justificante</button> <button type="button" class="kw-link" data-print hidden>Imprimir o guardar en PDF</button></p>
+      </div>
+    {%- else -%}
+      <p>Indica tu pedido y confirma. No tienes que explicar el motivo ni crear una cuenta.</p>
+      {%- if form.errors -%}
+        <div class="kw-error" role="alert" data-errors>No hemos podido registrar tu solicitud. Revisa el correo y vuelve a intentarlo.</div>
+      {%- endif -%}
+      <input type="hidden" name="contact[Solicitud]" value="Desistimiento del contrato">
+      <input type="hidden" name="contact[body]" value="Comunico que desisto del contrato correspondiente al pedido indicado.">
+      <input type="hidden" name="contact[Enviado]" value="" data-sent>
+      <div class="kw-step" data-step="details">
+        <h2>Tu pedido</h2>
+        <label for="kw-name">Nombre y apellidos<input id="kw-name" type="text" name="contact[name]" autocomplete="name" maxlength="120" required value="{{ form.name | default: customer.name | escape }}" data-field="name"></label>
+        <label for="kw-order">Número de pedido<input id="kw-order" type="text" name="contact[Pedido]" autocomplete="off" maxlength="40" required aria-describedby="kw-order-help" data-field="order"></label>
+        <p class="kw-help" id="kw-order-help">Está en el correo de confirmación de tu compra.</p>
+        <label for="kw-email">Correo para recibir el acuse<input id="kw-email" type="email" name="contact[email]" autocomplete="email" maxlength="160" required value="{{ form.email | default: customer.email | escape }}" data-field="email"></label>
+        <label for="kw-items">Productos, si no devuelves todo el pedido (opcional)<textarea id="kw-items" name="contact[Productos]" rows="2" maxlength="600" data-field="items"></textarea></label>
+        <button type="button" class="kc-btn" data-next hidden>Continuar</button>
+      </div>
+      <div class="kw-step" data-step="confirm">
+        <h2>Confirma tu decisión</h2>
+        <p>Comunico que desisto del contrato correspondiente al pedido indicado.</p>
+        <dl data-review hidden>
+          <div><dt>Nombre</dt><dd data-show="name"></dd></div>
+          <div><dt>Número de pedido</dt><dd data-show="order"></dd></div>
+          <div><dt>Correo para el acuse</dt><dd data-show="email"></dd></div>
+          <div><dt>Productos</dt><dd data-show="items"></dd></div>
+        </dl>
+        <p>El envío de vuelta corre por tu cuenta, salvo que el producto sea defectuoso, llegara dañado o nos equivocáramos.</p>
+        <p class="kw-actions"><button type="submit" class="kc-btn" data-send>Confirmar desistimiento</button> <button type="button" class="kw-link" data-back hidden>Corregir los datos</button></p>
+      </div>
+    {%- endif -%}
+  {%- endform -%}
+</div>
+<script src="{{ 'kohi-withdraw.js' | asset_url }}" defer="defer"></script>
+{% stylesheet %}
+  .kw { margin-block: 8px 48px; padding: clamp(22px, 4vw, 44px); border: 1px solid var(--kc-line); }
+  .kc .kw h2 { margin-block-start: 0; outline: 0; }
+  .kc .kw label { display: flex; margin-block: 18px 0; font-size: 1rem; }
+  .kc .kw .kw-help { margin: 6px 0 0; font-size: 0.875rem; }
+  .kc .kw-step > .kc-btn { margin-block-start: 24px; }
+  .kc .kw .kw-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin: 26px 0 0; }
+  .kw-link { min-height: 48px; padding: 0; border: 0; background: transparent; font: 400 0.9375rem/1.4 var(--font-body--family); text-decoration: underline; text-underline-offset: 0.3em; }
+  .kw-error { padding: 12px 16px; border-inline-start: 3px solid #a13224; background: var(--kc-linen); }
+  .kw-receipt { outline: 0; }
+  .kw dd { overflow-wrap: anywhere; }
+  .kw [data-send][aria-disabled='true'] { opacity: 0.6; cursor: progress; }
+  @media print { body *:not(:has(.kw-receipt), .kw-receipt, .kw-receipt *) { display: none !important; } .kw-actions { display: none !important; } }
+{% endstylesheet %}

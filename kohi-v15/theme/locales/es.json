@@ -618,7 +618,7 @@
     "c1_t": "Cancelar antes del envío",
     "c1": "Si el pedido no ha salido, te devolvemos el importe completo. Vale también para los productos bajo pedido.",
     "c2_t": "Cambiar de opinión",
-    "c2": "Tienes 14 días naturales desde que recibes el pedido, sin explicar el motivo. Tú pagas la devolución y nosotros te reembolsamos el producto y el envío estándar.",
+    "c2": "Tienes 14 días naturales desde que recibes el pedido, sin explicar el motivo. Vale también para los productos estándar bajo pedido. Tú pagas el envío de vuelta y nosotros te reembolsamos el producto y el envío estándar.",
     "c3_t": "Matcha y otros alimentos",
     "c3": "Si has roto el precinto del envase, no se admite el desistimiento por salud e higiene. Abrir la caja del envío no cuenta. Si solo abriste uno, puedes devolver los demás.",
     "c4_t": "Dañado, defectuoso o equivocado",
@@ -662,7 +662,7 @@
     "f_send": "Enviar la solicitud",
     "f_private": "Usamos estos datos solo para tramitar tu solicitud.",
     "f_private_l": "Privacidad",
-    "f_right": "Si pides devolver dentro de los 14 días, esta solicitud ya vale como comunicación de desistimiento.",
+    "f_right": "Si pides devolver dentro de los 14 días, esta solicitud ya vale como comunicación de desistimiento. El envío de vuelta corre por tu cuenta, salvo que haya un defecto o un error nuestro.",
     "ok_t": "Hemos recibido tu solicitud",
     "ok": "La revisará una persona y te contestará al correo que nos has dado. Hasta entonces, el pedido sigue como estaba.",
     "bad": "No hemos podido enviar la solicitud. Revisa el correo y vuelve a intentarlo."

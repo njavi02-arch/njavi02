@@ -606,7 +606,7 @@ const kohiCuentaArea = () => {
     async ayuda() {
       return `${top('Ayuda')}<ul class="kq-help" role="list">
         <li><h2>¿Dónde está mi pedido?</h2><p>En Mis pedidos verás en qué paso está y, cuando salga, el enlace del transportista.</p>${link('Ver mis pedidos', '#pedidos')}</li>
-        <li><h2>Quiero devolver algo</h2><p>En Gestionar mi pedido eliges el pedido y nos dices qué necesitas.</p>${link('Gestionar mi pedido', '#gestiones')} ${link('Cómo devolver', to.devoluciones)} ${link('Desistir de la compra', to.desistimiento)}</li>
+        <li><h2>Quiero devolver algo</h2><p>En Gestionar mi pedido eliges el pedido y nos dices qué necesitas. Si has cambiado de opinión, el envío de vuelta lo pagas tú. Si el producto llegó mal, lo pagamos nosotros.</p>${link('Gestionar mi pedido', '#gestiones')} ${link('Cómo devolver', to.devoluciones)} ${link('Desistir de la compra', to.desistimiento)}</li>
         <li><h2>Envíos y plazos</h2><p>Cuánto cuesta, cuánto tarda y adónde enviamos.</p>${link('Ver los envíos', to.envios)}</li>
         <li><h2>No me llega el código para entrar</h2><p>Mira en correo no deseado y comprueba que has escrito bien la dirección. El código caduca pronto: si ha pasado un rato, pide otro.</p></li>
         <li><h2>No encuentro un pedido</h2><p>Solo aparecen los hechos con el correo de esta cuenta. Si usaste otro, entra con ese.</p></li>

@@ -49,7 +49,7 @@
       <div data-dispo="pedido"><dt>Disponible bajo pedido</dt><dd>{{ askeds | join: ', ' | escape }}. Plazo de entrega: {{ waits | join: '; ' | escape }}.</dd></div>
     </dl>
     {%- if readies.size > 0 -%}<p>Lo enviamos todo junto cuando llegue lo que pedimos para ti. Si quieres antes lo que ya está disponible, haz dos pedidos: cada uno lleva su envío.</p>{%- else -%}<p>Solicitamos {% if askeds.size == 1 %}este producto{% else %}estos productos{% endif %} a nuestro proveedor especialmente para ti.</p>{%- endif -%}
-    <p>Puedes cancelar sin coste mientras no lo hayamos enviado. <a href="{% render 'kohi-route', destination: 'devoluciones' %}">Cancelaciones y devoluciones</a></p>
+    <p>Puedes cancelar sin coste mientras no lo hayamos enviado. Después tienes los mismos 14 días para desistir que con cualquier otro producto. <a href="{% render 'kohi-route', destination: 'devoluciones' %}">Cancelaciones y devoluciones</a></p>
   </section>
 {%- endif -%}
 {% stylesheet %}

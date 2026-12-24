@@ -611,7 +611,7 @@
     "c1_t": "Cancel before dispatch",
     "c1": "If the order hasn’t left, we refund the full amount. This also applies to products on order.",
     "c2_t": "Change your mind",
-    "c2": "You have 14 calendar days from delivery, without giving a reason. You pay for the return and we refund the product and standard shipping.",
+    "c2": "You have 14 calendar days from delivery, without giving a reason. This also covers standard products on order. You pay for the return and we refund the product and standard shipping.",
     "c3_t": "Matcha and other food",
     "c3": "If you have broken the seal on the pack, withdrawal isn’t possible for health and hygiene reasons. Opening the shipping box doesn’t count. If you opened only one, you can return the rest.",
     "c4_t": "Damaged, faulty or wrong",
@@ -655,7 +655,7 @@
     "f_send": "Send the request",
     "f_private": "We use this data only to handle your request.",
     "f_private_l": "Privacy",
-    "f_right": "If you ask to return within the 14 days, this request already counts as notice of withdrawal.",
+    "f_right": "If you ask to return within the 14 days, this request already counts as notice of withdrawal. You pay the return shipping, unless there is a defect or a mistake on our side.",
     "ok_t": "We have received your request",
     "ok": "A person will review it and reply to the email you gave us. Until then, the order stays as it was.",
     "bad": "We couldn’t send the request. Check the email address and try again."

@@ -1,0 +1,61 @@
+{%- doc -%}
+  Next to the button of a product: what it costs delivered and how returns work. The delivered price is only written
+  when there is one variant, because the text does not change with the picker; otherwise it gives the shipping rate.
+  The amounts are the ones of Shopify's shipping rates, kept in settings.kc_club_ship and settings.kc_ship_goal.
+  @param {object} item - Product
+  @example
+  {% render 'kohi-ficha-envio', item: product %}
+{%- enddoc -%}
+{%- liquid
+  assign ship = settings.kc_club_ship | default: 6.99 | times: 100 | round
+  assign goal = settings.kc_ship_goal | default: 55 | times: 100 | round
+  assign zone = settings.kc_ship_country | default: 'ES' | upcase
+  assign one = item.selected_or_first_available_variant
+  assign price = one.price
+  assign code = ''
+  assign family = item.handle | slice: 0, 15
+  assign bulk = false
+  if item.handle contains '-kg' and settings.kc_pa_max < 1000
+    assign bulk = true
+  endif
+  if family == 'matcha-premium-' and bulk == false and item.handle != 'matcha-premium-trio-3-x-100-g'
+    capture promo
+      render 'kohi-promo-state'
+    endcapture
+    assign promo = promo | strip | split: '|'
+    if promo[0] == 'a' and promo[1] == '1'
+      assign code = settings.kc_pa_code | strip | upcase
+      assign off = price | times: settings.kc_pa_pct | divided_by: 100.0 | round
+      assign price = price | minus: off
+    endif
+  endif
+-%}
+{%- if one.requires_shipping and customer.b2b? != true and cart.currency.iso_code == 'EUR' and localization.country.iso_code == zone -%}
+  <dl class="kc kc-envio">
+    {%- if family == 'matcha-premium-' and one.unit_price_measurement -%}
+      {%- assign net = one.unit_price_measurement.quantity_value | round -%}
+      <div>
+        <dt>Producto</dt>
+        <dd>Té verde en polvo (matcha). Cantidad neta: {% if net >= 1000 %}{{ net | divided_by: 1000 }}&nbsp;kg{% else %}{{ net }}&nbsp;g{% endif %}. {{ one.unit_price | money_without_currency }}&nbsp;€ por 100&nbsp;g.</dd>
+      </div>
+    {%- endif -%}
+    <div>
+      <dt>En tu casa</dt>
+      <dd>
+        {%- if item.variants.size == 1 -%}
+          {%- if price >= goal -%}
+            {{ price | money }}, con el envío gratis a Península y Baleares.
+          {%- else -%}
+            {{ price | plus: ship | money }} con el envío a Península y Baleares ({{ ship | money }}). Gratis desde {{ goal | money }}.
+          {%- endif -%}
+        {%- else -%}
+          Envío a Península y Baleares: {{ ship | money }}. Gratis desde {{ goal | money }}.
+        {%- endif %} <a href="{% render 'kohi-route', destination: 'envios' %}">Plazos y destinos</a>
+      </dd>
+    </div>
+    <div>
+      <dt>Devoluciones</dt>
+      <dd>14 días para desistir, sin explicar el motivo. El envío de vuelta lo pagas tú, salvo que haya un defecto o un error nuestro. <a href="{% render 'kohi-route', destination: 'devoluciones' %}">Cómo se hace</a></dd>
+    </div>
+  </dl>
+{%- endif -%}

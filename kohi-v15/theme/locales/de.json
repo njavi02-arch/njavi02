@@ -412,7 +412,7 @@
     "c1_t": "Vor dem Versand stornieren",
     "c1": "Ist die Bestellung noch nicht unterwegs, erstatten wir den vollen Betrag. Das gilt auch für Bestellware.",
     "c2_t": "Widerrufen",
-    "c2": "Sie haben 14 Kalendertage ab Erhalt, ohne Angabe von Gründen. Sie tragen die Rücksendekosten, wir erstatten Produkt und Standardversand.",
+    "c2": "Sie haben 14 Kalendertage ab Erhalt, ohne Angabe von Gründen. Das gilt auch für Standardprodukte auf Bestellung. Sie tragen die Rücksendekosten, wir erstatten Produkt und Standardversand.",
     "c3_t": "Matcha und andere Lebensmittel",
     "c3": "Ist das Siegel der Packung geöffnet, ist der Widerruf aus Gründen der Gesundheit und Hygiene ausgeschlossen. Das Öffnen des Versandkartons zählt nicht. Haben Sie nur eine Packung geöffnet, können Sie die übrigen zurückgeben.",
     "c4_t": "Beschädigt, mangelhaft oder falsch",
@@ -456,7 +456,7 @@
     "f_send": "Anfrage senden",
     "f_private": "Wir nutzen diese Daten nur für Ihre Anfrage.",
     "f_private_l": "Datenschutz",
-    "f_right": "Wenn Sie innerhalb der 14 Tage eine Rückgabe anfragen, gilt diese Anfrage bereits als Widerrufserklärung.",
+    "f_right": "Wenn Sie innerhalb der 14 Tage eine Rückgabe anfragen, gilt diese Anfrage bereits als Widerrufserklärung. Die Rücksendekosten tragen Sie, außer bei einem Mangel oder einem Fehler unsererseits.",
     "ok_t": "Wir haben Ihre Anfrage erhalten",
     "ok": "Eine Person prüft sie und antwortet an die angegebene E-Mail-Adresse. Bis dahin bleibt die Bestellung unverändert.",
     "bad": "Die Anfrage konnte nicht gesendet werden. Prüfen Sie die E-Mail-Adresse und versuchen Sie es erneut."

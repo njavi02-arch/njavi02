@@ -57,8 +57,8 @@
       for (const name of FIELDS) data[name] = field(name).value;
       try { sessionStorage.setItem(KEY, JSON.stringify(data)); } catch (error) { /* The receipt falls back to its general text. */ }
     });
-    /* Shopify stops the first submit to run its spam check and submits again by itself, so only a second press of the
-       button is refused, never a second submit. If nothing has happened after a while, the button comes back. */
+    /* Shopify stops the submit to run its spam check and then sends the form itself, without a second submit event.
+       Only a second press of the button is refused here. If nothing has happened after a while, the button comes back. */
     send.addEventListener('click', (event) => {
       if (send.getAttribute('aria-disabled') === 'true') event.preventDefault();
       else setTimeout(() => send.removeAttribute('aria-disabled'), 15000);

@@ -419,7 +419,7 @@
     "c1_t": "Annuler avant l’expédition",
     "c1": "Si la commande n’est pas partie, nous remboursons la totalité. Cela vaut aussi pour les produits sur commande.",
     "c2_t": "Changer d’avis",
-    "c2": "Vous avez 14 jours calendaires après réception, sans motif. Le retour est à votre charge et nous remboursons le produit et l’envoi standard.",
+    "c2": "Vous avez 14 jours calendaires après réception, sans motif. Cela vaut aussi pour les produits standard sur commande. Le retour est à votre charge et nous remboursons le produit et l’envoi standard.",
     "c3_t": "Matcha et autres aliments",
     "c3": "Si vous avez rompu le scellé de l’emballage, la rétractation n’est pas possible pour des raisons de santé et d’hygiène. Ouvrir le colis ne compte pas. Si vous n’en avez ouvert qu’un, vous pouvez retourner les autres.",
     "c4_t": "Abîmé, défectueux ou erroné",
@@ -463,7 +463,7 @@
     "f_send": "Envoyer la demande",
     "f_private": "Ces données servent uniquement à traiter votre demande.",
     "f_private_l": "Confidentialité",
-    "f_right": "Si vous demandez un retour dans les 14 jours, cette demande vaut déjà notification de rétractation.",
+    "f_right": "Si vous demandez un retour dans les 14 jours, cette demande vaut déjà notification de rétractation. Les frais de retour sont à votre charge, sauf défaut ou erreur de notre part.",
     "ok_t": "Nous avons bien reçu votre demande",
     "ok": "Une personne l’examinera et répondra à l’e-mail indiqué. D’ici là, la commande reste inchangée.",
     "bad": "La demande n’a pas pu être envoyée. Vérifiez l’e-mail et réessayez."
