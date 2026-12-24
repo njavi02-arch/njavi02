@@ -1,0 +1,138 @@
+{%- doc -%}
+  Translates the finished HTML of a page zone. Spanish, the shop's own language, goes out untouched.
+  Each text is looked up in the locale file under kt.m<md5>_html; the key is the Spanish text with its numbers written as "#".
+  A text without a translation stays in Spanish.
+  @param {string} h - HTML of the zone.
+{%- enddoc -%}
+{%- if request.locale.primary -%}
+  {{- h -}}
+{%- else -%}
+  {%- capture nl %}
+{% endcapture -%}
+  {%- liquid
+    assign nb = '%C2%A0' | url_decode
+    assign attrs = 'alt,aria-label,placeholder,title,data-label,content' | split: ','
+    assign digits = '0,1,2,3,4,5,6,7,8,9' | split: ','
+    assign root = routes.root_url
+    assign base = root | remove_first: '/'
+    assign lang = request.locale.iso_code | slice: 0, 2
+    assign parts = h | split: '>'
+    assign skip = ''
+    for p in parts
+      assign out = p
+      if p contains '<'
+        assign txt = p | split: '<' | first
+        assign tag = p | remove_first: txt
+      else
+        assign txt = p
+        assign tag = ''
+      endif
+      if skip != ''
+        if tag contains skip
+          assign skip = ''
+        endif
+      else
+        assign vals = txt | strip
+        if tag contains '="'
+          assign flat = tag | replace: nl, ' '
+          for a in attrs
+            assign k = ' ' | append: a | append: '="'
+            if flat contains k
+              assign av = flat | split: k
+              assign av = av[1] | split: '"' | first
+              assign vals = vals | append: '¦¦' | append: av
+            endif
+          endfor
+          if flat contains 'type="submit"' and flat contains ' value="'
+            assign av = flat | split: ' value="'
+            assign av = av[1] | split: '"' | first
+            assign vals = vals | append: '¦¦' | append: av
+          endif
+        endif
+        assign vals = vals | split: '¦¦'
+        for v in vals
+          if v.size < 2
+            continue
+          endif
+          assign n = v | replace: nl, ' ' | replace: nb, ' '
+          if n contains '&'
+            assign n = n | replace: '&amp;', '&' | replace: '&nbsp;', ' ' | replace: '&#39;', "'" | replace: '&quot;', '"' | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&middot;', '·' | replace: '&ndash;', '–' | replace: '&euro;', '€'
+          endif
+          if n contains '  '
+            assign n = n | replace: '        ', ' ' | replace: '    ', ' ' | replace: '  ', ' ' | replace: '  ', ' ' | replace: '  ', ' '
+          endif
+          assign n = n | strip
+          assign nk = n
+          for d in digits
+            assign nk = nk | replace: d, '#'
+          endfor
+          if nk != n
+            assign nk = nk | replace: '##', '#' | replace: '##', '#' | replace: '##', '#' | replace: '#.#', '#' | replace: '#,#', '#' | replace: '#:#', '#' | replace: '#/#', '#' | replace: '#.#', '#' | replace: '#,#', '#' | replace: '#/#', '#'
+          endif
+          assign key = nk | md5 | prepend: 'kt.m' | append: '_html'
+          assign r = key | t
+          if r contains 'ranslation missing'
+            continue
+          endif
+          if nk != n
+            assign lits = nk | split: '#'
+            assign rest = n | remove_first: lits[0]
+            assign cnt = lits.size
+            assign tail = nk | slice: -1
+            for l in lits offset: 1
+              if forloop.last and tail != '#'
+                assign num = rest | remove_last: l
+                assign rest = ''
+              else
+                assign num = rest | split: l | first
+                assign cut = num | append: l
+                assign rest = rest | remove_first: cut
+              endif
+              if lang == 'en'
+                assign num = num | replace: '.', '¤' | replace: ',', '.' | replace: '¤', ','
+              endif
+              assign r = r | replace_first: '#', num
+            endfor
+            if tail == '#'
+              if lang == 'en'
+                assign rest = rest | replace: '.', '¤' | replace: ',', '.' | replace: '¤', ','
+              endif
+              assign r = r | replace_first: '#', rest
+            endif
+          endif
+          assign r = r | replace: ' & ', ' &amp; '
+          unless forloop.first
+            assign r = r | replace: '"', '&quot;'
+          endunless
+          if v contains nl or tag contains nl
+            if forloop.first
+              assign out = out | replace_first: v, r
+            else
+              assign out = out | replace: nl, ' ' | replace_first: v, r
+            endif
+          else
+            assign out = out | replace_first: v, r
+          endif
+        endfor
+        if root != '/' and tag contains '="/'
+          assign out = out | replace: ' href="/', ' href="¬' | replace: ' action="/', ' action="¬' | replace: '="¬/', '="//' | replace: '="¬cdn/', '="/cdn/'
+          assign own = '="¬' | append: base
+          assign loc = '="/' | append: base
+          assign out = out | replace: own, loc
+          assign loc = loc | append: '/'
+          assign out = out | replace: '="¬', loc
+        endif
+        assign tagname = tag | slice: 0, 7
+        if tagname == '<script'
+          assign skip = '</script'
+        elsif tagname contains '<style'
+          assign skip = '</style'
+        endif
+      endif
+      echo out
+      unless forloop.last
+        echo '>'
+      endunless
+    endfor
+  -%}
+{%- endif -%}
