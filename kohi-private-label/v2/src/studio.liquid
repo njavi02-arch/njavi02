@@ -8,10 +8,13 @@
 {%- liquid
   assign s = section.settings
   assign en = false
+  assign idioma = 'es'
   if s.idioma == 'en'
     assign en = true
+    assign idioma = 'en'
   elsif s.idioma == 'auto' and request.locale.iso_code == 'en'
     assign en = true
+    assign idioma = 'en'
   endif
   assign servicios = s.servicios | strip | split: salto
   assign familias = s.familias | strip | split: salto
@@ -26,7 +29,7 @@
 <section class="kc kpl kpl-studio kpl-t-marfil" id="studio" aria-labelledby="t-{{ section.id }}">
   <div class="kpl-in">
     <div class="kpl-head"><div><p class="kpl-name">{{ s.marca }}</p><h2 id="t-{{ section.id }}">{{ s.titulo }}</h2></div>{%- if s.texto != blank -%}<p>{{ s.texto }}</p>{%- endif -%}</div>
-    {%- form 'contact', id: 'kpl-form', class: 'kpl-form', data-kpl-studio: '', data-lang: '[[es||en]]' -%}
+    {%- form 'contact', id: 'kpl-form', class: 'kpl-form', data-kpl-studio: '', data-lang: idioma -%}
       {%- if form.posted_successfully? -%}
         <div class="kpl-msg" role="status" tabindex="-1" data-kpl-ok><h3>[[Solicitud recibida||Request received]]</h3><p>{{ s.gracias }}</p><p data-kpl-ok-ref hidden>[[Tu referencia||Your reference]]: <strong></strong></p></div>
       {%- endif -%}
