@@ -410,7 +410,7 @@
   "c1_t": "Cancelar antes do envio",
   "c1": "Se a encomenda não saiu, devolvemos o valor total. Também se aplica aos produtos por encomenda.",
   "c2_t": "Mudar de ideias",
-  "c2": "Tem 14 dias seguidos após a receção, sem indicar motivo. O custo da devolução é seu e nós reembolsamos o produto e o envio normal.",
+  "c2": "Tem 14 dias seguidos após a receção, sem indicar motivo. Também se aplica aos produtos padrão por encomenda. O custo da devolução é seu e nós reembolsamos o produto e o envio normal.",
   "c3_t": "Matcha e outros alimentos",
   "c3": "Se abriu o selo da embalagem, a desistência não é possível por razões de saúde e higiene. Abrir a caixa de envio não conta. Se abriu só uma, pode devolver as outras.",
   "c4_t": "Danificado, defeituoso ou errado",
@@ -454,7 +454,7 @@
   "f_send": "Enviar o pedido",
   "f_private": "Usamos estes dados apenas para tratar o seu pedido.",
   "f_private_l": "Privacidade",
-  "f_right": "Se pedir a devolução dentro dos 14 dias, este pedido já vale como comunicação de desistência.",
+  "f_right": "Se pedir a devolução dentro dos 14 dias, este pedido já vale como comunicação de desistência. O envio de devolução é por sua conta, salvo defeito ou erro nosso.",
   "ok_t": "Recebemos o seu pedido",
   "ok": "Uma pessoa vai analisá-lo e responder para o e-mail indicado. Até lá, a encomenda fica como estava.",
   "bad": "Não foi possível enviar o pedido. Verifique o e-mail e tente novamente."

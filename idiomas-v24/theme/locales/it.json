@@ -410,7 +410,7 @@
   "c1_t": "Annullare prima della spedizione",
   "c1": "Se l’ordine non è partito, rimborsiamo l’intero importo. Vale anche per i prodotti su ordinazione.",
   "c2_t": "Cambiare idea",
-  "c2": "Hai 14 giorni di calendario dalla consegna, senza dare motivi. Il reso è a tuo carico e noi rimborsiamo il prodotto e la spedizione standard.",
+  "c2": "Hai 14 giorni di calendario dalla consegna, senza dare motivi. Vale anche per i prodotti standard su ordinazione. Il reso è a tuo carico e noi rimborsiamo il prodotto e la spedizione standard.",
   "c3_t": "Matcha e altri alimenti",
   "c3": "Se hai rotto il sigillo della confezione, il recesso non è possibile per motivi di salute e igiene. Aprire la scatola di spedizione non conta. Se ne hai aperta solo una, puoi restituire le altre.",
   "c4_t": "Danneggiato, difettoso o sbagliato",
@@ -454,7 +454,7 @@
   "f_send": "Invia la richiesta",
   "f_private": "Usiamo questi dati solo per gestire la tua richiesta.",
   "f_private_l": "Privacy",
-  "f_right": "Se chiedi il reso entro i 14 giorni, questa richiesta vale già come comunicazione di recesso.",
+  "f_right": "Se chiedi il reso entro i 14 giorni, questa richiesta vale già come comunicazione di recesso. La spedizione di ritorno è a tuo carico, salvo difetto o errore nostro.",
   "ok_t": "Abbiamo ricevuto la tua richiesta",
   "ok": "Una persona la esaminerà e risponderà all’e-mail che ci hai dato. Fino ad allora l’ordine resta com’era.",
   "bad": "Non siamo riusciti a inviare la richiesta. Controlla l’e-mail e riprova."

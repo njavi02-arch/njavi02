@@ -410,7 +410,7 @@
   "c1_t": "Annuleren vóór verzending",
   "c1": "Is de bestelling nog niet weg, dan betalen we het volledige bedrag terug. Dit geldt ook voor producten op bestelling.",
   "c2_t": "Van gedachten veranderen",
-  "c2": "Je hebt 14 kalenderdagen na ontvangst, zonder reden. Jij betaalt de retour en wij vergoeden het product en de standaardverzending.",
+  "c2": "Je hebt 14 kalenderdagen na ontvangst, zonder reden. Dit geldt ook voor standaardproducten op bestelling. Jij betaalt de retour en wij vergoeden het product en de standaardverzending.",
   "c3_t": "Matcha en andere voeding",
   "c3": "Is de verzegeling van de verpakking verbroken, dan kun je om gezondheids- en hygiëneredenen niet herroepen. De verzenddoos openen telt niet. Heb je er maar één geopend, dan kun je de rest retourneren.",
   "c4_t": "Beschadigd, defect of verkeerd",
@@ -454,7 +454,7 @@
   "f_send": "Verzoek versturen",
   "f_private": "We gebruiken deze gegevens alleen voor je verzoek.",
   "f_private_l": "Privacy",
-  "f_right": "Vraag je binnen de 14 dagen een retour aan, dan geldt dit verzoek al als herroeping.",
+  "f_right": "Vraag je binnen de 14 dagen een retour aan, dan geldt dit verzoek al als herroeping. Jij betaalt de retourzending, behalve bij een defect of een fout van ons.",
   "ok_t": "We hebben je verzoek ontvangen",
   "ok": "Iemand bekijkt het en antwoordt op het opgegeven e-mailadres. Tot dan blijft de bestelling zoals hij was.",
   "bad": "Het verzoek kon niet worden verstuurd. Controleer het e-mailadres en probeer het opnieuw."
