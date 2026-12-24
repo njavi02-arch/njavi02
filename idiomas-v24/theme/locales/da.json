@@ -654,9 +654,9 @@
   "f_private": "Vi bruger kun disse oplysninger til at behandle din anmodning.",
   "f_private_l": "Privatliv",
   "f_right": "Hvis du beder om at returnere inden for de 14 dage, gælder denne anmodning allerede som din meddelelse om fortrydelse. Du betaler selv returfragten, medmindre der er en defekt eller en fejl fra vores side.",
-  "ok_t": "We have received your request",
-  "ok": "A person will review it and reply to the email you gave us. Until then, the order stays as it was.",
-  "bad": "We couldn’t send the request. Check the email address and try again."
+  "ok_t": "Vi har modtaget din anmodning",
+  "ok": "En person gennemgår den og svarer på den e-mail, du har givet os. Indtil da er ordren uændret.",
+  "bad": "Vi kunne ikke sende anmodningen. Tjek e-mailen, og prøv igen."
  },
  "kt": {
   "m75eef9b36b104aa764886429d793e1f4_html": "Sådan går det videre",

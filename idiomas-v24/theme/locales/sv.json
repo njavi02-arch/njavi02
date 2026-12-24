@@ -654,9 +654,9 @@
   "f_private": "Vi använder uppgifterna bara för att behandla din begäran.",
   "f_private_l": "Integritet",
   "f_right": "Om du ber om retur inom de 14 dagarna gäller den här begäran redan som ditt meddelande om ånger. Du betalar returfrakten, om det inte finns ett fel på varan eller ett misstag från vår sida.",
-  "ok_t": "We have received your request",
-  "ok": "A person will review it and reply to the email you gave us. Until then, the order stays as it was.",
-  "bad": "We couldn’t send the request. Check the email address and try again."
+  "ok_t": "Vi har tagit emot din begäran",
+  "ok": "En person går igenom den och svarar till den e-post du har lämnat. Till dess är beställningen oförändrad.",
+  "bad": "Vi kunde inte skicka begäran. Kontrollera e-posten och försök igen."
  },
  "kt": {
   "m75eef9b36b104aa764886429d793e1f4_html": "Så går det vidare",

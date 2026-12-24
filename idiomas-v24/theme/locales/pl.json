@@ -661,9 +661,9 @@
   "f_private": "Używamy tych danych wyłącznie do rozpatrzenia Twojego zgłoszenia.",
   "f_private_l": "Prywatność",
   "f_right": "Jeśli poprosisz o zwrot w ciągu 14 dni, ta prośba jest już oświadczeniem o odstąpieniu od umowy. Koszt przesyłki zwrotnej ponosisz Ty, chyba że produkt ma wadę lub to my popełniliśmy błąd.",
-  "ok_t": "We have received your request",
-  "ok": "A person will review it and reply to the email you gave us. Until then, the order stays as it was.",
-  "bad": "We couldn’t send the request. Check the email address and try again."
+  "ok_t": "Otrzymaliśmy Twoje zgłoszenie",
+  "ok": "Nasz pracownik je sprawdzi i odpowie na podany adres e-mail. Do tego czasu zamówienie pozostaje bez zmian.",
+  "bad": "Nie udało się wysłać zgłoszenia. Sprawdź adres e-mail i spróbuj ponownie."
  },
  "kt": {
   "m75eef9b36b104aa764886429d793e1f4_html": "Co dalej",
