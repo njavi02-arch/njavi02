@@ -10,7 +10,7 @@ const english = script.dataset.ktLang === 'en';
 const ATTRIBUTES = ['alt', 'aria-label', 'placeholder', 'title', 'data-label'];
 const NUMBER = /\d+(?:[.,/:]\d+)*/g;
 const LETTERS = /[A-Za-zÀ-ž]{2}/;
-const SPANISH = /[¿¡ñ]|(^| )(de|del|el|los|las|una|tu|para|con|que|al|la|tus|su|solo)( |$)/;
+const SPANISH = /[¿¡ñ]|(^| )(de|del|el|los|las|una|tu|para|con|que|al|la|tus|su|solo|cada|pagar|ti|Cada|sin|gratis)( |$)/;
 const HIDDEN = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'NOSCRIPT', 'CODE']);
 
 const { m: exact, r: patterns } = await (await fetch(script.dataset.ktDic)).json();
@@ -96,11 +96,15 @@ function walk(start) {
 }
 
 walk(document.body);
-new MutationObserver((changes) => {
+const title = document.querySelector('title');
+if (title) walk(title);
+const watcher = new MutationObserver((changes) => {
   for (const change of changes) {
     if (change.type === 'childList') change.addedNodes.forEach(walk);
     else if (change.type === 'characterData') text(change.target);
     else attributes(change.target);
   }
-}).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: [...ATTRIBUTES, 'href'] });
+});
+if (title) watcher.observe(title, { childList: true });
+watcher.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: [...ATTRIBUTES, 'href'] });
 })();
