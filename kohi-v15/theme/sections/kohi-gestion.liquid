@@ -130,7 +130,7 @@
         </label>
         <div class="kg-wide kg-post__send">
           <button type="submit" class="kc-btn">{{ 'kohi_posventa.f_send' | t }}</button>
-          <p data-kg-show="devolver">{{ 'kohi_posventa.f_right' | t }}</p>
+          <p data-kg-show="devolver" data-kg-hide="empresa">{{ 'kohi_posventa.f_right' | t }}</p>
           <p>{{ 'kohi_posventa.f_private' | t }} <a href="{% render 'kohi-route', destination: 'privacidad' %}">{{ 'kohi_posventa.f_private_l' | t }}</a>.</p>
         </div>
       {%- endif -%}

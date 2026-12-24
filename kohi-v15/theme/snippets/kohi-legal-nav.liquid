@@ -1,0 +1,17 @@
+{%- doc -%}
+  Links to the legal pages. The current one is marked.
+  @param {string} [current] - Handle of the current page
+  @param {boolean} [short] - Only the essential links
+  @example
+  {% render 'kohi-legal-nav', current: 'envios' %}
+{%- enddoc -%}
+{%- liquid
+  assign docs = 'aviso-legal,privacidad,cookies,condiciones-de-compra,envios,devoluciones,suscripciones,cancelar-suscripcion,productos-digitales,promociones,condiciones-profesionales' | split: ','
+  assign names = 'Aviso legal,Privacidad,Cookies,Condiciones de compra,Envíos,Política de devoluciones,Suscripciones,Renovar o cancelar,Productos digitales,Promociones y regalos,Profesionales' | split: ','
+  assign essential = 'aviso-legal,privacidad,cookies,condiciones-de-compra,envios,devoluciones,suscripciones' | split: ','
+-%}
+{%- for doc in docs -%}
+  {%- if short -%}{%- unless essential contains doc -%}{%- continue -%}{%- endunless -%}{%- endif -%}
+  <a href="{% render 'kohi-route', destination: doc %}"{% if doc == current %} aria-current="page"{% endif %}>{{ names[forloop.index0] }}</a>
+{%- endfor -%}
+<a class="kc-withdraw" href="{% render 'kohi-route', destination: 'desistimiento' %}"{% if current == 'desistimiento' %} aria-current="page"{% endif %}>Desistir del contrato aquí</a>

@@ -184,7 +184,9 @@ const kohiCuentaArea = () => {
   const options = (order) => {
     if (order.cancelledAt || order.financialStatus === 'REFUNDED') return '';
     if (!order.requiresShipping) return request('problema', order, 'Tengo un problema');
-    if (arrived(order)) return request('devolver', order, 'Pedir la devolución') + request('problema', order, 'Llegó mal');
+    /* Long after the 14 days only the problem remains: a faulty product is always covered. */
+    const recent = shipments(order).some((parcel) => Date.now() - new Date(parcel.createdAt) < 45 * DAY);
+    if (arrived(order)) return (recent ? request('devolver', order, 'Pedir la devolución') : '') + request('problema', order, recent ? 'Llegó mal' : 'Tengo un problema');
     if (shipments(order).length && !waiting(order)) return request('seguimiento', order, 'No me llega') + request('devolver', order, 'Pedir la devolución');
     return request('cancelar', order, 'Pedir la cancelación') + request('direccion', order, 'Corregir la dirección');
   };
@@ -402,7 +404,7 @@ const kohiCuentaArea = () => {
         </div>
         <section class="kq-part"><h2>Gestiones</h2><div class="kq-do">${options(order)}</div><ul class="kq-links" role="list">
           ${order.taxInvoices.length ? order.taxInvoices.map((invoice) => `<li><a href="${safe(web(invoice.url))}" target="_blank" rel="noopener">Descargar la factura ${safe(invoice.invoiceNumber)}</a></li>`).join('') : `<li><a href="${to.contacto}">Pedir la factura</a> <span>Dinos el número ${safe(order.name)}.</span></li>`}
-          ${fake ? '<li><span>En un pedido real, aquí se abre el documento y la página de devoluciones de Shopify.</span></li>' : `<li><a href="${safe(official)}">Ver el pedido en Shopify</a> <span>${canReturn ? 'Desde ahí puedes pedir la devolución.' : 'Con el recibo y el estado oficial.'}</span></li>`}
+          ${fake ? '<li><span>En un pedido real, aquí se abre el documento y la página de devoluciones de Shopify.</span></li>' : `<li><a href="${safe(official)}">Ver el pedido en Shopify</a> <span>${canReturn ? 'Desde ahí también puedes pedir la devolución.' : waiting(order) || !shipments(order).length ? 'Desde ahí también puedes pedir la cancelación.' : 'Con el recibo y el estado oficial.'}</span></li>`}
           ${order.returns.nodes.map((entry) => `<li>Devolución ${safe(entry.name)}: ${{ OPEN: 'abierta', CLOSED: 'terminada', REQUESTED: 'pedida', DECLINED: 'rechazada', CANCELED: 'cancelada' }[entry.status] || ''}</li>`).join('')}
           <li><a href="${to.devoluciones}">Devoluciones</a> <span>Plazos y cómo hacerlo.</span></li>
           <li><a href="${to.desistimiento}">Desistir de la compra</a> <span>Con el formulario oficial.</span></li>

@@ -401,7 +401,7 @@
     "way1": "Connectez-vous avec l’e-mail de l’achat. Vous recevez un code, puis vous voyez vos commandes, leur état et le lien du transporteur.",
     "way1_b": "Voir mes commandes",
     "way2_t": "Sans compte",
-    "way2": "Ouvrez l’e-mail de confirmation et appuyez sur le bouton pour voir la commande. Si vous ne le trouvez pas, utilisez le formulaire.",
+    "way2": "Ouvrez l’e-mail de confirmation et appuyez sur le bouton pour voir la commande. Vous pouvez aussi y demander l’annulation ou le retour. Si vous ne le trouvez pas, utilisez le formulaire.",
     "way2_b": "Aller au formulaire",
     "states": "Où en est la commande",
     "s1": "En attente",

@@ -26,7 +26,7 @@
       const now = [picked(type), picked(form.querySelector('[data-kg-as]'))];
       if (now[0] === 'devolver') now.push(picked(form.querySelector('[data-kg-pack]')));
       for (const part of form.querySelectorAll('[data-kg-show]')) {
-        part.hidden = !part.dataset.kgShow.split(' ').some((name) => now.includes(name));
+        part.hidden = !part.dataset.kgShow.split(' ').some((name) => now.includes(name)) || now.includes(part.dataset.kgHide);
         /* A hidden field must not reach the mailbox with a value nobody chose. */
         for (const field of part.querySelectorAll('select')) field.disabled = part.hidden;
       }
