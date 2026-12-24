@@ -9,6 +9,7 @@ const english = script.dataset.ktLang === 'en';
 const ATTRIBUTES = ['alt', 'aria-label', 'placeholder', 'title', 'data-label'];
 const NUMBER = /\d+(?:[.,/:]\d+)*/g;
 const LETTERS = /[A-Za-zÀ-ž]{2}/;
+const SPANISH = /[¿¡ñ]|(^| )(de|del|el|los|las|una|tu|para|con|que|al|la|tus|su|solo)( |$)/;
 const HIDDEN = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'NOSCRIPT', 'CODE']);
 
 const { m: exact, r: patterns } = await (await fetch(script.dataset.ktDic)).json();
@@ -26,8 +27,11 @@ function find(text, depth = 0) {
   for (const [rule, to] of rules) {
     const hit = text.match(rule);
     if (hit) {
-      let i = 1;
-      return to.replace(/\{#\}/g, () => { const part = hit[i++]; return find(part, depth + 1) ?? part; });
+      const parts = hit.slice(1).map((part) => find(part, depth + 1) ?? part);
+      /* A piece still in Spanish means that this pattern was not meant for this text. */
+      if (parts.some((part, i) => part === hit[i + 1] && SPANISH.test(part))) continue;
+      let i = 0;
+      return to.replace(/\{#\}/g, () => parts[i++]);
     }
   }
   if (text.includes(' · ')) {

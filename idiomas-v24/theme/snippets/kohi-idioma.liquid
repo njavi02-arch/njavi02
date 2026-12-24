@@ -46,12 +46,12 @@
       box.hidden = false;
     })();
   </script>
-  {% stylesheet %}
-    .kc-idioma { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; padding: 10px 16px; border-block-end: 1px solid #d5cabb; background: #faf7f0; color: #352820; font: 400 0.9375rem/1.4 var(--font-body--family); }
-    .kc-idioma[hidden] { display: none; }
-    .kc-idioma p { margin: 0; }
-    .kc-idioma button { min-height: 44px; padding: 0 16px; border: 1px solid #203d30; border-radius: 999px; background: none; color: #203d30; font: inherit; cursor: pointer; }
-    .kc-idioma [type='submit'] { background: #203d30; color: #faf7f0; }
-    .kc-idioma button:focus-visible { outline: 3px solid #203d30; outline-offset: 3px; }
-  {% endstylesheet %}
 {%- endif -%}
+{% stylesheet %}
+  .kc-idioma { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; padding: 10px 16px; border-block-end: 1px solid #d5cabb; background: #faf7f0; color: #352820; font: 400 0.9375rem/1.4 var(--font-body--family); }
+  .kc-idioma[hidden] { display: none; }
+  .kc-idioma p { margin: 0; }
+  .kc-idioma button { min-height: 44px; padding: 0 16px; border: 1px solid #203d30; border-radius: 999px; background: none; color: #203d30; font: inherit; cursor: pointer; }
+  .kc-idioma [type='submit'] { background: #203d30; color: #faf7f0; }
+  .kc-idioma button:focus-visible { outline: 3px solid #203d30; outline-offset: 3px; }
+{% endstylesheet %}
