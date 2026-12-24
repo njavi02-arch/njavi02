@@ -3,6 +3,8 @@
   formulario largo y con kohi-pl2.js se recorre en nueve pasos. No imprime precios, costes ni proveedores.
   La confirmación solo aparece cuando Shopify acepta el envío (form.posted_successfully?).
 {%- endcomment -%}
+{%- assign salto = '
+' -%}
 {%- liquid
   assign s = section.settings
   assign en = false
@@ -11,8 +13,6 @@
   elsif s.idioma == 'auto' and request.locale.iso_code == 'en'
     assign en = true
   endif
-  assign salto = '
-'
   assign servicios = s.servicios | strip | split: salto
   assign familias = s.familias | strip | split: salto
   assign formatos = s.formatos | strip | split: salto
