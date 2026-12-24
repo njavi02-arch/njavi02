@@ -175,7 +175,8 @@
           "settings": {
             "titulo": "Matcha Premium",
             "texto": "Versátil: aguanta la leche y funciona en frío.",
-            "estado": "Disponible según existencias"
+            "estado": "Disponible según existencias",
+            "imagen": "shopify://shop_images/116992003ddd_gemini_generated_image_74f80ba103b5af27.webp"
           }
         },
         "b2": {

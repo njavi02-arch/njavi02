@@ -175,7 +175,8 @@
           "settings": {
             "titulo": "Premium matcha",
             "texto": "Versatile: it holds up to milk and works cold.",
-            "estado": "Available, subject to stock"
+            "estado": "Available, subject to stock",
+            "imagen": "shopify://shop_images/116992003ddd_gemini_generated_image_74f80ba103b5af27.webp"
           }
         },
         "b2": {
