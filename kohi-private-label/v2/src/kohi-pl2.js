@@ -168,7 +168,9 @@
 
   const update = () => {
     fit();
-    $('[data-kpl-free]').hidden = picked('Color').dataset.hex !== 'libre';
+    const free = $('[data-kpl-free]');
+    free.hidden = picked('Color').dataset.hex !== 'libre';
+    free.querySelector('input').disabled = free.hidden;
     const otra = 'otra' in picked('Unidades').dataset;
     const other = $('[data-kpl-otra]');
     other.hidden = !otra;
