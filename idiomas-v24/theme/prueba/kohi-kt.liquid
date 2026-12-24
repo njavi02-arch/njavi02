@@ -16,7 +16,7 @@
     assign root = routes.root_url
     assign base = root | remove_first: '/'
     assign lang = "fr"
-    assign parts = h | split: '>'
+    assign parts = h | append: ' ' | split: '>'
     assign skip = ''
     for p in parts
       assign out = p
@@ -56,7 +56,7 @@
           endif
           assign n = v | replace: nl, ' ' | replace: nb, ' '
           if n contains '&'
-            assign n = n | replace: '&amp;', '&' | replace: '&nbsp;', ' ' | replace: '&#39;', "'" | replace: '&quot;', '"' | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&middot;', '·' | replace: '&ndash;', '–' | replace: '&euro;', '€'
+            assign n = n | replace: '&amp;', '&' | replace: '&amp;', '&' | replace: '&nbsp;', ' ' | replace: '&#39;', "'" | replace: '&quot;', '"' | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&middot;', '·' | replace: '&ndash;', '–' | replace: '&euro;', '€'
           endif
           if n contains '  '
             assign n = n | replace: '        ', ' ' | replace: '    ', ' ' | replace: '  ', ' ' | replace: '  ', ' ' | replace: '  ', ' '
