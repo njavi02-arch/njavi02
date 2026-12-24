@@ -4,7 +4,7 @@
   A text without a translation stays in Spanish.
   @param {string} h - HTML of the zone.
 {%- enddoc -%}
-{%- if request.locale.primary -%}
+{%- if request.locale.iso_code == 'es' -%}
   {{- h -}}
 {%- else -%}
   {%- capture nl %}
