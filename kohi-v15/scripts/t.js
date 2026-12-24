@@ -1,0 +1,8 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const T='206420279679';
+const ALL=[['tienda','/?view=kc-catalogo'],['muestra','/pages/matcha/kohi-cha-matcha-ceremonial?view=kc-muestra'],['ficha','/pages/matcha/kohi-cha-latte-mango'],['cesta','/?view=kc-cesta'],['buscar','/search?q=mango'],['envios','/?view=kc-legal-envios'],['home','/'],['cart','/cart']];
+const only=(process.argv[2]||'').split(',');const P=ALL.filter(x=>only.includes(x[0]));
+await Promise.all([[390,844,'m'],[1366,900,'d']].map(async([w,h,k])=>{const c=await b.newContext({viewport:{width:w,height:h}});const p=await c.newPage();const er=[];p.on('pageerror',e=>er.push(e.message.slice(0,120)));await p.goto('https://kohiycha.com/?preview_theme_id='+T,{waitUntil:'domcontentloaded'});
+for(const [n,u] of P){er.length=0;const r=await p.goto('https://kohiycha.com'+u,{waitUntil:'domcontentloaded'});await p.waitForTimeout(1800);
+const i=await p.evaluate(()=>{document.querySelector('#PBarNextFrameWrapper')?.remove();return {theme:window.Shopify?.theme?.id,liq:(document.body.innerText.match(/Liquid (syntax )?error[^\n]*/)||[])[0],states:[...document.querySelectorAll('.kv-state')].filter(e=>e.offsetParent).map(e=>e.textContent.trim()).slice(0,4),chips:[...document.querySelectorAll('[data-filtro]')].map(e=>e.textContent),btn:[...document.querySelectorAll('.kv-buy .kc-btn')].filter(e=>e.offsetParent).map(e=>e.innerText),over:document.documentElement.scrollWidth-innerWidth}});
+console.log(k,n,r.status(),JSON.stringify(i),er.join('|'));await p.screenshot({path:`/tmp/v22/${k}-${n}.png`});}
+}));await b.close()})()
