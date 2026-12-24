@@ -1,0 +1,13 @@
+{%- assign s = section.settings -%}
+<section class="kc kpl kpl-env"{% if s.ancla != blank %} id="{{ s.ancla | handle }}"{% endif %} aria-labelledby="t-{{ section.id }}">
+  {%- if s.imagen != blank -%}{{ s.imagen | image_url: width: 2400 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 100vw, 160vw', widths: '800,1200,1800,2400' }}{%- endif -%}
+  <div class="kpl-env__in">
+    <h2 id="t-{{ section.id }}">{{ s.titulo }}</h2>
+    {%- if s.texto != blank -%}<p>{{ s.texto }}</p>{%- endif -%}
+    <ul>
+      {%- for block in section.blocks -%}<li {{ block.shopify_attributes }}><span>{{ block.settings.titulo }}</span>{%- if block.settings.texto != blank -%}<small>{{ block.settings.texto }}</small>{%- endif -%}</li>{%- endfor -%}
+    </ul>
+    {%- if s.boton != blank -%}<a class="kpl-link" href="{{ s.enlace }}">{{ s.boton }}</a>{%- endif -%}
+    {%- if s.nota != blank -%}<p class="kpl-small">{{ s.nota }}</p>{%- endif -%}
+  </div>
+</section>

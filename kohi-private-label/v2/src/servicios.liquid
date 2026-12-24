@@ -1,0 +1,19 @@
+{%- assign s = section.settings -%}
+<section class="kc kpl kpl-t-{{ s.tono }}"{% if s.ancla != blank %} id="{{ s.ancla | handle }}"{% endif %} aria-labelledby="t-{{ section.id }}">
+  <div class="kpl-in">
+    <div class="kpl-head"><h2 id="t-{{ section.id }}">{{ s.titulo }}</h2>{%- if s.texto != blank -%}<p>{{ s.texto }}</p>{%- endif -%}</div>
+    <ul class="kpl-serv">
+      {%- for block in section.blocks -%}{%- assign b = block.settings -%}
+      <li {{ block.shopify_attributes }}>
+        <a href="#studio" data-kpl-servicio="{{ b.servicio | default: b.titulo | escape }}">
+          <span class="kpl-serv__pic">{%- if b.imagen != blank -%}{{ b.imagen | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 46vw, 100vw', widths: '400,700,1100,1600' }}{%- endif -%}</span>
+          <h3>{{ b.titulo }}</h3>
+          <span class="kpl-serv__t">{{ b.texto }}</span>
+          <span class="kpl-link">{{ b.boton }}</span>
+        </a>
+      </li>
+      {%- endfor -%}
+    </ul>
+    {%- if s.nota != blank -%}<p class="kpl-small">{{ s.nota }}</p>{%- endif -%}
+  </div>
+</section>

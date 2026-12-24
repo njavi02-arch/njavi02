@@ -1,0 +1,97 @@
+{{ 'kohi-pl2.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="kc kpl kpl-cierre kpl-t-{{ s.tono }}"{% if s.ancla != blank %} id="{{ s.ancla | handle }}"{% endif %} aria-labelledby="t-{{ section.id }}">
+  <figure>{%- if s.imagen != blank -%}{{ s.imagen | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '500,900,1200,1600' }}{%- endif -%}{%- if s.nota != blank -%}<figcaption>{{ s.nota }}</figcaption>{%- endif -%}</figure>
+  <div>
+    <h2 id="t-{{ section.id }}"{% if s.titulo_ingles %} lang="en"{% endif %}>{{ s.titulo }}</h2>
+    <p>{{ s.texto }}</p>
+    {%- if s.boton != blank -%}<a class="kpl-btn{% if s.tono == 'verde' or s.tono == 'negro' %} kpl-btn--claro{% endif %}" href="{{ s.enlace }}">{{ s.boton }}</a>{%- endif -%}
+    {%- if s.contacto != blank -%}<p class="kpl-small">{{ s.contacto }} <a href="mailto:{{ shop.email }}?subject=Private%20Label">{{ shop.email }}</a></p>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "PL · Cierre",
+  "settings": [
+    {
+      "type": "select",
+      "id": "tono",
+      "label": "Color de fondo",
+      "default": "verde",
+      "options": [
+        {
+          "value": "marfil",
+          "label": "Marfil"
+        },
+        {
+          "value": "crema",
+          "label": "Crema"
+        },
+        {
+          "value": "piedra",
+          "label": "Piedra"
+        },
+        {
+          "value": "verde",
+          "label": "Verde oscuro"
+        },
+        {
+          "value": "negro",
+          "label": "Negro"
+        }
+      ]
+    },
+    {
+      "type": "image_picker",
+      "id": "imagen",
+      "label": "Imagen"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "titulo",
+      "label": "Título"
+    },
+    {
+      "type": "checkbox",
+      "id": "titulo_ingles",
+      "label": "El título está en inglés",
+      "default": false
+    },
+    {
+      "type": "textarea",
+      "id": "texto",
+      "label": "Texto"
+    },
+    {
+      "type": "text",
+      "id": "boton",
+      "label": "Botón"
+    },
+    {
+      "type": "text",
+      "id": "enlace",
+      "label": "Destino del botón"
+    },
+    {
+      "type": "textarea",
+      "id": "contacto",
+      "label": "Texto junto al correo de la tienda"
+    },
+    {
+      "type": "textarea",
+      "id": "nota",
+      "label": "Nota al pie"
+    },
+    {
+      "type": "text",
+      "id": "ancla",
+      "label": "Ancla (para enlaces internos)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PL · Cierre"
+    }
+  ]
+}
+{% endschema %}

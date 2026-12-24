@@ -1,0 +1,134 @@
+{%- comment -%} KOHI & CHA — PRIVATE LABEL. Portada: vídeo, imagen de respaldo y dos accesos. El vídeo lo arranca kohi-pl2.js solo si la persona no pide menos movimiento. {%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- if s.imagen != blank -%}<link rel="preload" as="image" href="{{ s.imagen | image_url: width: 1280 }}" fetchpriority="high">{%- endif -%}
+{{ 'kohi-pl2.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+{{ s.fuente | font_face: font_display: 'swap' }}
+{%- assign cursiva = s.fuente | font_modify: 'style', 'italic' -%}
+{%- if cursiva -%}{{ cursiva | font_face: font_display: 'swap' }}{%- endif -%}
+.kpl{--kpl-serif:{{ s.fuente.family }},var(--font-heading--family),{{ s.fuente.fallback_families }}}
+{%- endstyle -%}
+<script src="{{ 'kohi-pl2.js' | asset_url }}" defer="defer"></script>
+<section class="kc kpl kpl-hero" aria-labelledby="kpl-h1" style="--sombra:{{ s.sombra | divided_by: 100.0 }}" {{ section.shopify_attributes }}>
+  <div class="kpl-media" data-kpl-media>
+    {%- if s.imagen != blank -%}{{ s.imagen | image_url: width: 1280 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '1280', alt: '' }}{%- endif -%}
+    {%- if s.video != blank -%}
+      <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-kpl-video>
+        {%- for source in s.video.sources -%}{%- if source.format == 'mp4' -%}<source data-src="{{ source.url }}" data-w="{{ source.width }}" type="video/mp4">{%- endif -%}{%- endfor -%}
+      </video>
+    {%- endif -%}
+  </div>
+  <div class="kpl-hero__in">
+    <div>
+      <p class="kpl-name">{{ s.marca }}</p>
+      <h1 id="kpl-h1"{% if s.titulo_ingles %} lang="en"{% endif %}><span>{{ s.linea1 }}</span> <span>{{ s.linea2 }}</span></h1>
+    </div>
+    <div>
+      <p>{{ s.texto }}</p>
+      <div class="kpl-acts">
+        {%- if s.boton1 != blank -%}<a class="kpl-btn kpl-btn--claro" href="{{ s.enlace1 }}">{{ s.boton1 }}</a>{%- endif -%}
+        {%- if s.boton2 != blank -%}<a class="kpl-link" href="{{ s.enlace2 }}">{{ s.boton2 }}</a>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Service","name":{{ s.marca | json }},"serviceType":{{ s.servicio_nombre | json }},"description":{{ s.servicio_texto | json }},"url":{{ canonical_url | json }},"provider":{"@type":"Organization","name":{{ shop.name | json }},"url":{{ shop.url | json }}},"audience":{"@type":"BusinessAudience"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":{{ shop.name | json }},"item":{{ shop.url | json }}},{"@type":"ListItem","position":2,"name":"Private Label","item":{{ canonical_url | json }}}]}
+]}
+</script>
+{% schema %}
+{
+  "name": "PL · Portada",
+  "settings": [
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Vídeo de portada"
+    },
+    {
+      "type": "image_picker",
+      "id": "imagen",
+      "label": "Imagen de respaldo"
+    },
+    {
+      "type": "text",
+      "id": "marca",
+      "label": "Línea de marca"
+    },
+    {
+      "type": "text",
+      "id": "linea1",
+      "label": "Título, línea 1"
+    },
+    {
+      "type": "text",
+      "id": "linea2",
+      "label": "Título, línea 2"
+    },
+    {
+      "type": "checkbox",
+      "id": "titulo_ingles",
+      "label": "El título está en inglés",
+      "default": false
+    },
+    {
+      "type": "textarea",
+      "id": "texto",
+      "label": "Subtítulo"
+    },
+    {
+      "type": "text",
+      "id": "boton1",
+      "label": "Botón principal"
+    },
+    {
+      "type": "text",
+      "id": "enlace1",
+      "label": "Destino del botón principal"
+    },
+    {
+      "type": "text",
+      "id": "boton2",
+      "label": "Botón secundario"
+    },
+    {
+      "type": "text",
+      "id": "enlace2",
+      "label": "Destino del botón secundario"
+    },
+    {
+      "type": "range",
+      "id": "sombra",
+      "label": "Intensidad del degradado",
+      "default": 70,
+      "min": 30,
+      "max": 95,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "type": "font_picker",
+      "id": "fuente",
+      "label": "Tipografía de títulos",
+      "default": "cormorant_garamond_n4"
+    },
+    {
+      "type": "text",
+      "id": "servicio_nombre",
+      "label": "Nombre del servicio para buscadores"
+    },
+    {
+      "type": "textarea",
+      "id": "servicio_texto",
+      "label": "Descripción del servicio para buscadores"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PL · Portada"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,619 @@
+{
+  "sections": {
+    "hero": {
+      "type": "kohi-pl-hero",
+      "settings": {
+        "video": "shopify://files/videos/private-label-hero-video.mp4",
+        "imagen": "shopify://shop_images/private-label-hero.webp",
+        "marca": "KOHI & CHA — PRIVATE LABEL",
+        "linea1": "YOUR BRAND.",
+        "linea2": "OUR MATCHA.",
+        "titulo_ingles": true,
+        "texto": "Creamos soluciones personalizadas de matcha para empresas que desean construir su propia identidad.",
+        "boton1": "Solicitar presupuesto",
+        "enlace1": "#studio",
+        "boton2": "Descubrir nuestras soluciones",
+        "enlace2": "#soluciones",
+        "sombra": 80,
+        "fuente": "cormorant_garamond_n4",
+        "servicio_nombre": "Matcha de marca blanca",
+        "servicio_texto": "Soluciones profesionales de matcha de marca blanca, packaging personalizado y suministro para empresas."
+      }
+    },
+    "intro": {
+      "type": "kohi-pl-intro",
+      "settings": {
+        "tono": "marfil",
+        "imagen": "shopify://shop_images/private-label-collection.webp",
+        "lado": "derecha",
+        "titulo": "Una colección. <em>Tu identidad.</em>",
+        "texto": "Tu negocio merece algo más que un producto estándar. En KOHI & CHA desarrollamos propuestas personalizadas de matcha adaptadas a la identidad, necesidades y objetivos de cada empresa.",
+        "nota": "Imagen conceptual"
+      }
+    },
+    "servicios": {
+      "type": "kohi-pl-servicios",
+      "settings": {
+        "tono": "marfil",
+        "ancla": "soluciones",
+        "titulo": "Cuatro maneras <em>de empezar</em>",
+        "texto": "Elige la que más se acerca a tu proyecto. Llegarás al Studio con esa opción ya marcada.",
+        "nota": "Imágenes conceptuales. No muestran clientes ni pedidos reales."
+      },
+      "blocks": {
+        "b1": {
+          "type": "servicio",
+          "settings": {
+            "imagen": "shopify://shop_images/private-label-containers.webp",
+            "titulo": "Private Label",
+            "texto": "Tu marca, tu identidad y tu propia colección de matcha.",
+            "boton": "Crear mi marca",
+            "servicio": "Private Label"
+          }
+        },
+        "b2": {
+          "type": "servicio",
+          "settings": {
+            "imagen": "shopify://shop_images/private-label-label.webp",
+            "titulo": "Custom Packaging",
+            "texto": "Soluciones de personalización de recipientes, etiquetas y presentación.",
+            "boton": "Personalizar mi envase",
+            "servicio": "Custom Packaging"
+          }
+        },
+        "b3": {
+          "type": "servicio",
+          "settings": {
+            "imagen": "shopify://shop_images/private-label-wholesale.webp",
+            "titulo": "Wholesale",
+            "texto": "Suministro profesional y recurrente de matcha para empresas.",
+            "boton": "Consultar suministro",
+            "servicio": "Wholesale"
+          }
+        },
+        "b4": {
+          "type": "servicio",
+          "settings": {
+            "imagen": "shopify://shop_images/private-label-hospitality.webp",
+            "titulo": "Hospitality & Corporate",
+            "texto": "Propuestas personalizadas para hoteles, establecimientos y regalos corporativos.",
+            "boton": "Preparar mi propuesta",
+            "servicio": "Hospitality & Corporate"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "envases": {
+      "type": "kohi-pl-envases",
+      "settings": {
+        "imagen": "shopify://shop_images/private-label-custom-packaging.webp",
+        "ancla": "envases",
+        "titulo": "Personaliza <em>tu colección</em>",
+        "texto": "Estas son las presentaciones que podemos estudiar contigo.",
+        "boton": "Probar mi envase",
+        "enlace": "#studio",
+        "nota": "Ejemplos conceptuales. Confirmamos por escrito qué envases son viables para cada matcha, formato y cantidad."
+      },
+      "blocks": {
+        "b1": {
+          "type": "envase",
+          "settings": {
+            "titulo": "Tarros"
+          }
+        },
+        "b2": {
+          "type": "envase",
+          "settings": {
+            "titulo": "Latas metálicas"
+          }
+        },
+        "b3": {
+          "type": "envase",
+          "settings": {
+            "titulo": "Recipientes de cristal"
+          }
+        },
+        "b4": {
+          "type": "envase",
+          "settings": {
+            "titulo": "Bolsas ZIP"
+          }
+        },
+        "b5": {
+          "type": "envase",
+          "settings": {
+            "titulo": "Etiquetas personalizadas"
+          }
+        },
+        "b6": {
+          "type": "envase",
+          "settings": {
+            "titulo": "Packaging corporativo"
+          }
+        },
+        "b7": {
+          "type": "envase",
+          "settings": {
+            "titulo": "Cajas premium"
+          }
+        },
+        "b8": {
+          "type": "envase",
+          "settings": {
+            "titulo": "Diseños exclusivos"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8"
+      ]
+    },
+    "matchas": {
+      "type": "kohi-pl-matchas",
+      "settings": {
+        "tono": "crema",
+        "ancla": "matchas",
+        "titulo": "Elige <em>tu matcha</em>",
+        "texto": "Cada familia tiene su carácter. Te decimos cuál encaja con tu público y tu precio.",
+        "nota": "La disponibilidad, el origen, los alérgenos y la documentación se confirman por escrito para cada referencia y lote. Las fotos muestran nuestros envases, no los de un cliente."
+      },
+      "blocks": {
+        "b1": {
+          "type": "matcha",
+          "settings": {
+            "titulo": "Matcha Premium",
+            "texto": "Versátil: aguanta la leche y funciona en frío.",
+            "estado": "Disponible según existencias"
+          }
+        },
+        "b2": {
+          "type": "matcha",
+          "settings": {
+            "titulo": "Matcha Ceremonial",
+            "texto": "Suave, con notas umami, para batir con agua.",
+            "estado": "Bajo consulta",
+            "ficha": "kohi-cha-matcha-ceremonial"
+          }
+        },
+        "b3": {
+          "type": "matcha",
+          "settings": {
+            "titulo": "Matcha Ecológico",
+            "texto": "Para marcas que necesitan una línea ecológica.",
+            "estado": "Bajo consulta, certificación pendiente",
+            "ficha": "kohi-cha-premium-ecologico"
+          }
+        },
+        "b4": {
+          "type": "matcha",
+          "settings": {
+            "titulo": "Matcha Japonés",
+            "texto": "Sabor redondo, para cartas y ediciones especiales.",
+            "estado": "Bajo consulta, documentación pendiente",
+            "ficha": "kohi-cha-japones-ecologico"
+          }
+        },
+        "b5": {
+          "type": "matcha",
+          "settings": {
+            "titulo": "Matcha Culinario",
+            "texto": "Intenso, para obrador, cremas y helados.",
+            "estado": "Bajo consulta",
+            "ficha": "kohi-cha-culinario"
+          }
+        },
+        "b6": {
+          "type": "matcha",
+          "settings": {
+            "titulo": "Matcha Collagen",
+            "texto": "Con colágeno marino. Contiene pescado.",
+            "estado": "Bajo consulta",
+            "ficha": "kohi-cha-collagen"
+          }
+        },
+        "b7": {
+          "type": "matcha",
+          "settings": {
+            "titulo": "Matcha Lattes",
+            "texto": "Preparados para un servicio rápido, con y sin sabores.",
+            "estado": "Bajo consulta",
+            "ficha": "kohi-cha-latte-mix"
+          }
+        },
+        "b8": {
+          "type": "matcha",
+          "settings": {
+            "titulo": "Matcha Protein",
+            "texto": "Una línea que todavía estamos desarrollando.",
+            "estado": "Próximo lanzamiento"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8"
+      ]
+    },
+    "film": {
+      "type": "kohi-pl-film",
+      "settings": {
+        "tono": "marfil",
+        "video": "shopify://files/videos/private-label-process-video.mp4",
+        "imagen": "shopify://shop_images/private-label-collection.webp",
+        "titulo": "From Matcha <em>to Your Brand.</em>",
+        "titulo_ingles": true,
+        "texto": "Transformamos tus ideas en una propuesta de producto personalizada.",
+        "boton": "Diseña tu colección",
+        "enlace": "#studio",
+        "nota": "Vídeo conceptual. No muestra nuestras instalaciones."
+      }
+    },
+    "sectores": {
+      "type": "kohi-pl-sectores",
+      "settings": {
+        "tono": "marfil",
+        "ancla": "sectores",
+        "titulo": "Hecho para <em>tu manera de vender</em>",
+        "texto": "No es lo mismo una estantería que una habitación de hotel. Partimos de dónde y cómo se va a tomar tu matcha.",
+        "nota": "Imágenes conceptuales con marcas y etiquetas de ejemplo."
+      },
+      "blocks": {
+        "b1": {
+          "type": "foto",
+          "settings": {
+            "imagen": "shopify://shop_images/private-label-retail.webp",
+            "titulo": "En tu tienda",
+            "foco": 30,
+            "foco_y": 80
+          }
+        },
+        "b2": {
+          "type": "sector",
+          "settings": {
+            "titulo": "Herbolarios",
+            "texto": "Una referencia propia junto a tus tés e infusiones."
+          }
+        },
+        "b3": {
+          "type": "sector",
+          "settings": {
+            "titulo": "Tiendas gourmet",
+            "texto": "Formatos cuidados, pensados también para regalar."
+          }
+        },
+        "b4": {
+          "type": "sector",
+          "settings": {
+            "titulo": "Ecommerce",
+            "texto": "Envases ligeros, fáciles de enviar y de reponer."
+          }
+        },
+        "b5": {
+          "type": "sector",
+          "settings": {
+            "titulo": "Distribuidores",
+            "texto": "Una gama con tu nombre y pedidos programados."
+          }
+        },
+        "b6": {
+          "type": "foto",
+          "settings": {
+            "imagen": "shopify://shop_images/private-label-hospitality.webp",
+            "titulo": "En tu mesa",
+            "foco": 60,
+            "foco_y": 70
+          }
+        },
+        "b7": {
+          "type": "sector",
+          "settings": {
+            "titulo": "Hoteles",
+            "texto": "Bienvenida en la habitación, minibar o desayuno."
+          }
+        },
+        "b8": {
+          "type": "sector",
+          "settings": {
+            "titulo": "Restaurantes",
+            "texto": "Un matcha para la carta de postres y bebidas."
+          }
+        },
+        "b9": {
+          "type": "sector",
+          "settings": {
+            "titulo": "Cafeterías",
+            "texto": "Bolsas de barra y un formato pequeño para vender."
+          }
+        },
+        "b10": {
+          "type": "sector",
+          "settings": {
+            "titulo": "Centros de bienestar",
+            "texto": "Una taza tranquila después de cada sesión."
+          }
+        },
+        "b11": {
+          "type": "foto",
+          "settings": {
+            "imagen": "shopify://shop_images/private-label-gift-set.webp",
+            "titulo": "En manos de tu gente",
+            "foco": 50,
+            "foco_y": 70
+          }
+        },
+        "b12": {
+          "type": "sector",
+          "settings": {
+            "titulo": "Regalos corporativos",
+            "texto": "Cajas con tu identidad para clientes y equipos."
+          }
+        },
+        "b13": {
+          "type": "sector",
+          "settings": {
+            "titulo": "Gimnasios",
+            "texto": "Venta en recepción y bebidas en el bar del centro."
+          }
+        },
+        "b14": {
+          "type": "sector",
+          "settings": {
+            "titulo": "Marcas de nutrición",
+            "texto": "Matcha solo o en mezcla para ampliar tu catálogo."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14"
+      ]
+    },
+    "proceso": {
+      "type": "kohi-pl-proceso",
+      "settings": {
+        "tono": "verde",
+        "ancla": "proceso",
+        "titulo": "Seis pasos, <em>sin sorpresas</em>",
+        "texto": "Sabes qué se decide en cada momento y qué falta para avanzar.",
+        "nota": "Los plazos, el envasador autorizado y las condiciones se confirman en cada propuesta."
+      },
+      "blocks": {
+        "b1": {
+          "type": "paso",
+          "settings": {
+            "titulo": "Cuéntanos tu proyecto",
+            "texto": "Qué vendes, a quién y para cuándo lo necesitas."
+          }
+        },
+        "b2": {
+          "type": "paso",
+          "settings": {
+            "titulo": "Seleccionamos el matcha",
+            "texto": "Comparamos opciones según el uso, el sabor y tu precio."
+          }
+        },
+        "b3": {
+          "type": "paso",
+          "settings": {
+            "titulo": "Definimos el formato y la identidad",
+            "texto": "Envase, etiqueta y colores, con una primera vista."
+          }
+        },
+        "b4": {
+          "type": "paso",
+          "settings": {
+            "titulo": "Preparamos una propuesta comercial",
+            "texto": "Precio, cantidades y condiciones por escrito."
+          }
+        },
+        "b5": {
+          "type": "paso",
+          "settings": {
+            "titulo": "Validamos diseño, suministro y condiciones",
+            "texto": "Tú apruebas la etiqueta y nosotros la documentación."
+          }
+        },
+        "b6": {
+          "type": "paso",
+          "settings": {
+            "titulo": "Gestionamos el pedido y las futuras reposiciones",
+            "texto": "Un calendario para que no te quedes sin producto."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ]
+    },
+    "studio": {
+      "type": "kohi-pl-studio",
+      "settings": {
+        "idioma": "es",
+        "marca": "KOHI & CHA — PRIVATE LABEL STUDIO",
+        "titulo": "Diseña <em>tu colección</em>",
+        "texto": "Nueve pasos cortos. Al terminar nos llega tu selección y te preparamos un presupuesto por escrito, sin compromiso.",
+        "servicios": "Private Label\nCustom Packaging\nWholesale\nHospitality & Corporate",
+        "familias": "Matcha Premium | Según existencias\nMatcha Ceremonial\nMatcha Ecológico | Certificación pendiente\nMatcha Japonés | Documentación pendiente\nMatcha Culinario\nMatcha Collagen | Contiene pescado\nMatcha Lattes\nMatcha Protein | Próximo lanzamiento",
+        "formatos": "30 g\n50 g\n70 g\n100 g\n150 g\n250 g\n500 g\n1 kg | Bolsa profesional cerrada, según existencias\n5 kg\nPersonalizado",
+        "envases": "tarro | Tarro estándar\nlata | Lata metálica\ncristal | Cristal\nbolsa | Bolsa ZIP\npremium | Packaging premium\ncliente | Envase aportado por el cliente | Revisamos si es apto para alimentos\notro | Solicitud personalizada",
+        "personaliza": "etiqueta | Etiqueta con mi marca\ncompleta | Personalización completa\ndiseno | Diseño de etiqueta\npropio | Diseño propio aportado\ncorporativo | Packaging corporativo\nnada | Sin personalización",
+        "colores": "#151515 | Negro\n#ffffff | Blanco\n#f5f0e7 | Crema\n#172a20 | Verde oscuro\n#8e9f7c | Verde claro\nlibre | Personalizado",
+        "volumen": "25\n50\n100\n250\n500\n1.000\n5.000\nOtra cantidad",
+        "frecuencia": "Pedido puntual\nMensual\nTrimestral\nSemestral\nSuministro recurrente",
+        "sectores": "Herbolario\nTienda gourmet\nCafetería\nRestaurante\nHotel\nGimnasio\nCentro de bienestar\nMarca de nutrición\nDistribuidor\nEcommerce\nRegalo corporativo\nOtro",
+        "gracias": "Tenemos tu solicitud. Te escribiremos al correo que nos has dejado para confirmar los detalles."
+      }
+    },
+    "faq": {
+      "type": "kohi-pl-faq",
+      "settings": {
+        "tono": "crema",
+        "ancla": "preguntas",
+        "titulo": "Lo que <em>suelen preguntarnos</em>"
+      },
+      "blocks": {
+        "b1": {
+          "type": "pregunta",
+          "settings": {
+            "titulo": "¿Puedo vender matcha con mi propia marca?",
+            "texto": "Sí, ese es el servicio de Private Label. Antes de fabricar confirmamos el matcha, el envasador autorizado y los datos obligatorios de la etiqueta."
+          }
+        },
+        "b2": {
+          "type": "pregunta",
+          "settings": {
+            "titulo": "¿Puedo utilizar mi propio logotipo?",
+            "texto": "Sí, siempre que tengas los derechos de uso. En el formulario puedes pegar un enlace al archivo."
+          }
+        },
+        "b3": {
+          "type": "pregunta",
+          "settings": {
+            "titulo": "¿Qué tipos de matcha puedo solicitar?",
+            "texto": "Premium, ceremonial, ecológico, japonés, culinario, con colágeno y preparados para latte. La disponibilidad depende de cada referencia. El matcha con proteína llegará más adelante."
+          }
+        },
+        "b4": {
+          "type": "pregunta",
+          "settings": {
+            "titulo": "¿Puedo elegir el recipiente?",
+            "texto": "Sí. Puedes pedir tarro, lata, cristal, bolsa, caja premium o aportar el tuyo. Te confirmamos cuáles son viables para tu formato y tu cantidad."
+          }
+        },
+        "b5": {
+          "type": "pregunta",
+          "settings": {
+            "titulo": "¿Existe un pedido mínimo?",
+            "texto": "Depende del envase y de la impresión. Puedes consultar desde 25 unidades, aunque por debajo de 100 no siempre es viable. Lo verás claro en la propuesta."
+          }
+        },
+        "b6": {
+          "type": "pregunta",
+          "settings": {
+            "titulo": "¿Ofrecéis muestras?",
+            "texto": "Puedes solicitarla en el formulario. Te decimos si es posible para esa referencia y con qué condiciones."
+          }
+        },
+        "b7": {
+          "type": "pregunta",
+          "settings": {
+            "titulo": "¿Cuánto tarda un pedido personalizado?",
+            "texto": "Depende del envase, la impresión y las existencias. El plazo se confirma por escrito en la propuesta, antes de que decidas."
+          }
+        },
+        "b8": {
+          "type": "pregunta",
+          "settings": {
+            "titulo": "¿Puedo realizar pedidos recurrentes?",
+            "texto": "Sí. Puedes pedir una propuesta mensual, trimestral, semestral o un suministro continuado, con reposiciones planificadas."
+          }
+        },
+        "b9": {
+          "type": "pregunta",
+          "settings": {
+            "titulo": "¿Trabajáis con hoteles y herbolarios?",
+            "texto": "Sí, preparamos propuestas para los dos, y también para restaurantes, tiendas, gimnasios y regalos de empresa."
+          }
+        },
+        "b10": {
+          "type": "pregunta",
+          "settings": {
+            "titulo": "¿Realizáis envíos internacionales?",
+            "texto": "Ahora trabajamos en la península y Baleares. Si tu empresa está en otro lugar, cuéntanoslo y estudiamos si es posible."
+          }
+        },
+        "b11": {
+          "type": "pregunta",
+          "settings": {
+            "titulo": "¿Puedo solicitar un diseño personalizado?",
+            "texto": "Sí. Puedes traer el tuyo o pedir una propuesta de etiqueta, con presupuesto aparte. Nada se imprime sin tu aprobación."
+          }
+        },
+        "b12": {
+          "type": "pregunta",
+          "settings": {
+            "titulo": "¿Cómo se calcula el precio?",
+            "texto": "Según el matcha, el formato, el envase, la etiqueta, la cantidad, la frecuencia y el transporte. Por eso cada proyecto recibe su propio presupuesto."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12"
+      ]
+    },
+    "cierre": {
+      "type": "kohi-pl-cierre",
+      "settings": {
+        "tono": "verde",
+        "imagen": "shopify://shop_images/private-label-corporate-gifts.webp",
+        "titulo": "Let’s Create <em>Something Yours.</em>",
+        "titulo_ingles": true,
+        "texto": "Construyamos juntos una colección que represente la identidad de tu negocio.",
+        "boton": "Empezar mi proyecto",
+        "enlace": "#studio",
+        "contacto": "Si prefieres escribirnos:",
+        "nota": "Imagen conceptual"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "intro",
+    "servicios",
+    "envases",
+    "matchas",
+    "film",
+    "sectores",
+    "proceso",
+    "studio",
+    "faq",
+    "cierre"
+  ]
+}

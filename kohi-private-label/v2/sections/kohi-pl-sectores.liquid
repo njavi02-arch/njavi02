@@ -1,0 +1,135 @@
+{{ 'kohi-pl2.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="kc kpl kpl-t-{{ s.tono }}"{% if s.ancla != blank %} id="{{ s.ancla | handle }}"{% endif %} aria-labelledby="t-{{ section.id }}">
+  <div class="kpl-in">
+    <div class="kpl-head"><h2 id="t-{{ section.id }}">{{ s.titulo }}</h2>{%- if s.texto != blank -%}<p>{{ s.texto }}</p>{%- endif -%}</div>
+    {%- assign abierto = false -%}
+    {%- for block in section.blocks -%}{%- assign b = block.settings -%}
+      {%- if block.type == 'foto' -%}
+        {%- if abierto -%}</dl></div></div>{%- endif -%}{%- assign abierto = true -%}
+        <div class="kpl-sect" {{ block.shopify_attributes }}>
+          <figure>{%- if b.imagen != blank -%}{%- capture foco -%}object-position:{{ b.foco }}% {{ b.foco_y }}%{%- endcapture -%}{{ b.imagen | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 46vw, 100vw', widths: '500,900,1280,1600', style: foco }}{%- endif -%}</figure>
+          <div><h3>{{ b.titulo }}</h3><dl>
+      {%- elsif abierto -%}
+            <div {{ block.shopify_attributes }}><dt>{{ b.titulo }}</dt><dd>{{ b.texto }}</dd></div>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if abierto -%}</dl></div></div>{%- endif -%}
+    {%- if s.nota != blank -%}<p class="kpl-small">{{ s.nota }}</p>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "PL · Sectores",
+  "settings": [
+    {
+      "type": "select",
+      "id": "tono",
+      "label": "Color de fondo",
+      "default": "marfil",
+      "options": [
+        {
+          "value": "marfil",
+          "label": "Marfil"
+        },
+        {
+          "value": "crema",
+          "label": "Crema"
+        },
+        {
+          "value": "piedra",
+          "label": "Piedra"
+        },
+        {
+          "value": "verde",
+          "label": "Verde oscuro"
+        },
+        {
+          "value": "negro",
+          "label": "Negro"
+        }
+      ]
+    },
+    {
+      "type": "inline_richtext",
+      "id": "titulo",
+      "label": "Título"
+    },
+    {
+      "type": "textarea",
+      "id": "texto",
+      "label": "Texto"
+    },
+    {
+      "type": "textarea",
+      "id": "nota",
+      "label": "Nota al pie"
+    },
+    {
+      "type": "text",
+      "id": "ancla",
+      "label": "Ancla (para enlaces internos)"
+    }
+  ],
+  "max_blocks": 30,
+  "blocks": [
+    {
+      "type": "foto",
+      "name": "Foto (abre un grupo)",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "imagen",
+          "label": "Imagen"
+        },
+        {
+          "type": "text",
+          "id": "titulo",
+          "label": "Nombre del grupo"
+        },
+        {
+          "type": "range",
+          "id": "foco",
+          "label": "Punto de interés horizontal",
+          "default": 50,
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "%"
+        },
+        {
+          "type": "range",
+          "id": "foco_y",
+          "label": "Punto de interés vertical",
+          "default": 50,
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "type": "sector",
+      "name": "Sector",
+      "settings": [
+        {
+          "type": "text",
+          "id": "titulo",
+          "label": "Sector"
+        },
+        {
+          "type": "textarea",
+          "id": "texto",
+          "label": "Explicación"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PL · Sectores"
+    }
+  ]
+}
+{% endschema %}

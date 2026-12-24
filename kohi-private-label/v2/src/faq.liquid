@@ -1,0 +1,14 @@
+{%- assign s = section.settings -%}
+<section class="kc kpl kpl-t-{{ s.tono }}"{% if s.ancla != blank %} id="{{ s.ancla | handle }}"{% endif %} aria-labelledby="t-{{ section.id }}">
+  <div class="kpl-in kpl-faq">
+    <div><h2 id="t-{{ section.id }}">{{ s.titulo }}</h2>{%- if s.texto != blank -%}<p>{{ s.texto }}</p>{%- endif -%}</div>
+    <div>
+      {%- for block in section.blocks -%}<details {{ block.shopify_attributes }}><summary>{{ block.settings.titulo }}</summary><p>{{ block.settings.texto }}</p></details>{%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- if section.blocks.size > 0 -%}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{%- for block in section.blocks -%}{"@type":"Question","name":{{ block.settings.titulo | json }},"acceptedAnswer":{"@type":"Answer","text":{{ block.settings.texto | json }}}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}
+</script>
+{%- endif -%}

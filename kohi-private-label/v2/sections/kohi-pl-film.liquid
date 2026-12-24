@@ -1,0 +1,105 @@
+{{ 'kohi-pl2.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="kc kpl kpl-film kpl-t-{{ s.tono }}"{% if s.ancla != blank %} id="{{ s.ancla | handle }}"{% endif %} aria-labelledby="t-{{ section.id }}">
+  <div class="kpl-film__t">
+    <h2 id="t-{{ section.id }}"{% if s.titulo_ingles %} lang="en"{% endif %}>{{ s.titulo }}</h2>
+    <div><p>{{ s.texto }}</p>{%- if s.boton != blank -%}<a class="kpl-btn" href="{{ s.enlace }}">{{ s.boton }}</a>{%- endif -%}</div>
+  </div>
+  <figure>
+    <div class="kpl-media" data-kpl-media>
+      {%- if s.imagen != blank -%}{{ s.imagen | image_url: width: 1280 | image_tag: loading: 'lazy', sizes: '100vw', widths: '700,1280' }}{%- endif -%}
+      {%- if s.video != blank -%}
+        <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-kpl-video>
+          {%- for source in s.video.sources -%}{%- if source.format == 'mp4' -%}<source data-src="{{ source.url }}" data-w="{{ source.width }}" type="video/mp4">{%- endif -%}{%- endfor -%}
+        </video>
+      {%- endif -%}
+    </div>
+    {%- if s.nota != blank -%}<figcaption>{{ s.nota }}</figcaption>{%- endif -%}
+  </figure>
+</section>
+{% schema %}
+{
+  "name": "PL · Vídeo",
+  "settings": [
+    {
+      "type": "select",
+      "id": "tono",
+      "label": "Color de fondo",
+      "default": "marfil",
+      "options": [
+        {
+          "value": "marfil",
+          "label": "Marfil"
+        },
+        {
+          "value": "crema",
+          "label": "Crema"
+        },
+        {
+          "value": "piedra",
+          "label": "Piedra"
+        },
+        {
+          "value": "verde",
+          "label": "Verde oscuro"
+        },
+        {
+          "value": "negro",
+          "label": "Negro"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Vídeo"
+    },
+    {
+      "type": "image_picker",
+      "id": "imagen",
+      "label": "Imagen de respaldo"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "titulo",
+      "label": "Título"
+    },
+    {
+      "type": "checkbox",
+      "id": "titulo_ingles",
+      "label": "El título está en inglés",
+      "default": false
+    },
+    {
+      "type": "textarea",
+      "id": "texto",
+      "label": "Subtítulo"
+    },
+    {
+      "type": "text",
+      "id": "boton",
+      "label": "Botón"
+    },
+    {
+      "type": "text",
+      "id": "enlace",
+      "label": "Destino del botón"
+    },
+    {
+      "type": "textarea",
+      "id": "nota",
+      "label": "Nota al pie"
+    },
+    {
+      "type": "text",
+      "id": "ancla",
+      "label": "Ancla (para enlaces internos)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PL · Vídeo"
+    }
+  ]
+}
+{% endschema %}

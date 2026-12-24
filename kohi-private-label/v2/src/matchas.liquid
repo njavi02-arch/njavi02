@@ -1,0 +1,23 @@
+{%- comment -%} Las fotos salen de las fichas kohi_producto de la tienda. Ningún precio ni existencia se escribe aquí. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="kc kpl kpl-t-{{ s.tono }}"{% if s.ancla != blank %} id="{{ s.ancla | handle }}"{% endif %} aria-labelledby="t-{{ section.id }}">
+  <div class="kpl-in">
+    <div class="kpl-head"><h2 id="t-{{ section.id }}">{{ s.titulo }}</h2>{%- if s.texto != blank -%}<p>{{ s.texto }}</p>{%- endif -%}</div>
+    <ul class="kpl-teas" data-kpl-teas>
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        {%- assign pic = b.imagen -%}
+        {%- if pic == blank and b.ficha != blank -%}{%- assign ficha = metaobjects.kohi_producto[b.ficha] -%}{%- assign pic = ficha.foto.value -%}{%- endif -%}
+      <li {{ block.shopify_attributes }}{% if forloop.first %} class="is-on"{% endif %}>
+        <a href="#studio" data-kpl-matcha="{{ b.titulo | escape }}">
+          {%- if pic != blank -%}<span class="kpl-teas__pic">{{ pic | image_url: width: 1100 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 34vw, 96px', widths: '200,400,700,1100', alt: '' }}</span>{%- endif -%}
+          <h3>{{ b.titulo }}</h3>
+          <span class="kpl-teas__t">{{ b.texto }}</span>
+          <span class="kpl-state">{{ b.estado }}</span>
+        </a>
+      </li>
+      {%- endfor -%}
+    </ul>
+    {%- if s.nota != blank -%}<p class="kpl-small">{{ s.nota }}</p>{%- endif -%}
+  </div>
+</section>

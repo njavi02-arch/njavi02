@@ -1,0 +1,10 @@
+{%- assign s = section.settings -%}
+<section class="kc kpl kpl-t-{{ s.tono }}"{% if s.ancla != blank %} id="{{ s.ancla | handle }}"{% endif %} aria-labelledby="t-{{ section.id }}">
+  <div class="kpl-in">
+    <div class="kpl-head"><h2 id="t-{{ section.id }}">{{ s.titulo }}</h2>{%- if s.texto != blank -%}<p>{{ s.texto }}</p>{%- endif -%}</div>
+    <ol class="kpl-proc">
+      {%- for block in section.blocks -%}<li {{ block.shopify_attributes }}><h3>{{ block.settings.titulo }}</h3><p>{{ block.settings.texto }}</p></li>{%- endfor -%}
+    </ol>
+    {%- if s.nota != blank -%}<p class="kpl-small">{{ s.nota }}</p>{%- endif -%}
+  </div>
+</section>

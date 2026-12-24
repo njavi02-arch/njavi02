@@ -1,0 +1,19 @@
+{%- assign s = section.settings -%}
+<section class="kc kpl kpl-t-{{ s.tono }}"{% if s.ancla != blank %} id="{{ s.ancla | handle }}"{% endif %} aria-labelledby="t-{{ section.id }}">
+  <div class="kpl-in">
+    <div class="kpl-head"><h2 id="t-{{ section.id }}">{{ s.titulo }}</h2>{%- if s.texto != blank -%}<p>{{ s.texto }}</p>{%- endif -%}</div>
+    {%- assign abierto = false -%}
+    {%- for block in section.blocks -%}{%- assign b = block.settings -%}
+      {%- if block.type == 'foto' -%}
+        {%- if abierto -%}</dl></div></div>{%- endif -%}{%- assign abierto = true -%}
+        <div class="kpl-sect" {{ block.shopify_attributes }}>
+          <figure>{%- if b.imagen != blank -%}{%- capture foco -%}object-position:{{ b.foco }}% {{ b.foco_y }}%{%- endcapture -%}{{ b.imagen | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 46vw, 100vw', widths: '500,900,1280,1600', style: foco }}{%- endif -%}</figure>
+          <div><h3>{{ b.titulo }}</h3><dl>
+      {%- elsif abierto -%}
+            <div {{ block.shopify_attributes }}><dt>{{ b.titulo }}</dt><dd>{{ b.texto }}</dd></div>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if abierto -%}</dl></div></div>{%- endif -%}
+    {%- if s.nota != blank -%}<p class="kpl-small">{{ s.nota }}</p>{%- endif -%}
+  </div>
+</section>

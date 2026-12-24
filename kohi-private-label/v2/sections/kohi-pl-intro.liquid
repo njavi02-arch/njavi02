@@ -1,0 +1,104 @@
+{{ 'kohi-pl2.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="kc kpl kpl-intro kpl-t-{{ s.tono }}{% if s.lado == 'izquierda' %} kpl-intro--izq{% endif %}"{% if s.ancla != blank %} id="{{ s.ancla | handle }}"{% endif %} aria-labelledby="t-{{ section.id }}">
+  <div class="kpl-intro__t">
+    <h2 id="t-{{ section.id }}">{{ s.titulo }}</h2>
+    {{ s.texto | newline_to_br | split: '<br />' | join: '</p><p>' | prepend: '<p>' | append: '</p>' }}
+    {%- if s.boton != blank -%}<a class="kpl-link" href="{{ s.enlace }}">{{ s.boton }}</a>{%- endif -%}
+  </div>
+  <figure>
+    {%- if s.imagen != blank -%}{{ s.imagen | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 56vw, 100vw', widths: '500,900,1280,1600' }}{%- endif -%}
+    {%- if s.nota != blank -%}<figcaption>{{ s.nota }}</figcaption>{%- endif -%}
+  </figure>
+</section>
+{% schema %}
+{
+  "name": "PL · Presentación",
+  "settings": [
+    {
+      "type": "select",
+      "id": "tono",
+      "label": "Color de fondo",
+      "default": "marfil",
+      "options": [
+        {
+          "value": "marfil",
+          "label": "Marfil"
+        },
+        {
+          "value": "crema",
+          "label": "Crema"
+        },
+        {
+          "value": "piedra",
+          "label": "Piedra"
+        },
+        {
+          "value": "verde",
+          "label": "Verde oscuro"
+        },
+        {
+          "value": "negro",
+          "label": "Negro"
+        }
+      ]
+    },
+    {
+      "type": "image_picker",
+      "id": "imagen",
+      "label": "Imagen"
+    },
+    {
+      "type": "select",
+      "id": "lado",
+      "label": "Lado de la imagen",
+      "default": "derecha",
+      "options": [
+        {
+          "value": "izquierda",
+          "label": "Izquierda"
+        },
+        {
+          "value": "derecha",
+          "label": "Derecha"
+        }
+      ]
+    },
+    {
+      "type": "inline_richtext",
+      "id": "titulo",
+      "label": "Título"
+    },
+    {
+      "type": "textarea",
+      "id": "texto",
+      "label": "Texto"
+    },
+    {
+      "type": "text",
+      "id": "boton",
+      "label": "Texto del enlace"
+    },
+    {
+      "type": "text",
+      "id": "enlace",
+      "label": "Destino del botón"
+    },
+    {
+      "type": "textarea",
+      "id": "nota",
+      "label": "Nota al pie"
+    },
+    {
+      "type": "text",
+      "id": "ancla",
+      "label": "Ancla (para enlaces internos)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PL · Presentación"
+    }
+  ]
+}
+{% endschema %}

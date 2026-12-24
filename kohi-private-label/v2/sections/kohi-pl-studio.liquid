@@ -1,0 +1,259 @@
+{{ 'kohi-pl2.css' | asset_url | stylesheet_tag }}
+{%- comment -%}
+  PRIVATE LABEL STUDIO. Todo el configurador es un único formulario de contacto de la tienda: funciona sin JavaScript como
+  formulario largo y con kohi-pl2.js se recorre en nueve pasos. No imprime precios, costes ni proveedores.
+  La confirmación solo aparece cuando Shopify acepta el envío (form.posted_successfully?).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign en = false
+  if s.idioma == 'en'
+    assign en = true
+  elsif s.idioma == 'auto' and request.locale.iso_code == 'en'
+    assign en = true
+  endif
+  assign salto = '
+'
+  assign servicios = s.servicios | strip | split: salto
+  assign familias = s.familias | strip | split: salto
+  assign formatos = s.formatos | strip | split: salto
+  assign envases = s.envases | strip | split: salto
+  assign personaliza = s.personaliza | strip | split: salto
+  assign colores = s.colores | strip | split: salto
+  assign volumen = s.volumen | strip | split: salto
+  assign frecuencia = s.frecuencia | strip | split: salto
+  assign sectores = s.sectores | strip | split: salto
+-%}
+<section class="kc kpl kpl-studio kpl-t-marfil" id="studio" aria-labelledby="t-{{ section.id }}">
+  <div class="kpl-in">
+    <div class="kpl-head"><div><p class="kpl-name">{{ s.marca }}</p><h2 id="t-{{ section.id }}">{{ s.titulo }}</h2></div>{%- if s.texto != blank -%}<p>{{ s.texto }}</p>{%- endif -%}</div>
+    {%- form 'contact', id: 'kpl-form', class: 'kpl-form', data-kpl-studio: '', data-lang: '{% if en %}en{% else %}es{% endif %}' -%}
+      {%- if form.posted_successfully? -%}
+        <div class="kpl-msg" role="status" tabindex="-1" data-kpl-ok><h3>{% if en %}Request received{% else %}Solicitud recibida{% endif %}</h3><p>{{ s.gracias }}</p><p data-kpl-ok-ref hidden>{% if en %}Your reference{% else %}Tu referencia{% endif %}: <strong></strong></p></div>
+      {%- endif -%}
+      {%- if form.errors -%}
+        <div class="kpl-msg" role="alert" tabindex="-1" data-kpl-err><h3>{% if en %}It was not sent{% else %}No se ha enviado{% endif %}</h3><p>{% if en %}Check the email address and try again. If it still does not work, write to us at{% else %}Revisa el correo electrónico y vuelve a intentarlo. Si sigue sin funcionar, escríbenos a{% endif %} <a href="mailto:{{ shop.email }}?subject=Private%20Label">{{ shop.email }}</a>.</p></div>
+      {%- endif -%}
+      <input type="hidden" name="contact[Origen]" value="Private Label Studio">
+      <input type="hidden" name="contact[Idioma]" value="{% if en %}en{% else %}es{% endif %}">
+      <input type="hidden" name="contact[Referencia]" value="" data-kpl-ref>
+
+      <div class="kpl-bar" data-kpl-bar hidden>
+        <p aria-live="polite" data-kpl-count></p>
+        <div class="kpl-bar__l"><span data-kpl-line></span></div>
+      </div>
+
+      <div class="kpl-studio__g">
+        <div class="kpl-steps">
+          <fieldset data-step="{% if en %}Matcha{% else %}Matcha{% endif %}"><legend tabindex="-1">{% if en %}Which matcha do you have in mind?{% else %}¿Qué matcha imaginas?{% endif %}</legend>
+            <label class="kpl-field">{% if en %}Service you are interested in{% else %}Servicio que te interesa{% endif %}<select name="contact[Servicio]" data-kpl-serv>{%- for fila in servicios -%}<option>{{ fila | strip }}</option>{%- endfor -%}</select></label>
+            <div class="kpl-opts">
+              {%- for fila in familias -%}{%- assign p = fila | split: '|' -%}{%- assign v = p[0] | strip -%}
+              <label class="kpl-opt"><input type="radio" name="contact[Matcha]" value="{{ v | escape }}"{% if forloop.first %} checked{% endif %}><span>{{ v }}{%- if p[1] != blank -%}<small>{{ p[1] | strip }}</small>{%- endif -%}</span></label>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+          <fieldset data-step="{% if en %}Size{% else %}Formato{% endif %}"><legend tabindex="-1">{% if en %}How much matcha in each pack?{% else %}¿Cuánto matcha por envase?{% endif %}</legend>
+            <div class="kpl-opts kpl-opts--s">
+              {%- for fila in formatos -%}{%- assign p = fila | split: '|' -%}{%- assign v = p[0] | strip -%}
+              <label class="kpl-opt"><input type="radio" name="contact[Formato]" value="{{ v | escape }}"{% if forloop.index == 4 %} checked{% endif %}><span>{{ v }}{%- if p[1] != blank -%}<small>{{ p[1] | strip }}</small>{%- endif -%}</span></label>
+              {%- endfor -%}
+            </div>
+            <p class="kpl-small">{% if en %}Unless stated otherwise, every size is subject to confirmation.{% else %}Salvo que se indique otra cosa, cada formato está sujeto a consulta.{% endif %}</p>
+          </fieldset>
+          <fieldset data-step="{% if en %}Pack{% else %}Envase{% endif %}"><legend tabindex="-1">{% if en %}In which pack?{% else %}¿En qué envase?{% endif %}</legend>
+            <div class="kpl-opts">
+              {%- for fila in envases -%}{%- assign p = fila | split: '|' -%}{%- assign v = p[1] | strip -%}
+              <label class="kpl-opt"><input type="radio" name="contact[Envase]" value="{{ v | escape }}" data-key="{{ p[0] | strip }}"{% if forloop.first %} checked{% endif %}><span>{{ v }}{%- if p[2] != blank -%}<small>{{ p[2] | strip }}</small>{%- endif -%}</span></label>
+              {%- endfor -%}
+            </div>
+            <p class="kpl-small" aria-live="polite" data-kpl-fit></p>
+          </fieldset>
+          <fieldset data-step="{% if en %}Customisation{% else %}Personalización{% endif %}"><legend tabindex="-1">{% if en %}How do we make it yours?{% else %}¿Cómo lo hacemos tuyo?{% endif %}</legend>
+            <p class="kpl-small">{% if en %}You can tick more than one.{% else %}Puedes marcar varias.{% endif %}</p>
+            <div class="kpl-opts">
+              {%- for fila in personaliza -%}{%- assign p = fila | split: '|' -%}{%- assign v = p[1] | strip -%}
+              <label class="kpl-opt"><input type="checkbox" name="contact[{{ v | escape }}]" value="{% if en %}Yes{% else %}Sí{% endif %}" data-pers="{{ p[0] | strip }}" data-text="{{ v | escape }}"{% if forloop.first %} checked{% endif %}><span>{{ v }}</span></label>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+          <fieldset data-step="{% if en %}Identity{% else %}Identidad{% endif %}"><legend tabindex="-1">{% if en %}Give it your name and colour{% else %}Dale tu nombre y tu color{% endif %}</legend>
+            <label class="kpl-field"><span>{% if en %}Your brand name{% else %}Nombre de tu marca{% endif %} <i>{% if en %}optional{% else %}opcional{% endif %}</i></span><input type="text" name="contact[Marca]" maxlength="28" autocomplete="off" data-kpl-brand></label>
+            <div class="kpl-cols" role="radiogroup" aria-label="{% if en %}Main colour{% else %}Color principal{% endif %}">
+              {%- for fila in colores -%}{%- assign p = fila | split: '|' -%}{%- assign v = p[1] | strip -%}{%- assign c = p[0] | strip -%}
+              <label><input type="radio" name="contact[Color]" value="{{ v | escape }}" data-hex="{{ c }}"{% if forloop.index == 4 %} checked{% endif %}><i{% if c != 'libre' %} style="background:{{ c }}"{% endif %}></i><span>{{ v }}</span></label>
+              {%- endfor -%}
+            </div>
+            <label class="kpl-field" data-kpl-free><span>{% if en %}Describe your colour{% else %}Describe tu color{% endif %} <i>{% if en %}code or name{% else %}código o nombre{% endif %}</i></span><input type="text" name="contact[Color propio]" maxlength="60" placeholder="#7A8F5A"></label>
+            <label class="kpl-field" data-kpl-js hidden>{% if en %}Try your logo{% else %}Prueba tu logotipo{% endif %}<input type="file" accept="image/png,image/jpeg,image/webp" data-kpl-logo></label>
+            <p class="kpl-small" data-kpl-js data-kpl-logo-note aria-live="polite" hidden>{% if en %}The logo stays on your device and is not sent. To share it, paste a link at the end.{% else %}El logotipo se queda en tu dispositivo, no se envía. Para mandárnoslo, pega un enlace al final.{% endif %}</p>
+          </fieldset>
+          <fieldset data-step="{% if en %}Units{% else %}Unidades{% endif %}"><legend tabindex="-1">{% if en %}How many units?{% else %}¿Cuántas unidades?{% endif %}</legend>
+            <div class="kpl-opts kpl-opts--s">
+              {%- for fila in volumen -%}{%- assign p = fila | split: '|' -%}{%- assign v = p[0] | strip -%}
+              <label class="kpl-opt"><input type="radio" name="contact[Unidades]" value="{{ v | escape }}"{% if forloop.index == 3 %} checked{% endif %}{% if forloop.last %} data-otra{% endif %}><span>{{ v }}</span></label>
+              {%- endfor -%}
+            </div>
+            <label class="kpl-field" data-kpl-otra><span>{% if en %}Tell us the quantity{% else %}Indica la cantidad{% endif %}</span><input type="number" name="contact[Otra cantidad]" min="1" max="1000000" step="1" inputmode="numeric"></label>
+            <p class="kpl-small">{% if en %}These are quantities to ask about, not a capacity commitment. Fewer than 100 units is not always viable.{% else %}Son cantidades para consultar, no un compromiso de capacidad. Por debajo de 100 unidades no siempre es viable.{% endif %}</p>
+          </fieldset>
+          <fieldset data-step="{% if en %}Frequency{% else %}Frecuencia{% endif %}"><legend tabindex="-1">{% if en %}How often?{% else %}¿Con qué frecuencia?{% endif %}</legend>
+            <div class="kpl-opts">
+              {%- for fila in frecuencia -%}{%- assign v = fila | strip -%}
+              <label class="kpl-opt"><input type="radio" name="contact[Frecuencia]" value="{{ v | escape }}"{% if forloop.first %} checked{% endif %}><span>{{ v }}</span></label>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+          <fieldset data-step="{% if en %}Company{% else %}Empresa{% endif %}"><legend tabindex="-1">{% if en %}Who are we talking to?{% else %}¿Con quién hablamos?{% endif %}</legend>
+            <div class="kpl-datos">
+              <label class="kpl-field">{% if en %}Company{% else %}Empresa{% endif %}<input name="contact[Empresa]" type="text" autocomplete="organization" maxlength="120" required></label>
+              <label class="kpl-field">{% if en %}Contact person{% else %}Persona de contacto{% endif %}<input name="contact[name]" type="text" autocomplete="name" maxlength="120" required value="{{ form.name | default: customer.name | escape }}"></label>
+              <label class="kpl-field">{% if en %}Email{% else %}Correo electrónico{% endif %}<input name="contact[email]" type="email" autocomplete="email" maxlength="160" required value="{{ form.email | default: customer.email | escape }}"></label>
+              <label class="kpl-field"><span>{% if en %}Phone{% else %}Teléfono{% endif %} <i>{% if en %}optional{% else %}opcional{% endif %}</i></span><input name="contact[phone]" type="tel" autocomplete="tel" maxlength="30" pattern="[0-9+(). \-]{6,30}" title="{% if en %}Digits, spaces and the + sign only{% else %}Solo números, espacios y el signo +{% endif %}"></label>
+              <label class="kpl-field">{% if en %}Country{% else %}País{% endif %}<input name="contact[País]" type="text" autocomplete="country-name" maxlength="60" required value="{% if en %}{% else %}España{% endif %}"></label>
+              <label class="kpl-field">Sector<select name="contact[Sector]" required><option value="">{% if en %}Choose an option{% else %}Elige una opción{% endif %}</option>{%- for fila in sectores -%}<option>{{ fila | strip }}</option>{%- endfor -%}</select></label>
+              <label class="kpl-field"><span>{% if en %}Website{% else %}Página web{% endif %} <i>{% if en %}optional{% else %}opcional{% endif %}</i></span><input name="contact[Página web]" type="text" inputmode="url" autocomplete="url" maxlength="200" placeholder="tumarca.com"></label>
+              <label class="kpl-field"><span>{% if en %}Target date{% else %}Fecha objetivo{% endif %} <i>{% if en %}optional{% else %}opcional{% endif %}</i></span><input name="contact[Fecha objetivo]" type="date" data-kpl-date></label>
+              <label class="kpl-field kpl-full"><span>{% if en %}Link to your logo or brand guide{% else %}Enlace a tu logotipo o manual de marca{% endif %} <i>{% if en %}optional{% else %}opcional{% endif %}</i></span><input name="contact[Enlace logotipo]" type="url" placeholder="https://" maxlength="300"></label>
+              <label class="kpl-field kpl-full"><span>{% if en %}Notes{% else %}Observaciones{% endif %} <i>{% if en %}optional{% else %}opcional{% endif %}</i></span><textarea name="contact[body]" rows="4" maxlength="2000">{{ form.body | escape }}</textarea></label>
+              <label class="kpl-tick kpl-full"><input type="checkbox" name="contact[Muestra]" value="{% if en %}Yes{% else %}Sí{% endif %}"><span>{% if en %}I would like to assess a sample before deciding.{% else %}Me interesa valorar una muestra antes de decidir.{% endif %}</span></label>
+            </div>
+          </fieldset>
+          <fieldset data-step="{% if en %}Summary{% else %}Resumen{% endif %}"><legend tabindex="-1">{% if en %}Your collection at a glance{% else %}Tu colección, en resumen{% endif %}</legend>
+            <dl data-kpl-sum></dl>
+            <label class="kpl-tick"><input type="checkbox" name="contact[Privacidad]" value="{% if en %}Accepted{% else %}Aceptada{% endif %}" required><span>{% if en %}I have read the{% else %}He leído la{% endif %} <a href="{% render 'kohi-route', destination: 'privacidad' %}">{% if en %}privacy policy{% else %}política de privacidad{% endif %}</a> {% if en %}and agree that you use these details to answer my request.{% else %}y acepto que uséis estos datos para responder a mi solicitud.{% endif %}</span></label>
+            <button class="kpl-btn" type="submit" data-kpl-send>{% if en %}Request my quote{% else %}Solicitar mi presupuesto{% endif %}</button>
+            <p class="kpl-small">{% if en %}This is not an order or a payment. We reply by email with a proposal.{% else %}No es un pedido ni un pago. Te contestamos por correo con una propuesta.{% endif %}</p>
+          </fieldset>
+          <div class="kpl-nav" data-kpl-nav hidden>
+            <button class="kpl-back" type="button" data-kpl-back>{% if en %}Back{% else %}Atrás{% endif %}</button>
+            <button class="kpl-btn" type="button" data-kpl-next>{% if en %}Continue{% else %}Continuar{% endif %}</button>
+          </div>
+        </div>
+
+        <div class="kpl-view" data-kpl-view hidden>
+          <div class="kpl-pack" data-kpl-pack role="img" aria-label="{% if en %}Concept view of your pack{% else %}Vista conceptual de tu envase{% endif %}">
+            {%- assign claves = 'tarro,lata,cristal,bolsa,premium' | split: ',' -%}
+            {%- for k in claves -%}
+              {%- capture w -%}kohi-pl-studio-{{ k }}.webp{%- endcapture -%}{%- capture m -%}kohi-pl-studio-{{ k }}-luz.webp{%- endcapture -%}
+              <div class="kpl-pack__i" data-pack="{{ k }}" data-w="{{ w | asset_url }}" data-k="{{ m | asset_url }}" hidden><img alt="" width="640" height="640"><b></b><img alt="" width="640" height="640"></div>
+            {%- endfor -%}
+            <div class="kpl-pack__i kpl-pack__v" data-pack="cliente" hidden></div>
+            <div class="kpl-pack__txt" data-kpl-txt aria-hidden="true"><img alt="" hidden><strong></strong><span></span></div>
+          </div>
+          <p class="kpl-view__c" data-kpl-caption></p>
+          <p class="kpl-small">{% if en %}Concept view. It is not the final design and does not confirm that the pack is available.{% else %}Vista conceptual. No es el diseño final ni confirma que el envase esté disponible.{% endif %}</p>
+        </div>
+      </div>
+    {%- endform -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "PL · Studio",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "select",
+      "id": "idioma",
+      "label": "Idioma de los controles",
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": "El de la tienda"
+        },
+        {
+          "value": "es",
+          "label": "Español"
+        },
+        {
+          "value": "en",
+          "label": "English"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "marca",
+      "label": "Línea de marca"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "titulo",
+      "label": "Título"
+    },
+    {
+      "type": "textarea",
+      "id": "texto",
+      "label": "Texto"
+    },
+    {
+      "type": "header",
+      "content": "Opciones. Una por línea: Nombre | nota"
+    },
+    {
+      "type": "textarea",
+      "id": "servicios",
+      "label": "Servicios"
+    },
+    {
+      "type": "textarea",
+      "id": "familias",
+      "label": "1. Matcha"
+    },
+    {
+      "type": "textarea",
+      "id": "formatos",
+      "label": "2. Formatos"
+    },
+    {
+      "type": "textarea",
+      "id": "envases",
+      "label": "3. Envases: clave | nombre | nota",
+      "info": "Claves con dibujo: tarro, lata, cristal, bolsa, premium. Sin dibujo: cliente, otro."
+    },
+    {
+      "type": "textarea",
+      "id": "personaliza",
+      "label": "4. Personalización: clave | nombre",
+      "info": "Claves: etiqueta, completa, diseno, propio, corporativo, nada."
+    },
+    {
+      "type": "textarea",
+      "id": "colores",
+      "label": "5. Colores: color | nombre"
+    },
+    {
+      "type": "textarea",
+      "id": "volumen",
+      "label": "6. Unidades"
+    },
+    {
+      "type": "textarea",
+      "id": "frecuencia",
+      "label": "7. Frecuencia"
+    },
+    {
+      "type": "textarea",
+      "id": "sectores",
+      "label": "8. Sectores"
+    },
+    {
+      "type": "textarea",
+      "id": "gracias",
+      "label": "Mensaje al recibir la solicitud"
+    },
+    {
+      "type": "text",
+      "id": "ancla",
+      "label": "Ancla (para enlaces internos)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PL · Studio"
+    }
+  ]
+}
+{% endschema %}
