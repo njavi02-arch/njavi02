@@ -136,12 +136,15 @@ const kohiCuentaArea = () => {
   /* ---------- Orders ---------- */
   const shipments = (order) => order.fulfillments.nodes;
   const arrived = (order) => shipments(order).length > 0 && shipments(order).every((parcel) => ['DELIVERED', 'PICKED_UP'].includes(parcel.latestShipmentStatus));
+  /* The label exists but the carrier does not have the parcel yet. */
+  const waiting = (order) => shipments(order).length > 0 && shipments(order).every((parcel) => ['LABEL_PURCHASED', 'LABEL_PRINTED', 'CONFIRMED'].includes(parcel.latestShipmentStatus));
   const statusOf = (order) => {
     if (order.cancelledAt) return 'Cancelado';
     if (order.financialStatus === 'REFUNDED') return 'Reembolsado';
     if (order.fulfillmentStatus === 'FULFILLED' || order.fulfillmentStatus === 'PARTIALLY_FULFILLED') {
       if (!order.requiresShipping) return 'Completado';
       const last = shipments(order).map((parcel) => parcel.latestShipmentStatus);
+      if (waiting(order)) return 'Preparado, espera al transportista';
       if (last.some((state) => ['FAILURE', 'DELAYED'].includes(state))) return 'Con retraso o incidencia';
       if (last.includes('ATTEMPTED_DELIVERY')) return 'Han intentado entregarlo';
       if (last.includes('OUT_FOR_DELIVERY')) return 'En reparto';
@@ -152,7 +155,7 @@ const kohiCuentaArea = () => {
     }
     if (order.financialStatus === 'PENDING') return 'Pendiente de pago';
     if (order.fulfillmentStatus === 'ON_HOLD') return 'En espera';
-    return 'En preparación';
+    return order.fulfillmentStatus === 'IN_PROGRESS' ? 'En preparación' : 'Pendiente de preparar';
   };
   /* A parcel whose carrier never says "delivered" stops being an open order after three weeks. */
   const moving = (order) => !['Cancelado', 'Reembolsado', 'Completado', 'Entregado'].includes(statusOf(order)) && Date.now() - new Date(order.processedAt) < (shipments(order).length ? 21 : 60) * DAY;
@@ -161,7 +164,7 @@ const kohiCuentaArea = () => {
   const steps = (order) => {
     if (order.cancelledAt || !order.requiresShipping) return '';
     const parcel = shipments(order)[0];
-    const now = arrived(order) ? 4 : parcel ? 3 : 2;
+    const now = arrived(order) ? 4 : parcel && !waiting(order) ? 3 : 2;
     const names = ['Pedido', order.lineItems.nodes.some(asked) ? 'Lo pedimos para ti' : 'Preparación', 'Envío', 'Entrega'];
     return `<ol class="kq-steps" aria-label="Estado del pedido: ${statusOf(order)}">${names.map((name, index) => `<li data-paso="${index + 1 < now || now === 4 ? 'hecho' : index + 1 === now ? 'ahora' : 'falta'}">${name}</li>`).join('')}</ol>`;
   };
@@ -175,6 +178,15 @@ const kohiCuentaArea = () => {
     const info = tracking(order)[0];
     if (!info) return '';
     return web(info.url) ? `<a class="kc-btn" href="${safe(info.url)}" target="_blank" rel="noopener">Seguir el envío</a>` : `<p class="kq-track">${safe(info.company || 'Seguimiento')}: <strong>${safe(info.number)}</strong> ${button('Copiar', 'copiar', { texto: info.number }, 'link')}</p>`;
+  };
+  /* What a customer can ask for at each point. Every link opens the form with the order filled in; the store decides. */
+  const request = (kind, order, text) => link(text, `${to.gestion}${to.gestion.includes('?') ? '&' : '?'}tipo=${kind}&pedido=${order.number}#solicitud`, 'line');
+  const options = (order) => {
+    if (order.cancelledAt || order.financialStatus === 'REFUNDED') return '';
+    if (!order.requiresShipping) return request('problema', order, 'Tengo un problema');
+    if (arrived(order)) return request('devolver', order, 'Pedir la devolución') + request('problema', order, 'Llegó mal');
+    if (shipments(order).length && !waiting(order)) return request('seguimiento', order, 'No me llega') + request('devolver', order, 'Pedir la devolución');
+    return request('cancelar', order, 'Pedir la cancelación') + request('direccion', order, 'Corregir la dirección');
   };
   const orderRow = (order) => `<li class="kq-order">
       <a class="kq-order__pics" href="#pedido/${order.number}" tabindex="-1" aria-hidden="true">${thumbs(order)}</a>
@@ -363,6 +375,14 @@ const kohiCuentaArea = () => {
       return `${top('Mis pedidos')}${live.length ? `<h2 class="kq-sub">En marcha</h2><ul class="kq-lines" role="list">${live.map(orderRow).join('')}</ul>` : ''}${rest.length ? `${live.length ? '<h2 class="kq-sub">Anteriores</h2>' : ''}<ul class="kq-lines" role="list">${rest.map(orderRow).join('')}</ul>` : ''}${page.pageInfo.hasNextPage ? `<p class="kq-more">${button('Ver pedidos más antiguos', 'mas-pedidos')}</p>` : ''}`;
     },
 
+    async gestiones() {
+      const outside = link('Hacerlo sin entrar', to.gestion, 'line');
+      if (!K.inside()) return `${door('Gestionar mi pedido', 'Entra con el correo de la compra y verás qué puedes pedir para cada pedido.')}<div class="kq-do">${outside}</div>`;
+      const page = await need('pedidos');
+      if (!page.nodes.length) return `${top('Gestionar mi pedido')}${empty('No hay pedidos en esta cuenta', 'Si compraste con otro correo, entra con ese o usa el formulario.', outside, link('Ver el catálogo', to.catalogo, 'line'))}`;
+      return `${top('Gestionar mi pedido', 'Cancelaciones, devoluciones y problemas. Revisamos cada solicitud antes de cambiar nada en tu pedido.')}<ul class="kq-lines" role="list">${page.nodes.map((order) => `<li class="kq-part"><p class="kq-order__state">${statusOf(order)}</p><h2><a href="#pedido/${order.number}">${safe(named(order))}</a></h2><p class="kq-meta">Pedido ${safe(order.name)} · ${date(order.processedAt)} · ${money(order.totalPrice)}</p>${steps(order)}<div class="kq-do">${follow(order)}${options(order)}</div></li>`).join('')}</ul>${page.pageInfo.hasNextPage ? `<p class="kq-more">${button('Ver pedidos más antiguos', 'mas-pedidos')}</p>` : ''}<p class="kq-foot">${link('Plazos y condiciones', to.devoluciones)} ${link('Desistir de la compra', to.desistimiento)}</p>`;
+    },
+
     async pedido(number) {
       if (!K.inside()) return door('Tu pedido', 'Entra con el correo de la compra para ver este pedido.');
       const page = await need('pedidos');
@@ -380,13 +400,13 @@ const kohiCuentaArea = () => {
           <section class="kq-part"><h2>Importe</h2><dl class="kq-sums">${sum('Productos', money(order.subtotal))}${order.requiresShipping ? sum('Envío', cents(order.totalShipping) ? money(order.totalShipping) : 'Gratis') : ''}${cents(order.totalRefunded) ? sum('Reembolsado', `−${money(order.totalRefunded)}`) : ''}${sum('Total', money(order.totalPrice))}${cents(order.totalTax) ? sum('Impuestos incluidos', money(order.totalTax)) : ''}${sum('Pago', payment[order.financialStatus])}</dl></section>
           <section class="kq-part"><h2>${order.requiresShipping ? 'Entrega' : 'Entrega digital'}</h2>${order.requiresShipping ? `<p>${(order.shippingAddress?.formatted || []).map(safe).join('<br>')}</p>${shipments(order).map((parcel) => `<p class="kq-meta">Enviado el ${date(parcel.createdAt, false)}${parcel.estimatedDeliveryAt ? `. Entrega prevista: ${date(parcel.estimatedDeliveryAt, false)}` : ''}</p>`).join('')}` : '<p>La descarga está en el correo de confirmación.</p>'}</section>
         </div>
-        <section class="kq-part"><h2>Gestiones</h2><ul class="kq-links" role="list">
+        <section class="kq-part"><h2>Gestiones</h2><div class="kq-do">${options(order)}</div><ul class="kq-links" role="list">
           ${order.taxInvoices.length ? order.taxInvoices.map((invoice) => `<li><a href="${safe(web(invoice.url))}" target="_blank" rel="noopener">Descargar la factura ${safe(invoice.invoiceNumber)}</a></li>`).join('') : `<li><a href="${to.contacto}">Pedir la factura</a> <span>Dinos el número ${safe(order.name)}.</span></li>`}
           ${fake ? '<li><span>En un pedido real, aquí se abre el documento y la página de devoluciones de Shopify.</span></li>' : `<li><a href="${safe(official)}">Ver el pedido en Shopify</a> <span>${canReturn ? 'Desde ahí puedes pedir la devolución.' : 'Con el recibo y el estado oficial.'}</span></li>`}
           ${order.returns.nodes.map((entry) => `<li>Devolución ${safe(entry.name)}: ${{ OPEN: 'abierta', CLOSED: 'terminada', REQUESTED: 'pedida', DECLINED: 'rechazada', CANCELED: 'cancelada' }[entry.status] || ''}</li>`).join('')}
           <li><a href="${to.devoluciones}">Devoluciones</a> <span>Plazos y cómo hacerlo.</span></li>
           <li><a href="${to.desistimiento}">Desistir de la compra</a> <span>Con el formulario oficial.</span></li>
-          <li><a href="${to.contacto}">Tengo un problema con este pedido</a></li></ul></section>`;
+</ul></section>`;
     },
 
     async favoritos() {
@@ -584,7 +604,7 @@ const kohiCuentaArea = () => {
     async ayuda() {
       return `${top('Ayuda')}<ul class="kq-help" role="list">
         <li><h2>¿Dónde está mi pedido?</h2><p>En Mis pedidos verás en qué paso está y, cuando salga, el enlace del transportista.</p>${link('Ver mis pedidos', '#pedidos')}</li>
-        <li><h2>Quiero devolver algo</h2><p>Abre el pedido y busca Gestiones. Ahí tienes los plazos y el formulario de desistimiento.</p>${link('Cómo devolver', to.devoluciones)} ${link('Desistir de la compra', to.desistimiento)}</li>
+        <li><h2>Quiero devolver algo</h2><p>En Gestionar mi pedido eliges el pedido y nos dices qué necesitas.</p>${link('Gestionar mi pedido', '#gestiones')} ${link('Cómo devolver', to.devoluciones)} ${link('Desistir de la compra', to.desistimiento)}</li>
         <li><h2>Envíos y plazos</h2><p>Cuánto cuesta, cuánto tarda y adónde enviamos.</p>${link('Ver los envíos', to.envios)}</li>
         <li><h2>No me llega el código para entrar</h2><p>Mira en correo no deseado y comprueba que has escrito bien la dirección. El código caduca pronto: si ha pasado un rato, pide otro.</p></li>
         <li><h2>No encuentro un pedido</h2><p>Solo aparecen los hechos con el correo de esta cuenta. Si usaste otro, entra con ese.</p></li>

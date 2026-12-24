@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "kohi-gestion",
+      "settings": {
+        "parte": "seguimiento"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

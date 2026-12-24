@@ -1,0 +1,191 @@
+{%- comment -%}
+  After-sales page: order states, returns, cancellations and one request form.
+  The same section makes three pages; `parte` decides the title and the order of the content.
+  The form uses the native contact form: it reaches the store mailbox and never cancels or refunds by itself.
+  The texts are in locales/*.json under kohi_posventa. Field names and values stay in Spanish so the mailbox can filter them.
+  @example templates/index.kc-gestion.json
+{%- endcomment -%}
+{%- liquid
+  assign parte = section.settings.parte
+  assign t_key = 'kohi_posventa.t_' | append: parte
+  assign l_key = 'kohi_posventa.l_' | append: parte
+  assign parts = 'gestion:gestionar-pedido,seguimiento:seguimiento-pedidos,devoluciones:devoluciones-y-cancelaciones' | split: ','
+  assign first = 'cancelar'
+  if parte == 'seguimiento'
+    assign first = 'seguimiento'
+  elsif parte == 'devoluciones'
+    assign first = 'devolver'
+  endif
+-%}
+<div class="kc kg-post" data-kohi-gestion>
+  <nav class="kg-post__nav" aria-label="{{ 'kohi_posventa.nav' | t | escape }}">
+    {%- for row in parts -%}
+      {%- assign p = row | split: ':' -%}
+      {%- assign label = 'kohi_posventa.t_' | append: p[0] -%}
+      <a href="{% render 'kohi-route', destination: p[1] %}"{% if p[0] == parte %} aria-current="page"{% endif %}>{{ label | t }}</a>
+    {%- endfor -%}
+  </nav>
+  <header class="kg-post__top">
+    <h1>{{ t_key | t }}</h1>
+    <p>{{ l_key | t }}</p>
+  </header>
+
+  {%- capture ways -%}
+    <section class="kg-post__two">
+      <div>
+        <h2>{{ 'kohi_posventa.way1_t' | t }}</h2>
+        <p>{{ 'kohi_posventa.way1' | t }}</p>
+        <a class="kc-btn" href="{% render 'kohi-route', destination: 'cuenta' %}#gestiones">{{ 'kohi_posventa.way1_b' | t }}</a>
+      </div>
+      <div>
+        <h2>{{ 'kohi_posventa.way2_t' | t }}</h2>
+        <p>{{ 'kohi_posventa.way2' | t }}</p>
+        <a class="kg-post__link" href="#solicitud">{{ 'kohi_posventa.way2_b' | t }}</a>
+      </div>
+    </section>
+  {%- endcapture -%}
+  {%- capture states -%}
+    <section aria-labelledby="kg-states">
+      <h2 id="kg-states">{{ 'kohi_posventa.states' | t }}</h2>
+      <ol class="kg-post__states">
+        {%- for n in (1..4) -%}
+          {%- assign k = 'kohi_posventa.s' | append: n -%}
+          {%- assign ka = k | append: '_a' -%}
+          {%- assign kb = k | append: '_b' -%}
+          <li><h3>{{ k | t }}</h3><p>{{ ka | t }}</p><p>{{ kb | t }}</p></li>
+        {%- endfor -%}
+      </ol>
+    </section>
+  {%- endcapture -%}
+
+  {%- if parte == 'devoluciones' -%}
+    <section class="kg-post__rules">
+      {%- for n in (1..5) -%}
+        {%- assign kt = 'kohi_posventa.c' | append: n | append: '_t' -%}
+        {%- assign kx = 'kohi_posventa.c' | append: n -%}
+        <div><h2>{{ kt | t }}</h2><p>{{ kx | t }}</p></div>
+      {%- endfor -%}
+      <div class="kg-post__doors">
+        <a class="kg-post__link" href="{% render 'kohi-route', destination: 'devoluciones' %}">{{ 'kohi_posventa.policy' | t }}</a>
+        <a class="kg-post__link" href="{% render 'kohi-route', destination: 'desistimiento' %}">{{ 'kohi_posventa.withdraw' | t }}</a>
+      </div>
+    </section>
+    {{ states }}
+  {%- else -%}
+    {{ ways }}{{ states }}
+  {%- endif -%}
+
+  <section class="kg-post__ask" id="solicitud" aria-labelledby="kg-ask">
+    {%- form 'contact', id: 'kg-form', class: 'kg-post__form', data-kg-form: '' -%}
+      {%- if form.posted_successfully? -%}
+        <div class="kg-post__done kg-wide" role="status" tabindex="-1" data-kg-done>
+          <h2>{{ 'kohi_posventa.ok_t' | t }}</h2>
+          <p>{{ 'kohi_posventa.ok' | t }}</p>
+          <p data-kg-receipt></p>
+        </div>
+      {%- else -%}
+        <div class="kg-wide">
+          <h2 id="kg-ask">{{ 'kohi_posventa.form_t' | t }}</h2>
+          <p>{{ 'kohi_posventa.form_l' | t }}</p>
+          {%- if form.errors -%}<p class="kg-post__bad" role="alert">{{ 'kohi_posventa.bad' | t }}</p>{%- endif -%}
+        </div>
+        <input type="hidden" name="contact[Origen]" value="Gestión de pedidos">
+        <input type="hidden" name="contact[body]" value="Solicitud de posventa. Comprobar que el correo coincide con el del pedido y revisar antes de cancelar o reembolsar.">
+        <input type="hidden" name="contact[Idioma]" value="{{ request.locale.iso_code }}">
+        <label class="kg-wide" for="kg-type">{{ 'kohi_posventa.f_type' | t }}
+          <select id="kg-type" name="contact[Solicitud]" data-kg-type required>
+            {%- assign types = 'cancelar=Cancelar antes del envío;devolver=Devolver (desistimiento);problema=Dañado, defectuoso o equivocado;seguimiento=Dónde está mi pedido;direccion=Corregir la dirección' | split: ';' -%}
+            {%- for row in types -%}{%- assign p = row | split: '=' -%}{%- assign k = 'kohi_posventa.o_' | append: p[0] -%}<option value="{{ p[1] | escape }}" data-kg="{{ p[0] }}"{% if p[0] == first %} selected{% endif %}>{{ k | t }}</option>{%- endfor -%}
+          </select>
+        </label>
+        <label for="kg-order">{{ 'kohi_posventa.f_order' | t }}
+          <input id="kg-order" type="text" name="contact[Pedido]" autocomplete="off" maxlength="20" pattern="\s*#?\s*[0-9]{3,12}\s*" title="{{ 'kohi_posventa.f_order_h' | t | escape }}" required aria-describedby="kg-order-h">
+          <small id="kg-order-h">{{ 'kohi_posventa.f_order_h' | t }}</small>
+        </label>
+        <label for="kg-email">{{ 'kohi_posventa.f_email' | t }}
+          <input id="kg-email" type="email" name="contact[email]" autocomplete="email" maxlength="160" required value="{{ form.email | default: customer.email | escape }}" aria-describedby="kg-email-h">
+          <small id="kg-email-h">{{ 'kohi_posventa.f_email_h' | t }}</small>
+        </label>
+        <label for="kg-name">{{ 'kohi_posventa.f_name' | t }}
+          <input id="kg-name" type="text" name="contact[name]" autocomplete="name" maxlength="120" required value="{{ form.name | default: customer.name | escape }}">
+        </label>
+        <label for="kg-as">{{ 'kohi_posventa.f_as' | t }}
+          <select id="kg-as" name="contact[Cliente]" data-kg-as><option value="Particular">{{ 'kohi_posventa.o_particular' | t }}</option><option value="Empresa o autónomo" data-kg="empresa">{{ 'kohi_posventa.o_empresa' | t }}</option></select>
+        </label>
+        <p class="kg-post__note kg-wide" data-kg-show="empresa">{{ 'kohi_posventa.c5' | t }}</p>
+        <label for="kg-pack" data-kg-show="devolver">{{ 'kohi_posventa.f_pack' | t }}
+          <select id="kg-pack" name="contact[Envases]" data-kg-pack><option value="Precinto intacto">{{ 'kohi_posventa.o_cerrado' | t }}</option><option value="Alguno abierto" data-kg="abierto">{{ 'kohi_posventa.o_abierto' | t }}</option><option value="Accesorio">{{ 'kohi_posventa.o_accesorio' | t }}</option></select>
+        </label>
+        <label for="kg-reason" data-kg-show="cancelar devolver problema">{{ 'kohi_posventa.f_reason' | t }}
+          <select id="kg-reason" name="contact[Motivo]" aria-describedby="kg-reason-h">
+            {%- assign reasons = 'Sin indicar;Ha cambiado de opinión;Error al pedir;Tarda demasiado;Llegó dañado;Falta algo o no es lo pedido;Otro motivo' | split: ';' -%}
+            {%- for value in reasons -%}{%- assign k = 'kohi_posventa.r_' | append: forloop.index0 -%}<option value="{{ value }}">{{ k | t }}</option>{%- endfor -%}
+          </select>
+          <small id="kg-reason-h">{{ 'kohi_posventa.f_reason_h' | t }}</small>
+        </label>
+        <p class="kg-post__note kg-wide" data-kg-show="abierto">{{ 'kohi_posventa.open_note' | t }}</p>
+        <label class="kg-wide" for="kg-notes">{{ 'kohi_posventa.f_notes' | t }}
+          <textarea id="kg-notes" name="contact[Observaciones]" rows="4" maxlength="1500" aria-describedby="kg-notes-h"></textarea>
+          <small id="kg-notes-h">{{ 'kohi_posventa.f_notes_h' | t }}</small>
+        </label>
+        <div class="kg-wide kg-post__send">
+          <button type="submit" class="kc-btn">{{ 'kohi_posventa.f_send' | t }}</button>
+          <p data-kg-show="devolver">{{ 'kohi_posventa.f_right' | t }}</p>
+          <p>{{ 'kohi_posventa.f_private' | t }} <a href="{% render 'kohi-route', destination: 'privacidad' %}">{{ 'kohi_posventa.f_private_l' | t }}</a>.</p>
+        </div>
+      {%- endif -%}
+    {%- endform -%}
+  </section>
+</div>
+<script src="{{ 'kohi-gestion.js' | asset_url }}" defer="defer"></script>
+{% stylesheet %}
+  .kc.kg-post { padding: clamp(28px, 4vw, 56px) var(--kc-rail) clamp(64px, 8vw, 120px); }
+  .kg-post [hidden] { display: none !important; }
+  .kg-post__nav { display: flex; flex-wrap: wrap; gap: 0 28px; border-block-end: 1px solid var(--kc-line); }
+  .kc .kg-post__nav a { display: flex; align-items: center; min-height: 48px; font-size: 0.9375rem; text-decoration: none; border-block-end: 2px solid transparent; margin-block-end: -1px; }
+  .kc .kg-post__nav a:is(:hover, [aria-current]) { border-color: currentColor; }
+  .kg-post__top { max-width: 760px; margin-block: clamp(36px, 5vw, 72px) clamp(32px, 4vw, 56px); }
+  body:not(.kc-home) #MainContent .kg-post h1, .kg-post h1 { margin: 0 0 0.35em; }
+  .kc.kg-post h2 { font: 400 clamp(1.6rem, 1.3rem + 1vw, 2.2rem)/1.15 var(--kc-book); letter-spacing: -0.015em; margin: 0 0 0.5em; text-wrap: balance; }
+  .kc.kg-post h3 { font: 400 1.5rem/1.2 var(--kc-book); margin: 0 0 10px; }
+  .kc.kg-post p { max-width: 60ch; margin: 0 0 12px; line-height: 1.6; }
+  .kg-post__top p { font-size: 1.125rem; }
+  .kg-post__two, .kg-post__rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px) clamp(32px, 6vw, 96px); margin-block-end: clamp(48px, 6vw, 88px); }
+  .kc.kg-post .kc-btn { margin: 10px 0 0; }
+  .kc .kg-post__link { display: inline-flex; align-items: center; min-height: 48px; text-underline-offset: 0.35em; }
+  .kg-post__doors { display: grid; align-content: start; justify-items: start; }
+  .kg-post__states { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px clamp(20px, 2.6vw, 40px); margin: 0 0 clamp(48px, 6vw, 88px); padding: 0; list-style: none; }
+  .kg-post__states li { padding-block-start: 18px; border-block-start: 2px solid #203d30; }
+  .kc .kg-post__states p { font-size: 0.9688rem; }
+  .kg-post__ask { padding: clamp(24px, 4.5vw, 64px); background: var(--kc-linen); scroll-margin-block-start: 90px; }
+  .kg-post__form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(18px, 2.6vw, 40px); align-items: start; max-width: 980px; }
+  .kg-post__form .kg-wide { grid-column: 1 / -1; }
+  .kc .kg-post__form > label { justify-content: flex-start; font-size: 1rem; font-weight: 500; }
+  .kc .kg-post__form small { font-size: 0.875rem; font-weight: 400; line-height: 1.45; }
+  .kc .kg-post__form :is(select, input) { min-height: 50px; }
+  .kc.kg-post .kg-post__note { max-width: none; margin: 0; padding: 14px 18px; border-inline-start: 3px solid #b9791c; background: var(--kc-paper); }
+  .kc.kg-post .kg-post__bad { max-width: none; padding: 14px 18px; border-inline-start: 3px solid #a13224; background: var(--kc-paper); }
+  .kc.kg-post .kg-post__send p { margin: 14px 0 0; font-size: 0.9375rem; }
+  .kg-post__done { outline: 0; }
+  @media screen and (max-width: 989px) { .kg-post__states { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media screen and (max-width: 649px) {
+    .kg-post__nav { flex-direction: column; }
+    .kc .kg-post__nav a { border-block-end: 0; margin: 0; }
+    .kc .kg-post__nav a[aria-current] { font-weight: 500; text-decoration: underline; text-underline-offset: 0.35em; }
+    .kg-post__two, .kg-post__rules, .kg-post__states, .kg-post__form { grid-template-columns: minmax(0, 1fr); }
+    .kg-post__ask { margin-inline: calc(var(--kc-rail) * -1); padding-inline: var(--kc-rail); }
+    .kc.kg-post .kc-btn { width: 100%; }
+  }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Gestión pedidos",
+  "settings": [
+    { "type": "select", "id": "parte", "label": "Página", "default": "gestion", "options": [
+      { "value": "gestion", "label": "Gestionar mi pedido" },
+      { "value": "seguimiento", "label": "Seguimiento de pedidos" },
+      { "value": "devoluciones", "label": "Devoluciones y cancelaciones" }
+    ] }
+  ]
+}
+{% endschema %}

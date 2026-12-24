@@ -26,6 +26,9 @@
     </nav>
     <nav aria-label="{{ 'kc.service' | t | escape }}">
       <h2 class="kc-footer-heading">Atención y servicios</h2>
+      <a href="{% render 'kohi-route', destination: 'gestionar-pedido' %}">{{ 'kohi_posventa.t_gestion' | t }}</a>
+      <a href="{% render 'kohi-route', destination: 'seguimiento-pedidos' %}">{{ 'kohi_posventa.t_seguimiento' | t }}</a>
+      <a href="{% render 'kohi-route', destination: 'devoluciones-y-cancelaciones' %}">{{ 'kohi_posventa.t_devoluciones' | t }}</a>
       <a href="{% render 'kohi-route', destination: 'professional' %}">{{ 'kohi_growth.professional' | t }}</a>
       <a href="{% render 'kohi-route', destination: 'private-label' %}">Marca blanca</a>
       <a href="{% render 'kohi-route', destination: 'suscripcion' %}">Ritual Club</a>

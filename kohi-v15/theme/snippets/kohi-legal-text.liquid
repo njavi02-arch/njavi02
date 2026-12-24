@@ -9,6 +9,7 @@
 {%- capture desistir_url -%}{%- render 'kohi-route', destination: 'desistimiento' -%}{%- endcapture -%}
 {%- capture privacidad_url -%}{%- render 'kohi-route', destination: 'privacidad' -%}{%- endcapture -%}
 {%- capture suscripciones_url -%}{%- render 'kohi-route', destination: 'suscripciones' -%}{%- endcapture -%}
+{%- capture gestion_url -%}{%- render 'kohi-route', destination: 'gestionar-pedido' -%}{%- endcapture -%}
 {%- capture digitales_url -%}{%- render 'kohi-route', destination: 'productos-digitales' -%}{%- endcapture -%}
 {%- case doc -%}
 {%- when 'aviso-legal' -%}
@@ -131,12 +132,12 @@
 <p><a class="kc-btn" href="{{ desistir_url }}">Desistir del contrato aquí</a></p>
 <h2>Tienes 14 días para cambiar de opinión</h2>
 <p>Puedes desistir en 14 días naturales desde que recibes el pedido, sin explicar el motivo. Si llega en varias entregas, el plazo cuenta desde la última.</p>
-<p>Lo mismo vale para los productos bajo pedido. Además, puedes cancelarlos sin coste mientras no los hayamos enviado: escríbenos a {% render 'kohi-fact', key: 'email' %} con el número de pedido.</p>
+<p>Lo mismo vale para los productos bajo pedido. Además, puedes cancelarlos sin coste mientras no los hayamos enviado: pídelo en <a href="{{ gestion_url }}">Gestionar mi pedido</a>.</p>
 <h2>Según el tipo de producto</h2>
 <table>
   <thead><tr><th scope="col">Producto</th><th scope="col">Desistimiento</th></tr></thead>
   <tbody>
-    <tr><td>Matcha y otros alimentos precintados</td><td>Sí, mientras el precinto siga intacto. Una vez abiertos no se admite, por salud e higiene.</td></tr>
+    <tr><td>Matcha y otros alimentos precintados</td><td>Sí, mientras el precinto del envase siga intacto. Una vez roto no se admite, por salud e higiene. Abrir la caja del envío no cuenta, y si solo abriste un envase puedes devolver los demás.</td></tr>
     <tr><td>Accesorios</td><td>Sí. Puedes probarlos como lo harías en una tienda.</td></tr>
     <tr><td>Productos digitales</td><td>Sí, salvo que hayas pedido acceder de inmediato y aceptado perder este derecho. <a href="{{ digitales_url }}">Más detalles</a>.</td></tr>
     <tr><td>Suscripciones</td><td>Sí, desde la primera entrega. <a href="{{ suscripciones_url }}">Más detalles</a>.</td></tr>
@@ -152,7 +153,9 @@
 <h2>Producto defectuoso, dañado o equivocado</h2>
 <p>Escribe a {% render 'kohi-fact', key: 'email' %} con el número de pedido. Podrás elegir entre reparación, si es posible, y sustitución, sin coste. Si no son viables, podrás pedir una rebaja o la devolución del dinero.</p>
 <h2>Cancelar antes del envío</h2>
-<p>Escríbenos cuanto antes. Si el pedido no ha salido, te devolveremos el importe completo.</p>
+<p>Pídelo cuanto antes en <a href="{{ gestion_url }}">Gestionar mi pedido</a>. Si el pedido no ha salido, te devolveremos el importe completo. Una persona revisa cada solicitud: enviar el formulario no cancela el pedido por sí solo.</p>
+<h2>Compras de empresa</h2>
+<p>Los 14 días protegen a los consumidores. Si compras para tu actividad, se aplican las condiciones para profesionales. Un producto defectuoso o equivocado lo resolvemos igual.</p>
 {%- when 'suscripciones' -%}
 <p class="kl-note">Premium está en preparación y todavía no se puede contratar.</p>
 <h2>Qué verás antes de suscribirte</h2>
@@ -232,7 +235,7 @@
 {%- when 'desistimiento' -%}
 <h2>Qué ocurre después</h2>
 <ol><li>Devuelves el producto en un máximo de 14 días naturales a {% render 'kohi-fact', key: 'returns' %}.</li><li>Te reembolsamos en un máximo de 14 días naturales desde tu comunicación. Podemos esperar a recibir el producto o a que demuestres que lo has enviado.</li></ol>
-<p>Los alimentos abiertos no se pueden devolver por desistimiento. Consulta <a href="{{ devoluciones_url }}">todas las condiciones</a>.</p>
+<p>Un alimento con el precinto roto no se puede devolver por desistimiento, salvo que sea defectuoso o no sea el que pediste. Consulta <a href="{{ devoluciones_url }}">todas las condiciones</a>.</p>
 <h2>¿Prefieres otro medio?</h2>
 <p>También puedes escribir a {% render 'kohi-fact', key: 'email' %} o enviar este modelo:</p>
 <blockquote>
