@@ -5,7 +5,7 @@ CON=('Imagen conceptual','Concept image')
 P=[
 ('hero','hero',dict(video=VID('hero'),imagen=IMG('hero'),marca='KOHI & CHA — PRIVATE LABEL',linea1='YOUR BRAND.',linea2='OUR MATCHA.',titulo_ingles=True,
  texto=('Creamos soluciones personalizadas de matcha para empresas que desean construir su propia identidad.','We create custom matcha solutions for companies that want to build their own identity.'),
- boton1=('Solicitar presupuesto','Request a quote'),enlace1='#studio',boton2=('Descubrir nuestras soluciones','Discover our solutions'),enlace2='#soluciones',sombra=80,fuente='cormorant_garamond_n4',
+ boton1=('Solicitar presupuesto','Request a quote'),enlace1='#studio',boton2=('Descubrir nuestras soluciones','Discover our solutions'),enlace2='#soluciones',sombra=80,
  servicio_nombre=('Matcha de marca blanca','Private label matcha'),servicio_texto=('Soluciones profesionales de matcha de marca blanca, packaging personalizado y suministro para empresas.','Professional private label matcha, custom packaging and supply for companies.')),[]),
 ('intro','intro',dict(tono='marfil',imagen=IMG('collection'),lado='derecha',titulo=('Una colección. <em>Tu identidad.</em>','One collection. <em>Your identity.</em>'),
  texto=('Tu negocio merece algo más que un producto estándar. En KOHI & CHA desarrollamos propuestas personalizadas de matcha adaptadas a la identidad, necesidades y objetivos de cada empresa.','Your business deserves more than a standard product. At KOHI & CHA we develop custom matcha proposals around the identity, needs and goals of each company.'),nota=CON),[]),

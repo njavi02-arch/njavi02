@@ -2,11 +2,11 @@
 {%- assign s = section.settings -%}
 {%- if s.imagen != blank -%}<link rel="preload" as="image" href="{{ s.imagen | image_url: width: 1280 }}" fetchpriority="high">{%- endif -%}
 {{ 'kohi-pl2.css' | asset_url | stylesheet_tag }}
+<link rel="preload" as="font" type="font/woff2" href="{{ 'kohi-cg.woff2' | asset_url }}" crossorigin>
 {%- style -%}
-{{ s.fuente | font_face: font_display: 'swap' }}
-{%- assign cursiva = s.fuente | font_modify: 'style', 'italic' -%}
-{%- if cursiva -%}{{ cursiva | font_face: font_display: 'swap' }}{%- endif -%}
-.kpl{--kpl-serif:{{ s.fuente.family }},var(--font-heading--family),{{ s.fuente.fallback_families }}}
+@font-face{font-family:'KOHI Garamond';src:url("{{ 'kohi-cg.woff2' | asset_url }}") format('woff2');font-display:swap}
+@font-face{font-family:'KOHI Garamond';font-style:italic;src:url("{{ 'kohi-cg-italic.woff2' | asset_url }}") format('woff2');font-display:swap}
+.kpl{--kpl-serif:'KOHI Garamond',var(--font-heading--family),serif}
 {%- endstyle -%}
 <script src="{{ 'kohi-pl2.js' | asset_url }}" defer="defer"></script>
 <section class="kc kpl kpl-hero" aria-labelledby="kpl-h1" style="--sombra:{{ s.sombra | divided_by: 100.0 }}" {{ section.shopify_attributes }}>
@@ -107,12 +107,6 @@
       "max": 95,
       "step": 5,
       "unit": "%"
-    },
-    {
-      "type": "font_picker",
-      "id": "fuente",
-      "label": "Tipografía de títulos",
-      "default": "cormorant_garamond_n4"
     },
     {
       "type": "text",
