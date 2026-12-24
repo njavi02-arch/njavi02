@@ -24,7 +24,7 @@
       assign value = settings.kc_l_phone
       assign missing = 'teléfono'
     when 'returns'
-      assign value = settings.kc_l_returns
+      assign value = settings.kc_l_returns | default: 'la dirección que te daremos al responderte'
       assign missing = 'dirección de devoluciones'
     when 'times'
       assign value = settings.kc_l_times

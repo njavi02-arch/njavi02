@@ -1,0 +1,105 @@
+{%- liquid
+  assign doc = section.settings.doc
+  if doc == blank
+    assign doc = page.handle
+  endif
+  case doc
+    when 'aviso-legal'
+      assign title = 'Aviso legal'
+    when 'privacidad'
+      assign title = 'Privacidad'
+    when 'cookies'
+      assign title = 'Cookies'
+    when 'condiciones-de-compra'
+      assign title = 'Condiciones de compra'
+    when 'envios'
+      assign title = 'Envíos'
+    when 'devoluciones'
+      assign title = 'Devoluciones y reembolsos'
+    when 'suscripciones'
+      assign title = 'Suscripciones'
+    when 'cancelar-suscripcion'
+      assign title = 'Renovar o cancelar una suscripción'
+    when 'productos-digitales'
+      assign title = 'Productos digitales'
+    when 'promociones'
+      assign title = 'Promociones y regalos'
+    when 'condiciones-profesionales'
+      assign title = 'Condiciones para profesionales'
+    when 'desistimiento'
+      assign title = 'Desistir del contrato'
+  endcase
+-%}
+{%- comment -%} The policies of the Shopify admin are the ones in force: this view hands over to them instead of showing a second version. {%- endcomment -%}
+{%- capture official -%}{% unless request.design_mode %}{% render 'kohi-route', destination: doc %}{% endunless %}{%- endcapture -%}
+<div class="kc kl">
+  <div class="kl-wrap">
+    <nav class="kl-nav" aria-label="Información legal">{% render 'kohi-legal-nav', current: doc %}</nav>
+    <article class="kl-text">
+      <h1>{{ title }}</h1>
+      {%- if official contains '/policies/' -%}
+        <p>Este es el texto que se aplica a tu compra: <a href="{{ official }}">{{ title }}</a>.</p>
+        <script>location.replace({{ official | json }});</script>
+      {%- else -%}
+      {% unless settings.kc_legal_ready or doc == 'desistimiento' %}<p class="kl-draft">Texto en preparación. Aún no es la versión definitiva.</p>{% endunless %}
+      {% if doc == 'desistimiento' %}{% render 'kohi-withdraw' %}{% endif %}
+      {% render 'kohi-legal-text', doc: doc %}
+      {% if settings.kc_l_date != blank %}<p class="kl-date">Última actualización: {% render 'kohi-fact', key: 'date' %}</p>{% endif %}
+      {%- endif -%}
+    </article>
+  </div>
+</div>
+{% if doc == 'cookies' %}
+<script>
+  (() => {
+    const button = document.querySelector('[data-kc-cookies]');
+    if (!button) return;
+    const ready = () => { button.hidden = typeof window.privacyBanner?.showPreferences !== 'function'; };
+    button.addEventListener('click', () => window.privacyBanner?.showPreferences());
+    ready();
+    window.addEventListener('load', () => window.setTimeout(ready, 600), { once: true });
+  })();
+</script>
+{% endif %}
+{% stylesheet %}
+  .kl-wrap { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: clamp(40px, 7vw, 120px); padding: clamp(40px, 5vw, 72px) var(--kc-rail) clamp(64px, 8vw, 120px); }
+  .kl-nav { display: flex; flex-direction: column; align-self: start; position: sticky; inset-block-start: 96px; }
+  .kc .kl-nav a { display: flex; align-items: center; min-height: 44px; font-size: 0.9375rem; text-decoration: none; }
+  .kc .kl-nav a:is(:hover, [aria-current]) { text-decoration: underline; text-underline-offset: 0.35em; }
+  .kc .kl-nav a.kc-withdraw { margin-block-start: 10px; padding-block-start: 10px; border-block-start: 1px solid var(--kc-line); font-weight: 500; }
+  .kl-text { max-width: 720px; }
+  body:not(.kc-home) #MainContent .kl-text h1 { margin: 0 0 0.5em; }
+  .kl-text h2 { font: 400 clamp(1.5rem, 1.3rem + 0.8vw, 2rem)/1.2 var(--kc-book); letter-spacing: -0.015em; margin: 1.6em 0 0.5em; }
+  .kc .kl-text p { max-width: 65ch; margin: 0 0 1em; }
+  .kl-text :is(ul, ol) { margin: 0 0 1.2em; padding-inline-start: 1.25em; max-width: 62ch; }
+  .kl-text li { margin-block-end: 0.45em; }
+  .kl-text dl { margin: 0; }
+  .kl-text dl div { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 4px 20px; padding-block: 12px; border-block-end: 1px solid var(--kc-line); }
+  .kl-text dt { font-weight: 500; }
+  .kl-text dd { margin: 0; }
+  .kl-text table { width: 100%; border-collapse: collapse; margin: 0 0 1.4em; font-size: 0.9688rem; line-height: 1.5; }
+  .kl-text :is(th, td) { text-align: start; vertical-align: top; padding: 12px 16px 12px 0; border-block-end: 1px solid var(--kc-line); }
+  .kl-text th { font-weight: 500; }
+  .kl-text mark { background: #f1e3bd; color: #352820; padding: 1px 4px; }
+  .kl-text blockquote { margin: 0 0 1.4em; padding: 24px; background: var(--kc-linen); }
+  .kc .kl-text blockquote p:last-child { margin: 0; line-height: 2; }
+  .kc .kl-draft, .kc .kl-note { padding: 12px 16px; background: var(--kc-linen); font-size: 0.9375rem; }
+  .kc .kl-date { margin-block-start: 3em; font-size: 0.875rem; }
+  .kc .kl-text .kc-btn { margin: 0; }
+  .kc .kl-text [hidden] { display: none; }
+  @media screen and (max-width: 849px) {
+    .kl-wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .kl-nav { position: static; order: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; border-block-start: 1px solid var(--kc-line); padding-block-start: 16px; }
+    .kc .kl-nav a.kc-withdraw { grid-column: 1 / -1; }
+    .kl-text dl div { grid-template-columns: minmax(0, 1fr); }
+    .kl-text :is(th, td) { padding-inline-end: 10px; }
+  }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "KOHI · Información legal",
+  "settings": [
+    { "type": "text", "id": "doc", "label": "Documento", "info": "Vacío en las páginas: usa el identificador de la página." }
+  ]
+}
+{% endschema %}
