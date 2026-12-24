@@ -43,7 +43,7 @@
       {%- render 'theme-editor' -%}
     {% endif %}
 
-    {% unless request.locale.primary %}<script type="module" src="{{ 'kohi-kt.js' | asset_url }}" data-kt-dic="{{ 'kohi-kt-' | append: request.locale.iso_code | append: '.json' | asset_url }}" data-kt-root="{{ routes.root_url }}" data-kt-lang="{{ request.locale.iso_code | slice: 0, 2 }}"></script>{% endunless -%}
+    {% unless request.locale.primary %}<script defer src="{{ 'kohi-kt.js' | asset_url }}" data-kt-dic="{{ 'kohi-kt-' | append: request.locale.iso_code | append: '.json' | asset_url }}" data-kt-root="{{ routes.root_url }}" data-kt-lang="{{ request.locale.iso_code | slice: 0, 2 }}"></script>{% endunless -%}
     {{ content_for_header }}
     {%- comment -%} The private trial shop, only in a preview session or the editor. It checks the session and not theme.role, so it keeps working in a preview after the theme is published and shoppers never see it. {%- endcomment -%}
     {%- liquid

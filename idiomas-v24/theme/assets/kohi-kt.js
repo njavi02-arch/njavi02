@@ -3,6 +3,7 @@
  * The server already sends the page translated (snippets/kohi-kt.liquid). This file is only loaded outside Spanish: it looks
  * up each new text in the dictionary of the language, with its numbers written as "#", and keeps the visitor in their language.
  */
+(async () => {
 const script = document.querySelector('script[data-kt-dic]');
 const root = script.dataset.ktRoot;
 const english = script.dataset.ktLang === 'en';
@@ -102,3 +103,4 @@ new MutationObserver((changes) => {
     else attributes(change.target);
   }
 }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: [...ATTRIBUTES, 'href'] });
+})();
